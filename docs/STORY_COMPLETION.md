@@ -24,8 +24,8 @@
 | [x] | 첫해 중반 | [새벽 두 시의 손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y1-EP4-DAEUN-DRAFT-2026-12-22.md)의 첫 만남과 재방문, 500원과 점심 약속의 별도 기록, 「시험」 뒤 현수의 방을 두드린 경우와 73주까지 미룬 경우 | 841·833 |
 | [x] | 첫해 후반 | 종이컵 → 3층 계약과 이사 → 47주 전화. 처음부터 보지 않은 물건은 증언할 수 없다. 48주 체험판 종료와 49주 본편 재개를 대조한다. | 844·843·731 |
 | [x] | 49~74 | [같은 내무반](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md) → [값을 안 본 날](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md) → [20분](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md). 첫 제안, 수리비, 74주 회신과 옛 사고 저장을 구분한다. | 833·835 |
-| [~] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
-| [ ] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
+| [x] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
+| [~] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
 | [ ] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. | 846·845 |
 | [ ] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
 | [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
@@ -49,15 +49,15 @@
 - `tools/run_year_one_demo.py --first-half-choices`로 다섯 언어에서 체험판을 48주까지 진행했다. 본편에서 8주 수동 저장과 49주 새해 첫 장면을 각각 불러왔다. 두 해의 34개 사건과 선택지 78개, 보관함·내무반의 별도 문구 126칸은 다섯 언어의 대응을 확인했다.
 - 재현은 `tools/story_order_check.py --run <새 경로> --saves <이관 전 시험 저장 폴더> --compact`로 한다. 로컬 증거는 `build/schedule731/freeze28`의 `current.log`, `demo.log`, `verified.log`다.
 
-「정선」은 초대 순서만 이관했다. 76주 직전과 직후, 현금 300만 원 경계, 상철과 연락을 끊은 8가지 사유를 조합했다. 13판의 240주, 조기 결말 3판과 옛 저장 23개가 이관 전과 같았다. 승차 이후 본문과 13번 좌석은 진행 중이다.
+「정선」은 초대 순서만 이관했다. 76주 직전과 직후, 현금 300만 원 경계, 상철과 연락을 끊은 8가지 사유를 조합했다. 13판의 240주, 조기 결말 3판과 옛 저장 23개가 이관 전과 같았다. 아래는 그다음에 동행과 귀경을 연결한 결과다.
 
 ### 정선 동행과 귀경
 
-76주 거절과 동행, 감자와 오 사장에게 쓴 돈, 13번 좌석과 귀가 답장을 구분한다. 월말에 처음 베팅하기 전까지 도박 손익과 단골 기록을 만들지 않는다. 진행 중인 초대와 예전 도착 결과의 선택 번호를 보존한다. 이전 일정은 순서 전용 검증에서 확인했다. 이번에는 바뀌는 76주와 동행 뒤의 이야기, 바뀌지 않는 75주까지와 거절 뒤를 따로 대조한다.
-
-담당 파일은 `.github/workflows/ci.yml`, `autoloads/BGMPlayer.gd`, `autoloads/GameState.gd`, `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_BIBLE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `locale/jeongseon_visit.json`, `scenes/StoryMode.gd`, `systems/BranchHabit.gd`, `systems/FullStoryFlow.gd`, `systems/GambleBranchBeats.gd`, `systems/JeongseonVisit.gd`, `systems/JeongseonVisit.gd.uid`, `tools/FullGameRuntimeTrace.gd`, `tools/FullStoryPolicyRun.gd`, `tools/JeongseonVisitCheck.gd`, `tools/JeongseonVisitCheck.gd.uid`, `tools/JeongseonVisitCheck.tscn`, `tools/StoryOrderRun.gd`, `tools/StoryScheduleCheck.gd`, `tools/audit.sh`, `tools/audit_scope.json`, `tools/story_order_check.py`, `tools/story_order_jeongseon.json`이다.
-
-추가 확인 범위는 `tools/exposed_state_consistency_audit.py`와 `content/meta/exposed_event_state_contracts.json`이다. 정선 동행 결정이 초대 직후에도 직접 열리므로 일정의 첫 장면과 이어지는 사건 전체를 따로 대조한다. 대화창에 표시할 이름의 문자열 선언도 확인한다.
+- 76주 거절 뒤 4주, 한도를 정한 판, 창구에서 물어보기만 한 판, 혼자 오지 않겠다고 한 판을 구분했다. 동행한 날에는 돈을 걸지 않았다. 귀가 문자에 답할 때 감자 값과 빌려준 돈 또는 식사비를 한 번만 차감했다. 예전 초대 두 갈래의 저장과 예전 도착의 결과 번호는 유지했다.
+- 16판 모두 75주까지 같은 선택을 했고 동행 여부도 그대로였다. 거절한 7판은 이후의 선택과 결말도 같았다. 동행한 9판은 기존 환전과 단골 셔틀을 건너뛰면서 이후 자동 응답도 달라졌다. 그중 한 판은 85주 다은에게 다른 답을 해 결말이 달라졌다. 두 판의 과로 직전 179주 선택도 확인했다.
+- 13판 3,120주 3,066장면, 조기 결말 3판, 예전 저장 23개를 대조했다. 212주에 안경을 맡은 5판, 해장국을 산 2판, 동행하지 않은 6판의 기록이 남았다. 부탁만 거절한 경우는 76주 별도 조작으로 확인했다. 3년 차 장부와 5년 차 안경점은 해당 순서에서 연결한다.
+- 정선에 동행할지 묻는 장면이 첫 장면으로도 열린다. 상철의 과거를 아는 판에는 이전 초대를 유지한다. 일정에서 바로 시작할 수 있는 사건은 이 한 건만 늘었다. 뒤를 이어 갈 수 있는 사건까지 합한 599개와 이전 저장에서만 여는 현수 합격은 그대로다.
+- 다섯 언어에서 가상 패드로 95번 선택했다. 220개 버튼과 이동 중 저장·복귀를 확인했다. 근거는 `build/schedule731/freeze28/jeongseon`의 `integrate`, `access`, `verify76`에 있다.
 
 ## 완성 뒤
 
