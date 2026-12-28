@@ -59,6 +59,12 @@
 - 정선에 동행할지 묻는 장면이 첫 장면으로도 열린다. 상철의 과거를 아는 판에는 이전 초대를 유지한다. 일정에서 바로 시작할 수 있는 사건은 이 한 건만 늘었다. 뒤를 이어 갈 수 있는 사건까지 합한 599개와 이전 저장에서만 여는 현수 합격은 그대로다.
 - 다섯 언어에서 가상 패드로 95번 선택했다. 220개 버튼과 이동 중 저장·복귀를 확인했다. 근거는 `build/schedule731/freeze28/jeongseon`의 `integrate`, `access`, `verify76`에 있다.
 
+### 갈림길과 손님 일정 이관
+
+85~88주에 다은에게 한 대답, 이후의 만남, 지연과의 약속을 확인하는 순서를 일정표로 옮긴다. 기존 저장의 선택 순서와 후속 장면을 대조한다. 두 편의 새 원고 연결은 다음 단계다.
+
+담당 파일은 `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `scenes/MainGame.gd`, `tools/StoryScheduleCheck.gd`, `tools/arc_flow_sim.py`, `tools/event_graph.py`, `tools/story_graph_contract_audit.py`, `tools/story_schedule.py`이다.
+
 ## 완성 뒤
 
 - 첫해 체험판과 첫 여섯 달의 감상(843·829), 연말의 여운(845), 살림과 과로의 체감(835·836), 연애 다섯째 달의 감상(841)을 이때 확인한다.
