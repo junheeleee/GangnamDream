@@ -57,6 +57,8 @@
 
 담당 파일은 `.github/workflows/ci.yml`, `autoloads/BGMPlayer.gd`, `autoloads/GameState.gd`, `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_BIBLE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `locale/jeongseon_visit.json`, `scenes/StoryMode.gd`, `systems/BranchHabit.gd`, `systems/FullStoryFlow.gd`, `systems/GambleBranchBeats.gd`, `systems/JeongseonVisit.gd`, `systems/JeongseonVisit.gd.uid`, `tools/FullGameRuntimeTrace.gd`, `tools/FullStoryPolicyRun.gd`, `tools/JeongseonVisitCheck.gd`, `tools/JeongseonVisitCheck.gd.uid`, `tools/JeongseonVisitCheck.tscn`, `tools/StoryOrderRun.gd`, `tools/StoryScheduleCheck.gd`, `tools/audit.sh`, `tools/audit_scope.json`, `tools/story_order_check.py`, `tools/story_order_jeongseon.json`이다.
 
+추가 확인 범위는 `tools/exposed_state_consistency_audit.py`와 `content/meta/exposed_event_state_contracts.json`이다. 정선 동행 결정이 초대 직후에도 직접 열리므로 일정의 첫 장면과 이어지는 사건 전체를 따로 대조한다. 대화창에 표시할 이름의 문자열 선언도 확인한다.
+
 ## 완성 뒤
 
 - 첫해 체험판과 첫 여섯 달의 감상(843·829), 연말의 여운(845), 살림과 과로의 체감(835·836), 연애 다섯째 달의 감상(841)을 이때 확인한다.
