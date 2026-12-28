@@ -21,11 +21,10 @@ func _ready() -> void:
 	call_deferred("_run")
 
 
-func _run() -> void:
+func prepare_route() -> bool:
 	GameState.start_new_game()
 	if not FLOW.initialize_fresh_run():
-		_fail("fresh")
-		return
+		return _fail("fresh")
 	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
 	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
 	fixture._production_prepared_owner(GameState.serialize().duplicate(true), 81)
@@ -33,8 +32,7 @@ func _run() -> void:
 	var ok := fixture._failures.is_empty()
 	fixture.free()
 	if not ok:
-		_fail(errors)
-		return
+		return _fail(errors)
 	GameState.money = 1000000
 	GameState.flags.ep4_coin = true
 	GameState.flags.ep4_spoke = true
@@ -43,7 +41,12 @@ func _run() -> void:
 	prefix = GameState.serialize().duplicate(true)
 	# Markers alone may not fabricate either invitation on an old save.
 	if story.due(81) != "" or story.due(85) != "":
-		_fail("flags without witnesses")
+		return _fail("flags without witnesses")
+	return true
+
+
+func _run() -> void:
+	if not prepare_route():
 		return
 	for lang in LocaleManager.SHIPPING_LANGUAGES:
 		LocaleManager.set_language(lang)
@@ -68,7 +71,7 @@ func _prior(id: String, week: int, reply: int) -> void:
 	GameState.events_seen += 1
 
 
-func _path(bus: String, tickets: Array, fare: int, partner: String) -> bool:
+func _path(bus: String, tickets: Array, fare: int, partner: String, starts: Dictionary = {}) -> bool:
 	GameState._restore_serialized_snapshot_exact(prefix.duplicate(true))
 	_prior(AUTUMN.FRIDAY, 63, 0)
 	if bus != "absent":
@@ -96,7 +99,7 @@ func _path(bus: String, tickets: Array, fare: int, partner: String) -> bool:
 				return false
 			if story.due(week) != expected:
 				return _fail("week %d expected %s got %s" % [week, expected, story.due(week)])
-			if ticket != null and not _encounter(day, expected, ticket, fare, booked):
+			if ticket != null and not _encounter(day, expected, ticket, fare, booked, starts):
 				return false
 			if story.due(week) != "":
 				return _fail("repeat")
@@ -139,9 +142,11 @@ func _birthday(expected: String, pick: int) -> bool:
 	return true
 
 
-func _encounter(day: String, id: String, ticket: String, fare: int, booked: bool) -> bool:
+func _encounter(day: String, id: String, ticket: String, fare: int, booked: bool, starts: Dictionary) -> bool:
 	if not booked and not FLOW.begin_chain([id]):
 		return _fail("begin " + day)
+	if starts.has(id):
+		starts[id] = GameState.serialize().duplicate(true)
 	var cash: float = GameState.money
 	var lang := LocaleManager.language
 	var scene := story.resume(id, {}, false, lang)
@@ -210,5 +215,6 @@ func _gallery(id: String, pages: Array) -> bool:
 
 func _fail(message: String) -> bool:
 	printerr("AUTUMN_MEETINGS_FAIL ", where, " ", message)
-	get_tree().quit(1)
+	if is_inside_tree():
+		get_tree().quit(1)
 	return false

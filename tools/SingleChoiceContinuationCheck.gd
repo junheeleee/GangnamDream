@@ -1,5 +1,7 @@
 extends "res://tools/StoryPlaybackCheck.gd"
 
+const Autumn := preload("res://systems/AutumnMeetings.gd")
+const AutumnFixture := preload("res://tools/AutumnMeetingsCheck.gd")
 const CausalFixture := preload("res://tools/Chapter5CausalRouteCheck.gd")
 const FinaleFixture := preload("res://tools/Chapter5FinaleRouteCheck.gd")
 
@@ -23,20 +25,57 @@ func _ready() -> void:
 		if event.get("choices", []).size() == 1:
 			event_ids.append(str(event.id))
 	event_ids.sort()
+	# The registry stores one receipt per encounter. Play up to each actual
+	# prompt before testing whether the last page can commit without a choice.
+	var starts := {}
+	for id in Autumn.SCENES.values():
+		starts[id] = null
+	var route := AutumnFixture.new()
+	var prepared := route.prepare_route() and route._path(
+		"lunch", ["00001", "001", "0", "10", "1", ""], 18000, "daeun", starts)
+	route.free()
+	if not prepared or starts.values().has(null):
+		_fail("Autumn pre-choice states missing")
+		return
+	var prompts := 0
 	var applied := 0
 	var chapter_cards := 0
 	for id in event_ids:
 		var observations: Array[Dictionary] = []
 		GameState.call("_restore_serialized_snapshot_exact", initial, false)
-		var start := _prepare_choice_state(id)
+		var start: Dictionary = starts[id] if starts.has(id) else _prepare_choice_state(id)
+		if starts.has(id) and id != Autumn.SCENES.nov:
+			GameState.call("_restore_serialized_snapshot_exact", start, false)
+			if not await _spawn_story_fixture(id):
+				return
+			var current: Dictionary = _story.get("_current")
+			if current.get("autumn_question", "") == "" or current.choices.size() != 2 \
+					or _story.call("_direct_continue_choice_index") != -1:
+				_fail("Dynamic prompt treated as a receipt for " + id)
+				return
+			_last_page()
+			_story.call("_on_advance")
+			if not _story.get("_showing_choices") or GameState.events_seen != start.events_seen:
+				_fail("Advanced past unanswered prompt for " + id)
+				return
+			await _free_story_fixture()
+			prompts += 1
+			continue
 		for mode in ["button", "advance", "saved"]:
 			BGMPlayer.enter_ambient_bed(0.0)
 			GameState.call("_restore_serialized_snapshot_exact", start, false)
 			seed(842)
-			if not await _spawn_story_fixture(id if id.begins_with("chapter_card_") else "story_pressure"):
+			var live := id.begins_with("chapter_card_") or id == Autumn.SCENES.nov
+			if not await _spawn_story_fixture(id if live else "story_pressure"):
 				return
 			var event: Dictionary = DataRegistry.find_event(id)
-			if not id.begins_with("chapter_card_"):
+			if id == Autumn.SCENES.nov:
+				event = _story.get("_current")
+				if event.get("autumn_answers") != "" or event.get("autumn_question") != "":
+					_fail("Missing live package")
+					return
+				_story.set_meta("_screenshot_qa_static_surface", true)
+			elif not live:
 				_story.set("_current", event)
 				_story.set("_direction", event.get("direction", {}))
 				_story.call("_render_current")
@@ -55,10 +94,7 @@ func _ready() -> void:
 				# a reader passed before reaching it, including in the old save.
 				for page in range(1, pages.size()):
 					BGMPlayer.play_scene_paragraph_music(event, str(_story.get("_event_cg_id")), page)
-				_story.set("_para_index", pages.size() - 1)
-				_story.set("_typing", false)
-				_story.set("_direction_hold_active", false)
-				_story.set("_direction_beat_waiting", false)
+				_last_page()
 				if int(_story.call("_direct_continue_choice_index")) != 0:
 					_fail("No direct authored choice for " + id)
 					return
@@ -84,6 +120,9 @@ func _ready() -> void:
 					_story.call("_on_choice", 0)
 				else:
 					_story.call("_on_advance")
+				if id == Autumn.SCENES.nov and not Autumn.FLOW.ready_to_advance():
+					_fail("The package left a pending choice in " + mode)
+					return
 				observations.append({
 					"state": GameState.serialize().duplicate(true),
 					"choice": _story.get("_pending_result_choice_index"),
@@ -98,6 +137,14 @@ func _ready() -> void:
 			return
 		if id.begins_with("chapter_card_"):
 			chapter_cards += 1
+		elif id == Autumn.SCENES.nov:
+			var state: Dictionary = observations[0].state
+			if state.events_seen != start.events_seen + 1 or not state.flags.get("autumn_package_seen", false) \
+					or state.event_log.back().get("event_id") != id or state.event_log.back().get("autumn_answers") != "" \
+					or state.money != start.money or observations[0].result:
+				_fail("The package must commit once without a second result page")
+				return
+			applied += 1
 		elif observations[0].result:
 			applied += 1
 		else:
@@ -108,7 +155,7 @@ func _ready() -> void:
 	if founder_offer.get("choices", []).size() != 2:
 		_fail("Founder offer must let the player choose whether to tell the team.")
 		return
-	if event_ids.size() < 140:
+	if event_ids.size() - prompts < 140 or prompts != Autumn.SCENES.size() - 1:
 		_fail("Lost single-choice cases: %d" % event_ids.size())
 		return
 	if not await _check_hint_and_timer():
@@ -117,8 +164,15 @@ func _ready() -> void:
 	await _stop_test_audio()
 	# The audio thread retires streamed Ogg playback on its own mix clock.
 	await get_tree().create_timer(0.3).timeout
-	print("SINGLE_CHOICE_CONTINUATION_OK cases=%d applied=%d chapter_cards=%d legacy_save=1 hints=ko_en_keyboard_pad timer=1" % [event_ids.size(), applied, chapter_cards])
+	print("SINGLE_CHOICE_CONTINUATION_OK cases=%d applied=%d chapter_cards=%d legacy_save=1 hints=ko_en_keyboard_pad timer=1 prompts=%d" % [event_ids.size() - prompts, applied, chapter_cards, prompts])
 	get_tree().quit()
+
+func _last_page() -> void:
+	_story.set("_para_index", (_story.get("_paragraphs") as Array).size() - 1)
+	_story.set("_typing", false)
+	_story.set("_direction_hold_active", false)
+	_story.set("_direction_beat_waiting", false)
+
 
 func _check_hint_and_timer() -> bool:
 	for language in ["ko", "en"]:
