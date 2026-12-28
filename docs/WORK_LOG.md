@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- Claude: 5년 차 원고 요청 일곱 건 처리. 현금으로 산 집, 계약 날짜, 답을 미룬 뒤의 다은, 두 번 나오던 퇴사, 마지막 서명(`plain-korean/event_texts24.json`·`scene_variants24.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28B.md)
 - Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
 
 ## 2026-12-27
