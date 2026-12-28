@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- Claude: [중간 수정을 멈추고 지금 규칙으로 완성한다](DECISIONS.md)는 사용자 결정을 기록. 12월 22일 새 원고의 대사가 게임에 들어간 비율은 1년 차 24~69%, 3~5년 차는 대부분 0~6%라 해마다 기준이 갈려 있음을 확인.
 - Claude: 5년 차 원고 요청 일곱 건 처리. 현금으로 산 집, 계약 날짜, 답을 미룬 뒤의 다은, 두 번 나오던 퇴사, 마지막 서명(`plain-korean/event_texts24.json`·`scene_variants24.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28B.md)
 - Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
 
