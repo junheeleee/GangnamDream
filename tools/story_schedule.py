@@ -375,6 +375,9 @@ def validate(table, main):
             < block.find('STORY_SCHEDULER.pick("minseo_arrival"')
             < block.find('STORY_SCHEDULER.pick("late_year_reactions"'),
             "keep the meetings and article before the narrow room, then Minseo's answer")
+    require(order.index("first_month_home") < order.index("fork_receipts")
+            < order.index("fork_opening") < order.index("corner_store") < order.index("daeun_future"),
+            "recover the prior answer before a new invitation or follow-up date")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""

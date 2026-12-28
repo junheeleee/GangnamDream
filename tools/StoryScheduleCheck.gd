@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_settlement_and_wall()
 	_check_previous_run()
 	_check_first_meetings()
+	_check_legacy_fork()
 	_check_daeun_future()
 	_check_daeun_delayed_reply()
 	_check_father_calls()
@@ -519,6 +520,62 @@ func _check_first_meetings() -> void:
 	_expect(SCHEDULE.pick("investment_guidance", 12, {
 		"arc_sangchul_met_seen": true, HANBIT.RECEIPT[HANBIT.APPLICATION]: true,
 	}), FILM.BROKER_CONVERSATION, "legacy guidance")
+
+
+func _check_legacy_fork() -> void:
+	var game = load("res://scenes/MainGame.gd").new()
+	var previous_cast := GameState.cast
+	var previous_flags := GameState.flags
+	GameState.cast = {}
+	var flags := {"arc_daeun_regular_seen": true, "jiyeon_kept_cafe_appointment": true}
+	GameState.flags = flags
+	flags.daeun_chose_her = true
+	_expect(game._story_graph_contract_event_id(85, flags, false), "", "missing original decision")
+	if GameState.cast.has("daeun"):
+		errors.append("incomplete branch read a missing affinity")
+	flags.arc_daeun_fork_seen = true
+	_expect(game._story_graph_contract_event_id(86, flags, false),
+			"arc_daeun_03_fork_hold_receipt", "recover the invitation to stay")
+	flags.daeun_let_her_go = true
+	_expect(game._story_graph_contract_event_id(86, flags, false), "", "conflicting answers")
+	flags.erase("daeun_chose_her")
+	_expect(game._story_graph_contract_event_id(88, flags, false),
+			"arc_daeun_03_fork_release_receipt", "finish saying goodbye before the Friday offer")
+	flags.arc_daeun_fork_receipt_seen = true
+	_expect(game._story_graph_contract_event_id(87, flags, false), "", "give the photo time")
+	_expect(game._story_graph_contract_event_id(88, flags, false),
+			"arc_jiyeon_03_offer", "last week with a Friday appointment")
+	flags.arc_daeun_regret_seen = true
+	_expect(game._story_graph_contract_event_id(87, flags, false),
+			"arc_jiyeon_03_offer", "Friday appointment after the draft")
+	flags.arc_jiyeon_offer_seen = true
+	_expect(game._story_graph_contract_event_id(88, flags, false), "", "do not invite twice")
+	if GameState.cast.has("daeun"):
+		errors.append("a completed fork created a cast record")
+	flags.clear()
+	flags.arc_daeun_regular_seen = true
+	_expect(game._story_graph_contract_event_id(85, flags, false),
+			"arc_y2_relationship_fork_unattached", "no qualifying relationship")
+	if not GameState.cast.has("daeun"):
+		errors.append("eligible fork skipped the old affinity lookup")
+	flags.arc_jiyeon_store_seen = true
+	for affinity in [11, 12]:
+		GameState.cast.daeun = {"affinity": affinity}
+		_expect(game._story_graph_contract_event_id(85, flags, false),
+				"arc_daeun_03_fork" if affinity == 12 else "arc_jiyeon_03_offer", "regular threshold")
+	var held := {"daeun_chose_her": true, "daeun_together_path": true}
+	_expect(SCHEDULE.pick("daeun_future", 67, held), "", "before first date")
+	_expect(SCHEDULE.pick("daeun_future", 68, held), "arc_daeun_03b_date", "first date")
+	_expect(SCHEDULE.pick("daeun_future", 86, held), "arc_daeun_03b_date", "recover earlier date")
+	held.arc_daeun_03b_seen = true
+	_expect(SCHEDULE.pick("daeun_future", 75, held), "", "before morning")
+	_expect(SCHEDULE.pick("daeun_future", 76, held), "arc_daeun_04_morning", "morning")
+	held.arc_daeun_04_seen = true
+	held.erase("arc_daeun_03b_seen")
+	_expect(SCHEDULE.pick("daeun_future", 86, held), "arc_daeun_04b_future", "morning outranks missing date")
+	GameState.cast = previous_cast
+	GameState.flags = previous_flags
+	game.free()
 
 
 func _check_daeun_future() -> void:

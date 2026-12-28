@@ -70,6 +70,16 @@
     "first_month_home": [
       {"id":"arc_y1_new_room_first_month","weeks":[37,37],"priority":10,"when":{"all":["arc_housing_new_life_seen"],"exclude_housing":"gosiwon","none":["arc_y1_new_room_first_month_seen"]}}
     ],
+    "fork_receipts": [
+      {"id":"arc_daeun_03_fork_hold_receipt","weeks":[85,88],"priority":10,"when":{"all":["arc_daeun_fork_seen","daeun_chose_her"],"none":["daeun_let_her_go","arc_daeun_fork_receipt_seen"]}},
+      {"id":"arc_daeun_03_fork_release_receipt","weeks":[85,88],"priority":20,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go"],"none":["daeun_chose_her","arc_daeun_fork_receipt_seen"]}},
+      {"id":"arc_jiyeon_03_offer","weeks":[85,87],"priority":30,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen","arc_daeun_regret_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}},
+      {"id":"arc_jiyeon_03_offer","weeks":[88,88],"priority":40,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}}
+    ],
+    "fork_opening": [
+      {"id":"arc_daeun_03_fork","weeks":[85,88],"priority":10,"when":{"all":["arc_daeun_regular_seen"],"relationship":{"person":"daeun","min_affinity":12,"read_affinity":true}}},
+      {"id":"arc_jiyeon_03_offer","weeks":[85,88],"priority":20,"when":{},"prefer":{"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]},"fallback":"arc_y2_relationship_fork_unattached"}
+    ],
     "move_out": [
       {"id":"arc_goshiwon_goodbye","weeks":[1,null],"priority":10,"when":{"exclude_housing":"gosiwon","unless_shared_home":true,"none":["arc_goshiwon_goodbye_seen","arc_housing_new_life_seen"]}}
     ],
@@ -142,6 +152,8 @@
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
     "daeun_future": [
+      {"id":"arc_daeun_03b_date","weeks":[68,null],"priority":1,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_03b_seen","arc_daeun_04_seen"]}},
+      {"id":"arc_daeun_04_morning","weeks":[76,null],"priority":2,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_04_seen"]}},
       {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen"]}},
       {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen"]}},
       {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen"]}}

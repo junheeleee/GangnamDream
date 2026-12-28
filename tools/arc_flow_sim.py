@@ -1207,29 +1207,14 @@ def story_graph_contract_event(S):
             and not f.get("arc_father_03_seen"):
         return "arc_father_03_hospital"
     if 85 <= t <= 88:
-        chose_daeun = bool(f.get("daeun_chose_her"))
-        released_daeun = bool(f.get("daeun_let_her_go"))
-        if not f.get("arc_daeun_fork_seen") \
-                and (chose_daeun or released_daeun):
+        receipt = story_schedule.legacy_pick(slots["fork_receipts"], S)
+        if receipt:
+            return receipt
+        if any(f.get(key) for key in ("arc_daeun_fork_seen", "daeun_chose_her",
+                                      "daeun_let_her_go", "arc_jiyeon_offer_seen",
+                                      "arc_y2_relationship_fork_unattached_seen")):
             return ""
-        if f.get("arc_daeun_fork_seen") \
-                and not f.get("arc_daeun_fork_receipt_seen"):
-            if chose_daeun and not released_daeun:
-                return "arc_daeun_03_fork_hold_receipt"
-            if released_daeun and not chose_daeun:
-                return "arc_daeun_03_fork_release_receipt"
-        if f.get("arc_daeun_fork_seen") \
-                or f.get("arc_jiyeon_offer_seen") \
-                or f.get("arc_y2_relationship_fork_unattached_seen"):
-            return ""
-        daeun_eligible = bool(f.get("arc_daeun_regular_seen")) \
-            and S.get_cast_affinity("daeun") >= 12
-        if daeun_eligible:
-            return "" if f.get("arc_daeun_fork_seen") else "arc_daeun_03_fork"
-        if f.get("arc_jiyeon_store_seen"):
-            return "" if f.get("arc_jiyeon_offer_seen") else "arc_jiyeon_03_offer"
-        return "" if f.get("arc_y2_relationship_fork_unattached_seen") \
-            else "arc_y2_relationship_fork_unattached"
+        return story_schedule.legacy_pick(slots["fork_opening"], S)
     if 89 <= t <= 92 \
             and not father_is_passed \
             and f.get("arc_father_02_done") \
@@ -2093,6 +2078,23 @@ state = graph_contract_fixture(86, {
     "arc_daeun_fork_receipt_seen": True,
 })
 story_graph_cases.append(("M22 completed Daeun receipt stays closed", state, ""))
+
+# A retained Friday appointment counts even without the older store bit.
+for week, extra, expected in (
+        (85, {}, "arc_jiyeon_03_offer"),
+        (86, {"daeun_let_her_go": True}, ""),
+        (86, {"arc_daeun_fork_seen": True, "daeun_let_her_go": True},
+         "arc_daeun_03_fork_release_receipt"),
+        (87, {"arc_daeun_fork_seen": True, "daeun_let_her_go": True,
+              "arc_daeun_fork_receipt_seen": True}, ""),
+        (87, {"arc_daeun_fork_seen": True, "daeun_let_her_go": True,
+              "arc_daeun_fork_receipt_seen": True, "arc_daeun_regret_seen": True},
+         "arc_jiyeon_03_offer"),
+        (88, {"arc_daeun_fork_seen": True, "daeun_let_her_go": True,
+              "arc_daeun_fork_receipt_seen": True}, "arc_jiyeon_03_offer"),
+):
+    state = graph_contract_fixture(week, dict(extra, jiyeon_kept_cafe_appointment=True))
+    story_graph_cases.append((f"M22 Friday W{week} {sorted(extra)}", state, expected))
 
 state = graph_contract_fixture(85, {
     "arc_father_02_done": True,

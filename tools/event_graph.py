@@ -234,6 +234,13 @@ def scheduled_sections():
                 label += f" · 두 경향의 합 {row['when']['min_route_total']} 이상"
             for target in story_schedule.targets([row]):
                 detail = ""
+                if slot == "fork_receipts" and target == "arc_jiyeon_03_offer":
+                    detail = " · 다은을 보내고 나서" + (" · 후회한 뒤" if first < 88 else " · 마지막 주")
+                if slot == "fork_opening":
+                    if target == "arc_jiyeon_03_offer":
+                        detail = " · 가게에서 다시 만나거나 카페 약속을 지킴"
+                    elif target == "arc_y2_relationship_fork_unattached":
+                        detail = " · 두 사람 모두 만나지 않는 경우"
                 if row.get("prefer", {}).get("orthodox_at_least_tied"):
                     detail = " · 정통 우세 또는 동점" if target == row["id"] else " · 비정통 우세"
                 if "father_passed" in row.get("prefer", {}):
@@ -245,6 +252,12 @@ def scheduled_sections():
                     detail = " · 서로 마음을 확인함" if target == row["id"] else " · 서로 마음을 확인하지 못함"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_daeun_03_fork": ("다은 3: 분기", "daeun"),
+        "arc_daeun_03_fork_hold_receipt": ("남아 달라고 한 뒤", "daeun"),
+        "arc_daeun_03_fork_release_receipt": ("떠나보낸 뒤", "daeun"),
+        "arc_daeun_03b_date": ("포장마차", "daeun"),
+        "arc_daeun_04_morning": ("다음 날 아침", "daeun"),
+        "arc_jiyeon_03_offer": ("지연 3: 갚고 싶어요", "jiyeon"),
         "arc_sangchul_casino_invite": ("정선 초대", "sangchul"),
         "arc_sangchul_year3": ("신문 기사", "sangchul"),
         "arc_sangchul_year3_father_passed": ("신문 기사", "sangchul"),
@@ -290,9 +303,7 @@ ARC_SEQUENCE = [
     ("story_pressure",         "프롤로그 5: 더는 못 미룬다",      "prologue",   None),
     ("v2_opening_application_send", "V2 새 진입: 실제 지원",       "prologue",   "첫 계획 전"),
     *scheduled_sections(),
-    ("arc_jiyeon_03_offer",       "지연 3: 갚고 싶어요",               "jiyeon",  "t≥23, store_seen"),
     ("arc_jiyeon_03b_lunch",      "지연 3b: 그녀의 세계",              "jiyeon",  "t≥27, offer_seen"),
-    ("arc_daeun_03_fork",         "다은 3: 분기",                      "daeun",   "t≥23, 호감도≥12"),
     ("arc_father_03_hospital",    "아버지 3: 병원",                    "father",  "t≥32"),
     ("arc_father_04_visit",       "아버지 4: 방문",                    "father",  "t≥35"),
     ("arc_father_05_after_visit", "아버지 5: 방문 이후",               "father",  "father_hospital_seen"),

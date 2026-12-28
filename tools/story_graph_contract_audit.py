@@ -16,6 +16,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any, Callable
 
 import demo_localization_scope as demo_scope
@@ -397,6 +398,7 @@ class Inputs:
     fixture: dict[str, Any]
     fixture_bytes: bytes
     main_source: str
+    schedule: dict[str, Any]
     story_facts_source: str
     source_bytes: dict[str, bytes]
 
@@ -415,6 +417,7 @@ def load_inputs() -> Inputs:
     fixture_bytes = open(fixture_path, "rb").read()
     return Inputs(
         contract=contract,
+        schedule=load_json(str(story_schedule.TABLE)),
         story_map=load_json(MAP_PATH),
         rules=load_json(RULES_PATH),
         lifecycle=load_json(LIFECYCLE_PATH),
@@ -1012,7 +1015,23 @@ def validate(data: Inputs) -> list[str]:
     if not 0 <= helper.find(first_night) < helper.find("if t >= 193 and t <= 208"):
         errors.append("first night must recover before the year-five owner")
     try:
-        slots = story_schedule.read(source)
+        slots = story_schedule.validate(data.schedule, source)
+        # A broken save with a branch bit alone must not invent the original choice.
+        # Check the behavior of the live table, including mixed and completed saves.
+        receipts = slots["fork_receipts"]
+        for branch, other, event in (
+            ("daeun_chose_her", "daeun_let_her_go", "arc_daeun_03_fork_hold_receipt"),
+            ("daeun_let_her_go", "daeun_chose_her", "arc_daeun_03_fork_release_receipt"),
+        ):
+            base = {"arc_daeun_fork_seen": True, branch: True}
+            for week, flags, expected in (
+                (84, base, ""), (85, base, event), (88, base, event), (89, base, ""),
+                (86, {branch: True}, ""), (86, {**base, other: True}, ""),
+                (86, {**base, "arc_daeun_fork_receipt_seen": True}, ""),
+            ):
+                state = SimpleNamespace(t=week, flags=flags, money=0)
+                if story_schedule.legacy_pick(receipts, state) != expected:
+                    errors.append(f"invalid M22 receipt W{week} {flags}")
         roots = [(slot, row) for slot, rows in slots.items() for row in rows
                  if "arc_housing_new_life" in story_schedule.targets([row])]
         if len(roots) != 1 or roots[0][0] != "first_night_recovery":
@@ -1032,11 +1051,8 @@ def validate(data: Inputs) -> list[str]:
         'not GameState.has_deferred_event("arc_37_reckoning")',
         'return "arc_37_reckoning"',
         'return "arc_final_year_start"',
-        'and (chose_daeun or released_daeun):',
-        'if f.get("arc_daeun_fork_seen", false) \\\n'
-        '\t\t\t\tand not f.get("arc_daeun_fork_receipt_seen", false):',
-        'return "arc_daeun_03_fork_hold_receipt"',
-        'return "arc_daeun_03_fork_release_receipt"',
+        'STORY_SCHEDULER.pick("fork_receipts", t, f)',
+        'STORY_SCHEDULER.pick("fork_opening", t, f)',
         'not f.get("arc_sangchul_mirror_receipt_seen", false)',
         'not f.get("sangchul_mirror_hospital_face_up", false)',
         'not f.get("sangchul_mirror_deal_face_up", false)',
@@ -1321,10 +1337,15 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
 
     @case("daeun_receipt_source_guard_lost")
     def _(data: Inputs) -> None:
-        data.main_source = data.main_source.replace(
-            'if f.get("arc_daeun_fork_seen", false) \\\n'
-            '\t\t\t\tand not f.get("arc_daeun_fork_receipt_seen", false):',
-            'if not f.get("arc_daeun_fork_receipt_seen", false):', 1)
+        rows = data.schedule["slots"]["fork_receipts"]
+        row = next(r for r in rows if r["id"] == "arc_daeun_03_fork_hold_receipt")
+        row["when"]["all"].remove("arc_daeun_fork_seen")
+
+    @case("daeun_receipt_branch_conflict")
+    def _(data: Inputs) -> None:
+        rows = data.schedule["slots"]["fork_receipts"]
+        row = next(r for r in rows if r["id"] == "arc_daeun_03_fork_release_receipt")
+        row["when"]["none"].remove("daeun_chose_her")
 
     @case("daeun_receipt_completion_flag_lost")
     def _(data: Inputs) -> None:
