@@ -78,6 +78,10 @@
     "first_month_home": [
       {"id":"arc_y1_new_room_first_month","weeks":[37,37],"priority":10,"when":{"all":["arc_housing_new_life_seen"],"exclude_housing":"gosiwon","none":["arc_y1_new_room_first_month_seen"]}}
     ],
+    "parents_visit": [
+      {"id":"arc_father_03_hospital","weeks":[82,92],"priority":10,"when":{"father_passed":false,"all":["arc_father_02_done","arc_father_medication_seen","arc_34_parents_visit_seen"],"none":["arc_father_03_seen"]}},
+      {"id":"arc_34_parents_visit","weeks":[89,92],"priority":20,"when":{"father_passed":false,"all":["arc_father_02_done","arc_father_medication_seen"],"none":["arc_34_parents_visit_seen","arc_father_03_seen"]}}
+    ],
     "fork_receipts": [
       {"id":"arc_daeun_03_fork_hold_receipt","weeks":[85,88],"priority":10,"when":{"all":["arc_daeun_fork_seen","daeun_chose_her"],"none":["daeun_let_her_go","arc_daeun_fork_receipt_seen"]}},
       {"id":"arc_daeun_03_fork_release_receipt","weeks":[85,88],"priority":20,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go"],"none":["daeun_chose_her","arc_daeun_fork_receipt_seen"]}},
@@ -154,6 +158,10 @@
     "investment_guidance": [
       {"id":"arc_invest_guidance","weeks":[12,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_invest_guidance_seen"],"unless_sangchul_closed":true,"after_meeting":{"person":"sangchul","weeks":2},"hanbit_requires":"has_received_paycheck"}}
     ],
+    "year_two_close": [
+      {"id":"arc_father_04_visit","weeks":[96,96],"priority":10,"when":{"father_passed":false,"all":["arc_father_03_seen"],"none":["visited_father","father_visit_deferred"]}},
+      {"id":"arc_year2_close","weeks":[96,96],"priority":20,"when":{"none":["arc_year2_close_seen"]}}
+    ],
     "corner_store": [
       {"id":"ep4_tuna","weeks":[15,28],"priority":5,"when":{"full_run":true,"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
@@ -173,7 +181,8 @@
     "father_calls": [
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
-      {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
+      {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}},
+      {"id":"arc_father_05_after_visit","weeks":[100,null],"priority":40,"when":{"father_passed":false,"all":["visited_father"],"none":["arc_father_05_seen"]}}
     ],
     "jiyeon_recovery": [
       {"id":"arc_jiyeon_01_crash","weeks":[17,null],"priority":10,"when":{"full_run":false,"none":["arc_jiyeon_crash_seen"]}},

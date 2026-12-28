@@ -1199,13 +1199,9 @@ def story_graph_contract_event(S):
         return "arc_father_medication"
     if 77 <= t <= 80 and not f.get("arc_34_doors_open_seen"):
         return "arc_34_doors_open"
-    if 82 <= t <= 88 \
-            and not father_is_passed \
-            and f.get("arc_father_02_done") \
-            and f.get("arc_father_medication_seen") \
-            and f.get("arc_34_parents_visit_seen") \
-            and not f.get("arc_father_03_seen"):
-        return "arc_father_03_hospital"
+    parent = story_schedule.legacy_pick(slots["parents_visit"], S, father_passed=father_is_passed)
+    if parent:
+        return parent
     if 85 <= t <= 88:
         receipt = story_schedule.legacy_pick(slots["fork_receipts"], S)
         if receipt:
@@ -1215,16 +1211,6 @@ def story_graph_contract_event(S):
                                       "arc_y2_relationship_fork_unattached_seen")):
             return ""
         return story_schedule.legacy_pick(slots["fork_opening"], S)
-    if 89 <= t <= 92 \
-            and not father_is_passed \
-            and f.get("arc_father_02_done") \
-            and f.get("arc_father_medication_seen"):
-        if not f.get("arc_34_parents_visit_seen") \
-                and not f.get("arc_father_03_seen"):
-            return "arc_34_parents_visit"
-        if f.get("arc_34_parents_visit_seen") \
-                and not f.get("arc_father_03_seen"):
-            return "arc_father_03_hospital"
     if t == 93 \
             and not father_is_passed \
             and f.get("arc_father_03_seen") \
@@ -1250,14 +1236,9 @@ def story_graph_contract_event(S):
             and not VisitFacts(S).daeun_ended() \
             and not f.get("arc_daeun_money_gap_seen"):
         return "arc_daeun_money_gap"
-    if t == 96:
-        if not father_is_passed \
-                and f.get("arc_father_03_seen") \
-                and not f.get("visited_father") \
-                and not f.get("father_visit_deferred"):
-            return "arc_father_04_visit"
-        if not f.get("arc_year2_close_seen"):
-            return "arc_year2_close"
+    closing = story_schedule.legacy_pick(slots["year_two_close"], S, father_passed=father_is_passed)
+    if closing:
+        return closing
     if t == 132 \
             and f.get("arc_sangchul_confrontation_seen") \
             and f.get("sangchul_confronted") \

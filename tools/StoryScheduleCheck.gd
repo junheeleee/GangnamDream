@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check_daeun_future()
 	_check_daeun_delayed_reply()
 	_check_father_calls()
+	_check_family_windows()
 	_check_exam_calendar()
 	_check_exam_recovery()
 	_check_jeongseon_invitation()
@@ -645,6 +646,42 @@ func _check_father_calls() -> void:
 		_expect(SCHEDULE.pick("father_calls", 21, flags, unavailable), "", "no signal")
 	flags.arc_father_02_done = true
 	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "", "already received")
+
+
+func _check_family_windows() -> void:
+	var living := {"father_passed": false}
+	var passed := {"father_passed": true}
+	var flags := {"arc_father_02_done": true, "arc_father_medication_seen": true}
+	_expect(SCHEDULE.pick("parents_visit", 88, flags, living), "", "old save needs visit")
+	for week in [89, 92]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "arc_34_parents_visit", "parents arrive")
+		_expect(SCHEDULE.pick("parents_visit", week, flags, passed), "", "no visit after death")
+	flags.arc_father_03_seen = true
+	_expect(SCHEDULE.pick("parents_visit", 89, flags, living), "", "do not replay parents after call")
+	flags.erase("arc_father_03_seen")
+	flags.arc_34_parents_visit_seen = true
+	for week in [82, 88, 89, 92]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "arc_father_03_hospital", "call once")
+		_expect(SCHEDULE.pick("parents_visit", week, flags, passed), "", "no call after death")
+	for week in [81, 93]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "", "outside recovery")
+	flags.arc_father_03_seen = true
+	_expect(SCHEDULE.pick("parents_visit", 92, flags, living), "", "already called")
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "arc_father_04_visit", "door before close")
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, passed), "arc_year2_close", "close still due")
+	flags.father_visit_deferred = true
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "arc_year2_close", "deferred")
+	flags.arc_year2_close_seen = true
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "", "no repeat close")
+	flags.arc_father_01_seen = true
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "", "deferred visit is not a visit")
+	flags.erase("father_visit_deferred")
+	flags.visited_father = true
+	_expect(SCHEDULE.pick("father_calls", 99, flags, living), "", "too early after visit")
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "arc_father_05_after_visit", "after visit")
+	_expect(SCHEDULE.pick("father_calls", 100, flags, passed), "", "no contact after death")
+	flags.arc_father_05_seen = true
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "", "no repeat after visit")
 
 
 func _check_exam_calendar() -> void:

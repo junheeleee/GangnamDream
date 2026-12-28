@@ -25,6 +25,7 @@ SLOT_CONTEXT = {
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
+    "parents_visit": FATHER_CONTEXT, "year_two_close": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
     "third_year_memories": FATHER_CONTEXT, "fourth_year_pressures": FATHER_CONTEXT,
 }
@@ -404,8 +405,9 @@ def validate(table, main):
             < block.find('STORY_SCHEDULER.pick("minseo_arrival"')
             < block.find('STORY_SCHEDULER.pick("late_year_reactions"'),
             "keep the meetings and article before the narrow room, then Minseo's answer")
-    require(order.index("first_month_home") < order.index("fork_receipts")
-            < order.index("fork_opening") < order.index("corner_store") < order.index("daeun_future"),
+    require(order.index("first_month_home") < order.index("parents_visit")
+            < order.index("fork_receipts") < order.index("fork_opening")
+            < order.index("year_two_close") < order.index("corner_store") < order.index("daeun_future"),
             "recover the prior answer before a new invitation or follow-up date")
     pending_sources = set()
     for var, slot in calls:
@@ -485,7 +487,7 @@ def validate(table, main):
                 require(row["when"].get("free_week"), where + " missing choice history")
             if slot == "resignation":
                 require("just_quit_job" in row["when"].get("all", []), where + " missing pending notice")
-            if slot == "father_calls":
+            if slot in ("father_calls", "parents_visit") or row["id"] == "arc_father_04_visit":
                 require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
                 require("meta" in row["when"], where + " missing previous run")

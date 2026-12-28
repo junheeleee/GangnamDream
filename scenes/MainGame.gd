@@ -8480,16 +8480,10 @@ func _story_graph_contract_event_id(
 			and not f.get("arc_34_doors_open_seen", false):
 		return "arc_34_doors_open"
 
-	# W82-W88 is recovery-only: a legacy/damaged save that already records the
-	# parents visit may recover its missing hospital call. A normal save cannot
-	# pre-fire the hospital before the M23 visit.
-	if t >= 82 and t <= 88 \
-			and not father_is_passed \
-			and f.get("arc_father_02_done", false) \
-			and f.get("arc_father_medication_seen", false) \
-			and f.get("arc_34_parents_visit_seen", false) \
-			and not f.get("arc_father_03_seen", false):
-		return "arc_father_03_hospital"
+	# W82–88 can recover a missing call only if the parents already visited.
+	var parent_id := STORY_SCHEDULER.pick("parents_visit", t, f, {"father_passed": father_is_passed})
+	if not parent_id.is_empty():
+		return parent_id
 
 	# A decision recorded by an earlier save takes precedence over a new invitation.
 	if t >= 85 and t <= 88:
@@ -8507,22 +8501,6 @@ func _story_graph_contract_event_id(
 		if not opening_id.is_empty():
 			return opening_id
 		return ""
-
-	# M23 owns the visit and four-day hospital time cut. The door itself remains
-	# the final Ch2 boss decision at W96, after mirror and career pressure.
-	if t >= 89 and t <= 92 \
-			and not father_is_passed \
-			and f.get("arc_father_02_done", false) \
-			and f.get("arc_father_medication_seen", false):
-		# Fail closed on the impossible inverse receipt. Reopening the parents
-		# visit when the hospital call is already recorded would replay its raw
-		# follow-up and duplicate the hospitalization scene.
-		if not f.get("arc_34_parents_visit_seen", false) \
-				and not f.get("arc_father_03_seen", false):
-			return "arc_34_parents_visit"
-		if f.get("arc_34_parents_visit_seen", false) \
-				and not f.get("arc_father_03_seen", false):
-			return "arc_father_03_hospital"
 
 	# The Ch2 boss ingress is typed rather than a raw mirror->office->hospital
 	# chain. The mirror needs a real hospital fact; the office ceiling happens
@@ -8555,14 +8533,9 @@ func _story_graph_contract_event_id(
 			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_money_gap_seen", false):
 		return "arc_daeun_money_gap"
-	if t == 96:
-		if not father_is_passed \
-				and f.get("arc_father_03_seen", false) \
-				and not f.get("visited_father", false) \
-				and not f.get("father_visit_deferred", false):
-			return "arc_father_04_visit"
-		if not f.get("arc_year2_close_seen", false):
-			return "arc_year2_close"
+	var closing_id := STORY_SCHEDULER.pick("year_two_close", t, f, {"father_passed": father_is_passed})
+	if not closing_id.is_empty():
+		return closing_id
 
 	# M25 owns the cost of the hospital door that was left unopened. It is not
 	# a broad living-Father fallback: only the exact W100 deferred receipt may
@@ -9124,10 +9097,6 @@ func _next_arc_id(
 	if not call_id.is_empty():
 		return call_id
 
-	if t >= 100 and not father_is_passed \
-			and f.get("visited_father", false) \
-			and not f.get("arc_father_05_seen", false):
-		return "arc_father_05_after_visit"
 	# ── 아버지 고백 — 빚의 소개인 임상철 (방문 + 상철 커피 이후면 충분)
 	# arc_sangchul_02_seen: 커피 1회로 임상철 이름 인식 가능 (03 네트워크 불요)
 	if t >= 102 and not father_is_passed \
