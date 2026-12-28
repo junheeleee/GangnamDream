@@ -26,7 +26,7 @@
 | [x] | 49~74 | [같은 내무반](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md) → [값을 안 본 날](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md) → [20분](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md). 첫 제안, 수리비, 74주 회신과 옛 사고 저장을 구분한다. | 833·835 |
 | [x] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
 | [x] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
-| [ ] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. | 846·845 |
+| [~] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. | 846·845 |
 | [ ] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
 | [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
 | [ ] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md)의 군대 농담과 증거로 불러내는 길, [임가](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)의 기사와 중개업소 기록. 명함이 없어도 확인할 수 있다. | 833·846 |
@@ -69,6 +69,12 @@
 - 첫해에 상담료를 약속하고 다은을 떠나보낸 판에서만 500원을 갚는다. 토요일에 함께하기로 한 뒤에는 87주 포장마차에서 연인이 될지 정한다. 지연의 시험 날까지 이어지면 다은과 사귀는지에 따라 시험장 앞의 대화가 달라진다. 92주에 택배를 받는 조건도 확인했다.
 - 같은 시드 16판 가운데 새 장면을 만난 12판은 처음 만나는 81주 또는 85주부터 달라졌다. 나머지 네 판은 끝까지 같았다. 원고를 넣기 전과 공통인 1,928주를 대조했다. 초기 세 판을 기록한 뒤 추가한 첫 키스 회상 표식을 선택에 따라 별도로 예측하고, 반영한 상태로 3,759주의 기록을 대조했다. 13판은 240주를 채웠고 두 판은 회사 매각, 한 판은 과로로 끝났다.
 - 옛 저장 23개와 기존 선택 뒤의 세 장면 20건, 다섯 언어 25경로, 영향 검사 196개를 확인했다. 새로 열리는 여섯 장면의 관계·위치와 두 장면의 거주지를 분류했다. 그림 15장과 효과음 3개를 교체 목록에 넣고, 녹음 출처와 이용 고지를 갱신했다. 새 배경 아홉 곳의 실내외를 등록했다. 식사와 언덕길 삽화 세 장은 전용 장면에만 나온다. 질문이 있는 다섯 장면은 확인 입력으로 답이 정해지지 않는지, 92주 택배는 버튼·마지막 문단·저장 복원에서 각각 한 번씩만 처리되는지 확인했다. 본편 사건은 기존 1,817개와 새 장면 6개를 합쳐 1,823개다. 별도 입력 검사에서 82차례와 생일 카드 6차례에 걸쳐 자동 저장을 다시 열었다. 검사 기록은 `build/schedule731/freeze28/fork81/` 아래 `full88`과 `next88`에 있다.
+
+### 문손잡이 일정 이관
+
+부모님이 다녀간 뒤에만 입원 연락을 받을 수 있다. 옛 저장에 방문이 남아 있으면 빠진 연락부터 잇는다. 96주 병문안과 연말 수첩, 100주 이후 아버지 전화까지 기존 순서를 대조한다. 이 단계에서는 원고와 선택 효과를 유지한다.
+
+담당 파일은 `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `scenes/MainGame.gd`, `tools/StoryScheduleCheck.gd`, `tools/arc_flow_sim.py`, `tools/event_graph.py`, `tools/story_graph_contract_audit.py`, `tools/story_schedule.py`이다.
 
 ## 완성 뒤
 
