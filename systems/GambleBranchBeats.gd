@@ -43,6 +43,20 @@ static func take_scene(flags: Dictionary, turn: int, has_job: bool, event_exists
 	ctx.merge(extra)
 	ctx["casino_opportunity"] = SETTLEMENT.last_table_available(flags)
 	return ENGINE.take(source, STATE_FLAG, flags, ctx, func(id: String) -> bool:
+		# A club mailing is impersonal. The elevator invitation comes from
+		# Sangchul himself, even if the visit took place before the report.
+		const VISITS := preload("res://systems/StoryVisits.gd")
+		if id == "gamble_high_room_invite" and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, flags):
+			return false
+		if id in ["casino_chip_exchange", "drama_addiction_mirror", "drama_addiction_warning"]:
+			const TRIP := preload("res://systems/JeongseonVisit.gd")
+			if not TRIP.completed(flags).is_empty():
+				# The cashier replies remember a limit or a question, not a bet.
+				if id == "casino_chip_exchange":
+					return false
+				if not flags.get("racetrack_visited", false) and not flags.get("holdem_visited", false) \
+						and SETTLEMENT.casino_rounds(flags) == 0:
+					return false
 		if id == FLOW.CASINO_CLOCKS:
 			# A direct follow-up in older saves bypassed the branch ledger.
 			# Its read receipt survives truncation of the visible event log.

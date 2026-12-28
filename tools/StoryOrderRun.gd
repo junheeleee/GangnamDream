@@ -33,6 +33,33 @@ var _last_bill := -1
 
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var event_id := str(current.get("id", ""))
+	if current.has("trip_replies") and not visible_indices.is_empty():
+		const TRIP := preload("res://systems/JeongseonVisit.gd")
+		if event_id == TRIP.DECISION:
+			# Preserve the order test's draw for the removed two-option question.
+			# Its answer has no effects and never enters game history. The actual
+			# go/stay decision retains the original policy cues and live buttons.
+			if not _policy_pick_by_occurrence.has(_story_occurrence_id + ":trip:"):
+				var question: Dictionary = DataRegistry.find_event("arc_sangchul_casino_invite")
+				var indices: Array[int] = [0, 1]
+				super(question, indices)
+				_policy_pick_by_occurrence.erase(_story_occurrence_id)
+			var decision := current.duplicate()
+			var original: Dictionary = DataRegistry.find_event(event_id)
+			decision.choices = current.choices.duplicate(true)
+			for i in decision.choices.size():
+				decision.choices[i].text = original.choices[i].text
+			return super(decision, visible_indices)
+		if event_id == TRIP.ARRIVAL:
+			# The former arrival had only Continue. Sample the five new answers
+			# on a private stream so they cannot reshuffle unrelated decisions.
+			_ensure_policy_seed()
+			var campaign := _policy_rng
+			_policy_rng = RandomNumberGenerator.new()
+			_policy_rng.seed = campaign.seed + 101 + str(current.trip_replies).length()
+			var answer := super(current, visible_indices)
+			_policy_rng = campaign
+			return answer
 	if not ORDER_CHOICE_CUES.has(event_id):
 		return super(current, visible_indices)
 	var cues: Array = ORDER_CHOICE_CUES[event_id]

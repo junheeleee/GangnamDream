@@ -297,7 +297,7 @@ run_schedule_check() {
   raw=$(run_limited env HOME="$schedule_home" \
     XDG_DATA_HOME="$schedule_home/data" XDG_CONFIG_HOME="$schedule_home/config" \
     XDG_CACHE_HOME="$schedule_home/cache" STORY_NAMEPLATE_QA_NAMESPACE="$namespace" \
-    "$GODOT" --headless --quit-after 600 --script res://tools/StoryNameplateBootstrap.gd \
+    "$GODOT" --headless --quit-after "${3:-600}" --script res://tools/StoryNameplateBootstrap.gd \
     --scene "$scene" 2>&1)
   status=$?
   cleanup_isolated_home "$schedule_home"
@@ -306,6 +306,7 @@ run_schedule_check() {
 }
 if [ -x "$GODOT" ]; then
   run_schedule_check res://tools/StoryScheduleCheck.tscn STORY_SCHEDULE_CHECK_OK || STORY_SCHEDULE_EXIT=1
+  run_schedule_check res://tools/JeongseonVisitCheck.tscn JEONGSEON_VISIT_OK 7200 || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/InvestmentLossGateCheck.tscn INVESTMENT_LOSS_GATE_CHECK_OK || STORY_SCHEDULE_EXIT=1
 fi
 

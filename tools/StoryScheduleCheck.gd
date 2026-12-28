@@ -678,7 +678,7 @@ func _check_exam_recovery() -> void:
 func _check_jeongseon_invitation() -> void:
 	const VISITS := preload("res://systems/StoryVisits.gd")
 	const SLOT := "jeongseon_invitation"
-	const INVITE := "arc_sangchul_casino_invite"
+	const INVITE := "arc_sangchul_casino_decision"
 	var saved: Variant = GameState.money
 	for cash in [2999999, 3000000, 3000001]:
 		GameState.money = cash
@@ -686,6 +686,10 @@ func _check_jeongseon_invitation() -> void:
 			var flags := {"arc_sangchul_02_seen": true}
 			var expected := INVITE if cash >= 3000000 and week >= 76 else ""
 			_expect(SCHEDULE.pick(SLOT, week, flags), expected, "invitation %s/%s" % [week, cash])
+			var knows := flags.duplicate()
+			knows.sangchul_truth_known = true
+			var original := "arc_sangchul_casino_invite" if expected != "" else ""
+			_expect(SCHEDULE.pick(SLOT, week, knows), original, "past introduction known")
 			_expect(SCHEDULE.pick(SLOT, week, {}), "", "no second coffee")
 			for key in VISITS.SANGCHUL_CLOSED + ["arc_sangchul_casino_seen"]:
 				var closed := flags.duplicate()

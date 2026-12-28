@@ -36,6 +36,7 @@ const STORY_DEMO_RETURN_SCENE := \
 	"res://playtests/order124/StoryChoiceM1M6Playtest.tscn"
 const STORY_DEMO_SESSION_SCHEMA := 1
 const STORY_DEMO_MANUAL_SLOT := 10
+const TRIP := preload("res://systems/JeongseonVisit.gd")
 const REUNION := preload("res://systems/BarracksReunion.gd")
 const LOCKER := preload("res://systems/FirstLocker.gd")
 const W4_TEMPTATION := "arc_temptation_01"
@@ -2979,6 +2980,8 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("trip_replies"):
+		resume_context["trip_replies"] = _current.trip_replies
 	if _current.has("reunion_replies"):
 		resume_context["reunion_replies"] = _current.reunion_replies
 	if _current.has("locker_step"):
@@ -4171,6 +4174,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if id in [TRIP.DECISION, TRIP.ARRIVAL]:
+				return TRIP.resolve(source, _pending_restore_context, result_page)
 			if id in REUNION.FOLLOW:
 				return REUNION.resolve(source, _pending_restore_context, result_page)
 			if id == REUNION.FIRST:
@@ -4200,6 +4205,8 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if event_id in [TRIP.DECISION, TRIP.ARRIVAL] and _current.has("trip_replies") and not _read_only_replay:
+		return TRIP.resolve(localized, _current, _pending_after_result)
 	if event_id == REUNION.FIRST and _current.has("reunion_replies") and not _read_only_replay:
 		return REUNION.resolve(localized, _current, _pending_after_result)
 	if event_id in [LOCKER.OFFER, LOCKER.BANK] and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
@@ -6094,6 +6101,8 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 		else _resolved_event_portrait_id()
 
 func _resolved_story_surface_portrait_id() -> String:
+	if _current.has("trip_replies"):
+		return str(_current_presentation.get("trip_portrait", ""))
 	if _current.get("id") == YEAR_FOUR.FATHER_FINAL_PRESENT and _pending_after_result and _pending_result_choice_index == 0:
 		return ""
 	if _full_w19_reunion and _event_background_id.is_empty():
@@ -7125,7 +7134,7 @@ func _dialogue_log_display_entries() -> Array:
 	# Replies in a multi-step offer keep the same weekly event ID. Earlier
 	# prompts were read in full before their choices and are safe to show.
 	var last_reply := 0
-	if (_current.has("locker_step") or _current.has("reunion_replies")) and not _pending_after_result:
+	if (_current.has("locker_step") or _current.has("reunion_replies") or _current.has("trip_replies")) and not _pending_after_result:
 		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
 			var row: Dictionary = _dialogue_log_entries[i]
 			if row.event_serial != _dialogue_log_event_serial:
@@ -7589,6 +7598,10 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
+	if _current.has("trip_replies"):
+		if _current.id == TRIP.DECISION and not _pending_after_result and paragraph_index == 0:
+			AudioManager.play("phone_vibrate", -7.0)
+		return
 	if _current.has("reunion_replies"):
 		if not _pending_after_result and paragraph_index == _current.get("vibration_at", -1):
 			AudioManager.play("phone_vibrate", -7.0)
@@ -7748,7 +7761,7 @@ func _maybe_change_event_background(paragraph_index: int) -> void:
 	_configure_living_scene()
 	# Location-driven ambience follows the rendered place on every prose
 	# cut. Authored sound sequences retain their own paragraph cues.
-	if _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
+	if _current.has("trip_replies") or _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
 		BGMPlayer.update_event_ambience(_current, "", bg_id)
 
 func _w8_result_background_for_page(page_index: int) -> String:
@@ -8840,6 +8853,8 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
 	if event.get(JIYEON_SPEECH.CALL, false):
 		return JIYEON_SPEECH.article_presentation()
+	if event.has("trip_replies"):
+		return TRIP.cut(event, -1, 0)
 	if event.has("reunion_replies"):
 		if event.reunion_replies.length() in [0, REUNION.LAST]:
 			return {"channel": "narration", "participants": ["player"], "portrait_role": "none"}
@@ -8937,6 +8952,13 @@ func _refresh_story_paragraph_presentation(
 	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
+	if _current.has("trip_replies"):
+		var answer := _pending_result_choice_index if _pending_after_result else -1
+		var shot := TRIP.cut(_current, answer, source_paragraph_index)
+		_current_presentation = shot
+		if force_refresh or _visible_portrait_id != shot.trip_portrait:
+			_show_portrait(shot.trip_portrait)
+		return
 	if _current.get(JIYEON_SPEECH.CALL, false):
 		var choice := _pending_result_choice_index if _pending_after_result else -1
 		var call := JIYEON_SPEECH.article_presentation(choice, source_paragraph_index)
@@ -9182,7 +9204,7 @@ func _place_story_name(by_portrait: bool) -> void:
 
 
 func _dialogue_section() -> Dictionary:
-	if _current.has("reunion_replies"):
+	if _current.has("trip_replies") or _current.has("reunion_replies"):
 		return {}
 	if not _pending_after_result and _current.get("id") == M23_PARENTS and not _visit_score.is_empty():
 		return _visit_score
@@ -9286,6 +9308,15 @@ func _sync_departure_speaker() -> void:
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
+	if _current.has("trip_replies"):
+		_story_handset.hide()
+		_place_story_name(false)
+		var voice := "" if _showing_choices else str(_current_presentation.get("trip_speaker", ""))
+		_name_tag.text = TRIP.caption(voice, _story_player_display_name())
+		_name_panel.visible = not voice.is_empty()
+		var message: bool = _current_presentation.get("channel", "") == "message" and not voice.is_empty()
+		_update_communication_badge("message" if message else "", str(_current_presentation.get("state", "")))
+		return true
 	if _current.has("store_lines") and str(_current.get("id", "")).begins_with("ep4_"):
 		_story_handset.hide()
 		_name_tag.text = preload("res://systems/DaeunStore.gd").caption(_current,
@@ -11559,7 +11590,7 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") \
+		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") or ch.has("trip_commit") \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
@@ -12204,6 +12235,20 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("trip_replies") and (choice.has("scene_prompt") or choice.has("trip_commit")):
+		if not _showing_choices:
+			return
+		var trip_page := TRIP.step(_current, idx)
+		if trip_page.is_empty():
+			return
+		if not TRIP.valid_ticket(trip_page.trip_replies):
+			_advance_prompt(trip_page, idx)
+			return
+		_current = trip_page
+		EventManager.current_event = trip_page
+		idx = 0
+		choices = _current.choices
+		choice = choices[idx]
 	if _current.has("reunion_replies") and choice.get("scene_prompt", false):
 		if _showing_choices:
 			var path := str(_current.reunion_replies) + str(idx)

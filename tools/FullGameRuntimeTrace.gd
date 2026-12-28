@@ -570,8 +570,10 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if str(authored_choice.get("choice_kind", "")).strip_edges().to_lower() != "expression":
 		var receipts := (after.event_log as Array).slice(before.event_log.size()).filter(func(row):
 			return row.get("event_id") == event_id)
-		var committed := 0 if authored_choice.has("locker_amount") else requested_index
+		var trip_commit := authored_choice.has("trip_commit")
+		var committed := 0 if authored_choice.has("locker_amount") or trip_commit else requested_index
 		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (trip_commit and receipts[0].get("trip_replies") != str(current.trip_replies) + str(requested_index)) \
 				or (authored_choice.has("locker_amount") and int(receipts[0].get("choice_cash", 0)) != -int(authored_choice.locker_amount)):
 			_fail("unexpected choice receipt: %s[%d]" % [event_id, requested_index])
 			return
@@ -657,9 +659,10 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 			or not _story_choice_by_occurrence.has(_story_occurrence_id):
 		return
 	var choice_index := int(_story_choice_by_occurrence[_story_occurrence_id])
-	# The bank preserves the selected amount's display index in this trace,
-	# while every signed refund uses the same canonical result and save slot.
-	var result_index := 0 if current.get("locker_step") == "signed" else choice_index
+	# The bank and the trip preserve the displayed choice in the trace,
+	# while their final receipt still uses the original result slot.
+	var trip_signed: bool = current.has("trip_replies") and current.id == "arc_sangchul_casino_arrival"
+	var result_index := 0 if current.get("locker_step") == "signed" or trip_signed else choice_index
 	var choices: Array = current.get("choices", [])
 	if result_index < 0 or result_index >= choices.size() \
 			or not choices[result_index] is Dictionary:

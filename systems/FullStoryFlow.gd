@@ -468,6 +468,11 @@ static func close_result(
 	# Older accepts already paid cash, including saves still on the result page.
 	if event_id == PROPERTY_OFFER and choice_index in [0, 1] and GameState.flags.get("sangchul_deferred_share", false):
 		receipt["deferred_share"] = true
+	const TRIP := preload("res://systems/JeongseonVisit.gd")
+	if event_id == TRIP.ARRIVAL:
+		var ticket := str(TRIP.current_receipt(event_id).get("trip_replies", ""))
+		if TRIP.valid_ticket(ticket):
+			receipt["trip_replies"] = ticket
 	if not applied.is_empty():
 		receipt["applied_tuple"] = applied["tuple"]
 		receipt["applied_sequence"] = applied["sequence"]
@@ -1418,6 +1423,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("trip_replies"):
+		const TRIP := preload("res://systems/JeongseonVisit.gd")
+		if record.event_id != TRIP.ARRIVAL or not record.trip_replies is String or not TRIP.valid_ticket(record.trip_replies):
+			return false
 	if record.has("deferred_share") and (record["deferred_share"] != true or record["event_id"] != PROPERTY_OFFER or choice_index not in [0, 1]):
 		return false
 	if is_full_run() and event.has("year_scene_year"):

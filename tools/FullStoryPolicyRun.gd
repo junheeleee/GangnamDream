@@ -210,8 +210,13 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	_ensure_policy_seed()
 	if visible_indices.is_empty():
 		return -1
-	if _policy_pick_by_occurrence.has(_story_occurrence_id):
-		var cached := int(_policy_pick_by_occurrence[_story_occurrence_id])
+	# The trip's four conversations and its final text share a story entry.
+	# Cache a choice for retries of the same prompt, never for the next one.
+	var reply_id := _story_occurrence_id
+	if current.has("trip_replies"):
+		reply_id += ":trip:" + str(current.trip_replies)
+	if _policy_pick_by_occurrence.has(reply_id):
+		var cached := int(_policy_pick_by_occurrence[reply_id])
 		if cached in visible_indices:
 			return cached
 	# Score the same two commitments through the new intermediate screens.
@@ -280,7 +285,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	# consumes exactly the same random draws as its paired control.
 	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
 		pick = _reader_entry_choice(current, choices, offered, pick)
-	_policy_pick_by_occurrence[_story_occurrence_id] = pick
+	_policy_pick_by_occurrence[reply_id] = pick
 	if _opens_gamble(choices, pick):
 		_gamble_last_open_week = int(GameState.turn)
 	return pick
