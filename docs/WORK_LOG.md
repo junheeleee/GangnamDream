@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- [민서의 200주 문자·통화와 계약 경로 구분, 옛 칭호 검사 재대조](queue_archive/ORDER-731-TITLES.md).
 - [첫해 소품과 음향, 다은 결혼식 신랑석 여섯 경우 재검](queue_archive/ORDER-844-B-D-EVIDENCE.md).
 - 846 [첫해 16장면 전제 추가, 54판 대조](queue_archive/ORDER-846-FACT-CHECKS.md).
 - 840 [홀덤 규칙·나가기와 윤 사장 답변, 525화면 확인](queue_archive/ORDER-840-CLUB-20261227.md).
