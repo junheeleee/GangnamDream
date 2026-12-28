@@ -2644,3 +2644,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 별도로 지연 경로에서 모임에 가겠다고 답한 두 판은 53주 모임, 110주 또는 111주 부산행, 127주 상철의 이야기 뒤 136주에 기사가 열렸다. 양쪽 모두 StoryVisits.busan이 참인데 카페 맞은편에서 휴대폰을 건넨다. 이관 전에도 같은 조건에서 열리던 장면이다.
 - 부산에 있는 동안에는 arc_jiyeon_father_records의 기본·경고 후 본문과 두 답의 결과를 전화나 메시지로 맞출 5개 언어 원고가 필요하다. 지연 말투 표의 해당 칸도 함께 확인한다. 서울에서 만나는 판, 기사를 보여 줄지 정하는 선택과 다음 주 예약은 유지한다. 이번 이관에서는 문장과 시기를 바꾸지 않았다.
 - 재현은 build/schedule731/batch49의 paths.json과 Probe.gd, article0·article1의 romance_jiyeon_s01.log를 참조한다. 추가 두 판은 주차 비교 기준에 섞지 않았다.
+
+### 2026-12-27 [~] 착수 · 이관 50 · 민서의 연락
+
+- C1·C2. 200주부터 순자산 20억 원 위아래에서 갈리는 두 장면을 일정표로 옮긴다. 지연과 좁은 방에서 보낸 밤이 먼저다. 195주에 부동산 계약을 검토하기로 했다면 순자산이 떨어져도 이 두 장면을 열지 않는다.
+- 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/story_schedule.py, tools/StoryScheduleCheck.gd와 진행 기록이다. 미리 보기·예약·옛 저장과 주차별 장면 순서, 응답과 결말을 대조한다.
