@@ -842,7 +842,9 @@ func _write_save_payload(path: String, payload: Dictionary, slot: int) -> bool:
 	# sidecar if replacement loses the primary; macOS/Linux still get same-folder
 	# POSIX rename semantics.
 	var temporary_path := "%s.tmp" % path
-	var serialized := JSON.stringify(payload, "\t")
+	# The trading screen selects the first holding. Sorting dictionary keys
+	# here changed that selection, and the order of sells, on every reload.
+	var serialized := JSON.stringify(payload, "\t", false)
 	var serialized_bytes := serialized.to_utf8_buffer()
 	var write_error := _write_exact_bytes(temporary_path, serialized_bytes)
 	if write_error != OK:

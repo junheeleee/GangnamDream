@@ -20,6 +20,7 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	_check_saturday()
+	_check_portfolio_order()
 	_check_notebook_names()
 	_check_photographs()
 	_check_final_conversation()
@@ -1605,6 +1606,16 @@ func _check_fifth() -> void:
 	GameState.flags.erase(FULL.STATE_KEY)
 	REVIEW.edition({"id":"ordinary_life"},work)
 	_expect(not work.has("fifth_start"),"demo unlock")
+	# JSON restores choice indices as floats. Switch language once per set
+	# of careers, and compare both replies before and after serialization.
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		_check_career_returns(lang)
+	LocaleManager.set_language("ko")
+	print("FIFTH_CHECKED years=2/3 weeks=95/96 locales=5 careers=15 roles=3")
+
+
+func _check_career_returns(lang: String) -> void:
 	for n in range(1,16):
 		reset_life(181)
 		var job := "job_%02d" % n
@@ -1618,22 +1629,16 @@ func _check_fifth() -> void:
 		GameState.turn = 216
 		var later := PATHS._career_return(216,0)
 		_expect(later.get("nights",false) and not PATHS.PRINTS.sheet(later.photo).is_empty(), "bad callback "+job)
-		# Save files store JSON numbers. Both replies must read back the exact
-		# fourth-year line even when the choice index comes back as a float.
-		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
-			LocaleManager.set_language(lang)
-			for answer in [0, 1]:
-				GameState.flags[PATHS.BOOK].case4.pick = answer
-				var original := PATHS._career_return(216, 60000)
-				var expected := PATHS.line(job+"Replay") + "\n" + PATHS.line(offer.page + str(answer)) + "\n\n"
-				GameState.flags[PATHS.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[PATHS.BOOK]))
-				var restored := PATHS._career_return(216, 60000)
-				_expect(restored == original and str(restored.get("text", "")).begins_with(expected),
-					"career replay after reload %s %s %d" % [job, lang, answer])
-		LocaleManager.set_language("ko")
+		for answer in [0, 1]:
+			GameState.flags[PATHS.BOOK].case4.pick = answer
+			var original := PATHS._career_return(216, 60000)
+			var expected := PATHS.line(job+"Replay") + "\n" + PATHS.line(offer.page + str(answer)) + "\n\n"
+			GameState.flags[PATHS.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[PATHS.BOOK]))
+			var restored := PATHS._career_return(216, 60000)
+			_expect(restored == original and str(restored.get("text", "")).begins_with(expected),
+				"career replay after reload %s %s %d" % [job, lang, answer])
 		GameState.flags.job_started_turn = 185
 		_expect(PATHS._career_return(216,999999).is_empty(),"old employer "+job)
-	print("FIFTH_CHECKED years=2/3 weeks=95/96 locales=5 careers=15 roles=3")
 
 const CITY := preload("res://systems/SeoulOuting.gd")
 const TRIP_GAME := preload("res://scenes/ui/SeoulChallenge.gd")
@@ -1986,6 +1991,19 @@ func _check_fashion() -> void:
 	MetaProgression.data = old
 	MetaProgression.save_meta()
 	print("FASHION_CHECKED designs=%d ages=3 boundaries=6 jobs=15 pins=15 endings=35" % seen.size())
+
+
+func _check_portfolio_order() -> void:
+	reset_life(180)
+	var held := ["sp500", "kospi_3x", "kospi_etf"]
+	for asset in held:
+		GameState.portfolio[asset] = {"quantity": 2.0, "avg_price": 12500.0, "cost_won": 25000}
+	var before := GameState.portfolio.duplicate(true)
+	_expect(SaveManager.save_game(7), "could not save the three holdings")
+	GameState.portfolio.clear()
+	_expect(SaveManager.load_game(7), "could not restore the three holdings")
+	_expect(GameState.portfolio.keys() == held and GameState.portfolio == before,
+		"first holding or sale order changed on reload")
 
 
 func _check_saturday() -> void:
