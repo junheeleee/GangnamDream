@@ -9229,12 +9229,9 @@ func _next_arc_id(
 			office_id, t, preview_only, resolve_bridges):
 		return office_id
 
-	# ── 임상철 정선 카지노 초대 — 커피(02) 이후, 자금 300만 이상이면 초대 가능 ──
-	if t >= 76 and f.get("arc_sangchul_02_seen", false) \
-			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-			and GameState.money >= 3_000_000 \
-			and not f.get("arc_sangchul_casino_seen", false):
-		return "arc_sangchul_casino_invite"
+	var trip_id := STORY_SCHEDULER.pick("jeongseon_invitation", t, f)
+	if not trip_id.is_empty():
+		return trip_id
 	var reveal_id := STORY_SCHEDULER.pick("sangchul_jiyeon", t, f)
 	if not reveal_id.is_empty():
 		return reveal_id

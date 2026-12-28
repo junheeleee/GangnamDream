@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_father_calls()
 	_check_exam_calendar()
 	_check_exam_recovery()
+	_check_jeongseon_invitation()
 	_check_sangchul_followups()
 	_check_salary_and_office()
 	_check_work_and_assets()
@@ -672,6 +673,25 @@ func _check_exam_recovery() -> void:
 			GameState.deferred_events = []
 		flags[event_id + "_seen"] = true
 	_expect(SCHEDULE.pick(slot, 36, flags), "", "completed chain")
+
+
+func _check_jeongseon_invitation() -> void:
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	const SLOT := "jeongseon_invitation"
+	const INVITE := "arc_sangchul_casino_invite"
+	var saved: Variant = GameState.money
+	for cash in [2999999, 3000000, 3000001]:
+		GameState.money = cash
+		for week in [75, 76, 77, 124, 240]:
+			var flags := {"arc_sangchul_02_seen": true}
+			var expected := INVITE if cash >= 3000000 and week >= 76 else ""
+			_expect(SCHEDULE.pick(SLOT, week, flags), expected, "invitation %s/%s" % [week, cash])
+			_expect(SCHEDULE.pick(SLOT, week, {}), "", "no second coffee")
+			for key in VISITS.SANGCHUL_CLOSED + ["arc_sangchul_casino_seen"]:
+				var closed := flags.duplicate()
+				closed[key] = true
+				_expect(SCHEDULE.pick(SLOT, week, closed), "", "invitation closed " + key)
+	GameState.money = saved
 
 
 func _check_sangchul_followups() -> void:

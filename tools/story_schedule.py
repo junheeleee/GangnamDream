@@ -348,6 +348,9 @@ def validate(table, main):
     require(order.index("father_calls") < order.index("jiyeon_recovery")
             < order.index("visit_followups") < order.index("first_salary"),
             "Gangnam visit recovery priority")
+    require(order.index("office_routine") < order.index("jeongseon_invitation")
+            < order.index("sangchul_jiyeon") < order.index("work_and_assets"),
+            "Jeongseon must follow the office bridge and precede the revelation")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
     require(order.index("specialization") < order.index("first_shift")

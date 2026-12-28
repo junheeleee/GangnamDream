@@ -65,6 +65,8 @@ def scheduled_sections():
                 label += " · 가능한 약속이 있을 때"
             if row["when"].get("can_upgrade_housing"):
                 label += " · 고시원에서 원룸으로 이사할 수 있을 때"
+            if slot == "jeongseon_invitation":
+                label += f" · 두 번째 커피 이후 · 현금 {row['when']['min_money']:,}원 이상 · 상철과 연락 중"
             if slot == "first_month_home":
                 label += " · 새집 첫날을 본 뒤"
             if slot == "track_regular":
@@ -243,6 +245,7 @@ def scheduled_sections():
                     detail = " · 서로 마음을 확인함" if target == row["id"] else " · 서로 마음을 확인하지 못함"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_sangchul_casino_invite": ("정선 초대", "sangchul"),
         "arc_sangchul_year3": ("신문 기사", "sangchul"),
         "arc_sangchul_year3_father_passed": ("신문 기사", "sangchul"),
         "arc_jiyeon_year3": ("다시 묻는 안부", "jiyeon"),

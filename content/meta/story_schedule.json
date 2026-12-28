@@ -181,6 +181,9 @@
     "office_routine": [
       {"id":"arc_office_routine","weeks":[16,19],"priority":10,"when":{"min_job_tenure":3,"exclude_job_category":"survival","none":["arc_office_routine_seen"]}}
     ],
+    "jeongseon_invitation": [
+      {"id":"arc_sangchul_casino_invite","weeks":[76,null],"priority":10,"when":{"all":["arc_sangchul_02_seen"],"none":["arc_sangchul_casino_seen"],"min_money":3000000,"unless_sangchul_closed":true}}
+    ],
     "sangchul_jiyeon": [
       {"id":"arc_sangchul_jiyeon_reveal","weeks":[124,null],"priority":10,"when":{"all":["arc_jiyeon_offer_seen","arc_sangchul_03_seen"],"none":["arc_sangchul_jiyeon_reveal_seen"],"unless_sangchul_closed":true}}
     ],
