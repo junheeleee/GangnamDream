@@ -66,7 +66,7 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] [입력](queue_archive/ORDER-844-B-D-EVIDENCE.md) · 실물 패드 첫 이동·피드 복원 대기 |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 · [118장면](queue_archive/ORDER-846-FACT-CHECKS.md) |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 · [~] [수첩](queue_archive/ORDER-846-FACT-CHECKS.md) |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 소품 확인 · 감상 대기 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | [x] 첫 마권 회상 · 10월 8판 · 사람 감상 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도·음향 확인 · 실기 대기 |
