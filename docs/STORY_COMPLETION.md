@@ -51,6 +51,12 @@
 
 「정선」은 초대 순서만 이관했다. 76주 직전과 직후, 현금 300만 원 경계, 상철과 연락을 끊은 8가지 사유를 조합했다. 13판의 240주, 조기 결말 3판과 옛 저장 23개가 이관 전과 같았다. 승차 이후 본문과 13번 좌석은 진행 중이다.
 
+### 정선 동행과 귀경
+
+76주 거절과 동행, 감자와 오 사장에게 쓴 돈, 13번 좌석과 귀가 답장을 구분한다. 월말에 처음 베팅하기 전까지 도박 손익과 단골 기록을 만들지 않는다. 진행 중인 초대와 예전 도착 결과의 선택 번호를 보존한다. 이전 일정은 순서 전용 검증에서 확인했다. 이번에는 바뀌는 76주와 동행 뒤의 이야기, 바뀌지 않는 75주까지와 거절 뒤를 따로 대조한다.
+
+담당 파일은 `.github/workflows/ci.yml`, `autoloads/BGMPlayer.gd`, `autoloads/GameState.gd`, `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_BIBLE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `locale/jeongseon_visit.json`, `scenes/StoryMode.gd`, `systems/BranchHabit.gd`, `systems/FullStoryFlow.gd`, `systems/GambleBranchBeats.gd`, `systems/JeongseonVisit.gd`, `systems/JeongseonVisit.gd.uid`, `tools/FullGameRuntimeTrace.gd`, `tools/FullStoryPolicyRun.gd`, `tools/JeongseonVisitCheck.gd`, `tools/JeongseonVisitCheck.gd.uid`, `tools/JeongseonVisitCheck.tscn`, `tools/StoryOrderRun.gd`, `tools/StoryScheduleCheck.gd`, `tools/audit.sh`, `tools/audit_scope.json`, `tools/story_order_check.py`, `tools/story_order_jeongseon.json`이다.
+
 ## 완성 뒤
 
 - 첫해 체험판과 첫 여섯 달의 감상(843·829), 연말의 여운(845), 살림과 과로의 체감(835·836), 연애 다섯째 달의 감상(841)을 이때 확인한다.
