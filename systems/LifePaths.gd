@@ -591,7 +591,8 @@ static func _career_return(week: int, free: int) -> Dictionary:
 	var room := "pro" if study else "office"
 	if site and job == "job_01": room = "store"
 	if site and job == "job_02": room = "delivery"
-	if pick("case4") < 0:
+	var prior_pick := pick("case4")
+	if prior_pick < 0:
 		if week < 155 + number % 12 or week > 184: return {}
 		var start := _offer("case4",room,photo+"Start")
 		start.text = line(job+"Replay") + "\n" + start.text
@@ -599,9 +600,9 @@ static func _career_return(week: int, free: int) -> Dictionary:
 	var prior: Dictionary = book().case4
 	if week < 198 + number * 7 % 15 or pick("case5") >= 0 or prior.job != job \
 			or prior.started != GameState.flags.get("job_started_turn",0): return {}
-	var pay := 60000 if pick("case4") == 1 else 0
+	var pay := 60000 if prior_pick == 1 else 0
 	var end := _offer("case5",room,photo+"Return",pay if free >= pay else 0)
-	end.text = line(job+"Replay") + "\n" + line(prior.page+str(prior.pick)) + "\n\n" + end.text
+	end.text = line(job+"Replay") + "\n" + line(prior.page+str(prior_pick)) + "\n\n" + end.text
 	if pay > 0:
 		end["nights"] = free < pay
 		end.text += "\n" + (line("solo") if end.nights else line("invoice") % LocaleManager.format_whole_won(pay))

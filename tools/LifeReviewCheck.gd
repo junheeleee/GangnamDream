@@ -1618,6 +1618,19 @@ func _check_fifth() -> void:
 		GameState.turn = 216
 		var later := PATHS._career_return(216,0)
 		_expect(later.get("nights",false) and not PATHS.PRINTS.sheet(later.photo).is_empty(), "bad callback "+job)
+		# Save files store JSON numbers. Both replies must read back the exact
+		# fourth-year line even when the choice index comes back as a float.
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			LocaleManager.set_language(lang)
+			for answer in [0, 1]:
+				GameState.flags[PATHS.BOOK].case4.pick = answer
+				var original := PATHS._career_return(216, 60000)
+				var expected := PATHS.line(job+"Replay") + "\n" + PATHS.line(offer.page + str(answer)) + "\n\n"
+				GameState.flags[PATHS.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[PATHS.BOOK]))
+				var restored := PATHS._career_return(216, 60000)
+				_expect(restored == original and str(restored.get("text", "")).begins_with(expected),
+					"career replay after reload %s %s %d" % [job, lang, answer])
+		LocaleManager.set_language("ko")
 		GameState.flags.job_started_turn = 185
 		_expect(PATHS._career_return(216,999999).is_empty(),"old employer "+job)
 	print("FIFTH_CHECKED years=2/3 weeks=95/96 locales=5 careers=15 roles=3")
