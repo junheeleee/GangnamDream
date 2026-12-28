@@ -526,12 +526,23 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	var before := _state_snapshot()
 	# One scheduled decision can include a reply, a walk or a quote.
 	# Exercise each real button. A preview cannot spend or settle the event.
-	if authored_choice.get("locker_prompt", false) or authored_choice.get("scene_prompt", false):
+	var autumn_commit := false
+	var answers := ""
+	if current.has("autumn_answers"):
+		var follow: Dictionary = preload("res://systems/AutumnMeetings.gd").new().advance(
+				current, requested_index, LocaleManager.language)
+		if follow.is_empty():
+			_fail("invalid autumn reply: %s[%d]" % [event_id, requested_index])
+			return
+		answers = str(current.autumn_answers) + str(requested_index)
+		autumn_commit = follow.choices.size() == 1
+	if authored_choice.get("locker_prompt", false) or (authored_choice.get("scene_prompt", false) and not autumn_commit):
 		await _activate_button(selected_button)
 		await get_tree().process_frame
 		var preview := _state_snapshot()
 		if not is_instance_valid(story) or story.get("_current") == current \
 				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
+				or (current.has("autumn_answers") and story.get("_current").get("autumn_answers") != answers) \
 				or preview.money != before.money or preview.turn != before.turn \
 				or preview.event_log != before.event_log or preview.deferred_events != before.deferred_events:
 			_fail("intermediate reply did not advance cleanly: %s" % event_id)
@@ -567,12 +578,13 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		return
 	var after := _state_snapshot()
 	# Expression-only lines intentionally have no gameplay receipt.
-	if str(authored_choice.get("choice_kind", "")).strip_edges().to_lower() != "expression":
+	if autumn_commit or str(authored_choice.get("choice_kind", "")).strip_edges().to_lower() != "expression":
 		var receipts := (after.event_log as Array).slice(before.event_log.size()).filter(func(row):
 			return row.get("event_id") == event_id)
 		var trip_commit := authored_choice.has("trip_commit")
-		var committed := 0 if authored_choice.has("locker_amount") or trip_commit else requested_index
+		var committed := 0 if authored_choice.has("locker_amount") or trip_commit or autumn_commit else requested_index
 		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (autumn_commit and receipts[0].get("autumn_answers") != answers) \
 				or (trip_commit and receipts[0].get("trip_replies") != str(current.trip_replies) + str(requested_index)) \
 				or (authored_choice.has("locker_amount") and int(receipts[0].get("choice_cash", 0)) != -int(authored_choice.locker_amount)):
 			_fail("unexpected choice receipt: %s[%d]" % [event_id, requested_index])
@@ -662,7 +674,8 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 	# The bank and the trip preserve the displayed choice in the trace,
 	# while their final receipt still uses the original result slot.
 	var trip_signed: bool = current.has("trip_replies") and current.id == "arc_sangchul_casino_arrival"
-	var result_index := 0 if current.get("locker_step") == "signed" or trip_signed else choice_index
+	var single_result: bool = current.get("locker_step") == "signed" or trip_signed or current.has("autumn_answers")
+	var result_index := 0 if single_result else choice_index
 	var choices: Array = current.get("choices", [])
 	if result_index < 0 or result_index >= choices.size() \
 			or not choices[result_index] is Dictionary:

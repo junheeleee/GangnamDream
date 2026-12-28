@@ -41,6 +41,7 @@ in AUDIO_SOURCE_MANIFEST.json.
 - D4XX — Single Horse Galopp — CC0 1.0 — https://freesound.org/people/D4XX/sounds/564628/ — https://creativecommons.org/publicdomain/zero/1.0/
 - aghirlandaio — slot machine reels sound.m4a — CC0 1.0 — https://freesound.org/s/415074/ — https://creativecommons.org/publicdomain/zero/1.0/
 - takecoins — spin_sound.wav — CC0 1.0 — https://freesound.org/s/588351/ — https://creativecommons.org/publicdomain/zero/1.0/
+- BigSoundBank / Joseph SARDIN — Steps (slipper on tiling) [0179] — CC0 1.0 — https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html — https://creativecommons.org/publicdomain/zero/1.0/
 - TinyWorlds — Storm & Siren — CC0 1.0 — https://lpc.opengameart.org/content/storm-siren — https://creativecommons.org/publicdomain/zero/1.0/
 - Versilian Studios / Sam Gossner and Simon Dalzell — VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote) — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
 - Versilian Studios — VSCO 2 Community Edition — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/

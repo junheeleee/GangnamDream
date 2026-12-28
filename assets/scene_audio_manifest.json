@@ -7,6 +7,15 @@
     "rule": "Gangnam Dream remains physically Korean in every text locale. Meaningful speech may receive localized text, but restaurants, transit, crowds, and character voices do not change nationality with the UI language."
   },
   "background_profiles": {
+    "autumn_terminal": "street",
+    "autumn_vacant": "street",
+    "autumn_jamb": "oneroom",
+    "autumn_gate_open": "street",
+    "autumn_plaza": "street",
+    "autumn_basement": "oneroom",
+    "autumn_stairs": "street",
+    "autumn_gate_am": "street",
+    "autumn_gate_pm": "street",
     "current_housing": "current_housing",
     "current_workplace": "current_workplace",
     "goshiwon": "room",
@@ -307,6 +316,8 @@
           "arc_season_snow_daeun", "arc_season_snow_jiyeon", "ep4_tuna", "kx_seollal_sebae"
         ],
     "rendered_profile": [
+          "arc_y2_autumn_store", "arc_y2_autumn_hill", "arc_y2_autumn_guest",
+          "arc_y2_autumn_stall", "arc_y2_autumn_exam", "arc_y2_autumn_package",
           "arc_y2_fee_call", "arc_y2_fee_dinner",
           "addiction_clean_hands_echo", "addiction_recovery_step", "age_35_checkpoint", "algorithm_knows_me",
           "amb_coin_00", "amb_coin_warn", "amb_credit_confront", "amb_credit_steal_00",
@@ -663,6 +674,9 @@
     "intentional_silence": []
   },
   "cg": {
+    "autumn_lunch": {"ambience": "street"},
+    "autumn_hill": {"ambience": "street"},
+    "autumn_noodles": {"ambience": "hoesik"},
     "cg_notebook_first_line": {"ambience": "room"},
     "yoon_landing": {"ambience": "intentional_silence", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
     "cg_father_belongings_cafe_w190": {"ambience": "intentional_silence", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},

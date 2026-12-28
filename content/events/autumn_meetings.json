@@ -1,0 +1,170 @@
+[
+  {
+    "id": "arc_y2_autumn_store",
+    "title": "예약석",
+    "description": "창가 탁자에 손바닥만 한 종이가 붙어 있었다. 참치 캔 그림 밑에 ‘예약석’이라고 적혀 있었다.",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "convenience_night_dry",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "daeun",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_autumn_hill",
+    "title": "언덕길",
+    "description": "지연은 잡지를 읽고 있었다. {name}이 앞에 앉을 때까지 한 장도 안 넘어갔다.",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "gukbap_restaurant_night",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_autumn_guest",
+    "title": "손님",
+    "description": "일곱 시에 지연은 없었다.",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "gukbap_restaurant_night",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_autumn_stall",
+    "title": "포장마차",
+    "description": "먼저 온 다은이 옆자리에서 가방을 치웠다. 편의점 앞치마도, 남색 카디건도 아니었다. 처음 보는 연두색 셔츠였다. 단추 하나가 어긋나 있었다. 말해 줄까 하다가 못 했다.",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "pojangmacha",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "daeun",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_autumn_exam",
+    "title": "시험 전날",
+    "description": "‘자요?’",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_autumn_package",
+    "title": "택배",
+    "description": "상자가 하나 왔다. 파란 슬리퍼였다. 깨끗이 빨려 있었고 벌어졌던 앞코가 붙어 있었다. 영수증이 한 장 들어 있었다.",
+    "choices": [
+      {
+        "text": "계속",
+        "effects": {
+          "money": 0
+        }
+      }
+    ],
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  }
+]

@@ -473,6 +473,11 @@ static func close_result(
 		var ticket := str(TRIP.current_receipt(event_id).get("trip_replies", ""))
 		if TRIP.valid_ticket(ticket):
 			receipt["trip_replies"] = ticket
+	if event_id.begins_with("arc_y2_autumn_"):
+		var answers := preload("res://systems/AutumnMeetings.gd").new().current_read(event_id)
+		if choice_index != 0 or not answers.get("autumn_answers") is String:
+			return false
+		receipt.merge(answers)
 	if not applied.is_empty():
 		receipt["applied_tuple"] = applied["tuple"]
 		receipt["applied_sequence"] = applied["sequence"]
@@ -1423,6 +1428,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("autumn_answers") or str(record.event_id).begins_with("arc_y2_autumn_"):
+		const AUTUMN := preload("res://systems/AutumnMeetings.gd")
+		if choice_index != 0 or not AUTUMN.valid_receipt(record.event_id, at_turn, record.get("autumn_answers")):
+			return false
 	if record.has("trip_replies"):
 		const TRIP := preload("res://systems/JeongseonVisit.gd")
 		if record.event_id != TRIP.ARRIVAL or not record.trip_replies is String or not TRIP.valid_ticket(record.trip_replies):

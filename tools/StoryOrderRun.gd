@@ -60,6 +60,16 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			var answer := super(current, visible_indices)
 			_policy_rng = campaign
 			return answer
+	if current.has("autumn_answers") and not visible_indices.is_empty():
+		# Answer a new prompt on its own stream. A longer exchange must not
+		# reroll the next unrelated choice.
+		_ensure_policy_seed()
+		var campaign := _policy_rng
+		_policy_rng = RandomNumberGenerator.new()
+		_policy_rng.seed = campaign.seed + 100 * int(GameState.turn) + str(current.autumn_answers).length()
+		var pick := super(current, visible_indices)
+		_policy_rng = campaign
+		return pick
 	if not ORDER_CHOICE_CUES.has(event_id):
 		return super(current, visible_indices)
 	var cues: Array = ORDER_CHOICE_CUES[event_id]

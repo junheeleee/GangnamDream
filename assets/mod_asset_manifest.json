@@ -38,6 +38,78 @@
     {
       "kind": "background",
       "ids": [
+        "autumn_basement"
+      ],
+      "relative_path": "backgrounds/autumn_basement_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_gate_am"
+      ],
+      "relative_path": "backgrounds/autumn_gate_am_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_gate_open"
+      ],
+      "relative_path": "backgrounds/autumn_gate_open_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_gate_pm"
+      ],
+      "relative_path": "backgrounds/autumn_gate_pm_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_jamb"
+      ],
+      "relative_path": "backgrounds/autumn_jamb_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_plaza"
+      ],
+      "relative_path": "backgrounds/autumn_plaza_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_stairs"
+      ],
+      "relative_path": "backgrounds/autumn_stairs_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_terminal"
+      ],
+      "relative_path": "backgrounds/autumn_terminal_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "autumn_vacant"
+      ],
+      "relative_path": "backgrounds/autumn_vacant_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "baekban_closing_empty_w161"
       ],
       "relative_path": "backgrounds/baekban_closing_empty_w161_v1.png",
@@ -2113,6 +2185,30 @@
     {
       "kind": "cg",
       "ids": [
+        "autumn_hill"
+      ],
+      "relative_path": "cg/story/autumn_hill_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "autumn_lunch"
+      ],
+      "relative_path": "cg/story/autumn_lunch_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "autumn_noodles"
+      ],
+      "relative_path": "cg/story/autumn_noodles_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_cast_alone"
       ],
       "relative_path": "cg/story/cast_alone_v1.png",
@@ -2650,6 +2746,14 @@
     {
       "kind": "portrait",
       "ids": [
+        "daeun_autumn_button"
+      ],
+      "relative_path": "characters/npc_daeun_autumn_button_v1.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
         "daeun_cherry"
       ],
       "relative_path": "characters/npc_daeun_cherry.png",
@@ -3065,6 +3169,22 @@
       ],
       "relative_path": "characters/npc_jiyeon_amusement.png",
       "resolution": "512x768"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jiyeon_autumn_exam"
+      ],
+      "relative_path": "characters/npc_jiyeon_autumn_exam_v1.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jiyeon_autumn_tear"
+      ],
+      "relative_path": "characters/npc_jiyeon_autumn_tear_v1.png",
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",
@@ -4446,6 +4566,27 @@
       ],
       "relative_path": "audio/sfx_sell.wav",
       "bytes": 28268
+    },
+    {
+      "ids": [
+        "slides_run"
+      ],
+      "relative_path": "audio/sfx_slides_run.wav",
+      "bytes": 123966
+    },
+    {
+      "ids": [
+        "slides_turn"
+      ],
+      "relative_path": "audio/sfx_slides_turn.wav",
+      "bytes": 114174
+    },
+    {
+      "ids": [
+        "slides_walk"
+      ],
+      "relative_path": "audio/sfx_slides_walk.wav",
+      "bytes": 87188
     },
     {
       "ids": [

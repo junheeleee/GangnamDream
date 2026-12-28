@@ -37,18 +37,18 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 443,
+  "inventory_count": 458,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 120,
+        "light": 123,
         "medium": 0,
         "heavy": 20,
         "severe": 11
       },
       "Portrait": {
-        "native": 113,
+        "native": 116,
         "light": 0,
         "medium": 0,
         "heavy": 0,
@@ -56,7 +56,7 @@
       },
       "Background": {
         "native": 1,
-        "light": 178,
+        "light": 187,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -67,11 +67,11 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 120,
+        "heavy": 123,
         "severe": 31
       },
       "Portrait": {
-        "native": 54,
+        "native": 57,
         "light": 2,
         "medium": 57,
         "heavy": 0,
@@ -81,7 +81,7 @@
         "native": 1,
         "light": 0,
         "medium": 0,
-        "heavy": 178,
+        "heavy": 187,
         "severe": 0
       }
     }
@@ -149,6 +149,159 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_basement_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_basement"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_gate_am_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_gate_am"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_gate_open_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_gate_open"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_gate_pm_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_gate_pm"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_jamb_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_jamb"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_plaza_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_plaza"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_stairs_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_stairs"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": true,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_terminal_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_terminal"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/autumn_vacant_v1.png": {
+      "kind": "Background",
+      "ids": [
+        "autumn_vacant"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
       },
       "band": {
         "1080p": "light",
@@ -5062,6 +5215,57 @@
         "4k": "heavy"
       }
     },
+    "assets/cg/story/autumn_hill_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "autumn_hill"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/story/autumn_lunch_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "autumn_lunch"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/story/autumn_noodles_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "autumn_noodles"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/cg/story/cast_alone_v1.png": {
       "kind": "CG",
       "ids": [
@@ -6193,6 +6397,23 @@
         "4k": "medium"
       }
     },
+    "assets/characters/npc_daeun_autumn_button_v1.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_autumn_button"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
     "assets/characters/npc_daeun_cherry.png": {
       "kind": "Portrait",
       "ids": [
@@ -7078,6 +7299,40 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/npc_jiyeon_autumn_exam_v1.png": {
+      "kind": "Portrait",
+      "ids": [
+        "jiyeon_autumn_exam"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_jiyeon_autumn_tear_v1.png": {
+      "kind": "Portrait",
+      "ids": [
+        "jiyeon_autumn_tear"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/npc_jiyeon_cherry.png": {

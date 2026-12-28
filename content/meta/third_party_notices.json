@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "edef3edaa468475b9744f32f2b614e4f46336454ba94ec87c09477282423fef1"
+      "sha256": "a54aa71e2ce8d0b803e575c99a3ac790fcf2eb997fc3b505a6eca9aea625202f"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -120,10 +120,10 @@
     "component_entries": 1,
     "font_families": 6,
     "font_files": 9,
-    "audio_sources": 27,
-    "audio_assets": 169,
+    "audio_sources": 28,
+    "audio_assets": 172,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 192
+    "audio_source_assignments": 195
   },
   "sections": [
     {
@@ -784,6 +784,24 @@
             "res://assets/audio/sfx_roulette_ball.wav",
             "res://assets/audio/sfx_roulette_land.wav",
             "res://assets/audio/sfx_roulette_wheel.wav"
+          ]
+        },
+        {
+          "id": "bigsoundbank_0179",
+          "kind": "audio_source",
+          "name": "Steps (slipper on tiling) [0179]",
+          "provider": "BigSoundBank / Joseph SARDIN",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+          "source_type": "object_recording",
+          "source_collection": "Steps (slipper on tiling) [0179]",
+          "notice_status": "voluntary_credit",
+          "shipping_asset_count": 3,
+          "shipping_assets": [
+            "res://assets/audio/sfx_slides_run.wav",
+            "res://assets/audio/sfx_slides_turn.wav",
+            "res://assets/audio/sfx_slides_walk.wav"
           ]
         },
         {

@@ -1,0 +1,641 @@
+{
+  "d_store": [
+    "",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_spoke": [
+    "daeun"
+  ],
+  "d_water": [
+    "daeun"
+  ],
+  "d_repair": [
+    ""
+  ],
+  "d_sheets": [
+    "player",
+    "",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "",
+    "player",
+    "",
+    "daeun"
+  ],
+  "d_numbers0": [
+    "player"
+  ],
+  "d_adding": [
+    "daeun"
+  ],
+  "d_numbers1": [
+    "player"
+  ],
+  "d_wish": [
+    "daeun",
+    ""
+  ],
+  "d_tomorrow": [
+    "",
+    "",
+    "daeun"
+  ],
+  "d_foil": [
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "",
+    "daeun",
+    "",
+    "",
+    "",
+    "player",
+    "daeun",
+    "",
+    "",
+    "daeun",
+    "",
+    "daeun",
+    ""
+  ],
+  "d_room0": [
+    "player"
+  ],
+  "d_ramen": [
+    "daeun",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_room1": [
+    ""
+  ],
+  "d_tape": [
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_thursday": [
+    "",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_bench": [
+    "",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "d_lunch0": [
+    ""
+  ],
+  "d_sleep": [
+    ""
+  ],
+  "d_lunch1": [
+    "player"
+  ],
+  "d_try": [
+    ""
+  ],
+  "d_list": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "d_credit": [
+    ""
+  ],
+  "d_shade": [
+    "",
+    "",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    "",
+    "daeun",
+    "player",
+    "",
+    "daeun",
+    ""
+  ],
+  "d_signature": [
+    "",
+    "daeun",
+    ""
+  ],
+  "d_answer0": [
+    "player"
+  ],
+  "d_rules": [
+    "daeun",
+    "",
+    "player",
+    "",
+    "daeun",
+    "",
+    "",
+    "daeun",
+    "",
+    "",
+    "daeun",
+    "",
+    ""
+  ],
+  "d_told": [
+    "daeun"
+  ],
+  "d_untold": [
+    ""
+  ],
+  "d_pen": [
+    "player",
+    "daeun",
+    "player",
+    "",
+    "daeun",
+    ""
+  ],
+  "d_answer1": [
+    ""
+  ],
+  "d_silence": [
+    "",
+    "",
+    "daeun",
+    "",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_phone": [
+    "",
+    "daeun",
+    "",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_saturday0": [
+    "player"
+  ],
+  "d_flat": [
+    "",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_saturday1": [
+    "player"
+  ],
+  "d_hometown": [
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "daeun",
+    "mother",
+    ""
+  ],
+  "d_terminal": [
+    "",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_refund": [
+    "",
+    "",
+    "",
+    "daeun",
+    "",
+    "daeun"
+  ],
+  "d_departure": [
+    ""
+  ],
+  "d_wallet": [
+    ""
+  ],
+  "d_pancake": [
+    "",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_stall0": [
+    "player"
+  ],
+  "d_button": [
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_stall1": [
+    "player"
+  ],
+  "d_visit": [
+    "",
+    "daeun",
+    "player",
+    "daeun"
+  ],
+  "d_ask": [
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_future0": [
+    "player"
+  ],
+  "d_yes": [
+    "",
+    "player",
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    ""
+  ],
+  "d_future1": [
+    "player"
+  ],
+  "d_friend": [
+    "daeun",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_first_kiss": [
+    "",
+    "player",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    ""
+  ],
+  "d_number": [
+    "",
+    "daeun"
+  ],
+  "d_blanket": [
+    "",
+    "daeun",
+    "player",
+    "daeun",
+    "player",
+    "daeun",
+    "",
+    "player",
+    "",
+    "daeun",
+    "",
+    "daeun"
+  ],
+  "j_noodles": [
+    "",
+    "jiyeon"
+  ],
+  "j_left": [
+    ""
+  ],
+  "j_busy": [
+    ""
+  ],
+  "j_magazine": [
+    "",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    ""
+  ],
+  "j_home0": [
+    "player"
+  ],
+  "j_window": [
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    ""
+  ],
+  "j_home1": [
+    "player"
+  ],
+  "j_wall": [
+    "jiyeon",
+    "player",
+    ""
+  ],
+  "j_sunday": [
+    "",
+    "jiyeon"
+  ],
+  "j_hill": [
+    "",
+    "",
+    "agent",
+    "player",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "agent",
+    "player",
+    "",
+    "",
+    "",
+    "resident",
+    ""
+  ],
+  "j_line": [
+    "",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "",
+    "jiyeon",
+    ""
+  ],
+  "j_ask0": [
+    "player"
+  ],
+  "j_not_asking": [
+    "",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "player",
+    ""
+  ],
+  "j_ask1": [
+    "player"
+  ],
+  "j_timing": [
+    "jiyeon",
+    "",
+    "",
+    "jiyeon",
+    ""
+  ],
+  "j_heels": [
+    "",
+    "jiyeon",
+    "",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    ""
+  ],
+  "j_slipper0": [
+    "player"
+  ],
+  "j_borrow": [
+    "jiyeon"
+  ],
+  "j_slipper1": [
+    "player"
+  ],
+  "j_when": [
+    "jiyeon"
+  ],
+  "j_return": [
+    "jiyeon",
+    ""
+  ],
+  "j_two": [
+    "",
+    "jiyeon",
+    "",
+    "",
+    "",
+    "",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "",
+    "owner",
+    "",
+    "jiyeon",
+    ""
+  ],
+  "j_two_weeks": [
+    "jiyeon"
+  ],
+  "j_guest0": [
+    "player"
+  ],
+  "j_customer": [
+    "jiyeon"
+  ],
+  "j_guest1": [
+    "player"
+  ],
+  "j_cover": [
+    "player",
+    "jiyeon"
+  ],
+  "j_circle": [
+    ""
+  ],
+  "j_evening": [
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "jiyeon",
+    "",
+    "jiyeon",
+    ""
+  ],
+  "j_bus": [
+    ""
+  ],
+  "j_text0": [
+    "player"
+  ],
+  "j_alarms": [
+    ""
+  ],
+  "j_text1": [
+    "player"
+  ],
+  "j_later": [
+    "jiyeon",
+    "player",
+    "jiyeon"
+  ],
+  "j_morning": [
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "",
+    "jiyeon",
+    "jiyeon",
+    ""
+  ],
+  "j_afternoon": [
+    "",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    ""
+  ],
+  "j_departure": [
+    "player",
+    "jiyeon"
+  ],
+  "j_friend": [
+    ""
+  ],
+  "j_asked": [
+    ""
+  ],
+  "j_choose": [
+    "",
+    "jiyeon"
+  ],
+  "j_answer0": [
+    "player"
+  ],
+  "j_accept": [
+    "",
+    "jiyeon",
+    "",
+    "",
+    "jiyeon"
+  ],
+  "j_answer1": [
+    "player"
+  ],
+  "j_decline": [
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    ""
+  ],
+  "j_package": [
+    "",
+    "jiyeon",
+    "jiyeon",
+    ""
+  ],
+  "j_read_together": [
+    ""
+  ],
+  "j_other_night": [
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "",
+    "player",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon"
+  ],
+  "j_other_gate": [
+    "",
+    "jiyeon",
+    "",
+    "player",
+    "jiyeon",
+    "player",
+    "jiyeon"
+  ],
+  "j_tell0": [
+    "player"
+  ],
+  "j_sorry": [
+    "jiyeon"
+  ],
+  "j_tell1": [
+    "player"
+  ],
+  "j_test": [
+    "jiyeon"
+  ],
+  "j_wave": [
+    "jiyeon",
+    "",
+    "jiyeon",
+    "player",
+    "jiyeon",
+    "player",
+    ""
+  ]
+}

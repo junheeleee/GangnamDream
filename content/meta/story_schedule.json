@@ -1,6 +1,14 @@
 {
   "schema_version": 1,
   "slots": {
+    "autumn_meetings": [
+      {"id":"arc_y2_autumn_store","weeks":[81,83],"priority":10,"when":{"full_run":true,"none":["arc_daeun_fork_seen","daeun_chose_her","daeun_let_her_go","arc_jiyeon_offer_seen","arc_y2_relationship_fork_unattached_seen"]}},
+      {"id":"arc_y2_autumn_hill","weeks":[85,85],"priority":20,"when":{"full_run":true,"all":["jiyeon_kept_cafe_appointment"],"none":["arc_jiyeon_offer_seen","arc_y2_relationship_fork_unattached_seen"]}},
+      {"id":"arc_y2_autumn_guest","weeks":[86,86],"priority":30,"when":{"full_run":true,"all":["autumn_hill_seen"],"none":["arc_jiyeon_offer_seen"]}},
+      {"id":"arc_y2_autumn_stall","weeks":[87,87],"priority":40,"when":{"full_run":true,"all":["autumn_store_stayed"],"none":["arc_daeun_04b_seen"]}},
+      {"id":"arc_y2_autumn_exam","weeks":[88,88],"priority":50,"when":{"full_run":true,"all":["autumn_guest_seen"],"none":["autumn_exam_seen"]}},
+      {"id":"arc_y2_autumn_package","weeks":[92,92],"priority":60,"when":{"full_run":true,"all":["autumn_exam_seen"],"none":["autumn_package_seen"]}}
+    ],
     "before_recruitment": [
       {"id":"arc_job_first_rejection","weeks":[7,7],"priority":10,"when":{"present":["hanbit_fieldwork"],"none":["arc_job_rejection_seen"],"job":""}},
       {"id":"arc_rescue_job","weeks":[10,10],"priority":20,"when":{"present":["hanbit_fieldwork"],"none":["arc_rescue_job_seen","startup_intent","creator_started"],"job":""}}
@@ -73,8 +81,8 @@
     "fork_receipts": [
       {"id":"arc_daeun_03_fork_hold_receipt","weeks":[85,88],"priority":10,"when":{"all":["arc_daeun_fork_seen","daeun_chose_her"],"none":["daeun_let_her_go","arc_daeun_fork_receipt_seen"]}},
       {"id":"arc_daeun_03_fork_release_receipt","weeks":[85,88],"priority":20,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go"],"none":["daeun_chose_her","arc_daeun_fork_receipt_seen"]}},
-      {"id":"arc_jiyeon_03_offer","weeks":[85,87],"priority":30,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen","arc_daeun_regret_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}},
-      {"id":"arc_jiyeon_03_offer","weeks":[88,88],"priority":40,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}}
+      {"id":"arc_jiyeon_03_offer","weeks":[85,87],"priority":30,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen","arc_daeun_regret_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen","autumn_store_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}},
+      {"id":"arc_jiyeon_03_offer","weeks":[88,88],"priority":40,"when":{"all":["arc_daeun_fork_seen","daeun_let_her_go","arc_daeun_fork_receipt_seen"],"none":["daeun_chose_her","arc_jiyeon_offer_seen","autumn_store_seen"],"any_of":[{"all":["arc_jiyeon_store_seen"]},{"all":["jiyeon_kept_cafe_appointment"]}]}}
     ],
     "fork_opening": [
       {"id":"arc_daeun_03_fork","weeks":[85,88],"priority":10,"when":{"all":["arc_daeun_regular_seen"],"relationship":{"person":"daeun","min_affinity":12,"read_affinity":true}}},
@@ -152,15 +160,15 @@
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
     "daeun_future": [
-      {"id":"arc_daeun_03b_date","weeks":[68,null],"priority":1,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_03b_seen","arc_daeun_04_seen"]}},
-      {"id":"arc_daeun_04_morning","weeks":[76,null],"priority":2,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_04_seen"]}},
-      {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen"]}},
-      {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen"]}},
-      {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen"]}}
+      {"id":"arc_daeun_03b_date","weeks":[68,null],"priority":1,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_03b_seen","arc_daeun_04_seen","autumn_store_seen"]}},
+      {"id":"arc_daeun_04_morning","weeks":[76,null],"priority":2,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_04_seen","autumn_store_seen"]}},
+      {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen","autumn_store_seen"]}},
+      {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen","autumn_store_seen"]}},
+      {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen","autumn_store_seen"]}}
     ],
     "daeun_delayed_reply": [
       {"id":"arc_daeun_05_breaking","weeks":[92,null],"priority":10,"when":{"all":["daeun_deferred"],"none":["arc_daeun_05_breaking_seen"]}},
-      {"id":"arc_daeun_05_uncertain","weeks":[92,null],"priority":20,"when":{"all":["daeun_uncertain"],"none":["arc_daeun_05_uncertain_seen"]}}
+      {"id":"arc_daeun_05_uncertain","weeks":[92,null],"priority":20,"when":{"all":["daeun_uncertain"],"none":["arc_daeun_05_uncertain_seen","autumn_store_seen"]}}
     ],
     "father_calls": [
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},

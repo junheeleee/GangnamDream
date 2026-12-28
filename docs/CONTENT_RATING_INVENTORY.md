@@ -8,7 +8,7 @@
 ## 가장 중요한 범위 판정
 
 `export_presets.cfg`의 10개 retail/legacy preset은 모두 `all_resources`다. 따라서 legacy V2의 공식 24주 경로가
-열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 130파일은
+열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 131파일은
 DataRegistry가 부팅 때 등록하고 도박·위험거래 노드 10개(직접 미니게임 9개 + 허브 1개)는 MainGame 진입 때 생성한다.
 `패키지 포함`, `런타임 로드`, `공식 fresh-start 도달`을 같은 값으로 읽지 않는다.
 
@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 130파일 · 1882건, ID 일치
-- 패키지 사건: 1882건 · 현재 shipping 사건: 1817건 · author-only reference 원고: 65건
+- KO/EN 사건: 각각 131파일 · 1888건, ID 일치
+- 패키지 사건: 1888건 · 현재 shipping 사건: 1823건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 477장 · source raster: 606장
-- 게임 pack 대상 raster: 598장 · ImageRegistry 외부 pack 대상: 121장
-- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
-- 사건 ID SHA-256: `ac3efb7d353f0c2c1f9a62b54c5f61745f19b02f91707b0fefe95892b5cb8a35`
+- 활성 스토리 이미지: 492장 · source raster: 621장
+- 게임 pack 대상 raster: 613장 · ImageRegistry 외부 pack 대상: 121장
+- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 172개
+- 사건 ID SHA-256: `032ac94e837693b476f74aab2532174f4a5b77f89958c3ace951bd1eeb69f6e7`
 - KO/EN 엔딩 본문 SHA-256: `0cdc6b16eae7a40104eb413aedca3418db89974d9210b711656b52100c4e3f0d`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -134,7 +134,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 사행성·도박 | 136 / 37 | `a5690cc354196966d80ca6f6c33c30c1aa92dcebfe8440d2d58486f6cab4cd89` | `9252cc330515eb488c17eafaeb8c550be3fc471da33c13f7ce5a329b339c5bc7` | strong, moderate |
 | 선정성·성적 내용 | 132 / 29 | `81b1b3a8840d0819046d0e12a03f3c18cb5ed4d13fab902b744c7cbe167f861a` | `af43e2edae5a7e06c48aa01ba5b86693e9a89f9c4fe043d8298c0c1871744e98` | moderate, mild |
 | 폭력성 | 14 / 12 | `684ac39d646c69b6d6d0f0bad7405819a45340999ca68a0007e906258c68939c` | `e473e7947e406c75bc971c9fcf1d91a74698ea7e50ee9109bcde350498eeac89` | mild |
-| 공포 | 128 / 47 | `311737ce7cb4fa77c3b97f8bba2a6fbfecd8554f41839f80b814357816b18038` | `ca341a96b2ca88de78302cc316771deb608bca4207f2d9fa8d3649376755e50c` | moderate |
+| 공포 | 128 / 47 | `311737ce7cb4fa77c3b97f8bba2a6fbfecd8554f41839f80b814357816b18038` | `98a7613597f5b5179492cbfc7e66b3b0fb9f117faa47e55e91ee27ed1136317a` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe` | mild, moderate |
 | 범죄 | 73 / 44 | `0a07dff13cec17d050076025b629cb172be0cc0bf0a1b1a4350cdd88e7d65e97` | `e72df9776c0dc1fee572060aaad4690779e0f0cfcbf0c2a2cb45b54370bca402` | moderate, strong |
 | 음주·흡연·약물 | 75 / 38 | `ea2d928519935c0b372688ed9e71d102da7d5d559b6370f5301640fbda5934f6` | `8bbbcd546e93ecfb692b9a7ceb13e3f1e5f04e1a8c88fc84287aa1578439e588` | moderate, mild |

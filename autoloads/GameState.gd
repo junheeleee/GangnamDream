@@ -2590,6 +2590,10 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	if str(event.get("id", "")).begins_with("arc_y2_fee_") and not YEAR_TWO.fee_can_commit(event.id):
 		return false
+	const AUTUMN := preload("res://systems/AutumnMeetings.gd")
+	if event.has("autumn_answers") or str(event.get("id", "")).begins_with("arc_y2_autumn_"):
+		if not AUTUMN.new().can_commit(event, authored_choice, LocaleManager.language):
+			return false
 	if event.has("trip_replies") and not preload("res://systems/JeongseonVisit.gd").can_commit(event, authored_choice):
 		return false
 	if event.has("reunion_replies"):
@@ -2867,6 +2871,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if id == LOCKER.TRACE and receipt_choice_index == 1 and LOCKER.lawyer_short(cash_before_choice):
 		event_entry["lawyer_short"] = true
 		event_entry["result"] = LOCKER.line("lawyer_short")
+	if id == AUTUMN.AGE and AUTUMN.new().on_card(preload("res://systems/FullStoryFlow.gd").snapshot().get("chain", {})):
+		flags[AUTUMN.HANDOFF] = true
+	if event.has("autumn_answers"):
+		event_entry["autumn_answers"] = event.autumn_answers
 	if event.has("trip_replies"):
 		event_entry["trip_replies"] = event.trip_replies
 	if event.has("reunion_replies"):

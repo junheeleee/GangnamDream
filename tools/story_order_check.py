@@ -98,7 +98,7 @@ def open_trace(folder, name):
 
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
-            reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None):
+            reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None, autumn=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -108,6 +108,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
             and report.get("profile_id") == name, f"{name}: incomplete run or mixed commits")
     digest = hashlib.sha256()
     paid = []
+    meetings = []
     terminal = []
     early = None
     weeks = [[] for _ in range(duration)]
@@ -133,7 +134,26 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
-                if jeongseon and week == 178 and name in ("firm_water", "firm_job"):
+                if autumn is not None:
+                    state = data["state_after"]
+                    for e in state["event_log"]:
+                        if e["turn"] == week and e["event_id"].startswith(AUTUMN_PREFIX):
+                            require(e["choice_index"] == 0, f"{name}: separate charges for a single conversation")
+                            meetings.append([week, e["event_id"][len(AUTUMN_PREFIX):],
+                                             e.get("autumn_answers"), e.get("choice_cash", 0)])
+                    if week == 96 and meetings:
+                        daeun, jiyeon = autumn_visits(name, autumn["visits"])
+                        flags = state["flags"]
+                        require(bool(flags.get("daeun_romance_started")) == daeun and
+                                bool(flags.get("jiyeon_romance_started")) == jiyeon and
+                                bool(flags.get("jiyeon_exam_accepted")) == jiyeon,
+                                f"{name}: different partner after the exam")
+                    if name in ACQUISITIONS and week in (178, 226):
+                        require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
+                    if name == CHASE and week in (170, 187):
+                        hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
+                        require(state["health"] == hp, f"{name}: changed condition before crisis")
+                if jeongseon and autumn is None and week == 178 and name in ACQUISITIONS:
                     require(data["state_after"]["health"] == 3, f"{name}: different health before Monday")
                 if jeongseon and week == 76:
                     check_jeongseon(name, jeongseon, choices, data["state_after"])
@@ -184,7 +204,13 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     # Compare its ordered scenes separately from the closed weeks.
     completed = list(range(1, duration + 1))
     if duration != WEEKS:
-        require(final and final["ending_id"] == early == "burnout" and week == duration + 1,
+        # A year-five sale is an early ending only on these two routes.
+        sale = autumn is not None and name in ACQUISITIONS
+        if sale:
+            require(duration == 226 and terminal == ["startup_acquisition_offer"],
+                    f"{name}: missing the acquisition meeting")
+        expected_early = "startup_exit" if sale else "burnout"
+        require(final and final["ending_id"] == early == expected_early and week == duration + 1,
                 f"{name}: missing terminal event")
     expected_opens = completed if duration == WEEKS else completed + [duration + 1]
     require(start and opened == expected_opens and closed == completed and final
@@ -203,8 +229,10 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
         require(fingerprint([row for row in choices if row[0] < 50]) == before_choices,
                 f"{name}: changed decisions before the reunion")
     flags = final["flags"]
+    if autumn is not None:
+        check_autumn_run(name, autumn, meetings, choices, final)
     if jeongseon:
-        if name in ("firm_water", "firm_job"):
+        if autumn is None and name in ACQUISITIONS:
             require([c for c in choices if c[1] == "work_burnout_monday"]
                     == [[149, "work_burnout_monday", 0], [179, "work_burnout_monday", 1]],
                     f"{name}: the overtime refusal must not cause the early ending")
@@ -827,9 +855,168 @@ def check_jeongseon_controls(reference, data):
         raise ValueError("accepted an impossible trip")
 
 
-def check_pair(chase, rest):
+AUTUMN_PREFIX = "arc_y2_autumn_"
+AUTUMN_WARNING = [171, "drama_burnout_warning"]
+ACQUISITIONS = ("firm_water", "firm_job")
+
+
+def autumn_visits(name, rows):
+    """One receipt per scene, including the parcel that has no question."""
+    by_id = {}
+    for week, step, reply, cash in rows:
+        require(type(week) is int and step not in by_id and type(reply) is str
+                and set(reply) <= set("01") and type(cash) is int,
+                f"{name}: malformed autumn receipt")
+        by_id[step] = reply
+    store, stall, exam = (by_id.get(key, "") for key in ("store", "stall", "exam"))
+    stayed = len(store) == 5
+    daeun = stayed and stall.endswith("0")
+    expected = []
+    if store:
+        require((stayed and store[3] == "0") or (len(store) == 4 and store[3] == "1"),
+                f"{name}: wrong number of answers at the store")
+        expected.append((81, "store", len(store)))
+    if "hill" in by_id:
+        expected.extend([(85, "hill", 3), (86, "guest", 1)])
+    if stayed:
+        expected.append((87, "stall", 2))
+    if "hill" in by_id:
+        expected.append((88, "exam", 1 if daeun else 2))
+        if daeun or exam.endswith("1"):
+            expected.append((92, "package", 0))
+    require([(w, k, len(reply)) for w, k, reply, _ in rows] == expected,
+            f"{name}: missing, repeated or incompatible meetings")
+    for _, step, reply, cash in rows:
+        costs = (0,)
+        if step == "store":
+            costs = (-18000 * int(reply[-1]),) if stayed else (-500, 0)
+        elif step == "guest":
+            costs = (-12000,)
+        require(cash in costs, f"{name}: incorrect autumn charge")
+    return daeun, len(exam) == 2 and exam.endswith("0")
+
+
+def check_autumn_run(name, patch, rows, choices, final):
+    require(rows == patch["visits"], f"{name}: autumn payment or answer changed")
+    if rows:
+        require(fingerprint([c for c in choices if c[0] < rows[0][0]]) == patch["before"],
+                f"{name}: changed a choice before the first new meeting")
+    expected = [[w, AUTUMN_PREFIX + step, int(reply[-1:] or 0)] for w, step, reply, _ in rows]
+    require([c for c in choices if c[1].startswith(AUTUMN_PREFIX)] == expected,
+            f"{name}: incorrect final reply")
+    # The general log can be truncated by year five. The permanent receipts
+    # must still contain all the earlier replies, not just the final button.
+    saved = [[e["turn"], e["event_id"], e["choice_index"], e.get("autumn_answers")]
+             for events in final["flags"]["full_story_flow_preview"]["read_receipts"].values()
+             for e in events if e["event_id"].startswith(AUTUMN_PREFIX)]
+    require(sorted(saved) == [[w, AUTUMN_PREFIX + k, 0, r] for w, k, r, _ in rows],
+            f"{name}: lost or duplicated a meeting before the ending")
+    if rows and rows[0][1] == "store":
+        bus = [c[2] for c in choices if c[1] == "ep4_bus" and c[0] <= 48]
+        goal = [c[2] for c in choices if c[1] == "ep4_goal" and c[0] <= 48]
+        require((bus in ([0], [1]) and not goal) or (bus == [2] and goal in ([0], [1])),
+                f"{name}: missing the first year's agreement")
+        if len(rows[0][2]) == 4:
+            require(rows[0][3] == (0 if goal == [1] else -500),
+                    f"{name}: coin returned without a promise or amount missing")
+    if name in ACQUISITIONS:
+        require(choices[-1] == [227, "startup_acquisition_offer", 0],
+                f"{name}: left without accepting the offer")
+
+
+def autumn_campaign(reference, data):
+    """Only patch weeks starting at a meeting the player actually attended."""
+    from copy import deepcopy
+    require(data["parent"] == fingerprint([reference["routes"], reference["rest"]]) and
+            data["parent"] == "24120beef8e3526e09433477f8a9158766ec786d9fd8a1085bc7d52c9cb23157" and set(data["routes"]) == set(reference["routes"]),
+            "wrong pre-autumn recordings")
+    routes, rest = deepcopy(reference["routes"]), deepcopy(reference["rest"])
+    for name, route in [*routes.items(), ("rest", rest)]:
+        patch = data["rest"] if name == "rest" else data["routes"][name]
+        visits = patch["visits"]
+        autumn_visits(name, visits)
+        if not visits:
+            require(patch == {"visits": []}, f"{name}: patched a route without a new scene")
+            continue
+        proposed = patch["weeks"]
+        start = visits[0][0]
+        duration = 226 if name in ACQUISITIONS else 187 if name == CHASE else WEEKS
+        weeks = route["weeks"]
+        require(len(weeks) <= duration and str(start) in proposed,
+                f"{name}: lost weeks or missing first scene")
+        weeks.extend([None] * (duration - len(weeks)))
+        for key, entries in proposed.items():
+            w = int(key)
+            require(str(w) == key and start <= w <= duration and isinstance(entries, list)
+                    and all(isinstance(i, str) and i for i in entries) and weeks[w - 1] != entries,
+                    f"{name}: unrelated or invalid week {key}")
+            weeks[w - 1] = entries
+        require(None not in weeks and
+                [(w, eid) for w, events in enumerate(weeks, 1) for eid in events if eid.startswith(AUTUMN_PREFIX)]
+                == [(w, AUTUMN_PREFIX + step) for w, step, _, _ in visits],
+                f"{name}: gaps or extra meetings")
+        if name in ACQUISITIONS:
+            require(route["terminal"] == ["work_burnout_monday"] and
+                    patch["terminal"] == ["startup_acquisition_offer"] and patch["ending"] == "startup_exit",
+                    f"{name}: changed the sale")
+        elif name == CHASE:
+            require(patch["terminal"] == ["arc_y4_father_crisis_stabilized"] and
+                    patch["ending"] == "burnout", "missing last call before exhaustion")
+        else:
+            require("terminal" not in patch, f"{name}: unexpected early ending")
+        for field in ("decisions", "observed", "ending", "terminal"):
+            if field in patch:
+                route[field] = patch[field]
+    full = {name: route for name, route in routes.items() if len(route["weeks"]) == WEEKS}
+    require(len(full) == 12 and len(rest["weeks"]) == WEEKS and
+            data["rest"]["visits"] == data["routes"][CHASE]["visits"], "missing recovery control")
+    coverage(full)
+    require(fingerprint(data) == "bea3de00ef819b24f9a206155a72c4294d8d06ad00b6ceb1662087c74438dccf", "unreviewed autumn recordings")
+    return dict(reference, routes=routes, rest=rest, autumn=data)
+
+
+def check_autumn_controls(reference, data):
+    from copy import deepcopy
+    for name, change, reason in (
+        ("firm_job", lambda p: p["weeks"].update({"80": ["unexpected"]}), "invalid week"),
+        ("firm_job", lambda p: p["visits"].pop(), "incompatible"),
+        ("firm_job", lambda p: p["visits"][4].__setitem__(2, "00"), "incompatible"),
+        ("firm_job", lambda p: p["terminal"].clear(), "sale"),
+        ("trade_index_job", lambda p: p.update(ending="bad"), "without a new scene"),
+        (CHASE, lambda p: p["visits"][2].__setitem__(3, -24000), "charge"),
+    ):
+        wrong = deepcopy(data)
+        change(wrong["routes"][name])
+        try:
+            autumn_campaign(reference, wrong)
+        except ValueError as error:
+            require(reason in str(error), f"unexpected autumn control failure: {error}")
+            continue
+        raise ValueError("accepted a broken meeting")
+
+    # A deferred first-year reply cannot be charged, even if the visit,
+    # all four replies and the saved record agree. Check both directions.
+    store = AUTUMN_PREFIX + "store"
+    receipt = {"turn": 81, "event_id": store, "choice_index": 0, "autumn_answers": "0001"}
+    final = {"flags": {"full_story_flow_preview": {"read_receipts": {"81": [receipt]}}}}
+    for answer, cash in ((1, 0), (0, -500)):
+        prior = [[17, "ep4_bus", 2], [17, "ep4_goal", answer]]
+        choices = prior + [[81, store, 1]]
+        rows = [[81, "store", "0001", cash]]
+        patch = {"visits": rows, "before": fingerprint(prior)}
+        check_autumn_run("coin", patch, rows, choices, final)
+        rows[0][3] = -500 - cash
+        try:
+            check_autumn_run("coin", patch, rows, choices, final)
+        except ValueError as error:
+            require("coin returned" in str(error), f"unexpected coin failure: {error}")
+            continue
+        raise ValueError("accepted a payment inconsistent with the first year")
+
+
+def check_pair(chase, rest, warning=REST_WARNING):
     first = next(((a, b) for a, b in zip(chase, rest) if a != b), None)
-    require(first == (REST_WARNING + [1], REST_WARNING + [2]),
+    require(first == (warning + [1], warning + [2]),
             f"loss-chasing control first changed at {first}")
 
 
@@ -847,6 +1034,7 @@ def verify(root, reference, profiles):
                                reunion_picks=reference["reunion"][name]["reunion_picks"],
                                fee=reference["fee"][name], twenty=reference["twenty"][name],
                                jeongseon=reference["jeongseon"]["routes"][name],
+                               autumn=reference["autumn"]["routes"][name],
                                paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
@@ -870,12 +1058,13 @@ def verify(root, reference, profiles):
                     before_choices=reference["reunion"][CHASE]["through_49_choices"],
                     reunion_picks=reference["reunion"][CHASE]["reunion_picks"],
                     fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
-                    jeongseon=reference["jeongseon"]["rest"], paired_choices=recovered)
-    check_pair(chase, recovered)
+                    jeongseon=reference["jeongseon"]["rest"],
+                    autumn=reference["autumn"]["rest"], paired_choices=recovered)
+    check_pair(chase, recovered, AUTUMN_WARNING)
     compare({"chase_rest": reference["rest"]}, {"chase_rest": other})
     full["chase_rest"] = other
     require(len(full) == 13, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK same seed, first differing reply W166, W171 burnout vs W240")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W171, W188 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -916,7 +1105,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 traces=6")
 
 
 def test_trace_formats():
@@ -1063,8 +1252,12 @@ def main():
     before_monday = twenty_campaign(fee, twenty)
     monday = monday_campaign(before_monday)
     trips = load(HERE / "story_order_jeongseon.json")
-    reference = jeongseon_campaign(monday, trips)
+    pre_autumn = jeongseon_campaign(monday, trips)
+    autumn = load(HERE / "story_order_autumn.json")
+    reference = autumn_campaign(pre_autumn, autumn)
     if args.self_test:
+        check_autumn_controls(pre_autumn, autumn)
+        check_pair([AUTUMN_WARNING + [1]], [AUTUMN_WARNING + [2]], AUTUMN_WARNING)
         check_monday_controls(before_monday, monday)
         check_jeongseon_controls(monday, trips)
         check_reunion_controls(previous, data)

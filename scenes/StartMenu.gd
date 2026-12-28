@@ -1645,6 +1645,10 @@ func _archive_value_contains_cg(value: Variant, cg_id: String) -> bool:
 
 func _archive_event_visual_path(
 		event: Dictionary, scene_id: String = "") -> String:
+	if scene_id in ["arc_daeun_first_kiss", "arc_jiyeon_first_kiss"] \
+			and MetaProgression.get_scene_replay_snapshot(scene_id).has("autumn"):
+		return ImageRegistry.get_background("autumn_gate_pm" if scene_id == "arc_jiyeon_first_kiss" \
+				else "sinchon_bus_stop_distant_bus_night")
 	var cg_id := str(event.get("cg", ""))
 	if cg_id != "":
 		var cg_path := ImageRegistry.get_cg(cg_id)

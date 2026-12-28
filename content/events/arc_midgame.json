@@ -3627,6 +3627,8 @@
         "flags": [
           "arc_34_two_years_in_seen"
         ],
+        "follow_up_event": "arc_y2_autumn_stall",
+        "follow_up_requires_flags": ["autumn_age_stall"],
       "result_text": "갈아타는 곳도, 늦게까지 하는 식당도, 비 올 때 뛰어 들어갈 처마도 바로 떠올랐다.\n\n서울 사람이 됐다고 말할 수는 없었다. 그래도 이 도시에서 하루를 보내는 법은 이제 몸이 알고 있었다."
       },
       {
@@ -3639,6 +3641,8 @@
         "flags": [
           "arc_34_two_years_in_seen"
         ],
+        "follow_up_event": "arc_y2_autumn_stall",
+        "follow_up_requires_flags": ["autumn_age_stall"],
         "result_text": "문 안으로 들어서며, 환승할 때마다 지나치던 출구 표지가 떠올랐다. 화살표가 어느 쪽을 가리켰는지는 기억났지만, 계단 끝에 뭐가 나오는지는 몰랐다.\n\n현관문이 등 뒤에서 닫혔다."
       }
     ]

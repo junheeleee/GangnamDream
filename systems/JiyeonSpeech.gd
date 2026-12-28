@@ -25,6 +25,9 @@ static func close_now() -> bool:
 	var back := VISITS.chose(VISITS.RETURN)
 	if back >= 0:
 		return back == 0
+	# Dating after the exam is not consent to switch registers.
+	if GameState.flags.get("jiyeon_exam_accepted", false):
+		return false
 	return VISITS.any_flag(["jiyeon_lovers_acknowledged", "jiyeon_romance_started"])
 
 

@@ -3,6 +3,32 @@
   "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
+    "autumn_lunch": {
+      "path": "assets/cg/story/autumn_lunch_v1.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "After lunch on the plaza bench, Minjun shades Daeun with a folded sheet while she dozes with six egg rolls still in the box.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "The shadow crossing Daeun's face", "pose_support": "He holds up the sheet with his left hand and rests his right hand with the chopsticks on his leg."},
+        {"id": "daeun", "gaze_target": "Eyes closed in the shade", "pose_support": "She leans on his shoulder with both hands around the lunch box in her lap."}
+      ]
+    },
+    "autumn_hill": {
+      "path": "assets/cg/story/autumn_hill_v1.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "Minjun and Jiyeon pause on the stairs overlooking the city on the way back from viewing the apartment.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "Jiyeon's face beside him", "pose_support": "Both forearms rest on his thighs as he turns towards her."},
+        {"id": "jiyeon", "gaze_target": "The city below the steps", "pose_support": "She rests her arms on her knees and lets her black heels hang from her fingers."}
+      ]
+    },
+    "autumn_noodles": {
+      "path": "assets/cg/story/autumn_noodles_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "Minjun looks up from his two stacked bowls when Jiyeon comes through the glass door in blue slides.",
+      "actors": [
+        {"id": "jiyeon", "gaze_target": "Minjun at the table nearest the door", "pose_support": "Her left hand still holds the edge of the door as she pauses with both feet inside."}
+      ]
+    },
     "yoon_landing": {
       "path": "assets/cg/story/yoon_landing.png",
       "camera_role": "player_pov",
