@@ -9311,7 +9311,7 @@ func _sync_dialogue_band_speaker() -> bool:
 	if _current.has("trip_replies"):
 		_story_handset.hide()
 		_place_story_name(false)
-		var voice := "" if _showing_choices else str(_current_presentation.get("trip_speaker", ""))
+		var voice: String = "" if _showing_choices else str(_current_presentation.get("trip_speaker", ""))
 		_name_tag.text = TRIP.caption(voice, _story_player_display_name())
 		_name_panel.visible = not voice.is_empty()
 		var message: bool = _current_presentation.get("channel", "") == "message" and not voice.is_empty()
