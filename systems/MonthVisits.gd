@@ -69,6 +69,8 @@ static func history(pid: String, week: int) -> Array[Dictionary]:
 			continue
 		var entry_view := {"week":at,"action":row.action,"page":row.page}
 		entry_view["look"] = portrait(pid,row.page,at,row)
+		if pid == "daeun" and row.get("fifth_dawn") in ["reply_before_romance", "reply_together"]:
+			entry_view["fifth_dawn"] = row.fifth_dawn
 		rows.append(entry_view)
 	return rows
 
@@ -189,13 +191,25 @@ static func _dawn_hour(hour: int) -> bool:
 	return hour >= 0 and hour < 6
 
 
-static func save_encounter(pid: String) -> bool:
+# Freeze the address and delivery channel on the new receipt. Older
+# contacts have no timestamp, so reading one never infers a dawn meeting.
+static func dawn_key(channel: String, together: bool) -> String:
+	return channel + ("_together" if together else "_before_romance")
+
+
+static func save_encounter(pid: String, entry: Dictionary, place := "") -> bool:
 	if pid != "daeun" or not _dawn_hour(Time.get_time_dict_from_system().hour):
 		return SaveManager.autosave()
 	var had := GameState.flags.has(DAWN_COUNT)
 	var previous: Variant = GameState.flags.get(DAWN_COUNT)
-	GameState.flags[DAWN_COUNT] = dawn_count() + 1
+	var count := dawn_count() + 1
+	GameState.flags[DAWN_COUNT] = count
+	# One date entry holds several different districts in the same month.
+	var field := "fifth_dawn" if place.is_empty() else "fifth_dawn_" + place
+	if count == 5:
+		entry[field] = dawn_key("reply" if place.is_empty() else "date", V.daeun_live())
 	if not SaveManager.autosave():
+		if count == 5: entry.erase(field)
 		if had: GameState.flags[DAWN_COUNT] = previous
 		else: GameState.flags.erase(DAWN_COUNT)
 		return false
@@ -226,7 +240,7 @@ static func commit(pid: String, page: String, action: String, week: int) -> bool
 	else:
 		var old: Variant = GameState.flags.get(BOOK)
 		GameState.flags[BOOK]=next
-		ok = save_encounter(pid)
+		ok = save_encounter(pid, next[key][pid])
 		if not ok:
 			if old==null: GameState.flags.erase(BOOK)
 			else: GameState.flags[BOOK]=old

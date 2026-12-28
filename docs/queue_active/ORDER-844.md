@@ -99,7 +99,7 @@
 
 ## F4. 자본 사다리 (Claude 설계 → 835 구현)
 
-설계 정본은 [835 E5 4](ORDER-835.md#e5-4--자본-사다리-claude-설계-2026-12-01)다. 이 오더는 그 측정이 녹색이어야 닫힌다.
+설계 정본은 [835 E5 4](ORDER-835.md#e5-4--자본-사다리-claude-설계-2026-12-01)다. 측정 통과가 필요하다. [계약 22판](../queue_archive/ORDER-844-C-F4-DEC27.md).
 
 **발견(실측)과 판정:** 마지막 계약을 실제로 실행하는 사건 6개가 전부 `author_only`였다. `arc_y5_contract_execution_property`·`_career`, `arc_y5_startup_contract_execution_c3`와 각 `arc_final_countdown_*_executed`다. 제품에서는 M59에 "실행하지 않음" 통지만 열렸다. **사용자 판정(2026-12-02): 완성.** 근거는 "엔딩 방식이 많아야 리플레이성이 생긴다"는 것이다. 세 경로(부동산·직장·창업)를 모두 살리고, 부동산을 먼저 한다.
 
@@ -128,7 +128,7 @@
 | A 병합 [x] | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
 | B 토대 [~] | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
 | C 경제 | `systems/`, `GameState` 경제 함수, `tools/FullStoryPolicyRun.gd`, `BALANCE.md`, `event_lifecycle.json` | 835 E5 4 궤적표·조정 → F4 계약 실행 부동산→직장→창업 → 838 D1 엔딩 재측정 |
-| D 그림 [~] | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
+| D 그림 [x] | `assets/` 이미지·매니페스트 | 소품 5·창 3·배경 4·나눔펜 |
 | E 소리 [~] | `assets/audio/`, `AUDIO_SOURCE_*` | 843 P2 효과음 교체 목록. 손조작 동사별 실제 녹음 1개. Suno 최종 음악은 `[대기: 사용자가 완성본을 직접 플레이한 뒤 결정]`. 그때까지 기존 곡 유지 |
 | F 도구 [~] | `tools/` 신규 파일만 | ① `tools/text_batch_apply.py`: Claude 글 배치용. 사건 id·선택 index·필드별 교체 표를 받아 5언어 원문을 문자열 단위로 바꾸고(서식 보존), 번역 영수증 갱신과 등급 지문 차이 보고까지 한 번에 한다. ② 현재 main에서 대표 2판의 주차별 노출 사건표를 다시 만든다(`queue_archive/ORDER-833-foreground-weeks.tsv` 형식). ③ 기존 실패 정리: `full_game_localization_self_test` 4건, `full_game_volume_audit` 기준선, ManualSaveCheck 환경 4건. 원인이 환경이면 검사에 환경 판정을 넣고, 제품이면 고친다. |
 | G 빌드 | 빌드·상점 산출물 | A~E가 체험판 범위에서 끝나면 843 P4 RC(Win·mac·Linux) → Claude 출구 판정 → `[대기: 사용자 외부 시험]` |
@@ -149,7 +149,7 @@
 
 ### Codex 의견 (2026-12-10)
 
-[x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7. 신랑석 5언어 검토 대기.
+[x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7. [신랑석 5언어](../queue_archive/ORDER-844-B-D-EVIDENCE.md).
 [x] [직장 후일담](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md), W240 연락 복원.
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md).

@@ -34,6 +34,7 @@ SYSTEM = ROOT / "systems" / "Chapter5CausalRoute.gd"
 REFERENCE_KERNEL = ROOT / "systems" / "Year5ReferenceRouteKernel.gd"
 MAIN_GAME = ROOT / "scenes" / "MainGame.gd"
 STORY_MODE = ROOT / "scenes" / "StoryMode.gd"
+SCHEDULER = ROOT / "systems" / "StoryScheduler.gd"
 GAME_STATE = ROOT / "autoloads" / "GameState.gd"
 SCENE_TIER = ROOT / "docs" / "SCENE_TIER.md"
 
@@ -546,6 +547,47 @@ def validate_guarantee_schedule(main: str, table: dict) -> list[str]:
     return []
 
 
+def validate_minseo_schedule(main: str, table: dict, scheduler: str) -> list[str]:
+    """Once the property route owns Minseo, falling below 2 billion cannot unlock her call."""
+    try:
+        slots = story_schedule.validate(table, main)
+    except ValueError as exc:
+        return [str(exc)]
+    # The Python simulator and live scheduler must consult the same durable lock.
+    live = _function_block(scheduler.replace("static func ", "func "), "_matches(")
+    guard = ('if conditions.get("unless_chapter5_product", false) '
+             'and GameState.chapter5_causal_product_path_available(): return false')
+    if guard not in " ".join(re.sub(r"#.*", "", live).split()):
+        return ["StoryScheduler does not reserve Minseo for the active property route"]
+    slot = "minseo_arrival"
+    arrived, short = "arc_minseo_03_arrival", "arc_minseo_03b_not_arrived"
+    router = _function_block(main, "_next_arc_id")
+    for event in (arrived, short):
+        owners = [key for key, rows in slots.items() for target in story_schedule.targets(rows)
+                  if target == event]
+        if owners != [slot] or f'return "{event}"' in router or f"return '{event}'" in router:
+            return [f"{event}: expected one scheduled entry in {slot}"]
+
+    met = {"arc_minseo_02_seen": True}
+    for week in (199, 200, 202, 240):
+        for assets in (1_999_999_999, 2_000_000_000, 2_000_000_001):
+            contact = arrived if assets >= 2_000_000_000 else short
+            for product in (False, True):
+                expected = contact if week >= 200 and not product else ""
+                for flags, want in (({}, ""), (met, expected), ({**met, "arc_minseo_03_seen": True}, "")):
+                    state = SimpleNamespace(
+                        t=week, nav=assets, money=0, flags=flags,
+                        chapter5_causal_product_path_available=lambda active=product: active,
+                    )
+                    # Priority must not hide overlapping predicates at exactly 2 billion.
+                    matches = [event for row in slots[slot]
+                               if (event := story_schedule.legacy_pick([row], state))]
+                    if matches != ([want] if want else []):
+                        return [f"Minseo W{week} assets={assets} product={product} {flags}: "
+                                f"expected {want!r}, got {matches!r}"]
+    return []
+
+
 def validate_source_contracts(
     system_source: str,
     main_source: str,
@@ -809,20 +851,9 @@ def validate_source_contracts(
             "MainGame does not hold the singular deferred Jaehyuk mirror "
             "before W209 or while the relocated product entry owns it"
         )
-    next_arc_block = _function_block(main_source, "_next_arc_id")
-    errors.extend(validate_guarantee_schedule(main_source, load_json(story_schedule.TABLE)))
-    for minseo_event_id in (
-        "arc_minseo_03_arrival", "arc_minseo_03b_not_arrived",
-    ):
-        return_marker = f'return "{minseo_event_id}"'
-        return_index = next_arc_block.find(return_marker)
-        condition_index = next_arc_block.rfind("\n\tif ", 0, return_index)
-        if return_index < 0 or condition_index < 0 \
-                or "not GameState.chapter5_causal_product_path_available()" \
-                not in next_arc_block[condition_index:return_index]:
-            errors.append(
-                f"MainGame locked product route can duplicate generic {minseo_event_id}"
-            )
+    schedule = load_json(story_schedule.TABLE)
+    errors.extend(validate_guarantee_schedule(main_source, schedule))
+    errors.extend(validate_minseo_schedule(main_source, schedule, SCHEDULER.read_text(encoding="utf-8")))
     story_markers = (
         "func _chapter5_causal_live_ingress_allowed(",
         "func _queue_chapter5_same_turn_ingress(",
@@ -1097,6 +1128,24 @@ def run_self_test() -> int:
             guard[field] = replacement
         check(bool(validate_guarantee_schedule(main, changed)),
               f"accepted changed guarantee guard {field}={replacement}")
+
+    scheduler = SCHEDULER.read_text(encoding="utf-8")
+    errors = validate_minseo_schedule(main, schedule, scheduler)
+    check(not errors, errors[0] if errors else "valid Minseo schedule rejected")
+    broken = scheduler.replace("GameState.chapter5_causal_product_path_available()", "false")
+    check(bool(validate_minseo_schedule(main, schedule, broken)), "accepted unguarded live Minseo entry")
+    for row in schedule["slots"]["minseo_arrival"]:
+        for field in ("unless_chapter5_product", "all", "none", "min_assets", "assets_below"):
+            if field not in row["when"]:
+                continue
+            changed = copy.deepcopy(schedule)
+            guard = next(r["when"] for r in changed["slots"]["minseo_arrival"] if r["id"] == row["id"])
+            if field in ("min_assets", "assets_below"):
+                guard[field] += 1
+            else:
+                guard.pop(field)
+            check(bool(validate_minseo_schedule(main, changed, scheduler)),
+                  f"accepted changed Minseo guard {row['id']}.{field}")
 
     ko, en = _fixture_events()
     errors = []

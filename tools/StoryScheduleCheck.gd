@@ -70,6 +70,7 @@ func _ready() -> void:
 	_check_third_year_returns()
 	_check_minseo_meetings()
 	_check_jiyeon_records()
+	_check_minseo_arrival()
 	_check_late_year_reactions()
 	_check_third_year_reactions()
 	_check_fourth_year_reactions()
@@ -2813,6 +2814,52 @@ func _check_jiyeon_records() -> void:
 		_expect(SCHEDULE.pick(SLOT, week, flags), ARTICLE, "article at threshold")
 	_expect(SCHEDULE.reserved(SLOT, 99, flags), "", "article cannot reserve the previous week")
 	GameState.cast = previous
+
+
+func _check_minseo_arrival() -> void:
+	const SLOT := "minseo_arrival"
+	const ARRIVED := "arc_minseo_03_arrival"
+	const SHORT := "arc_minseo_03b_not_arrived"
+	var old_flags := GameState.flags
+	var old_route: String = GameState.player_route
+	var old_money: float = GameState.money
+	var old_state := GameState.chapter5_causal_state
+	var old_turn: int = GameState.turn
+	GameState.chapter5_causal_state = GameState.CHAPTER5_CAUSAL_ROUTE.default_state()
+	GameState.player_route = GameState.CHAPTER5_CAUSAL_ROUTE.ENTRY_PLAYER_ROUTE
+	GameState.flags = {"arc_minseo_02_seen": true}
+	var flags := GameState.flags
+	GameState.money += 2_000_000_000 - GameState.get_total_asset_value()
+	_expect(SCHEDULE.pick(SLOT, 199, flags), "", "before the last message")
+	_expect(SCHEDULE.reserved(SLOT, 199, flags), "", "no advance reservation")
+	_expect(SCHEDULE.pick(SLOT, 200, {}), "", "no cafe receipt")
+	_expect(SCHEDULE.pick(SLOT, 200, flags), ARRIVED, "exactly two billion")
+	flags.arc_minseo_03_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "do not repeat the meeting")
+	flags.erase("arc_minseo_03_seen")
+	GameState.money -= 1
+	_expect(SCHEDULE.pick(SLOT, 200, flags), SHORT, "one won short")
+	_expect(SCHEDULE.pick(SLOT, 240, flags), SHORT, "no expiry")
+	for key in ["route_invest", "arc_sangchul_met_seen", "arc_daeun_met", "daeun_together_path",
+			"arc_jaehyuk_reunion_seen", "arc_jaehyuk_aftermath_seen"]:
+		flags[key] = true
+	_expect(SCHEDULE.pick(SLOT, 200, flags), SHORT, "below threshold before locking")
+	GameState.money += 1
+	_expect(SCHEDULE.pick(SLOT, 200, flags), "", "eligible property story owns the meeting")
+	GameState.turn = 195
+	if not GameState.prepare_chapter5_causal_route_entry():
+		errors.append("could not prepare the W195 property route")
+	GameState.turn = 200
+	GameState.money -= 1
+	var saved := GameState.chapter5_causal_state.duplicate(true)
+	_expect(SCHEDULE.pick(SLOT, 200, flags), "", "price drop after entry")
+	if saved != GameState.chapter5_causal_state:
+		errors.append("checking the meeting must not change a locked entry")
+	GameState.turn = old_turn
+	GameState.chapter5_causal_state = old_state
+	GameState.player_route = old_route
+	GameState.flags = old_flags
+	GameState.money = old_money
 
 
 func _check_minseo_meetings() -> void:

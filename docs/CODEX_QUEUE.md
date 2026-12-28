@@ -67,9 +67,9 @@
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] [입력](queue_archive/ORDER-844-B-D-EVIDENCE.md) · 실물 패드 첫 이동·피드 복원 대기 |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 · [118장면](queue_archive/ORDER-846-FACT-CHECKS.md) |
-| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 3플랫폼 구판 · 감상 대기 |
+| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 소품 확인 · 감상 대기 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | [x] 첫 마권 회상 · 10월 8판 · 사람 감상 |
-| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도 680건 · 실기 대기 |
+| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도·음향 확인 · 실기 대기 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [x] 청첩장·연말 약속과 재검 · 후반 경로 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | [5판](queue_archive/ORDER-834-RUNS.md) · 단독 방문 |
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 1,028개월 · 상한·감상 |
@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [이관 49 · 기록 속의 이름](queue_archive/ORDER-731-TITLES.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [이관 50 · 민서의 연락](queue_archive/ORDER-731-TITLES.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

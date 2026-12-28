@@ -30,6 +30,20 @@ static func receipt(id: String) -> Dictionary:
 	return {}
 
 
+# The choice is shown before settlement. A restored page must use the
+# receipt, even if the fee itself took the balance below two million.
+static func lawyer_short(cash: float) -> bool:
+	return cash < LIMIT
+
+
+static func lawyer_result(original: String) -> String:
+	for i in range(GameState.event_log.size() - 1, -1, -1):
+		var row: Dictionary = GameState.event_log[i]
+		if row.get("event_id") == TRACE and row.get("turn") == GameState.turn:
+			return line("lawyer_short") if row.get("lawyer_short", false) else original
+	return line("lawyer_short") if lawyer_short(GameState.money) else original
+
+
 static func turned_back() -> bool:
 	var row := receipt(OFFER)
 	return row.get("locker_step") == "station" and row.get("choice_index") == 0

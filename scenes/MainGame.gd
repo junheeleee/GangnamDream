@@ -9388,18 +9388,10 @@ func _next_arc_id(
 	if narrow_room_arc_id != "":
 		return narrow_room_arc_id
 
-	# 이민서 — 강남 도착 페이오프 (Y5, 목표 근접 시 그녀의 경고가 회수된다)
-	if t >= 200 and f.get("arc_minseo_02_seen", false) \
-			and not GameState.chapter5_causal_product_path_available() \
-			and not f.get("arc_minseo_03_seen", false) \
-			and GameState.get_total_asset_value() >= 2_000_000_000.0:
-		return "arc_minseo_03_arrival"
-	# 이민서 — 미달 런 변주 (도착 못 해도 '그 목표가 네 거였냐'는 주제는 똑같이 회수된다)
-	if t >= 200 and f.get("arc_minseo_02_seen", false) \
-			and not GameState.chapter5_causal_product_path_available() \
-			and not f.get("arc_minseo_03_seen", false) \
-			and GameState.get_total_asset_value() < 2_000_000_000.0:
-		return "arc_minseo_03b_not_arrived"
+	var minseo_arrival := STORY_SCHEDULER.pick("minseo_arrival", t, f)
+	if not minseo_arrival.is_empty():
+		return minseo_arrival
+
 	# 김다은 Year 4 — 강남 취직 (함께 궤적)
 	if t >= 145 and not VISITS.daeun_ended() and f.get("arc_daeun_year3_together_seen", false) \
 			and not f.get("arc_daeun_year4_together_seen", false):

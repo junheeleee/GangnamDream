@@ -67,7 +67,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "first_line", "closed_visit", "full_run", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
-        "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
+        "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_money_weeks", "min_human_weeks", "max_human_weeks", "min_money_week_lead", "has_local_partner",
@@ -99,7 +99,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
     for field in (*FILM_CHECKS, "daeun_photo_ready", "daeun_recall_ready", "has_local_partner",
-                  "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved",
+                  "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product",
                   "can_upgrade_housing", "paid_job", "standard_pay_window",
                   "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
@@ -368,8 +368,10 @@ def validate(table, main):
     require(0 <= block.find("_hometown_special_arc_id(t, f)")
             < block.find('STORY_SCHEDULER.pick("minseo_meetings"')
             < block.find('STORY_SCHEDULER.pick("jiyeon_records"')
-            < block.find("_jiyeon_narrow_room_arc_id(t, f)"),
-            "keep Minseo and then the article between the hometown visit and the narrow room")
+            < block.find("_jiyeon_narrow_room_arc_id(t, f)")
+            < block.find('STORY_SCHEDULER.pick("minseo_arrival"')
+            < block.find('STORY_SCHEDULER.pick("late_year_reactions"'),
+            "keep the meetings and article before the narrow room, then Minseo's answer")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -605,6 +607,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None, local_pa
         if any(key not in state.flags for key in c.get("present", [])):
             return False
         if not all(state.flags.get(k) for k in c.get("all", [])):
+            return False
+        if c.get("unless_chapter5_product") and state.chapter5_causal_product_path_available():
             return False
         relation = c.get("relationship", {})
         if relation.get("read_affinity") and state.get_cast_affinity(relation["person"]) < relation["min_affinity"]:

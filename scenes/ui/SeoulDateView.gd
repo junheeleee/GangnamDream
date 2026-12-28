@@ -259,6 +259,8 @@ func _commit() -> void:
 	if not saved:
 		note.text=K.line("error")
 		return
+	if not game.dawn_reply.is_empty():
+		lead_line.text=MODEL.VISITS.line(game.dawn_reply)
 	tally.text=MODEL.t("moves")%game.moved
 	if game.best(): tally.text+="    ·    "+MODEL.t("best")%game.best()
 	note.text=MODEL.t("practiceDone" if game.helped else ("record" if prior==0 or game.moved<prior else "complete"))

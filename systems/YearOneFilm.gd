@@ -239,6 +239,8 @@ static func room_echo() -> String:
 	return line("room_paid_echo" if int(entry.room_fee) > 0 else "room_waived_echo")
 
 static func opening_result(id: String, idx: int, source: String) -> String:
+	if id == LOCKER.TRACE and idx == 1:
+		return LOCKER.lawyer_result(source)
 	if id == FIRST_PAGE and idx in [0, 1, 2]:
 		return source + "\n\n" + line("open_date")
 	if id == "arc_y5_first_call" and idx == 0:

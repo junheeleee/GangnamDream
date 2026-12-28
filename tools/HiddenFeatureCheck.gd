@@ -36,6 +36,7 @@ func _ready() -> void:
 	_check_jiyeon_third_path()
 	_check_daeun_post_it_route()
 	_check_dawn_people()
+	_check_contact_and_fee()
 	await _check_drawer_truth_cut()
 	_check_kept_artifact_ledger()
 
@@ -317,6 +318,36 @@ func _check_dawn_people() -> void:
 		_fail("Daeun fifth dawn meeting did not set terminal state and achievement")
 	print("HIDDEN_FEATURE_EVIDENCE dawn lines=4 deepest=5 achievement=dawn_people")
 	game.free()
+
+func _check_contact_and_fee() -> void:
+	const CONTACT := preload("res://systems/MonthVisits.gd")
+	const LOCKER := preload("res://systems/FirstLocker.gd")
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		DataRegistry.reload()
+		for channel in ["reply", "date"]:
+			var before := CONTACT.line(CONTACT.dawn_key(channel, false))
+			var after := CONTACT.line(CONTACT.dawn_key(channel, true))
+			if before.is_empty() or after.is_empty() or before == after:
+				_fail("fifth dawn: %s/%s" % [lang, channel])
+		for cash in [1766800, 1999999, 2000000, 2000001]:
+			_reset_run()
+			GameState.turn = 24
+			GameState.money = cash
+			var event: Dictionary = DataRegistry.find_event(LOCKER.TRACE)
+			var original: String = event.choices[1].result_text
+			var expected: String = LOCKER.line("lawyer_short") if cash < 2000000 else original
+			if FILM.opening_result(LOCKER.TRACE, 1, original) != expected or FILM.opening_result(LOCKER.TRACE, 0, "other") != "other":
+				_fail("police call preview: %s/%d" % [lang, cash])
+			if not GameState.apply_choice(event, event.choices[1]) or GameState.money != cash - 2000000:
+				_fail("lawyer cost: %s/%d" % [lang, cash])
+				continue
+			GameState.money = 3000000 if cash < 2000000 else 0
+			if GameState.event_log.back().result != expected or FILM.opening_result(LOCKER.TRACE, 1, original) != expected:
+				_fail("lawyer receipt: %s/%d" % [lang, cash])
+	print("POLICE_FEE_AND_DAWN_OK")
+
 
 func _check_drawer_truth_cut() -> void:
 	LocaleManager.language = "en"

@@ -391,6 +391,8 @@ func _thread(pid: String, index := -1, confirm := "", other:=false) -> void:
 			elif focus_key=="back": focus_key="reply_"+key
 		hint=_text(box,CONTACTS.line("short")+"    "+LocaleManager.format_whole_won(cash) if short else "",18,GOLD)
 		if other: _button(box,"goPrint",TRAILS.t("letterTitle"),_thread.bind(pid))
+	if saved and message.has("fifth_dawn"):
+		_text(box,CONTACTS.line(message.fifth_dawn),20,GOLD)
 	if confirm=="" and (index>0 or saved and (index+1<rows.size() or offer!="")):
 		var nav := _row(box)
 		if index>0: _button(nav,"prev","‹  "+CONTACTS.line("older"),_thread.bind(pid,index-1))

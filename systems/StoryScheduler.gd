@@ -124,6 +124,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	for key in conditions.get("all", []):
 		if not flags.get(key, false):
 			return false
+	# W195 can lock the property story even if net assets later fall.
+	if conditions.get("unless_chapter5_product", false) and GameState.chapter5_causal_product_path_available():
+		return false
 	if conditions.has("relationship") and not _relationship_matches(conditions.relationship):
 		return false
 	for key in conditions.get("none", []):
