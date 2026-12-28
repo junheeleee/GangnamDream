@@ -253,8 +253,14 @@ static func begin_chain(event_ids: Array) -> bool:
 				or roots.has(raw_id) or DataRegistry.find_event(raw_id).is_empty():
 			return false
 		roots.append(raw_id)
+	const FAMILY := preload("res://systems/FamilyDoor.gd")
+	var extended := FAMILY.prepend(roots)
+	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
+		return false
 	var chain: Dictionary = state["chain"]
 	if not chain.is_empty() and chain["roots"] == roots:
+		if extended:
+			event_ids.assign(roots)
 		return true
 	if not chain.is_empty() and not bool(chain["closed"]):
 		return false
@@ -270,7 +276,12 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed_results": [],
 		"closed": false,
 	}
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if GameState.turn == 89 and is_full_run() and DOOR.H.VISIT in roots and DOOR.father_here():
+		state.chain["family_visit"] = true
 	_store(state)
+	if extended:
+		event_ids.assign(roots)
 	return true
 
 
@@ -473,6 +484,12 @@ static func close_result(
 		var ticket := str(TRIP.current_receipt(event_id).get("trip_replies", ""))
 		if TRIP.valid_ticket(ticket):
 			receipt["trip_replies"] = ticket
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if DOOR.active(event_id):
+		var proof := DOOR.applied(event_id, choice_index)
+		if proof.is_empty():
+			return false
+		receipt.merge(proof)
 	if event_id.begins_with("arc_y2_autumn_"):
 		var answers := preload("res://systems/AutumnMeetings.gd").new().current_read(event_id)
 		if choice_index != 0 or not answers.get("autumn_answers") is String:
@@ -1362,6 +1379,7 @@ static func _valid_state(state: Dictionary) -> bool:
 			delivery_weeks.append(at_turn)
 	var reads: Dictionary = state["read_receipts"]
 	var applied_sequences: Dictionary = {}
+	var has_family_visit := false
 	for raw_key in reads:
 		if not raw_key is String or not str(raw_key).is_valid_int() \
 				or str(int(raw_key)) != raw_key:
@@ -1376,6 +1394,8 @@ static func _valid_state(state: Dictionary) -> bool:
 			if not _valid_read_record(raw_record, at_turn):
 				return false
 			var event_id := str((raw_record as Dictionary)["event_id"])
+			if at_turn == 89 and raw_record.has("family_door"):
+				has_family_visit = true
 			if seen.has(event_id):
 				return false
 			seen.append(event_id)
@@ -1395,7 +1415,13 @@ static func _valid_state(state: Dictionary) -> bool:
 	for at_turn in range(1, last + 1):
 		if not _required_reads_closed(state, at_turn):
 			return false
+	const DOOR := preload("res://systems/FamilyDoor.gd")
 	var chain: Dictionary = state["chain"]
+	if chain.has("family_visit") and not DOOR._chain_is_new(state):
+		return false
+	if has_family_visit or chain.has("family_visit"):
+		if DOOR.history(state) == null:
+			return false
 	if not chain.is_empty() and not _valid_chain(chain, state, last + 1):
 		return false
 	if not _valid_activity_receipts(state, last):
@@ -1428,6 +1454,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("family_door"):
+		const FAMILY := preload("res://systems/FamilyDoorHistory.gd")
+		if not FAMILY.valid_record(record.event_id, at_turn, choice_index, record.family_door):
+			return false
 	if record.has("autumn_answers") or str(record.event_id).begins_with("arc_y2_autumn_"):
 		const AUTUMN := preload("res://systems/AutumnMeetings.gd")
 		if choice_index != 0 or not AUTUMN.valid_receipt(record.event_id, at_turn, record.get("autumn_answers")):

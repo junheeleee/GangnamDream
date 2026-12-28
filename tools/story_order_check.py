@@ -20,9 +20,13 @@ import sys
 import zlib
 
 import full_story_policy_run as policy
+from story_order_door import DoorTrace
+from story_order_visit import (ALTERNATES, PARENT, changed_route, check_family_controls,
+                               check_recovery, recovery_cases)
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "story_order_reference.json"
+FAMILY_RECORDING = None  # Refuse approval until the clean candidate is measured and reviewed.
 WEEKS = 240
 FPS = 60
 FEE_STEPS = ["arc_y2_fee_" + step for step in ("invoice", "price", "dinner", "taxi", "call")]
@@ -65,7 +69,7 @@ def play(job):
     return name
 
 
-def capture(destination, profiles, jobs, compact=False, *, paired=False):
+def capture(destination, profiles, jobs, compact=False, *, paired=False, controls=None):
     require(not policy.git("status", "--porcelain", "-uno"), "tracked changes in game checkout")
     head = policy.git("rev-parse", "HEAD")
     destination.mkdir(parents=True)
@@ -80,6 +84,12 @@ def capture(destination, profiles, jobs, compact=False, *, paired=False):
         alternate.write_text(json.dumps({"profiles": [rest_profile(profiles)]},
                                          ensure_ascii=False, indent=2) + "\n")
         pending.insert(0, (CHASE, rest, alternate, compact))
+    for branch, profile in (controls or {}).items():
+        leaf = destination / branch
+        leaf.mkdir()
+        alt = leaf / "profiles.json"
+        alt.write_text(json.dumps({"profiles": [profile]}, ensure_ascii=False, indent=2) + "\n")
+        pending.append((CHASE, leaf, alt, compact))
     with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
         for name in pool.map(play, pending):
             print("Finished", name, flush=True)
@@ -98,15 +108,19 @@ def open_trace(folder, name):
 
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
-            reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None, autumn=None):
+            reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None,
+            autumn=None, family=None, health=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
     expected = policy.profile_hash(name, source)
+    tree = policy.git("rev-parse", commit + "^{tree}")
     require(report.get("engine_verified") is True and report.get("rhythm_trace_complete") is True
             and report.get("last_week") == duration and report["candidate_commit"] == commit
-            and report.get("profile_id") == name, f"{name}: incomplete run or mixed commits")
+            and report.get("profile_id") == name and report.get("errors") == []
+            and report.get("engine_exit_code") == 0, f"{name}: incomplete run or mixed commits")
     digest = hashlib.sha256()
+    visit = DoorTrace(name) if family is not None else None
     paid = []
     meetings = []
     terminal = []
@@ -124,16 +138,21 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
             row = json.loads(line)
             week, data, kind = row["week"], row["payload"], row["record_type"]
             require(row["sequence"] == index and row["candidate_commit"] == commit
+                    and row["candidate_tree"] == tree
                     and row["profile_hash"] == expected and row["seed"] == profile["seed"]
                     and row["profile_id"] == name and row["candidate_dirty"] is False
                     and row["state_injection"] is False and final is None,
                     f"{name}: invalid trace identity at row {index}")
+            if visit is not None:
+                visit.observe(kind, week, data)
             if kind == "run_start":
                 start = index == 1 and data.get("fresh_title") and not data.get("save_loaded")
             elif kind == "week_open":
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                if health is not None:
+                    health.append(data["state_after"]["health"])
                 if autumn is not None:
                     state = data["state_after"]
                     for e in state["event_log"]:
@@ -148,9 +167,13 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                                 bool(flags.get("jiyeon_romance_started")) == jiyeon and
                                 bool(flags.get("jiyeon_exam_accepted")) == jiyeon,
                                 f"{name}: different partner after the exam")
-                    if name in ACQUISITIONS and week in (178, 226):
+                    if visit is not None and name in ACQUISITIONS and week in (159, 161):
+                        require(state["health"] == 100, f"{name}: changed condition before the new sale")
+                    if visit is None and name in ACQUISITIONS and week in (178, 226):
                         require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
-                    if name == CHASE and week in (170, 187):
+                    if visit is not None and name == CHASE and health is None and week in (170, 187):
+                        require(state["health"] == {170: 72, 187: 88}[week], f"{name}: changed chase health")
+                    if visit is None and name == CHASE and week in (170, 187):
                         hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
                         require(state["health"] == hp, f"{name}: changed condition before crisis")
                 if jeongseon and autumn is None and week == 178 and name in ACQUISITIONS:
@@ -204,10 +227,10 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     # Compare its ordered scenes separately from the closed weeks.
     completed = list(range(1, duration + 1))
     if duration != WEEKS:
-        # A year-five sale is an early ending only on these two routes.
+        # The same two jobs can sell earlier after the family visit.
         sale = autumn is not None and name in ACQUISITIONS
         if sale:
-            require(duration == 226 and terminal == ["startup_acquisition_offer"],
+            require(duration == (161 if visit is not None else 226) and terminal == ["startup_acquisition_offer"],
                     f"{name}: missing the acquisition meeting")
         expected_early = "startup_exit" if sale else "burnout"
         require(final and final["ending_id"] == early == expected_early and week == duration + 1,
@@ -230,7 +253,11 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 f"{name}: changed decisions before the reunion")
     flags = final["flags"]
     if autumn is not None:
-        check_autumn_run(name, autumn, meetings, choices, final)
+        check_autumn_run(name, autumn, meetings, choices, final, sale_week=162 if visit is not None else 227)
+    if visit is not None:
+        require(fingerprint([row for row in choices if row[0] < 89]) == family["before"],
+                f"{name}: changed answer before the first visit")
+        require(visit.verify(final) == family["visit"], f"{name}: different visit, call or notebook")
     if jeongseon:
         if autumn is None and name in ACQUISITIONS:
             require([c for c in choices if c[1] == "work_burnout_monday"]
@@ -896,7 +923,7 @@ def autumn_visits(name, rows):
     return daeun, len(exam) == 2 and exam.endswith("0")
 
 
-def check_autumn_run(name, patch, rows, choices, final):
+def check_autumn_run(name, patch, rows, choices, final, *, sale_week=227):
     require(rows == patch["visits"], f"{name}: autumn payment or answer changed")
     if rows:
         require(fingerprint([c for c in choices if c[0] < rows[0][0]]) == patch["before"],
@@ -920,7 +947,7 @@ def check_autumn_run(name, patch, rows, choices, final):
             require(rows[0][3] == (0 if goal == [1] else -500),
                     f"{name}: coin returned without a promise or amount missing")
     if name in ACQUISITIONS:
-        require(choices[-1] == [227, "startup_acquisition_offer", 0],
+        require(choices[-1] == [sale_week, "startup_acquisition_offer", 0],
                 f"{name}: left without accepting the offer")
 
 
@@ -1020,7 +1047,28 @@ def check_pair(chase, rest, warning=REST_WARNING):
             f"loss-chasing control first changed at {first}")
 
 
-def verify(root, reference, profiles):
+def visit_reference(reference, profiles, data):
+    parent = fingerprint([reference["routes"], reference["rest"]])
+    require(data["parent"] == parent == PARENT, "wrong pre-visit recordings")
+    controls = recovery_cases(profiles, data["selections"])
+    rows = data["campaigns"]
+    require(set(rows) == set(reference["routes"]) | {"rest", *ALTERNATES}, "missing family visit")
+    updated = dict(reference)
+    updated["routes"] = {k: changed_route(k, r, rows[k]) for k, r in reference["routes"].items()}
+    updated["rest"] = changed_route("rest", reference["rest"], rows["rest"])
+    chase = updated["routes"][CHASE]
+    require(updated["rest"]["weeks"] == chase["weeks"] and updated["rest"]["ending"] == chase["ending"]
+            and rows["rest"]["visit"] == rows[CHASE]["visit"], "changed trip with no burnout warning")
+    for name, case in controls.items():
+        route = changed_route(name, reference["routes"][CHASE], rows[name])
+        require(route["seed"] == case["seed"] and rows[name]["before"] == rows[CHASE]["before"],
+                f"{name}: changed inputs before the family")
+        updated[name] = dict(route, policy=fingerprint(case))
+    require(fingerprint(data) == FAMILY_RECORDING, "unreviewed family recordings")
+    return updated, controls
+
+
+def verify(root, reference, profiles, family, controls):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
     commit = policy.git("rev-parse", "HEAD")
@@ -1035,6 +1083,7 @@ def verify(root, reference, profiles):
                                fee=reference["fee"][name], twenty=reference["twenty"][name],
                                jeongseon=reference["jeongseon"]["routes"][name],
                                autumn=reference["autumn"]["routes"][name],
+                               family=family["campaigns"][name],
                                paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
@@ -1059,12 +1108,34 @@ def verify(root, reference, profiles):
                     reunion_picks=reference["reunion"][CHASE]["reunion_picks"],
                     fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
                     jeongseon=reference["jeongseon"]["rest"],
-                    autumn=reference["autumn"]["rest"], paired_choices=recovered)
-    check_pair(chase, recovered, AUTUMN_WARNING)
+                    autumn=reference["autumn"]["rest"], family=family["campaigns"]["rest"],
+                    paired_choices=recovered)
+    require(chase == recovered and not any(c[1] == "drama_burnout_warning" for c in chase),
+            "different replies where no warning was offered")
     compare({"chase_rest": reference["rest"]}, {"chase_rest": other})
     full["chase_rest"] = other
-    require(len(full) == 13, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK same seed, first differing reply W171, W188 burnout vs W240")
+    choices, hp, endings = {}, {}, {}
+    for side, case in controls.items():
+        path = root / side
+        source = path / "profiles.json"
+        require(load(source) == {"profiles": [case]}, f"{side}: changed comparison inputs")
+        expected = reference[side]
+        length = len(expected["weeks"])
+        choices[side], hp[side] = [], []
+        run = project(path / CHASE, case, source, commit, duration=length,
+                      before_choices=reference["reunion"][CHASE]["through_49_choices"],
+                      reunion_picks=reference["reunion"][CHASE]["reunion_picks"],
+                      fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
+                      jeongseon=reference["jeongseon"]["routes"][CHASE],
+                      autumn=reference["autumn"]["routes"][CHASE],
+                      family=family["campaigns"][side], health=hp[side], paired_choices=choices[side])
+        compare({side: expected}, {side: run}, duration=length)
+        endings[side] = run["ending"]
+        if length == WEEKS:
+            full[side] = run
+    check_recovery(family["selections"], choices, hp, endings)
+    require(len(full) == 15, "missing full runs including the recovery case")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W214, W218 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -1105,7 +1176,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 traces=6")
 
 
 def test_trace_formats():
@@ -1254,8 +1325,11 @@ def main():
     trips = load(HERE / "story_order_jeongseon.json")
     pre_autumn = jeongseon_campaign(monday, trips)
     autumn = load(HERE / "story_order_autumn.json")
-    reference = autumn_campaign(pre_autumn, autumn)
+    previous_visits = autumn_campaign(pre_autumn, autumn)
+    family = load(HERE / "story_order_family.json")
+    reference, controls = visit_reference(previous_visits, profiles, family)
     if args.self_test:
+        check_family_controls(previous_visits, family)
         check_autumn_controls(pre_autumn, autumn)
         check_pair([AUTUMN_WARNING + [1]], [AUTUMN_WARNING + [2]], AUTUMN_WARNING)
         check_monday_controls(before_monday, monday)
@@ -1277,10 +1351,10 @@ def main():
     root = (args.run or args.ci_run or args.verify).resolve()
     if args.run or args.ci_run:
         jobs = args.jobs or (1 if args.compact else 4)
-        capture(root, profiles, jobs, compact=args.compact, paired=True)
+        capture(root, profiles, jobs, compact=args.compact, paired=True, controls=controls)
     if args.saves:
         restore(args.saves, reference["saves"], root / ("restore-" + secrets.token_hex(8)))
-    verify(root, reference, profiles)
+    verify(root, reference, profiles, family, controls)
 
 
 if __name__ == "__main__":

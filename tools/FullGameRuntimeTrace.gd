@@ -485,6 +485,12 @@ func _begin_story_occurrence(
 	_previous_selected_follow_up = ""
 
 
+# Intermediate replies have no commitment. The order runner records them
+# separately. The standard runtime trace has a closed set of record types.
+func _record_family_prompt(_reply: Dictionary) -> void:
+	pass
+
+
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if _story_occurrence_id.is_empty() or _story_choice_recorded.has(_story_occurrence_id):
 		return
@@ -524,8 +530,23 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		return
 	var authored_choice: Dictionary = choices[requested_index]
 	var before := _state_snapshot()
+	# A real button press may free the entire StoryMode scene immediately. Keep
+	# the displayed identity before input instead of dereferencing a dead node.
+	var displayed_index := int(selected_button.get_meta(
+		"choice_display_num", requested_index + 1))
+	var displayed_text := str(selected_button.text)
 	# One scheduled decision can include a reply, a walk or a quote.
 	# Exercise each real button. A preview cannot spend or settle the event.
+	var family := {}
+	var family_index := -1
+	if current.has("family_door"):
+		family = preload("res://systems/FamilyDoor.gd").advance(current, requested_index, LocaleManager.language)
+		if family.is_empty():
+			_fail("invalid family reply: %s[%d]" % [event_id, requested_index])
+			return
+		if family.has("family_choice"):
+			family_index = int(family.family_choice)
+			authored_choice = family.choices[family_index]
 	var autumn_commit := false
 	var answers := ""
 	if current.has("autumn_answers"):
@@ -543,9 +564,15 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if not is_instance_valid(story) or story.get("_current") == current \
 				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
 				or (current.has("autumn_answers") and story.get("_current").get("autumn_answers") != answers) \
+				or (current.has("family_door") and story.get("_current").get("family_ward") != requested_index) \
 				or preview.money != before.money or preview.turn != before.turn \
 				or preview.event_log != before.event_log or preview.deferred_events != before.deferred_events:
 			_fail("intermediate reply did not advance cleanly: %s" % event_id)
+		elif current.has("family_door"):
+			_record_family_prompt({
+				"event_id":event_id, "ward":requested_index, "display_index":displayed_index,
+				"choice_text":displayed_text, "choice_text_sha256":_sha256_text(displayed_text),
+			})
 		return
 	if not _story_offer_recorded.has(_story_occurrence_id):
 		var offer_rows: Array[Dictionary] = []
@@ -562,11 +589,6 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 			"countdown_active": int(story.get("_choice_countdown_deadline_msec")) > 0,
 		}, STORY_SCRIPT)
 		_story_offer_recorded[_story_occurrence_id] = true
-	# A real button press may free the entire StoryMode scene immediately. Keep
-	# the displayed identity before input instead of dereferencing a dead node.
-	var displayed_index := int(selected_button.get_meta(
-		"choice_display_num", requested_index + 1))
-	var displayed_text := str(selected_button.text)
 	var countdown_active := int(story.get(
 		"_choice_countdown_deadline_msec")) > 0
 	_previous_selected_follow_up = str(
@@ -583,13 +605,16 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 			return row.get("event_id") == event_id)
 		var trip_commit := authored_choice.has("trip_commit")
 		var committed := 0 if authored_choice.has("locker_amount") or trip_commit or autumn_commit else requested_index
+		if family_index >= 0:
+			committed = family_index
 		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (family_index >= 0 and receipts[0].get("family_door") != family.family_door) \
 				or (autumn_commit and receipts[0].get("autumn_answers") != answers) \
 				or (trip_commit and receipts[0].get("trip_replies") != str(current.trip_replies) + str(requested_index)) \
 				or (authored_choice.has("locker_amount") and int(receipts[0].get("choice_cash", 0)) != -int(authored_choice.locker_amount)):
 			_fail("unexpected choice receipt: %s[%d]" % [event_id, requested_index])
 			return
-	_record("story_choice", _story_occurrence_id, {
+	var answer := {
 		"event_id": event_id,
 		"authored_index": requested_index,
 		"display_index": displayed_index,
@@ -598,7 +623,11 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		"choice_text": displayed_text,
 		"choice_text_sha256": _sha256_text(displayed_text),
 		"state_delta": _state_delta(before, after),
-	}, STORY_SCRIPT)
+	}
+	if family_index >= 0:
+		answer.family_choice = family_index
+		answer.family_door = family.family_door
+	_record("story_choice", _story_occurrence_id, answer, STORY_SCRIPT)
 	_story_choice_by_occurrence[_story_occurrence_id] = requested_index
 	_story_choice_recorded[_story_occurrence_id] = true
 
@@ -676,6 +705,8 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 	var trip_signed: bool = current.has("trip_replies") and current.id == "arc_sangchul_casino_arrival"
 	var single_result: bool = current.get("locker_step") == "signed" or trip_signed or current.has("autumn_answers")
 	var result_index := 0 if single_result else choice_index
+	if current.has("family_choice"):
+		result_index = int(current.family_choice)
 	var choices: Array = current.get("choices", [])
 	if result_index < 0 or result_index >= choices.size() \
 			or not choices[result_index] is Dictionary:

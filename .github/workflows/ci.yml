@@ -89,6 +89,9 @@ jobs:
                scenes/MainGame.gd tools/story_schedule.py tools/story_order_check.py \
                tools/story_order_reference.json tools/story_order_store.json tools/story_order_room.json \
                tools/story_order_reunion.json tools/story_order_fee.json tools/story_order_twenty.json tools/story_order_jeongseon.json \
+               tools/story_order_family.json tools/story_order_visit.py tools/story_order_door.py \
+               tools/FullGameRuntimeTrace.gd tools/FullStoryPolicyRun.gd tools/FamilyDoorCheck.* \
+               content/meta/family_door_lines.json locale/family_door.json systems/FamilyDoor*.gd \
                tools/story_order_autumn.json systems/AutumnMeetings.gd systems/YearTwoFilm.gd \
                locale/autumn_meetings.json content/events/autumn_meetings.json \
                systems/JeongseonVisit.gd locale/jeongseon_visit.json tools/StoryOrderRun.* \

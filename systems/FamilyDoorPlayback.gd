@@ -1,0 +1,50 @@
+extends RefCounted
+const STAGE := preload("res://systems/FamilyDoorStage.gd")
+const FRAME := preload("res://systems/FamilyDoorFrame.gd")
+
+
+static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
+	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
+	if source < 0 or source >= pages.size():
+		return {}
+	var shot := STAGE.cut(pages[source],event.family_door.home)
+	if not shot.is_empty():
+		shot.detail = ""
+	return shot
+
+
+static func present(frame, source: int, force: bool) -> void:
+	var event: Dictionary = frame._current
+	var result: bool = frame._pending_after_result
+	var shot := cut(event,result,source)
+	if shot.is_empty():
+		push_error("Missing family visit paragraph %s/%s/%s" % [event.id,result,source])
+		return
+	var pages: Array = event.family_result_pages if result else event.family_pages
+	frame._autumn_playback.prepare(frame,pages[source],shot)
+	var art: String = shot.insert if shot.insert != "" else shot.background
+	var changed: bool = frame._event_background_id != art
+	frame._current_presentation = shot
+	frame._event_background_id = art
+	frame._current_uses_cg = not shot.insert.is_empty()
+	frame._event_cg_id = shot.insert
+	if changed or force or frame._bg_img.texture == null:
+		var resource := ImageRegistry.get_cg(art) if frame._current_uses_cg else ImageRegistry.get_background(art)
+		frame._bg_img.texture = ImageRegistry.load_texture(resource)
+		FRAME.show(frame._bg_img, shot.insert)
+		frame._apply_story_surface_palette(frame._current_uses_cg, true)
+		frame._configure_living_scene()
+	if force or frame._visible_portrait_id != shot.portrait:
+		frame._show_portrait(shot.portrait)
+	frame._sync_dialogue_band_speaker()
+
+
+static func caption(frame) -> bool:
+	frame._story_handset.hide()
+	frame._place_story_name(false)
+	var view: Dictionary = frame._current_presentation
+	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
+	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	frame._name_panel.visible = not frame._name_tag.text.is_empty()
+	frame._update_communication_badge("" if frame._showing_choices else view.get("channel",""), view.get("state",""))
+	return true

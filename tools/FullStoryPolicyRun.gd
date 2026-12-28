@@ -219,6 +219,8 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		reply_id += ":trip:" + str(current.trip_replies)
 	if current.has("autumn_answers"):
 		reply_id += ":autumn:" + str(current.autumn_answers)
+	if current.has("family_ward"):
+		reply_id += ":mother:" + str(current.family_ward)
 	if _policy_pick_by_occurrence.has(reply_id):
 		var cached := int(_policy_pick_by_occurrence[reply_id])
 		if cached in visible_indices:
@@ -229,6 +231,23 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		current = DataRegistry.find_event(current.id)
 	var policy := _choice_policy()
 	var choices: Array = current.get("choices", [])
+	if current.has("family_door") and not current.has("family_ward"):
+		const DOOR := preload("res://systems/FamilyDoor.gd")
+		choices = choices.duplicate(true)
+		for index in visible_indices:
+			var decision := DOOR.advance(current, index, LocaleManager.language)
+			if decision.is_empty():
+				_fail("family reply unavailable: %s[%d]" % [current.id,index])
+				return -1
+			# Both replies to mother retain the same ward decision.
+			if decision.has("family_ward"):
+				decision = DOOR.advance(decision, 0, LocaleManager.language)
+			if not decision.has("family_choice"):
+				_fail("no family choice: %s[%d]" % [current.id,index])
+				return -1
+			var record: Dictionary = decision.choices[int(decision.family_choice)].duplicate(true)
+			record.text = choices[index].text
+			choices[index] = record
 	if current.has("autumn_answers"):
 		# Score the decision actually on screen. Only one of the two exam
 		# versions asks Minjun about a relationship. Never score the other as one.

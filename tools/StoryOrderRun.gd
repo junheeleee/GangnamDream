@@ -31,8 +31,26 @@ const ORDER_CHOICE_CUES := {
 var _last_bill := -1
 
 
+func _record_family_prompt(reply: Dictionary) -> void:
+	_record("family_prompt", _story_occurrence_id, reply, STORY_SCRIPT)
+
+
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var event_id := str(current.get("id", ""))
+	if current.has("family_ward") and not visible_indices.is_empty():
+		# An extra reply to Mother must not reshuffle the next unrelated choice.
+		_ensure_policy_seed()
+		var campaign := _policy_rng
+		_policy_rng = RandomNumberGenerator.new()
+		_policy_rng.seed = campaign.seed + 100 * int(GameState.turn) + int(current.family_ward)
+		var answer := super(current, visible_indices)
+		_policy_rng = campaign
+		return answer
+	if current.has("family_door") and event_id == "arc_father_03_hospital":
+		# Sangchul may be unavailable. His option was last in the old menu.
+		if current.choices.size() != (4 if current.family_door.contact else 3):
+			_fail("Invalid Wednesday options")
+			return -1
 	if current.has("trip_replies") and not visible_indices.is_empty():
 		const TRIP := preload("res://systems/JeongseonVisit.gd")
 		if event_id == TRIP.DECISION:
@@ -73,6 +91,8 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	if not ORDER_CHOICE_CUES.has(event_id):
 		return super(current, visible_indices)
 	var cues: Array = ORDER_CHOICE_CUES[event_id]
+	if current.has("family_door") and event_id == "arc_father_03_hospital" and not current.family_door.contact:
+		cues = cues.slice(0, 3)
 	var choices: Array = current.get("choices", [])
 	if choices.size() != cues.size():
 		_fail("Order policy needs review after choices changed: %s" % event_id)

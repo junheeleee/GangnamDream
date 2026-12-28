@@ -2489,6 +2489,30 @@
     {
       "kind": "cg",
       "ids": [
+        "y2_door_home"
+      ],
+      "relative_path": "cg/story/y2_door_home_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "y2_door_room"
+      ],
+      "relative_path": "cg/story/y2_door_room_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "y2_door_ward"
+      ],
+      "relative_path": "cg/story/y2_door_ward_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "yoon_landing"
       ],
       "relative_path": "cg/story/yoon_landing.png",

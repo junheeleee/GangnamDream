@@ -213,7 +213,16 @@ static func _laundry(book: Dictionary, extra := "") -> Dictionary:
 
 static func _suit() -> Dictionary:
 	# A visit can end at the door. Never infer a conversation from the trip.
-	var visit := LATE._read("arc_father_04_visit", 96, 96, 4)
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	var visit := -1
+	if DOOR.active(DOOR.H.WARD):
+		# New visits were on Saturday, with a one-week delay after a transfer.
+		# A week or a flag alone does not tell the cleaner what he saw.
+		var history: Variant = DOOR.history(FILM.FLOW.snapshot())
+		if history is Dictionary and history.has(DOOR.H.WARD) and history[DOOR.H.WARD].turn < GameState.turn:
+			visit = history[DOOR.H.WARD].choice_index
+	else:
+		visit = LATE._read("arc_father_04_visit", 96, 96, 4)
 	var reply := "coat_address" if visit < 0 else "coat_visit" + str(visit)
 	return _scene("coat", ["coat", reply, "coat_end"])
 

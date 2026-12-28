@@ -19,6 +19,7 @@ RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
 AGE_QUERY = ', {"preview_only": preview_only}'
 FINALE_QUERY = ', {"finale_locked": chapter5_finale_locked, "w220_reserved": _chapter5_general_w220_reserves_generic}'
 SLOT_CONTEXT = {
+    "family_door": FATHER_CONTEXT,
     "final_half": FINALE_QUERY, "third_year_returns": FATHER_CONTEXT,
     "year_boundary": AGE_QUERY, "asset_milestones": FATHER_CONTEXT,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
@@ -349,6 +350,36 @@ def _autumn_call(block, slots):
         and {row.get("id") for row in rows} == expected, "invalid autumn receipt calendar")
 
 
+def _family_call(slots):
+    """Check the extra December root separately from the old W96 visit."""
+    controller = (ROOT / "systems/FamilyDoor.gd").read_text(encoding="utf-8")
+    film = (ROOT / "systems/YearTwoFilm.gd").read_text(encoding="utf-8")
+    flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
+    require('pick("family_door",week,GameState.flags,{"father_passed":not father_here()})' in controller
+            and 'H.due(id,prior) != week' in controller
+            and 'DOOR.hospital_week(week)' in film
+            and 'FAMILY.prepend(roots)' in flow, "visit must use the family receipts")
+    rows = slots.get("family_door")
+    ward = "arc_father_04_visit"
+    require(isinstance(rows, list) and len(rows) == 3 and all(isinstance(row, dict) for row in rows)
+            and [(row.get("id"), row.get("weeks")) for row in rows] == [
+                (ward, [91, 91]), (ward, [92, 92]), ("arc_father_05_after_visit", [96, 96])],
+            "family visit, delayed visit and December call")
+    for row in rows:
+        condition = row.get("when", {})
+        require(condition.get("full_run") is True and condition.get("father_passed") is False
+                and "arc_father_03_seen" in condition.get("all", []) and "fallback" not in row,
+                "only after a living father's hospital call")
+    require("sent_money_instead" in rows[0]["when"].get("none", [])
+            and "sent_money_instead" in rows[1]["when"].get("all", []),
+            "send money first and visit the following Saturday")
+    require(all(set(row["when"].get("none", [])) >= {"visited_father", "father_visit_deferred"}
+                for row in rows[:2]), "one visit only")
+    require(rows[2]["when"].get("any_of") == [{"all": ["visited_father"]}, {"all": ["father_visit_deferred"]}]
+            and "arc_father_05_seen" in rows[2]["when"].get("none", []),
+            "call after either hospital choice, once")
+
+
 def validate(table, main):
     block = _routing_source(main)
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
@@ -356,7 +387,8 @@ def validate(table, main):
     slots = table["slots"]
     require(isinstance(slots, dict), "slots")
     _autumn_call(block, slots)
-    calls = CALL.findall(block) + [(None, "autumn_meetings")]
+    _family_call(slots)
+    calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door")]
     require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
