@@ -36,8 +36,8 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
 # The casino decision can start a visit or follow the older invitation.
-EXPECTED_ROOT_COUNT = 429
-EXPECTED_EXPOSED_COUNT = 599
+EXPECTED_ROOT_COUNT = 435
+EXPECTED_EXPOSED_COUNT = 605
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 429,
-    "exposed_count": 599,
+    "root_count": 435,
+    "exposed_count": 605,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "0355e3d868ebe59f50c6a908c103ad6a61d98ca67682b6ca002b5f98a8d1c243",
-    "exposed_ids_sha256": "502242e906b8da286d8e65ee31eddbe4b37cc03cb4d997774888228e352b64d1"
+    "root_ids_sha256": "f5647fd69a6b46f214f6b92594b72e893e2b23e21c8f493e33bdc04f4957437d",
+    "exposed_ids_sha256": "a5a2610dc514b46fb50318bec9f5ebf425e10360991d755e34b28fd9b0ef5b07"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1396,6 +1396,32 @@
     ],
     "arc_y1_sangchul_open_door": [
       "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_exam": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_guest": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_hill": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_package": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_stall": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_autumn_store": [
       "location",
       "relationship"
     ],
