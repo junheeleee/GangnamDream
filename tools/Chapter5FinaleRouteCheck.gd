@@ -88,6 +88,7 @@ const GALLERY_ADDITIONS: Array[String] = [
 	"cg_notebook_first_line",
 ]
 const GALLERY_NONCOLLECTIBLE_CG_IDS: Array[String] = [
+	"autumn_lunch", "autumn_hill", "autumn_noodles",
 	"cg_cast_station", "cg_cast_supper", "cg_cast_gate",
 	"cg_cast_room", "cg_cast_flat", "cg_cast_skyline",
 	"cg_cast_bus", "cg_cast_threshold", "cg_cast_depart",

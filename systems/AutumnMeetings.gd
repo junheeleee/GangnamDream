@@ -164,7 +164,7 @@ func _stall() -> void:
 			"daeun_close_bond":true, "daeun_romance_started":true})
 	else:
 		blocks.append("d_friend")
-		flags.daeun_uncertain = true
+		flags["daeun_uncertain"] = true
 
 
 func _exam(daeun: String, asked: bool) -> void:
@@ -187,9 +187,9 @@ func _exam(daeun: String, asked: bool) -> void:
 	if answer < 0: return
 	blocks.append(["j_accept", "j_decline"][answer])
 	if answer == 0:
-		flags.jiyeon_romance_started = true
-		flags.jiyeon_exam_accepted = true
-		flags.arc_jiyeon_first_kiss_seen = true
+		flags["jiyeon_romance_started"] = true
+		flags["jiyeon_exam_accepted"] = true
+		flags["arc_jiyeon_first_kiss_seen"] = true
 
 
 static func _valid(s: Variant, size: int) -> bool:
@@ -225,7 +225,7 @@ func show(seed: Dictionary, prior: Dictionary, day: String, answer: String) -> b
 			"nov":
 				if seed.friday and (daeun == "lovers" or prior.w88[1] == "1"):
 					if day != item or prior.size() != finished or not answer.is_empty(): return false
-					flags.autumn_package_seen = true
+					flags["autumn_package_seen"] = true
 					blocks = ["j_package"]
 					if daeun == "lovers": blocks.append("j_read_together")
 					return true
@@ -320,12 +320,12 @@ func committed(seed: Dictionary) -> Variant:
 func _mark_answer(day: String) -> void:
 	match day:
 		"sep":
-			flags.autumn_store_seen = true
+			flags["autumn_store_seen"] = true
 			if flags.get("daeun_chose_her", false):
-				flags.autumn_store_stayed = true
-		"w85": flags.autumn_hill_seen = true
-		"w86": flags.autumn_guest_seen = true
-		"w88": flags.autumn_exam_seen = true
+				flags["autumn_store_stayed"] = true
+		"w85": flags["autumn_hill_seen"] = true
+		"w86": flags["autumn_guest_seen"] = true
+		"w88": flags["autumn_exam_seen"] = true
 
 
 # On reload, regenerate the change from paid answers, never a supplied amount.
@@ -375,7 +375,7 @@ func page(seed: Dictionary, prior: Dictionary, day: String, path: String, lang: 
 	if passage.is_empty() or passage.pages.is_empty():
 		return {}
 	var header: Dictionary = DataRegistry.find_event(SCENES[day])
-	var scene := {"id":SCENES[day], "title":header.get("title", ""), "autumn_answers":path, "description":passage.text,
+	var scene: Dictionary = {"id":SCENES[day], "title":header.get("title", ""), "autumn_answers":path, "description":passage.text,
 		"autumn_pages":passage.pages, "autumn_question":question, "choices":[]}
 	var opening := preload("res://systems/AutumnStage.gd").cut(scene, -1, 0)
 	if opening.is_empty():
