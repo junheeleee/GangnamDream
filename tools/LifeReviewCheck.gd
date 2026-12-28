@@ -2002,8 +2002,14 @@ func _check_portfolio_order() -> void:
 	_expect(SaveManager.save_game(7), "could not save the three holdings")
 	GameState.portfolio.clear()
 	_expect(SaveManager.load_game(7), "could not restore the three holdings")
-	_expect(GameState.portfolio.keys() == held and GameState.portfolio == before,
-		"first holding or sale order changed on reload")
+	_expect(GameState.portfolio.keys() == held, "first holding or sale order changed on reload")
+	# A JSON number can return as a float. Compare each value without
+	# requiring the integer and floating point representations to match.
+	for asset in held:
+		var loaded: Dictionary = GameState.portfolio.get(asset, {})
+		_expect(loaded.size() == before[asset].size(), "holding fields changed for " + asset)
+		for field in before[asset]:
+			_expect(loaded.get(field) == before[asset][field], "holding changed for %s %s" % [asset, field])
 
 
 func _check_saturday() -> void:
