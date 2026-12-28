@@ -163,6 +163,9 @@ static func _settle(state: Dictionary, source: Dictionary, turn: int, event_log:
 
 
 static func _eligible(activity: Dictionary, flags: Dictionary, has_portfolio: bool) -> bool:
+	if activity.get("id") == "jeongseon_casino" and not preload("res://systems/JeongseonVisit.gd").completed(flags).is_empty() \
+			and preload("res://systems/GambleSettlement.gd").casino_rounds(flags) == 0:
+		return false
 	var any: Array = activity.get("requires_any", [])
 	if not any.is_empty():
 		var found := false

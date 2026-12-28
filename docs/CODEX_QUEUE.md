@@ -54,8 +54,9 @@
 
 ### 실행 오더 인덱스
 
-> **우선순위와 상태의 단일 정본은 이 표다.** 실플레이는 연속한다.
-> 맨 위의 실행 가능 범위를 고른다. **gate가 `출시 후 보류`면 실행 제외**다.
+> **12월 28일 결정에 따라 [1~5년 차 차례표](STORY_COMPLETION.md) 순서로 실행한다.**
+> [문손잡이 일정 이관](STORY_COMPLETION.md#문손잡이-일정-이관) 뒤 방문과 송금을 나눈다.
+> 아래 표는 오더별 상태다. 출시 후 보류는 실행에서 제외한다.
 > `[~]`는 착수 후 미완료 이력일 뿐 동시 실행·출시 차단이 아니다.
 > 이전 사양 경로·상태·원어민 OPEN·인간 REJECT는 보존한다.
 > 157은 부모 조정 항목이다. 새 제품/고지/준비물 구현은 exact 파일을 소유하는 작은 자식 선언 뒤에만 한다.
@@ -65,20 +66,20 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] [입력](queue_archive/ORDER-844-B-D-EVIDENCE.md) · 실물 패드 첫 이동·피드 복원 대기 |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 · [118장면](queue_archive/ORDER-846-FACT-CHECKS.md) |
-| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 소품 확인 · 감상 대기 |
-| 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | [x] 첫 마권 회상 · 10월 8판 · 사람 감상 |
-| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도·음향 확인 · 실기 대기 |
-| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [x] 청첩장·연말 약속과 재검 · 후반 경로 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] [입력](queue_archive/ORDER-844-B-D-EVIDENCE.md) · 기기 확인은 완성 뒤 |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 · [x] [수첩](queue_archive/ORDER-846-FACT-CHECKS.md) |
+| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 소품 확인 |
+| 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | [x] 첫 마권 회상 · 10월 8판 |
+| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도·음향 확인 |
+| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [~] 5개년 원고 연결 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | [5판](queue_archive/ORDER-834-RUNS.md) · 단독 방문 |
-| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 1,028개월 · 상한·감상 |
-| 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | [174주](queue_archive/ORDER-836-DEC27.md) · 감상 |
+| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 1,028개월 · 상한 |
+| 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | [174주](queue_archive/ORDER-836-DEC27.md) |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | [두 회차](queue_archive/ORDER-838-REPLAY.md) · [칭호](queue_archive/ORDER-838-GALLERY.md) |
-| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 고액 240건 · 실기 대기 |
+| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 고액 240건 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 수첩·저장 확인 |
-| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [x] [사계·새벽](queue_archive/ORDER-838-DATES.md) · M5 사람 대기 |
-| 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 반년판 복원 · 감상 843 |
+| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [x] [사계·새벽](queue_archive/ORDER-838-DATES.md) |
+| 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 반년판 복원 |
 | 15 | [~] | ORDER-157 · 본편 일·중 전체 번역 | [157](queue_active/ORDER-157.md) | [x] [알바](queue_archive/ORDER-157-ARUBA.md) · [x] 이름 6건 · [x] 지연·홀덤 · [x] 수량 |
 | 16 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
 | 17 | [~] | ORDER-302 · 체험판 대본 사실·영어 정합 수리 | [302](queue_active/ORDER-302.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |

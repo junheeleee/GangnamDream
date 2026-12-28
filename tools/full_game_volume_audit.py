@@ -183,6 +183,34 @@ def authored_texts(value: Any) -> list[str]:
     return result
 
 
+# The birthday card can close on its own or lead to the stall. Its one
+# registry button is replaced in play by two successive questions. Measure
+# the four actual ordered replies, including both outcomes, in both languages.
+STALL = "arc_y2_autumn_stall"
+
+
+def _stall_paths(row: dict[str, Any], language: str) -> dict[str, Any]:
+    script = load_json(ROOT / "locale" / "autumn_meetings.json")
+    if len(row["choices"]) != 1 or any(
+            key not in ("text", "effects") for key in row["choices"][0]):
+        raise ValueError("unexpected stall button or successor")
+
+    def passage(*keys: str) -> str:
+        lines = [script[key][language] for key in keys]
+        if any(not isinstance(line, str) or not line.strip() for line in lines):
+            raise ValueError(f"missing {language} stall passage {keys}")
+        return "\\n\\n".join(lines)
+
+    choices = []
+    for first, response in enumerate(("d_button", "d_visit")):
+        for last, result in enumerate((("d_yes", "d_first_kiss", "d_number", "d_blanket"), ("d_friend",))):
+            choices.append({
+                "text": passage(f"d_stall{first}"),
+                "result_text": passage(response, "d_ask", f"d_future{last}", *result),
+            })
+    return dict(row, description=passage("d_pancake"), choices=choices)
+
+
 def load_events(directory: Path) -> tuple[dict[str, EventRecord], list[str]]:
     events: dict[str, EventRecord] = {}
     errors: list[str] = []
@@ -210,6 +238,12 @@ def load_events(directory: Path) -> tuple[dict[str, EventRecord], list[str]]:
                     f"duplicate event id {event_id}: {events[event_id].source}, {rel}"
                 )
                 continue
+            if event_id == STALL and directory in (KO_DIR, EN_DIR):
+                try:
+                    row = _stall_paths(row, "ko" if directory == KO_DIR else "en")
+                except (OSError, KeyError, TypeError, ValueError) as exc:
+                    errors.append(f"{rel}: invalid scripted stall: {exc}")
+                    continue
             events[event_id] = EventRecord(event_id, rel, row)
     return events, errors
 
@@ -506,7 +540,7 @@ def walk_terminal_paths(
         chars, paragraphs, surface_beats = _primary_text_metric(event, choice)
         selected = PathMetric(
             event_ids=base.event_ids + (event_id,),
-            choices=base.choices + 1,
+            choices=base.choices + (2 if event_id == STALL else 1),
             visible_chars=base.visible_chars + chars,
             paragraphs=base.paragraphs + paragraphs,
             surface_beats=base.surface_beats + surface_beats,
@@ -520,10 +554,9 @@ def walk_terminal_paths(
                 "choice": index,
             })
         successors = immediate_successors(event, choice)
-        if not successors:
+        if not successors or (successors == [STALL] and choice.get("follow_up_requires_flags") == ["autumn_age_stall"]):
             if isinstance(choice.get("result_text"), str) and choice["result_text"].strip():
                 paths.append(selected)
-            continue
         for successor in successors:
             child_paths, child_findings = walk_terminal_paths(
                 events, successor, stack + (event_id,), selected,
@@ -1853,6 +1886,18 @@ def run_self_test() -> tuple[list[str], int]:
         load_errors=ko_errors + en_errors + list(lifecycle.errors),
     )
     require("current comparison", not validate_report_consistency(base))
+    for code, events in [("ko", ko), ("en", en)]:
+        require(f"{code} stall outcomes", len(events[STALL].data["choices"]) == 4 and all(
+            option["result_text"].strip() for option in events[STALL].data["choices"]))
+    paths, issues = walk_terminal_paths(ko, "arc_34_two_years_in")
+    require("birthday alone or two real stall answers", not issues and
+            sorted(path.choices for path in paths) == [1, 1] + [3] * 8)
+    broken = copy.deepcopy(ko[STALL])
+    broken.data["choices"][3].pop("result_text")
+    _, issues = walk_terminal_paths({STALL: broken}, STALL)
+    require("blank stall answer remains an error", any(
+        item["code"] == "missing_choice_result" and item["choice"] == 3 for item in issues))
+
     require(
         "green audit is not product GO",
         base.get("full_game_volume_status") == "HOLD"

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arc_y2_autumn_store",
+    "title": "Reserved",
+    "description": "A slip of paper the size of his palm was taped to the table by the window. Under a drawing of a can of tuna, it said ‘Reserved.’",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_hill",
+    "title": "Uphill",
+    "description": "Jiyeon was reading a magazine. She hadn’t turned a page by the time {name} sat down across from her.",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_guest",
+    "title": "A Customer",
+    "description": "At seven, Jiyeon wasn’t there.",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_stall",
+    "title": "The Food Stall",
+    "description": "Daeun had got there first. She moved her bag off the seat next to her. No apron from the store, no navy cardigan. She had on a light green shirt he’d never seen before. She’d missed a button. He almost told her.",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_exam",
+    "title": "The Night Before the Exam",
+    "description": "‘Are you asleep?’",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_package",
+    "title": "The Package",
+    "description": "A package arrived. The blue slides. They’d been washed clean and the loose sole glued back on. There was a receipt inside.",
+    "choices": [
+      {
+        "text": "Continue"
+      }
+    ]
+  }
+]

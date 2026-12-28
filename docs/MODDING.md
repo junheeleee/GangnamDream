@@ -322,6 +322,15 @@ python3 tools/generate_mod_manifest.py --check
 | background | `amusement_photo_booth` | `backgrounds/amusement_photo_booth_evening.png` | 1280x800 |
 | background | `amusement_roller_coaster` | `backgrounds/amusement_roller_coaster_day.png` | 1280x800 |
 | background | `aruba_delivery` | `backgrounds/aruba_delivery_street.png` | 1280x800 |
+| background | `autumn_basement` | `backgrounds/autumn_basement_v1.png` | 1586x992 |
+| background | `autumn_gate_am` | `backgrounds/autumn_gate_am_v1.png` | 1586x992 |
+| background | `autumn_gate_open` | `backgrounds/autumn_gate_open_v1.png` | 1585x992 |
+| background | `autumn_gate_pm` | `backgrounds/autumn_gate_pm_v1.png` | 1585x992 |
+| background | `autumn_jamb` | `backgrounds/autumn_jamb_v1.png` | 1586x992 |
+| background | `autumn_plaza` | `backgrounds/autumn_plaza_v1.png` | 1586x992 |
+| background | `autumn_stairs` | `backgrounds/autumn_stairs_v1.png` | 1586x992 |
+| background | `autumn_terminal` | `backgrounds/autumn_terminal_v1.png` | 1586x992 |
+| background | `autumn_vacant` | `backgrounds/autumn_vacant_v1.png` | 1585x992 |
 | background | `baekban_closing_empty_w161` | `backgrounds/baekban_closing_empty_w161_v1.png` | 1584x990 |
 | background | `baekban_closing_meal_w161` | `backgrounds/baekban_closing_meal_w161_v1.png` | 1584x990 |
 | background | `bank_exterior_wet_day` | `backgrounds/bank_exterior_wet_day.png` | 1280x800 |
@@ -580,6 +589,9 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_romance_wedding_morning_jiyeon` | `cg/romance/wedding_morning_jiyeon_v1.png` | 1280x800 |
 | cg | `cg_seollal_sebae_family` | `cg/seollal_sebae_family_v1.png` | 1280x800 |
 | cg | `cg_start` | `cg/start.png` | 1280x720 |
+| cg | `autumn_hill` | `cg/story/autumn_hill_v1.png` | 1586x992 |
+| cg | `autumn_lunch` | `cg/story/autumn_lunch_v1.png` | 1585x992 |
+| cg | `autumn_noodles` | `cg/story/autumn_noodles_v1.png` | 1586x992 |
 | cg | `cg_cast_alone` | `cg/story/cast_alone_v1.png` | 1280x800 |
 | cg | `cg_cast_blush` | `cg/story/cast_blush_v1.png` | 1280x800 |
 | cg | `cg_cast_bus` | `cg/story/cast_bus_v1.png` | 1280x800 |
@@ -646,6 +658,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `cafe_investor` | `characters/npc_cafe_investor.png` | 512x768 |
 | portrait | `hyunsu`, `hyunsu_normal` | `characters/npc_close_friend.png` | 512x768 |
 | portrait | `daeun_amusement` | `characters/npc_daeun_amusement.png` | 512x768 |
+| portrait | `daeun_autumn_button` | `characters/npc_daeun_autumn_button_v1.png` | 1024x1536 |
 | portrait | `daeun_cherry` | `characters/npc_daeun_cherry.png` | 512x768 |
 | portrait | `daeun_date_laugh` | `characters/npc_daeun_date_laugh.png` | 1024x1536 |
 | portrait | `daeun_family` | `characters/npc_daeun_family.png` | 1024x1536 |
@@ -698,6 +711,8 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `jaehyuk_shadow_y3` | `characters/npc_jaehyuk_shadow_y3.png` | 1024x1536 |
 | portrait | `jaehyuk_shadow_y5` | `characters/npc_jaehyuk_shadow_y5.png` | 1024x1536 |
 | portrait | `jiyeon_amusement` | `characters/npc_jiyeon_amusement.png` | 512x768 |
+| portrait | `jiyeon_autumn_exam` | `characters/npc_jiyeon_autumn_exam_v1.png` | 1024x1536 |
+| portrait | `jiyeon_autumn_tear` | `characters/npc_jiyeon_autumn_tear_v1.png` | 1024x1536 |
 | portrait | `jiyeon_cherry` | `characters/npc_jiyeon_cherry.png` | 512x768 |
 | portrait | `jiyeon_cold` | `characters/npc_jiyeon_cold.png` | 512x768 |
 | portrait | `jiyeon_cold_y3` | `characters/npc_jiyeon_cold_y3.png` | 1024x1536 |

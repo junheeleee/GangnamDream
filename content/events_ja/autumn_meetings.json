@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arc_y2_autumn_store",
+    "title": "予約席",
+    "description": "窓際のテーブルに、手のひらほどの紙が貼ってあった。ツナ缶の絵の下に『予約席』と書いてある。",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_hill",
+    "title": "坂道",
+    "description": "ジヨンは雑誌を読んでいた。{name}が向かいに座るまで、一ページもめくらなかった。",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_guest",
+    "title": "お客さん",
+    "description": "七時になってもジヨンは来なかった。",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_stall",
+    "title": "屋台",
+    "description": "先に来ていたダウンが隣の席からバッグをどけた。店のエプロンでも、紺のカーディガンでもない。初めて見る若草色のシャツだった。ボタンが一つずれていた。言おうかと思ったけれど、言えなかった。",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_exam",
+    "title": "試験前夜",
+    "description": "『起きてますか？』",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_package",
+    "title": "宅配便",
+    "description": "箱が届いた。青いサンダルだった。きれいに洗ってあり、はがれていたつま先も貼り直してあった。領収書が一枚入っていた。",
+    "choices": [
+      {
+        "text": "次へ"
+      }
+    ]
+  }
+]

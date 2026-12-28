@@ -13,13 +13,13 @@
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M12 본편을 공유하고 W48 끝 카드 뒤 종료하며 본편에서 같은 저장을 잇는다. 옛 RC는 보존한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
 | 최근 검증 | [첫해](docs/queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md)·[1~5년](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md)·[30회](docs/queue_archive/ORDER-731-FULL-30.md)·[결말·생활비](docs/INPUT_MATRIX.md#s731) |
-| 다음 | [다섯 번째 칸](docs/queue_active/ORDER-844.md)과 [초면](docs/queue_active/ORDER-843.md). |
+| 다음 | [1~5년 차 차례표](docs/STORY_COMPLETION.md) 순서로 완성한다. |
 | Mac | [음악 .13](docs/AUDIO_QA.md)·[수치 .12](docs/queue_archive/ORDER-844-STATUS.md). 별도 빌드 전달 직후 `python3 tools/build_retention.py --after-build`. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
 | 자산 조달 | **외주 0원.** 인물 디자인·작곡·UI 아트·유료 서체를 사지 않고 Codex와 무료 라이선스(임베딩이 허용된 OFL·CC0 등)로만 만든다. 인력·구매를 전제한 계획을 세우지 않는다. 생성 자산의 결함은 품질이 아니라 평균성이므로 동일 후처리·고정 서명·채택률로 이긴다. 정본은 `docs/DECISIONS.md` 2026-07-30 항목이 소유한다. |
 | 추가 검증 | 저장·컴파일·EN 한글·번역 원장·서사 연속성·음악·공개 데모 제품 동작 검사는 유지한다. 과거 source/표적GO를 현재 main CI 녹색·대표 완주·사람 확인으로 확대하지 않는다. 외부 업로드/스토어 변경/지출/법률 인증은 별도 권한. |
-| 갱신 | [민서 연락·칭호](docs/queue_archive/ORDER-731-TITLES.md) · 첫해 Mac .27.1 |
+| 갱신 | [수첩](docs/queue_archive/ORDER-846-FACT-CHECKS.md) · 첫해 Mac .27.1 |
 
 사용자가 새 지시를 주면 그것이 위 순서보다 우선한다.
 
@@ -27,7 +27,7 @@
 
 1. 이 파일의 `현재 상태`와 `불변 규칙`만 읽는다.
 2. `git status --short --branch`로 현재 브랜치와 사용자 변경을 확인한다. 알 수 없는 변경은 되돌리지 않는다. 현재 사용자 소유 변경인 `project.godot`은 명시적 요청 없이는 수정·스테이징·복구하지 않는다.
-3. 실행 우선순위·상태의 단일 정본은 [`docs/CODEX_QUEUE.md`](docs/CODEX_QUEUE.md)다. 그 활성 인덱스에서 실행할 항목 하나를 고르고, 해당 `docs/queue_active/<ID>.md` 하나만 읽는다.
+3. 실행 우선순위·상태의 단일 정본은 [`docs/CODEX_QUEUE.md`](docs/CODEX_QUEUE.md)다. 연결된 차례표의 첫 미완료 항목과 해당 `docs/queue_active/<ID>.md` 하나만 읽는다.
 4. [`docs/CONTEXT_INDEX.md`](docs/CONTEXT_INDEX.md)에서 작업 종류에 맞는 프로필을 골라 필수 문서만 읽는다.
 5. 최근 작업이 필요하면 `docs/WORK_LOG.md` 앞부분만 읽는다. 부모 맥락이 필요할 때만 `docs/queue_backlog/`, 과거 근거가 필요할 때만 `docs/history/`, `docs/queue_archive/`, `docs/archive/`를 검색한다.
 6. 설계 결정은 `docs/DECISIONS.md` 전체를 읽지 말고 먼저 `rg -n "<주제>" docs/DECISIONS.md`로 관련 절만 찾는다.

@@ -10,6 +10,7 @@ source file and transform used by each shipping asset.
 from __future__ import annotations
 
 import argparse
+import array
 import hashlib
 import json
 import math
@@ -269,6 +270,16 @@ PACKS: dict[str, dict[str, Any]] = {
         499182,
         "object_recording",
     ),
+    "bigsoundbank_0179": {
+        "root": "bigsoundbank",
+        "provider": "BigSoundBank / Joseph SARDIN",
+        "title": "Steps (slipper on tiling) [0179]",
+        "source_type": "object_recording",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+        "attribution_required": False,
+    },
     "freesound_ballpoint_cc0": _freesound_pack(
         "15GPanskaZacekSamuel", "10_Writing.wav", 461806, "object_recording"
     ),
@@ -280,6 +291,7 @@ def _sonniss(folder: str, filename: str) -> tuple[str, str]:
 
 
 SOURCES: dict[str, tuple[str, str]] = {
+    "slipper_steps": ("bigsoundbank_0179", "0179.wav"),
     BALLPOINT_LAYER: ("freesound_ballpoint_cc0", BALLPOINT_CLIP),
     SEOUL_SUBWAY_ONBOARD_LAYER: ("freesound_seoul_subway_cc0", SEOUL_SUBWAY_ONBOARD_CLIP),
     "clock": ("owlish_cc0", "Ambience/loopable-ticking-clock.wav"),
@@ -571,6 +583,9 @@ SOURCES: dict[str, tuple[str, str]] = {
 }
 
 SOURCE_LICENSE_RECORDS: dict[tuple[str, str], dict[str, Any]] = {
+    ("bigsoundbank_0179", "0179.wav"): {
+        k: v for k, v in PACKS["bigsoundbank_0179"].items() if k != "root"
+    },
     ("horse_gallop", "ground.mp3"): {
         "provider": "D4XX",
         "title": "Single Horse Galopp",
@@ -1038,6 +1053,53 @@ class Builder:
             [L(DOCUMENT_SCAN_LAYER)],
             DOCUMENT_SCAN_TRANSFORM,
         )
+
+    def write_slipper_steps(self) -> None:
+        """Edit nine distinct footfalls from the mono recording."""
+        path = self.source_path("slipper_steps")
+        if sha256(path) != "35d150c41e2faeca87786039202cf3b3078d8715b5cf2fd41e26e18331583f77":
+            raise ValueError("expected BigSoundBank 0179, English BWF WAV")
+        with wave.open(str(path), "rb") as src:
+            rate = src.getframerate()
+            if (rate, src.getnchannels(), src.getsampwidth()) != (44100, 1, 2):
+                raise ValueError("unexpected slipper source format")
+            original = array.array("h", src.readframes(src.getnframes()))
+        if sys.byteorder != "little":
+            original.byteswap()
+
+        def frame(seconds: float) -> int:
+            return round(seconds * rate)
+
+        # Source in/out, position in seconds, and relative peak per footfall.
+        cuts = {
+            "walk": [(2.911, 3.379, 0, -4.9), (8.494, 8.967, .515, -4.3)],
+            "turn": [(11.295, 11.743, 0, -7.6), (5.717, 6.166, .363, -5.0),
+                     (9.89, 10.384, .800, -6.6)],
+            "run": [(14.139, 14.593, 0, -12.5), (14.87, 15.316, .321, -9.8),
+                    (15.618, 16.04, .610, -6.7), (16.361, 16.891, .875, -4.0)],
+        }
+        for action, parts in cuts.items():
+            name = f"sfx_slides_{action}.wav"
+            length = max(frame(at) + frame(end) - frame(begin) for begin, end, at, _ in parts)
+            mix = [0.0] * length
+            for begin, end, at, peak in parts:
+                samples = original[frame(begin):frame(end)]
+                gain = 32768 * db_gain(peak) / max(map(abs, samples))
+                offset = frame(at)
+                for i, sample in enumerate(samples):
+                    envelope = min(1.0, i / frame(.006), (len(samples) - 1 - i) / frame(.035))
+                    mix[offset + i] += gain * envelope * sample
+            pcm = array.array("h", (round(v) for v in mix))
+            if sys.byteorder != "little":
+                pcm.byteswap()
+            with wave.open(str(self.output_root / name), "wb") as dest:
+                dest.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+                dest.writeframes(pcm.tobytes())
+            self.record_asset(
+                name, "sample_derived_mix", [L("slipper_steps")],
+                "Recorded steps, 6/35 ms edge fades. Mono 44.1 kHz. "
+                "Source in/out (seconds), position (seconds), peak (dBFS): " + json.dumps(parts),
+            )
 
     def write_ballpoint(self, *, overwrite: bool = False) -> None:
         source = self.source_path(BALLPOINT_LAYER)
@@ -1561,13 +1623,14 @@ def main(argv: list[str] | None = None) -> int:
         + 1  # exact Seoul onboard field-recording edit
         + 1  # exact public document-scan recording edit
         + 1  # exact public ballpoint-on-paper recording edit
+        + 3  # different runs of the same pair of slippers
         + 10  # opening score and reprise, three stings, four controls, rail bed
     )
     expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
     expected_count += 12  # seven activities, credits, four physical contacts
     expected_count += 1  # the fifth square
-    if expected_count != 169:
-        raise RuntimeError(f"expected 169 shipping assets, got {expected_count}")
+    if expected_count != 172:
+        raise RuntimeError(f"expected 172 shipping assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "
@@ -1590,6 +1653,7 @@ def main(argv: list[str] | None = None) -> int:
         builder.write_seoul_subway_onboard()
         builder.write_document_scan()
         builder.write_ballpoint(overwrite=True)
+        builder.write_slipper_steps()
         for name, spec in sorted(TRACK_SPECS.items()):
             if name in final:
                 continue

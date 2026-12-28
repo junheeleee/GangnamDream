@@ -25,11 +25,14 @@ func _ready() -> void:
 	_check_settlement_and_wall()
 	_check_previous_run()
 	_check_first_meetings()
+	_check_legacy_fork()
 	_check_daeun_future()
 	_check_daeun_delayed_reply()
 	_check_father_calls()
+	_check_family_windows()
 	_check_exam_calendar()
 	_check_exam_recovery()
+	_check_jeongseon_invitation()
 	_check_sangchul_followups()
 	_check_salary_and_office()
 	_check_work_and_assets()
@@ -520,6 +523,62 @@ func _check_first_meetings() -> void:
 	}), FILM.BROKER_CONVERSATION, "legacy guidance")
 
 
+func _check_legacy_fork() -> void:
+	var game = load("res://scenes/MainGame.gd").new()
+	var previous_cast := GameState.cast
+	var previous_flags := GameState.flags
+	GameState.cast = {}
+	var flags := {"arc_daeun_regular_seen": true, "jiyeon_kept_cafe_appointment": true}
+	GameState.flags = flags
+	flags.daeun_chose_her = true
+	_expect(game._story_graph_contract_event_id(85, flags, false), "", "missing original decision")
+	if GameState.cast.has("daeun"):
+		errors.append("incomplete branch read a missing affinity")
+	flags.arc_daeun_fork_seen = true
+	_expect(game._story_graph_contract_event_id(86, flags, false),
+			"arc_daeun_03_fork_hold_receipt", "recover the invitation to stay")
+	flags.daeun_let_her_go = true
+	_expect(game._story_graph_contract_event_id(86, flags, false), "", "conflicting answers")
+	flags.erase("daeun_chose_her")
+	_expect(game._story_graph_contract_event_id(88, flags, false),
+			"arc_daeun_03_fork_release_receipt", "finish saying goodbye before the Friday offer")
+	flags.arc_daeun_fork_receipt_seen = true
+	_expect(game._story_graph_contract_event_id(87, flags, false), "", "give the photo time")
+	_expect(game._story_graph_contract_event_id(88, flags, false),
+			"arc_jiyeon_03_offer", "last week with a Friday appointment")
+	flags.arc_daeun_regret_seen = true
+	_expect(game._story_graph_contract_event_id(87, flags, false),
+			"arc_jiyeon_03_offer", "Friday appointment after the draft")
+	flags.arc_jiyeon_offer_seen = true
+	_expect(game._story_graph_contract_event_id(88, flags, false), "", "do not invite twice")
+	if GameState.cast.has("daeun"):
+		errors.append("a completed fork created a cast record")
+	flags.clear()
+	flags.arc_daeun_regular_seen = true
+	_expect(game._story_graph_contract_event_id(85, flags, false),
+			"arc_y2_relationship_fork_unattached", "no qualifying relationship")
+	if not GameState.cast.has("daeun"):
+		errors.append("eligible fork skipped the old affinity lookup")
+	flags.arc_jiyeon_store_seen = true
+	for affinity in [11, 12]:
+		GameState.cast.daeun = {"affinity": affinity}
+		_expect(game._story_graph_contract_event_id(85, flags, false),
+				"arc_daeun_03_fork" if affinity == 12 else "arc_jiyeon_03_offer", "regular threshold")
+	var held := {"daeun_chose_her": true, "daeun_together_path": true}
+	_expect(SCHEDULE.pick("daeun_future", 67, held), "", "before first date")
+	_expect(SCHEDULE.pick("daeun_future", 68, held), "arc_daeun_03b_date", "first date")
+	_expect(SCHEDULE.pick("daeun_future", 86, held), "arc_daeun_03b_date", "recover earlier date")
+	held.arc_daeun_03b_seen = true
+	_expect(SCHEDULE.pick("daeun_future", 75, held), "", "before morning")
+	_expect(SCHEDULE.pick("daeun_future", 76, held), "arc_daeun_04_morning", "morning")
+	held.arc_daeun_04_seen = true
+	held.erase("arc_daeun_03b_seen")
+	_expect(SCHEDULE.pick("daeun_future", 86, held), "arc_daeun_04b_future", "morning outranks missing date")
+	GameState.cast = previous_cast
+	GameState.flags = previous_flags
+	game.free()
+
+
 func _check_daeun_future() -> void:
 	const SLOT := "daeun_future"
 	const FUTURE := "arc_daeun_04b_future"
@@ -587,6 +646,42 @@ func _check_father_calls() -> void:
 		_expect(SCHEDULE.pick("father_calls", 21, flags, unavailable), "", "no signal")
 	flags.arc_father_02_done = true
 	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "", "already received")
+
+
+func _check_family_windows() -> void:
+	var living := {"father_passed": false}
+	var passed := {"father_passed": true}
+	var flags := {"arc_father_02_done": true, "arc_father_medication_seen": true}
+	_expect(SCHEDULE.pick("parents_visit", 88, flags, living), "", "old save needs visit")
+	for week in [89, 92]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "arc_34_parents_visit", "parents arrive")
+		_expect(SCHEDULE.pick("parents_visit", week, flags, passed), "", "no visit after death")
+	flags.arc_father_03_seen = true
+	_expect(SCHEDULE.pick("parents_visit", 89, flags, living), "", "do not replay parents after call")
+	flags.erase("arc_father_03_seen")
+	flags.arc_34_parents_visit_seen = true
+	for week in [82, 88, 89, 92]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "arc_father_03_hospital", "call once")
+		_expect(SCHEDULE.pick("parents_visit", week, flags, passed), "", "no call after death")
+	for week in [81, 93]:
+		_expect(SCHEDULE.pick("parents_visit", week, flags, living), "", "outside recovery")
+	flags.arc_father_03_seen = true
+	_expect(SCHEDULE.pick("parents_visit", 92, flags, living), "", "already called")
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "arc_father_04_visit", "door before close")
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, passed), "arc_year2_close", "close still due")
+	flags.father_visit_deferred = true
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "arc_year2_close", "deferred")
+	flags.arc_year2_close_seen = true
+	_expect(SCHEDULE.pick("year_two_close", 96, flags, living), "", "no repeat close")
+	flags.arc_father_01_seen = true
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "", "deferred visit is not a visit")
+	flags.erase("father_visit_deferred")
+	flags.visited_father = true
+	_expect(SCHEDULE.pick("father_calls", 99, flags, living), "", "too early after visit")
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "arc_father_05_after_visit", "after visit")
+	_expect(SCHEDULE.pick("father_calls", 100, flags, passed), "", "no contact after death")
+	flags.arc_father_05_seen = true
+	_expect(SCHEDULE.pick("father_calls", 100, flags, living), "", "no repeat after visit")
 
 
 func _check_exam_calendar() -> void:
@@ -672,6 +767,29 @@ func _check_exam_recovery() -> void:
 			GameState.deferred_events = []
 		flags[event_id + "_seen"] = true
 	_expect(SCHEDULE.pick(slot, 36, flags), "", "completed chain")
+
+
+func _check_jeongseon_invitation() -> void:
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	const SLOT := "jeongseon_invitation"
+	const INVITE := "arc_sangchul_casino_decision"
+	var saved: Variant = GameState.money
+	for cash in [2999999, 3000000, 3000001]:
+		GameState.money = cash
+		for week in [75, 76, 77, 124, 240]:
+			var flags := {"arc_sangchul_02_seen": true}
+			var expected := INVITE if cash >= 3000000 and week >= 76 else ""
+			_expect(SCHEDULE.pick(SLOT, week, flags), expected, "invitation %s/%s" % [week, cash])
+			var knows := flags.duplicate()
+			knows.sangchul_truth_known = true
+			var original := "arc_sangchul_casino_invite" if expected != "" else ""
+			_expect(SCHEDULE.pick(SLOT, week, knows), original, "past introduction known")
+			_expect(SCHEDULE.pick(SLOT, week, {}), "", "no second coffee")
+			for key in VISITS.SANGCHUL_CLOSED + ["arc_sangchul_casino_seen"]:
+				var closed := flags.duplicate()
+				closed[key] = true
+				_expect(SCHEDULE.pick(SLOT, week, closed), "", "invitation closed " + key)
+	GameState.money = saved
 
 
 func _check_sangchul_followups() -> void:

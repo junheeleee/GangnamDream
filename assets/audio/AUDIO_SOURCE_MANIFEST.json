@@ -245,6 +245,15 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
       "attribution_required": false
+    },
+    "bigsoundbank_0179": {
+      "provider": "BigSoundBank / Joseph SARDIN",
+      "title": "Steps (slipper on tiling) [0179]",
+      "source_type": "object_recording",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+      "attribution_required": false
     }
   },
   "assets": {
@@ -5295,6 +5304,72 @@
       "transform": "비워 둔 금요일, 12 bars, 4/4, 66 BPM, one-shot. Upright piano, harp and bowed cellos, short early reflections, rest in bar 12.",
       "final_mix": "gd-20261214",
       "output_sha256": "d01b3cd938304f3ef767f6d43f2702970bad8ea5d1735724c59080d6a49da93b"
+    },
+    "sfx_slides_walk.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "bigsoundbank_0179",
+          "original_file": "0179.wav",
+          "source_type": "object_recording",
+          "sha256": "35d150c41e2faeca87786039202cf3b3078d8715b5cf2fd41e26e18331583f77",
+          "license_record": {
+            "provider": "BigSoundBank / Joseph SARDIN",
+            "title": "Steps (slipper on tiling) [0179]",
+            "source_type": "object_recording",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+            "attribution_required": false
+          }
+        }
+      ],
+      "transform": "Recorded steps, 6/35 ms edge fades. Mono 44.1 kHz. Source in/out (seconds), position (seconds), peak (dBFS): [[2.911, 3.379, 0, -4.9], [8.494, 8.967, 0.515, -4.3]]",
+      "output_sha256": "b20c1ba765a3e71be8a1b1f084fcd62da38c27fc73ab89443b21fb7d6fec0fbd"
+    },
+    "sfx_slides_turn.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "bigsoundbank_0179",
+          "original_file": "0179.wav",
+          "source_type": "object_recording",
+          "sha256": "35d150c41e2faeca87786039202cf3b3078d8715b5cf2fd41e26e18331583f77",
+          "license_record": {
+            "provider": "BigSoundBank / Joseph SARDIN",
+            "title": "Steps (slipper on tiling) [0179]",
+            "source_type": "object_recording",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+            "attribution_required": false
+          }
+        }
+      ],
+      "transform": "Recorded steps, 6/35 ms edge fades. Mono 44.1 kHz. Source in/out (seconds), position (seconds), peak (dBFS): [[11.295, 11.743, 0, -7.6], [5.717, 6.166, 0.363, -5.0], [9.89, 10.384, 0.8, -6.6]]",
+      "output_sha256": "5731086b713b76ccae240bb4210e2aabbe249a9673a860db4a79cfa18218a76f"
+    },
+    "sfx_slides_run.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "bigsoundbank_0179",
+          "original_file": "0179.wav",
+          "source_type": "object_recording",
+          "sha256": "35d150c41e2faeca87786039202cf3b3078d8715b5cf2fd41e26e18331583f77",
+          "license_record": {
+            "provider": "BigSoundBank / Joseph SARDIN",
+            "title": "Steps (slipper on tiling) [0179]",
+            "source_type": "object_recording",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+            "attribution_required": false
+          }
+        }
+      ],
+      "transform": "Recorded steps, 6/35 ms edge fades. Mono 44.1 kHz. Source in/out (seconds), position (seconds), peak (dBFS): [[14.139, 14.593, 0, -12.5], [14.87, 15.316, 0.321, -9.8], [15.618, 16.04, 0.61, -6.7], [16.361, 16.891, 0.875, -4.0]]",
+      "output_sha256": "876b567f703361866ff8a1a5f9ec73596d13d0e4f2e88ca44c021016e9ee8b33"
     }
   }
 }

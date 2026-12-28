@@ -250,23 +250,23 @@
   },
   "corpus_contract": {
     "scope": "current_worktree_full_and_legacy_profiles",
-    "ko_event_files": 130,
-    "en_event_files": 130,
-    "ko_events": 1882,
-    "en_events": 1882,
-    "event_ids_sha256": "ac3efb7d353f0c2c1f9a62b54c5f61745f19b02f91707b0fefe95892b5cb8a35",
-    "shipping_ko_events": 1817,
-    "shipping_en_events": 1817,
-    "shipping_event_ids_sha256": "312da27acc03d23e680e029a750499a2798e08447d8fc89e733070ce29905619",
+    "ko_event_files": 131,
+    "en_event_files": 131,
+    "ko_events": 1888,
+    "en_events": 1888,
+    "event_ids_sha256": "032ac94e837693b476f74aab2532174f4a5b77f89958c3ace951bd1eeb69f6e7",
+    "shipping_ko_events": 1823,
+    "shipping_en_events": 1823,
+    "shipping_event_ids_sha256": "5c3d266e5eee58d2bcbf73ad0ef8ed783f52b0889b5037cb6bb3d36bb27abda3",
     "author_only_events": 65,
     "author_only_event_ids_sha256": "813426b77d9496cc9b99b858521c715c77d8ea13e9c9a911763b85228684e0f2",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "0cdc6b16eae7a40104eb413aedca3418db89974d9210b711656b52100c4e3f0d",
-    "active_art_assets": 477,
-    "source_raster_assets": 606,
-    "packaged_raster_assets": 598,
+    "active_art_assets": 492,
+    "source_raster_assets": 621,
+    "packaged_raster_assets": 613,
     "registry_external_source_raster_assets": 129,
     "registry_external_packaged_raster_assets": 121,
     "source_only_gdignored_raster_assets": 8,
@@ -275,7 +275,7 @@
     "registry_external_packaged_paths_sha256": "f732beab753fffc34c230752d6371efc691eff1a9dd4b8e0abd943b1889aedad",
     "registry_external_packaged_content_sha256": "fc4f9634fb81ce6126dda2fd6be9438d0ca5d163d689a1649c22e8c85a799e91",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
-    "audio_source_assets": 169
+    "audio_source_assets": 172
   },
   "registry_external_raster_review": {
     "reviewed": "2026-12-02",
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 128, "expected_file_count": 47, "expected_ids_sha256": "311737ce7cb4fa77c3b97f8bba2a6fbfecd8554f41839f80b814357816b18038", "expected_content_sha256": "ca341a96b2ca88de78302cc316771deb608bca4207f2d9fa8d3649376755e50c"
+        "expected_event_count": 128, "expected_file_count": 47, "expected_ids_sha256": "311737ce7cb4fa77c3b97f8bba2a6fbfecd8554f41839f80b814357816b18038", "expected_content_sha256": "98a7613597f5b5179492cbfc7e66b3b0fb9f117faa47e55e91ee27ed1136317a"
       },
       "facts": [
         {

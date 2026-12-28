@@ -62,6 +62,8 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	if week in HOSPITAL_WEEKS and not father_passed and FILM.read(FATHER_HOSPITAL) and not FILM.read(HOSPITAL) \
 			and FILM.choice_receipt(FATHER_HOSPITAL).get("choice_index") != 0:
 		return HOSPITAL
+	if week >= 81 and week <= 92:
+		return preload("res://systems/AutumnMeetings.gd").new().due(week)
 	return ""
 
 

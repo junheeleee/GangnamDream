@@ -69,8 +69,13 @@ def main() -> int:
             except ValueError as exc:
                 failures.append(f"{asset_id}: {exc}")
             else:
-                # The hold'em landing keeps its reviewed native frame on both HUD sizes.
-                allowed_sizes = {(1586, 992)} if asset_id in {"yoon_landing", "cg_notebook_first_line"} else ALLOWED_SIZES
+                # Keep the reviewed native frames without cropping the edges.
+                if asset_id in {"yoon_landing", "cg_notebook_first_line", "autumn_hill", "autumn_noodles"}:
+                    allowed_sizes = {(1586, 992)}
+                elif asset_id == "autumn_lunch":
+                    allowed_sizes = {(1585, 992)}
+                else:
+                    allowed_sizes = ALLOWED_SIZES
                 if size not in allowed_sizes:
                     failures.append(
                         f"{asset_id}: unsupported CG size {size}; expected one of {sorted(allowed_sizes)}"

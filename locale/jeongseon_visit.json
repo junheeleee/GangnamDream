@@ -1,0 +1,443 @@
+{
+  "invite_title": {
+    "ko": "좌석 세 개",
+    "en": "Three Seats",
+    "ja": "三人分の席",
+    "zh-CN": "三个座位",
+    "zh-TW": "三個座位"
+  },
+  "coach_title": {
+    "ko": "13번",
+    "en": "Seat 13",
+    "ja": "13番",
+    "zh-CN": "13号座",
+    "zh-TW": "13號座"
+  },
+  "dust_title": {
+    "ko": "먼지",
+    "en": "Dust",
+    "ja": "ほこり",
+    "zh-CN": "灰尘",
+    "zh-TW": "灰塵"
+  },
+  "time_title": {
+    "ko": "몇 시야",
+    "en": "What Time Is It?",
+    "ja": "今、何時だ",
+    "zh-CN": "几点了",
+    "zh-TW": "幾點了"
+  },
+  "glasses_title": {
+    "ko": "안경",
+    "en": "Glasses",
+    "ja": "眼鏡",
+    "zh-CN": "眼镜",
+    "zh-TW": "眼鏡"
+  },
+  "introduction_title": {
+    "ko": "소개",
+    "en": "Introductions",
+    "ja": "紹介",
+    "zh-CN": "介绍",
+    "zh-TW": "介紹"
+  },
+  "ride_title": {
+    "ko": "올 때",
+    "en": "On the Way Back",
+    "ja": "帰りのバス",
+    "zh-CN": "回程",
+    "zh-TW": "回程"
+  },
+  "ticket_title": {
+    "ko": "11번",
+    "en": "Seat 11",
+    "ja": "11番",
+    "zh-CN": "11号座",
+    "zh-TW": "11號座"
+  },
+  "sms": {
+    "ko": "‘토요일. 한 달에 한 번 모인다던 데.’\n\n상철의 문자였다. 작년에 한 말을 아직 기억하고 있었다.\n\n‘정선이야. 차표는 끊어 뒀어.’\n\n‘정선이면 카지노요?’\n\n‘카지노 맞아. 하라는 건 아니고.’\n\n‘그럼 뭐 하러 가요?’\n\n이번에는 답이 늦었다. {name}은 그사이 양치를 했다. 돌아오니 화면에 한 줄이 떠 있었다.\n\n‘구경. 누가 잃고도 웃는지 봐.’\n\n차표 사진이 따라왔다. 토요일 오전 6시 40분. 좌석 번호가 세 개 찍혀 있었다. 11, 12, 13.",
+    "en": "“Saturday. That get-together I told you about. The monthly one.”\n\nA text from Sangchul. He still remembered what he’d said last year.\n\n“It’s in Jeongseon. Already got the tickets.”\n\n“Jeongseon? You mean the casino?”\n\n“That’s right. Nobody’s saying you have to play.”\n\n“Then what would I be going for?”\n\nThe reply took a while this time. {name} went to brush his teeth. When he came back there was one line on the screen.\n\n“To watch. See who’s still smiling when they lose.”\n\nThen came a photo of the tickets. Saturday, 6:40 a.m. Three seat numbers. 11, 12, 13.",
+    "ja": "「土曜だよ。前に話した月に一度の集まり」\n\nサンチョルからだった。去年の話をまだ覚えていた。\n\n「チョンソンだ。切符はもう取ってある」\n\n「チョンソンって、カジノですか？」\n\n「そう。別にやれって言ってるわけじゃないぞ」\n\n「じゃあ、何しに行くんですか？」\n\n今度はなかなか返事が来なかった。{name}はその間に歯を磨いた。戻ると、画面に一行だけ出ていた。\n\n「見物だよ。負けても笑ってるのが誰か、よく見とけ」\n\n続けて切符の写真が届いた。土曜の朝6時40分。座席番号が三つ並んでいた。11、12、13。",
+    "zh-CN": "“这周六。上回跟你说过的，每月聚一次。”\n\n是相哲发来的消息。去年说过的话，他还记得。\n\n“去旌善。票已经买好了。”\n\n“旌善？您是说赌场吗？”\n\n“是赌场。又没说非要你赌。”\n\n“那我去干什么呢？”\n\n这次等了好一会儿。{name}趁这工夫去刷了牙，回来时，屏幕上多了一行字。\n\n“看热闹。你看看，谁输了钱还在笑。”\n\n接着发来了车票的照片。周六早上6点40分。上面有三个座号。11、12、13。",
+    "zh-TW": "「這週六。上回跟你說過的，每月聚一次。」\n\n是相哲發來的訊息。去年說過的話，他還記得。\n\n「去旌善。票已經買好了。」\n\n「旌善？您是說賭場嗎？」\n\n「是賭場。又沒說非要你賭。」\n\n「那我去幹什麼呢？」\n\n這次等了好一會兒。{name}趁這工夫去刷了牙，回來時，螢幕上多了一行字。\n\n「看熱鬧。你看看，誰輸了錢還在笑。」\n\n接著發來了車票的照片。週六早上6點40分。上面有三個座號。11、12、13。"
+  },
+  "go": {
+    "ko": "‘갈게요.’",
+    "en": "“I’ll come.”",
+    "ja": "「行きます」",
+    "zh-CN": "“我去。”",
+    "zh-TW": "「我去。」"
+  },
+  "accepted": {
+    "ko": "‘따뜻하게 입어. 산이라 여름에도 밤엔 추워.’\n\n수첩을 펴고 ‘갖고 갈 돈’이라고 썼다. 그 밑에 ‘잃어도 되는 돈’이라고 썼다. 두 번째 줄에는 아무것도 못 썼다.",
+    "en": "“Bring something warm. Gets cold up in the mountains at night, even in summer.”\n\nHe opened his notebook and wrote “Cash to take along.” Under that, “Cash I can afford to lose.” He couldn’t put a figure on the second line.",
+    "ja": "「暖かい格好で来いよ。山だから夏でも夜は冷えるぞ」\n\n手帳を開いて「持っていく金」と書いた。その下に「負けてもいい金」。二行目には金額を書けなかった。",
+    "zh-CN": "“穿暖和点。山里就算是夏天，晚上也冷。”\n\n他翻开笔记本，写下“带去的钱”。下面又写了一行，“输得起的钱”。第二行的数目怎么也填不下去。",
+    "zh-TW": "「穿暖和點。山裡就算是夏天，晚上也冷。」\n\n他翻開筆記本，寫下「帶去的錢」。下面又寫了一行，「輸得起的錢」。第二行的數目怎麼也填不下去。"
+  },
+  "stay": {
+    "ko": "‘이번에는 안 갈게요.’",
+    "en": "“I’ll sit this one out.”",
+    "ja": "「今回はやめておきます」",
+    "zh-CN": "“这次我就不去了。”",
+    "zh-TW": "「這次我先不去了。」"
+  },
+  "declined": {
+    "ko": "‘그래. 잘 생각했어.’\n\n빈정대는 말은 아닌 것 같았다.\n\n월요일 저녁에 부동산 앞을 지나는데 상철이 불렀다. 감자떡 봉지를 내밀었다. 벌써 식었을 텐데 봉지를 두 겹으로 싸 놓았다.\n\n“정선 거야. 맛있어.”\n\n“재밌으셨어요?”\n\n“재미로 가나.” 상철이 문을 닫으려다가 말했다. “자리가 두 개 비어서 넓게 왔어.”\n\n방에 와서 봉지를 열었다. 세 팩이었다. 얼마인지 물어볼 걸 그랬다.",
+    "en": "“All right. Good call.”\n\nIt didn’t sound like a dig.\n\nOn Monday evening, Sangchul called out to him as he passed the real estate office. He handed him a bag of potato rice cakes. They must have gone cold hours ago, but he’d still put one bag inside another.\n\n“From Jeongseon. They’re good.”\n\n“Did you have fun?”\n\n“You think I go for fun?” Sangchul was about to shut the door. “Had room to stretch out on the way back. Two empty seats.”\n\nHe opened the bag back in his room. Three packs. He should’ve asked how much they were.",
+    "ja": "「そうか。賢明だな」\n\n嫌みには聞こえなかった。\n\n月曜の夕方、不動産屋の前を通りかかるとサンチョルに呼び止められた。じゃがいも餅の袋を差し出された。とっくに冷めているだろうに、袋を二重にしてあった。\n\n「チョンソンのだ。うまいぞ」\n\n「楽しかったですか？」\n\n「楽しくて行くかよ」ドアを閉めかけて、サンチョルが言った。「帰りは二席も空いてて、ゆったり座れたよ」\n\n部屋に戻って袋を開けた。三パック入っていた。いくらだったか聞いておけばよかった。",
+    "zh-CN": "“好。想得挺明白。”\n\n听着不像在挖苦他。\n\n周一傍晚，他经过房产中介，相哲叫住了他，递来一袋土豆糕。早该凉透了，外面还套了两层袋子。\n\n“旌善带的。好吃。”\n\n“您玩得开心吗？”\n\n“谁是去玩的。”相哲刚要关门，又说，“回来倒是挺宽敞，空了两个座。”\n\n回屋打开袋子，里面有三盒。早知道就问一句多少钱了。",
+    "zh-TW": "「好。想得挺明白。」\n\n聽著不像在挖苦他。\n\n週一傍晚，他經過房仲門市，相哲叫住了他，遞來一袋馬鈴薯糕。早該涼透了，外面還套了兩層袋子。\n\n「旌善帶的。好吃。」\n\n「您玩得開心嗎？」\n\n「誰是去玩的。」相哲剛要關門，又說，「回來倒是挺寬敞，空了兩個座。」\n\n回屋打開袋子，裡面有三盒。早知道就問一句多少錢了。"
+  },
+  "seat": {
+    "ko": "상철은 종이컵 두 개를 들고 타고 있었다. 12번에 앉고, 13번에는 자기 점퍼를 벗어 놓았다. 버스가 떠날 때까지 아무도 오지 않았다.\n\n“누가 못 오셨어요?”\n\n“갈 땐 원래 비어.”\n\n“그럼 왜 끊으세요?”\n\n상철은 커피를 마셨다. 못 들은 것 같지는 않았다.\n\n고속도로에 올라서자 상철이 영수증 뒷면에 줄을 두 개 그었다. 한쪽에 뱅커, 한쪽에 플레이어라고 썼다.\n\n“둘 중에 하나 고르는 거야. 그게 다야. 세 살짜리도 해.”\n\n“그럼 어떻게 잃어요?”\n\n“계속하면 잃어.” 상철이 볼펜 뚜껑을 닫았다. “쉬워서 무서운 거야. 어려우면 중간에 가기라도 하지.”\n\n휴게소에서 {name}은 감자 두 봉지를 샀다. 상철이 받아 들고 웃었다.\n\n“차푯값이야?”\n\n“커피값이요. 차푯값은 따로 드릴 거고요.”\n\n“13번 것도?”\n\n농담이었는데 상철의 얼굴이 먼저 식었다. 감자를 하나 집어서 창밖을 보며 오래 씹었다.",
+    "en": "Sangchul was boarding the bus with two paper cups in his hands. He sat in seat 12 and laid his jacket on 13. Nobody came for the seat before the bus pulled out.\n\n“Someone couldn’t make it?”\n\n“Always empty on the way there.”\n\n“Then why buy the ticket?”\n\nSangchul drank his coffee. He seemed to have heard just fine.\n\nOnce they were on the highway, Sangchul drew two lines on the back of a receipt. He wrote Banker on one side and Player on the other.\n\n“Pick one or the other. That’s it. A three-year-old could do it.”\n\n“So how do you lose?”\n\n“Keep playing.” Sangchul capped his pen. “That’s what’s scary about it. If it took some doing, you might get up and leave.”\n\nAt the rest stop, {name} bought two bags of potatoes. Sangchul grinned as he took one.\n\n“That your bus fare?”\n\n“That’s for the coffee. I’ll pay you back for the tickets separately.”\n\n“Even seat 13?”\n\nIt was a joke, but Sangchul’s smile was the first to go. He picked out a potato and chewed for a long time, looking out the window.",
+    "ja": "サンチョルは紙コップを二つ持って乗り込んできた。12番に座り、上着を脱いで13番に置いた。バスが発車しても誰も来なかった。\n\n「どなたか来られなくなったんですか？」\n\n「行きはいつも空いてるんだ」\n\n「じゃあ、なんで切符を取るんですか？」\n\nサンチョルはコーヒーを飲んだ。聞こえなかったわけでもなさそうだった。\n\n高速に乗ると、サンチョルはレシートの裏に線を二本引いた。片方にバンカー、もう片方にプレイヤーと書いた。\n\n「どっちか選ぶ。それだけだ。三つの子でもできる」\n\n「じゃあ、どうして負けるんですか？」\n\n「続けるから負けるんだ」サンチョルはボールペンのキャップを閉めた。「簡単だから怖いんだよ。難しけりゃ途中で帰る気にもなる」\n\nサービスエリアで{name}はじゃがいもを二袋買った。サンチョルが受け取って笑った。\n\n「バス代か？」\n\n「コーヒー代です。切符代は別にお返しします」\n\n「13番の分もか？」\n\n冗談だったのに、先に笑みが消えたのはサンチョルのほうだった。じゃがいもを一つつまむと、窓の外を眺めながらいつまでも噛んでいた。",
+    "zh-CN": "相哲上车时端着两个纸杯。他坐在12号，脱下外套放在13号座上。一直到发车也没人来。\n\n“有谁没来成吗？”\n\n“去的时候一直空着。”\n\n“那您干吗还买票？”\n\n相哲喝了口咖啡。看样子是听见了。\n\n上了高速，相哲在收据背面画了两道线。一边写庄家，一边写闲家。\n\n“二选一。就这么简单，三岁小孩都会。”\n\n“那怎么还会输呢？”\n\n“一直玩就会输。”相哲扣上笔帽。“就怕它简单。要是难一点，说不定玩到一半就走了。”\n\n到了服务区，{name}买了两袋土豆。相哲接过去，笑了。\n\n“拿这个抵车票钱？”\n\n“抵咖啡钱。车票钱我会另外给您。”\n\n“13号的也给？”\n\n明明是句玩笑，相哲脸上的笑却先没了。他捏起一颗土豆，看着窗外，嚼了很久。",
+    "zh-TW": "相哲上車時端著兩個紙杯。他坐在12號，脫下外套放在13號座上。一直到發車也沒人來。\n\n「有誰沒來成嗎？」\n\n「去的時候一直空著。」\n\n「那您怎麼還買票？」\n\n相哲喝了口咖啡。看樣子是聽見了。\n\n上了高速公路，相哲在收據背面畫了兩道線。一邊寫莊家，一邊寫閒家。\n\n「二選一。就這麼簡單，三歲小孩都會。」\n\n「那怎麼還會輸呢？」\n\n「一直玩就會輸。」相哲扣上筆帽。「就怕它簡單。要是難一點，說不定玩到一半就走了。」\n\n到了休息站，{name}買了兩袋馬鈴薯。相哲接過去，笑了。\n\n「拿這個抵車票錢？」\n\n「抵咖啡錢。車票錢我會另外給您。」\n\n「13號的也給？」\n\n明明是句玩笑，相哲臉上的笑卻先沒了。他捏起一顆馬鈴薯，看著窗外，嚼了很久。"
+  },
+  "dust": {
+    "ko": "길 한쪽이 전부 전당포였다. 간판마다 ‘자동차 됩니다’라고 적혀 있었다. 뒤쪽 공터에 차가 서른 대쯤 서 있었다. 좋은 차도 있고 아기 의자가 달린 차도 있었다. 앞 유리마다 먼지가 앉아서 누가 손가락으로 ‘세차’라고 써 놓았다.\n\n“저 차들은 왜 저렇게 됐어요?”\n\n“주인이 저 위에 있으니까.” 상철이 턱으로 산 위를 가리켰다.\n\n대낮인데 건물에 불이 다 켜져 있었다.",
+    "en": "One side of the street was all pawnshops. Every sign said, “We take cars.” About thirty stood on the lot out back. Some were expensive. One had a child seat. There was enough dust on the windshields for someone to have written “Wash me” with a finger.\n\n“What happened to all those cars?”\n\n“Their owners are up there.” Sangchul tipped his chin toward the mountain.\n\nIt was broad daylight and every light in the building was on.",
+    "ja": "通りの片側は端から端まで質屋だった。どの看板にも「車も可」と書いてあった。裏の空き地に車が三十台ほど並んでいた。高そうな車も、チャイルドシートの付いた車もあった。フロントガラスはどれもほこりだらけで、誰かが指で「洗車」と書いていた。\n\n「あの車、どうしちゃったんですか？」\n\n「持ち主があの上にいるからな」サンチョルは顎で山の上を指した。\n\n真っ昼間だというのに、建物の明かりが全部ついていた。",
+    "zh-CN": "整条街的一侧全是当铺。每块招牌上都写着“可押汽车”。后面的空地停了三十来辆车。有的车挺贵，还有的装着儿童座椅。挡风玻璃上都落了一层灰，有人在上面用手指写了“洗车”两个字。\n\n“那些车怎么都成这样了？”\n\n“车主在上头呢。”相哲朝山上扬了扬下巴。\n\n大白天的，楼里的灯全亮着。",
+    "zh-TW": "整條街的一側全是當舖。每塊招牌上都寫著「可押汽車」。後面的空地停了三十來輛車。有些車看起來不便宜，還有的裝著兒童座椅。擋風玻璃上都落了一層灰，有人在上面用手指寫了「洗車」兩個字。\n\n「那些車怎麼都成這樣了？」\n\n「車主在上頭呢。」相哲朝山上揚了揚下巴。\n\n大白天的，大樓裡的燈全亮著。"
+  },
+  "colleagues": {
+    "ko": "입구에서 신분증을 냈다. 먼저 온 일행이 둘 있었다. 조 이사와 허 부장이었다. 조 이사가 {name}을 봤다. 넉 달 전에 본 사람인데 고개를 갸웃했다.\n\n“이쪽은 뭐 하시는 분?”\n\n{name}이 입을 여는데 상철이 먼저 말했다.\n\n“제가 아끼는 사람입니다.”\n\n뭐 하는 사람인지는 끝까지 말하지 않았다.\n\n“설비비 찾은 친구요.” 허 부장이 귀띔했다.",
+    "en": "They showed their IDs at the door. Two of the others were there already. Director Jo and Manager Heo. Jo tilted his head at {name}. They’d met four months ago.\n\n“And what do you do?”\n\nBefore {name} could get a word out, Sangchul answered.\n\n“He’s someone I’m very fond of.”\n\nHe never did say what he did for a living.\n\n“He caught that equipment charge,” Heo whispered.",
+    "ja": "入り口で身分証を出した。先に来ていたのはチョ取締役とホ部長だった。チョ取締役は{name}を見ると首をかしげた。四か月前に会ったのに。\n\n「こちらは何をなさってる方で？」\n\n{name}が口を開きかけたところで、サンチョルが先に答えた。\n\n「私がかわいがってる子です」\n\n何をしているのかは最後まで言わなかった。\n\n「設備費の件、見つけてくれた子ですよ」とホ部長が耳打ちした。",
+    "zh-CN": "在门口出示了身份证。同行的有两位先到了，是赵董事和许部长。赵董事看着{name}，歪了歪头。四个月前才见过。\n\n“这位是做什么的？”\n\n{name}刚要开口，相哲先说了。\n\n“这是我很看重的一个人。”\n\n到底是做什么的，他始终没说。\n\n“就是发现那笔设备费有问题的小伙子。”许部长悄声提醒。",
+    "zh-TW": "在門口出示了身分證。同行的有兩位先到了，是趙董事和許部長。趙董事看著{name}，歪了歪頭。四個月前才見過。\n\n「這位是做什麼的？」\n\n{name}剛要開口，相哲先說了。\n\n「這是我很看重的一個人。」\n\n到底是做什麼的，他始終沒說。\n\n「就是發現那筆設備費有問題的年輕人。」許部長悄聲提醒。"
+  },
+  "asked": {
+    "ko": "“아, 이백이십.” 조 이사가 그제야 고개를 끄덕였다.",
+    "en": "“Ah, the 2,200,000 won.” Only then did Jo nod. He didn’t ask his name.",
+    "ja": "「ああ、220万の」チョ取締役はようやくうなずいた。名前は聞かなかった。",
+    "zh-CN": "“哦，220万。”赵董事这才点点头。没问名字。",
+    "zh-TW": "「哦，220萬。」趙董事這才點點頭。沒問名字。"
+  },
+  "accepted_fee": {
+    "ko": "“아, 백이십.” 조 이사가 그제야 고개를 끄덕였다.",
+    "en": "“Ah, the 1,200,000 won.” Only then did Jo nod. He didn’t ask his name.",
+    "ja": "「ああ、120万の」チョ取締役はようやくうなずいた。名前は聞かなかった。",
+    "zh-CN": "“哦，120万。”赵董事这才点点头。没问名字。",
+    "zh-TW": "「哦，120萬。」趙董事這才點點頭。沒問名字。"
+  },
+  "worth": {
+    "ko": "{name}은 상철이 한 말을 어디다 적어야 할지 몰랐다. 얼마짜리인지 알 수 없었다.",
+    "en": "{name} couldn’t think where to write down what Sangchul had said about him. He had no idea what it was worth.",
+    "ja": "{name}はサンチョルの言葉をどこに書き留めたらいいか分からなかった。いくらの値がつくのか、見当もつかなかった。",
+    "zh-CN": "{name}不知道该把相哲那句话记在哪儿。他不知道那句话能值多少钱。",
+    "zh-TW": "{name}不知道該把相哲那句話記在哪裡。他不知道那句話能值多少錢。"
+  },
+  "queue": {
+    "ko": "환전 창구 앞에 줄이 있었다. 상철은 줄에 서지 않았다.\n\n“안 바꾸세요?”\n\n“난 안 해.” 상철이 자판기 쪽으로 갔다. “7년 됐어, 안 한 지. 자네도 오늘은 보기만 해. 월세 낼 돈 들고 하는 거 아니야. 하고 싶으면 월말에, 쓸 거 다 쓰고 남은 걸로 와.”\n\n직원이 {name}을 봤다. 앞사람이 받은 칩에서 달그락 소리가 났다.",
+    "en": "There was a line for the cashier. Sangchul didn’t join it.\n\n“Aren’t you getting chips?”\n\n“I don’t play.” Sangchul headed for a vending machine. “Haven’t for seven years. You just watch today. Don’t come here with the rent money. If you want to play, come back at the end of the month with whatever’s left after the bills.”\n\nThe cashier looked at {name}. The chips in the hands of the customer ahead of him clicked together.",
+    "ja": "両替窓口に列ができていた。サンチョルは並ばなかった。\n\n「替えないんですか？」\n\n「俺はやらん」サンチョルは自販機のほうへ歩いた。「やめてもう7年だ。あんたも今日は見るだけだぞ。家賃をつぎ込むもんじゃない。やりたきゃ月末に、払うもん払って残った金で来い」\n\n係員が{name}を見た。前の客が受け取ったチップがカチャッと鳴った。",
+    "zh-CN": "兑换窗口前排着队。相哲没去排。\n\n“您不换吗？”\n\n“我不玩。”相哲走向自动售货机。“有7年没玩了。你今天也看看就好。交房租的钱可不能拿来赌。真想玩就等到月底，该花的都花了，拿剩下的钱来。”\n\n工作人员看向{name}。前面的人刚接过筹码，碰得咔嗒一响。",
+    "zh-TW": "兌換櫃檯前排著隊。相哲沒去排。\n\n「您不換嗎？」\n\n「我不玩。」相哲走向販賣機。「有7年沒玩了。你今天也看看就好。繳房租的錢可不能拿來賭。真想玩就等到月底，該花的都花了，拿剩下的錢來。」\n\n工作人員看向{name}。前面的人剛接過籌碼，碰得咔嗒一響。"
+  },
+  "limit_choice0": {
+    "ko": "수첩에 얼마까지인지 적는다",
+    "en": "Write down how much to spend",
+    "ja": "手帳に上限額を書いておく",
+    "zh-CN": "在笔记本上写好上限",
+    "zh-TW": "在筆記本上寫好上限"
+  },
+  "limit_reply0": {
+    "ko": "빈 줄에 ‘월말. 100,000’이라고 썼다. 상철이 자판기 앞에서 그걸 보고 있었다.",
+    "en": "On the blank line he wrote, “End of the month. 100,000 won.” Sangchul was watching from the vending machine.",
+    "ja": "空けておいた行に「月末。10万ウォン」と書いた。自販機の前からサンチョルが見ていた。",
+    "zh-CN": "他在空着的那一行写下“月底。10万韩元”。相哲站在自动售货机前看着他写。",
+    "zh-TW": "他在空著的那一行寫下「月底。10萬韓元」。相哲站在販賣機前看著他寫。"
+  },
+  "limit_choice1": {
+    "ko": "“월말에 오면 얼마나 해도 돼요?”",
+    "en": "“How much could I play with if I came back at the end of the month?”",
+    "ja": "「月末に来たら、いくらまでならいいですか？」",
+    "zh-CN": "“我要是月底来，您说赌多少合适？”",
+    "zh-TW": "「我要是月底來，您說賭多少合適？」"
+  },
+  "limit_reply1": {
+    "ko": "“그걸 나한테 물어?” 상철이 동전을 넣었다. “남은 게 얼만지는 자네가 알지.”\n\n수첩은 꺼내지 않았다. 앞사람의 칩을 눈으로 셌다. 여섯 개였다.",
+    "en": "“You’re asking me?” Sangchul put a coin in. “You’re the one who knows how much you’ve got left.”\n\nHe left the notebook in his pocket and counted the chips in front of him. Six.",
+    "ja": "「それを俺に聞くのか？」サンチョルは硬貨を入れた。「いくら残ってるかは自分が一番よく知ってるだろ」\n\n手帳は出さなかった。前の客のチップを目で数えた。六枚あった。",
+    "zh-CN": "“这还问我？”相哲投了枚硬币。“剩多少钱，你自己最清楚。”\n\n他没拿笔记本，只用眼睛数了数前面那人的筹码。六枚。",
+    "zh-TW": "「這還問我？」相哲投了枚硬幣。「剩多少錢，你自己最清楚。」\n\n他沒拿筆記本，只用眼睛數了數前面那人的籌碼。六枚。"
+  },
+  "limit_choice2": {
+    "ko": "“저는 구경만 할게요. 다음에도요.”",
+    "en": "“I’m happy to watch. Next time, too.”",
+    "ja": "「見てるだけでいいです。次も」",
+    "zh-CN": "“我看看就好。下回也一样。”",
+    "zh-TW": "「我看看就好。下回也一樣。」"
+  },
+  "limit_reply2": {
+    "ko": "직원이 고개를 끄덕이고 다음 사람을 불렀다. 뒤에 섰던 남자가 {name}의 어깨를 밀고 들어왔다.",
+    "en": "The cashier nodded and called the next customer. The man behind {name} pushed past his shoulder.",
+    "ja": "係員はうなずいて次の客を呼んだ。後ろの男が{name}の肩を押しのけて前へ出た。",
+    "zh-CN": "工作人员点点头，叫了下一位。排在后面的男人挤开{name}的肩膀，走了上去。",
+    "zh-TW": "工作人員點點頭，叫了下一位。排在後面的男人擠開{name}的肩膀，走了上去。"
+  },
+  "no_clock": {
+    "ko": "다리가 아팠다. 남의 어깨 너머로 카드가 뒤집히는 것만 봤다. 둘 중에 하나 고르는 게 다였다. 속으로 골라 봤다. 세 번을 내리 맞혔다. 손이 어느새 지갑에 가 있었다.\n\n네 번째는 틀렸다.\n\n옆자리에서 누가 웃었다.\n\n“허허. 또 갔네.”\n\n쉰은 훌쩍 넘은 남자였다. 다리를 테이프로 감은 안경을 쓰고 있었다. 앞에 있던 칩이 다 쓸려 가는데 정말로 재미있는 이야기를 들은 사람처럼 웃었다. 딜러한테 “고생했어요” 하고 인사까지 했다.\n\n누가 잃고도 웃는지.\n\n상철을 찾았다. 상철은 멀리 기둥 옆에 앉아서 종이컵을 들고 이쪽을 보고 있었다.\n\n“총각, 지금 몇 시야?” 남자가 물었다.\n\n벽을 둘러봤다. 시계가 하나도 없었다. 휴대폰을 꺼냈다.\n\n“새벽 두 시 십 분이요.”\n\n“벌써?” 남자가 진심으로 놀랐다. 그러더니 {name}의 얼굴을 들여다봤다. “왼쪽 눈이 더 나쁘지? 자꾸 오른쪽으로 봐.”\n\n“어떻게 아세요?”\n\n“안경집을 이십 년 했어.” 남자가 주머니에서 파란 천을 꺼내 {name}의 휴대폰 화면을 닦아 줬다. 지문이 하나도 안 남게 구석까지 닦았다. “신촌에서. 이대 쪽 말고 반대쪽. 오안경이라고, 몰라? 내가 오 씨라.”\n\n모르는 가게였다. {name}이 고개를 젓자 오 사장이 또 웃었다.\n\n“하긴. 3년 됐으니까.”",
+    "en": "His legs ached. He’d been watching cards turn over from behind other people’s shoulders. It really was just one or the other. He picked a side in his head. Three right in a row. His hand was already on his wallet.\n\nHe got the fourth one wrong.\n\nSomeone in the next seat laughed.\n\n“Ha. There goes another one.”\n\nThe man was well past fifty. Tape held the arm of his glasses together. As the last of his chips were swept away, he laughed like someone had just told him a good joke. He even thanked the dealer.\n\nSee who’s still smiling when they lose.\n\nHe looked for Sangchul. There he was, sitting by a pillar in the distance with a paper cup in his hand, watching them.\n\n“What time is it, young man?”\n\nHe checked the walls. Not a clock in sight. He took out his phone.\n\n“Ten past two in the morning.”\n\n“Already?” The man looked genuinely surprised. Then he peered at {name}. “Your left eye’s worse, isn’t it? You keep favoring your right.”\n\n“How did you know?”\n\n“Ran an optical shop for twenty years.” He took a blue cloth out of his pocket and wiped the screen of {name}’s phone, right into the corners. Not a fingerprint left. “In Sinchon. Other end from Ewha. Oh Optical, ring a bell? Oh’s my name.”\n\n{name} shook his head. He’d never heard of it. Mr. Oh laughed again.\n\n“Well, it’s been three years.”",
+    "ja": "足が痛くなった。人の肩越しにカードがめくられるのをずっと見ていた。本当に二つに一つだった。心の中で選んでみた。三回続けて当たった。いつの間にか財布に手をかけていた。\n\n四回目は外れた。\n\n隣の席で誰かが笑った。\n\n「はは、また持ってかれた」\n\n五十はとうに過ぎていそうな男だった。眼鏡のつるにテープが巻いてあった。目の前のチップが全部さらわれていくのに、よほど面白い話でも聞いたように笑っていた。ディーラーに「お疲れさん」と挨拶までした。\n\n負けても笑ってるのが誰か。\n\nサンチョルを探した。遠くの柱のそばに座って、紙コップを手にこっちを見ていた。\n\n「兄ちゃん、今何時だ？」と男が聞いた。\n\n壁を見回した。時計が一つもない。携帯を出した。\n\n「夜中の2時10分です」\n\n「もう？」本気で驚いた顔だった。それから男は{name}の顔をのぞき込んだ。「左目のほうが悪いだろ。さっきから右目でばっかり見てる」\n\n「どうして分かるんですか？」\n\n「眼鏡屋を二十年やってたんだ」男はポケットから青い布を出して、{name}の携帯の画面を拭いてくれた。隅まで指紋一つ残さずに。「シンチョンでね。梨大とは反対側。オ眼鏡店、知らない？　俺がオだから」\n\n知らない店だった。{name}が首を振ると、オ社長はまた笑った。\n\n「まあ、もう3年だしな」",
+    "zh-CN": "腿都站酸了。他一直隔着别人的肩膀看翻牌。还真是二选一。他在心里猜了几次，连着猜对了三回。回过神来，手已经摸到了钱包。\n\n第四回猜错了。\n\n旁边座位上有人笑了。\n\n“呵呵，又没了。”\n\n那人看着五十好几了，眼镜腿上缠着胶带。面前的筹码全被收走，他却笑得像刚听了个特别逗的笑话。还跟荷官说了声“辛苦了”。\n\n谁输了钱还在笑。\n\n他去找相哲。相哲远远坐在柱子旁边，端着纸杯看着这边。\n\n“小伙子，几点了？”那人问。\n\n他往四周的墙上看了一圈。一只钟也没有。他拿出手机。\n\n“凌晨2点10分。”\n\n“都这时候了？”那人真吃了一惊，又凑近看了看{name}的脸。“你左眼差点儿吧？老是拿右眼看。”\n\n“您怎么知道？”\n\n“我开了二十年眼镜店。”那人从口袋里掏出块蓝布，替{name}擦了擦手机屏幕，边边角角连个指印都没留下。“在新村，跟梨大相反的方向。老吴眼镜，没听过？我姓吴嘛。”\n\n没听过这家店。{name}摇摇头，吴老板又笑了。\n\n“也是，都3年了。”",
+    "zh-TW": "腿都站痠了。他一直隔著別人的肩膀看翻牌。還真是二選一。他在心裡猜了幾次，連著猜對了三回。回過神來，手已經摸到了錢包。\n\n第四回猜錯了。\n\n旁邊座位上有人笑了。\n\n「呵呵，又沒了。」\n\n那人看著五十好幾了，鏡腳上纏著膠帶。面前的籌碼全被收走，他卻笑得像剛聽了個特別逗的笑話。還跟荷官說了聲「辛苦了」。\n\n誰輸了錢還在笑。\n\n他去找相哲。相哲遠遠坐在柱子旁邊，端著紙杯看著這邊。\n\n「年輕人，幾點了？」那人問。\n\n他往四周的牆上看了一圈。一個時鐘也沒有。他拿出手機。\n\n「凌晨2點10分。」\n\n「都這時候了？」那人真吃了一驚，又湊近看了看{name}的臉。「你左眼比較差吧？老是用右眼看。」\n\n「您怎麼知道？」\n\n「我開了二十年眼鏡行。」那人從口袋裡掏出塊藍布，替{name}擦了擦手機螢幕，邊邊角角連個指印都沒留下。「在新村，跟梨大相反的方向。老吳眼鏡行，沒聽過？我姓吳嘛。」\n\n沒聽過這家店。{name}搖搖頭，吳老闆又笑了。\n\n「也是，都3年了。」"
+  },
+  "hours_choice0": {
+    "ko": "“3년 동안 여기 계셨어요?”",
+    "en": "“You’ve been here three years?”",
+    "ja": "「3年もここにいるんですか？」",
+    "zh-CN": "“您在这儿待了3年？”",
+    "zh-TW": "「您在這裡待了3年？」"
+  },
+  "hours_reply0": {
+    "ko": "“아니지. 하루 놀러 왔는데.” 오 사장이 손가락을 꼽다가 그만두었다. “길이 좀 막히네.”",
+    "en": "“Oh no. I came for the day.” Mr. Oh started counting on his fingers, then gave up. “Traffic’s been a little heavy.”",
+    "ja": "「まさか。日帰りで遊びに来たんだよ」オ社長は指を折りかけてやめた。「ちょっと道が混んでてな」",
+    "zh-CN": "“哪儿啊，我就来玩一天。”吴老板掰着指头数了两下，又不数了。“路上有点儿堵。”",
+    "zh-TW": "「哪有，我只來玩一天。」吳老闆掰著指頭數了兩下，又不數了。「路上有點塞車。」"
+  },
+  "hours_choice1": {
+    "ko": "“따신 적은 있어요?”",
+    "en": "“Did you ever win?”",
+    "ja": "「勝ったことはあるんですか？」",
+    "zh-CN": "“您赢过吗？”",
+    "zh-TW": "「您贏過嗎？」"
+  },
+  "hours_reply1": {
+    "ko": "“첫날에.” 대답이 바로 나왔다. “첫날에 사백 땄어. 그날 갔어야 됐는데 버스가 끊겼더라고.”",
+    "en": "“First day.” The answer came at once. “I was up four million won. Should’ve gone home then. Missed the last bus.”",
+    "ja": "「初日にな」即答だった。「初日に400万ウォン勝った。あの日帰っときゃよかったんだが、もうバスがなかったんだ」",
+    "zh-CN": "“第一天。”他答得很快。“第一天赢了400万韩元。那天就该走的，可惜没车了。”",
+    "zh-TW": "「第一天。」他答得很快。「第一天贏了400萬韓元。那天就該走的，可惜沒車了。」"
+  },
+  "glasses": {
+    "ko": "사람들이 의자에서 자고 있었다. 구두를 벗어 가지런히 놓은 사람도 있었다. 오 사장이 커피 두 잔을 뽑아 와서 하나를 줬다. 마지막 동전인 것 같았다. 주머니를 두 번 뒤졌다.\n\n“여기가 여섯 시면 문을 닫아. 두 시간 남았네.”\n\n“네.”\n\n“총각.” 오 사장이 컵을 내려놓았다. “오만 원만 빌려줄 수 있어? 여섯 시 전에 줄게.”\n\n{name}의 지갑에는 돌아갈 때 쓰려고 남겨 둔 오만 원이 있었다.\n\n“공짜로 달라는 거 아니야. 맡길게.” 오 사장이 안경을 벗어서 {name}의 손에 올려놓았다. 테이프 감은 자리가 따뜻했다. “나 이거 없으면 저 문도 못 찾아. 그러니까 꼭 갚는다는 뜻이지.”\n\n안경을 벗은 얼굴은 열 살쯤 더 들어 보였다.\n\n“패가 안 보이실 텐데요.”\n\n“옆 사람이 욕하는 소리 들으면 알아.”",
+    "en": "People were asleep on the benches. Someone had taken off his dress shoes and lined them up neatly. Mr. Oh came back with two vending machine coffees and handed one over. Must have been his last coins. He’d checked his pockets twice.\n\n“They close at six. Two hours left.”\n\n“Right.”\n\n“Young man.” Mr. Oh put down his cup. “Could you lend me 50,000 won? I’ll have it back to you before six.”\n\n{name} had 50,000 won in his wallet that he’d saved for the trip home.\n\n“I’m not asking for a handout. Here, hold on to these.” He took off his glasses and laid them in {name}’s hand. The tape was still warm. “Can’t even find that door without them. That’s how you know I’ll pay you back.”\n\nHe looked ten years older without them.\n\n“How will you see the cards?”\n\n“I’ll know by the swearing next to me.”",
+    "ja": "ベンチで人が寝ていた。革靴を脱いできちんとそろえている人もいた。オ社長が自販機でコーヒーを二杯買ってきて、一杯くれた。最後の小銭だったらしい。ポケットを二度探っていた。\n\n「ここは6時に閉まるんだ。あと二時間か」\n\n「ええ」\n\n「兄ちゃん」オ社長がコップを置いた。「5万ウォンだけ貸してくれないか。6時までに返すから」\n\n{name}の財布には、帰りに使うつもりで残しておいた5万ウォンがあった。\n\n「ただでくれってんじゃない。これ、預けとく」オ社長は眼鏡を外し、{name}の手に載せた。テープを巻いたところが温かかった。「これがないとあのドアも見つけられん。だから必ず返すってことさ」\n\n眼鏡を外すと十も老けて見えた。\n\n「カードが見えないでしょう？」\n\n「隣の奴が悪態つくから分かるよ」",
+    "zh-CN": "有人在长椅上睡觉。还有人把皮鞋脱下来，整整齐齐摆在一起。吴老板买了两杯咖啡，递过来一杯。大概是最后几枚硬币了。他把口袋摸了两遍。\n\n“这儿6点关门。还有两个钟头。”\n\n“嗯。”\n\n“小伙子。”吴老板放下纸杯。“能不能借我5万韩元？6点前就还你。”\n\n{name}的钱包里正好有5万韩元，是留着回去路上用的。\n\n“我不白拿。这个押给你。”吴老板摘下眼镜，放到{name}手上。缠着胶带的地方还是温的。“没了它，连那扇门我都找不着。所以我肯定会还的。”\n\n摘了眼镜，他看着老了十岁。\n\n“那您看不清牌了吧？”\n\n“听旁边的人骂一声就知道了。”",
+    "zh-TW": "有人在長椅上睡覺。還有人把皮鞋脫下來，整整齊齊擺在一起。吳老闆買了兩杯咖啡，遞過來一杯。大概是最後幾枚硬幣了。他把口袋摸了兩遍。\n\n「這裡6點關門。還有兩個小時。」\n\n「嗯。」\n\n「年輕人。」吳老闆放下紙杯。「能不能借我5萬韓元？6點前就還你。」\n\n{name}的錢包裡正好有5萬韓元，是留著回去路上用的。\n\n「我不白拿。這個押給你。」吳老闆摘下眼鏡，放到{name}手上。纏著膠帶的地方還是溫的。「沒了它，連那扇門我都找不著。所以我肯定會還的。」\n\n摘了眼鏡，他看著老了十歲。\n\n「那您看不清牌了吧？」\n\n「聽旁邊的人罵一聲就知道了。」"
+  },
+  "loan_choice0": {
+    "ko": "오만 원을 빌려준다",
+    "en": "Lend him 50,000 won",
+    "ja": "5万ウォンを貸す",
+    "zh-CN": "借给他5万韩元",
+    "zh-TW": "借給他5萬韓元"
+  },
+  "loan_reply0": {
+    "ko": "오 사장은 두 손으로 받았다. 고개를 세 번 숙였다. 벽을 짚으면서 불빛 쪽으로 걸어갔다. 문은 잘 찾았다.\n\n{name}은 안경을 휴지에 싸서 안주머니에 넣었다. 돈을 빌려준 건 태어나서 처음이었다. 갚는 쪽은 6년을 했는데 이쪽에 앉아 있으니 뭘 해야 하는지 몰랐다.",
+    "en": "Mr. Oh took it with both hands. He bowed three times and made his way toward the lights, one hand on the wall. He found the door just fine.\n\n{name} wrapped the glasses in a tissue and slipped them into his inside pocket. He’d never lent anyone money before. He’d spent six years paying it back. Now that he was on the other side, he had no idea what to do.",
+    "ja": "オ社長は両手で受け取った。三度頭を下げて、壁伝いに明かりのほうへ歩いていった。ドアはちゃんと見つけた。\n\n{name}は眼鏡をティッシュで包んで内ポケットにしまった。人に金を貸したのは生まれて初めてだった。返すほうは6年やったのに、こっちの立場になるとどうしていいか分からなかった。",
+    "zh-CN": "吴老板双手接过钱，鞠了三次躬，扶着墙朝亮着灯的地方走去。门倒是找得挺准。\n\n{name}用纸巾包好眼镜，放进内兜。这辈子头一次借钱给别人。还钱还了6年，坐到另一边，反而不知道该干什么了。",
+    "zh-TW": "吳老闆雙手接過錢，鞠了三次躬，扶著牆朝亮著燈的地方走去。門倒是找得挺準。\n\n{name}用面紙包好眼鏡，放進內袋。這輩子第一次借錢給別人。還錢還了6年，坐到另一邊，反而不知道該幹什麼了。"
+  },
+  "loan_choice1": {
+    "ko": "“돈은 말고, 밥은 제가 살게요.”",
+    "en": "“I can buy you breakfast, if that helps.”",
+    "ja": "「お金は貸せませんけど、朝ご飯ならおごります」",
+    "zh-CN": "“钱就算了，我请您吃顿饭吧。”",
+    "zh-TW": "「錢就算了，我請您吃頓飯吧。」"
+  },
+  "loan_reply1": {
+    "ko": "“밥값이면 그냥 돈으로 주지.”\n\n“밥만 돼요.”\n\n오 사장이 {name}을 가만히 봤다. 안경을 도로 끼고 또 봤다. “깐깐하네.”\n\n거리에 해장국집 하나가 열려 있었다. 오 사장은 황태해장국을 시켜 놓고 숟가락을 닦았다. 자기 것을 닦고 {name}의 것도 닦았다. 한 그릇을 먹는 데 한 시간이 걸렸다. 자꾸 뭔가를 말하려다가 국물을 떴다.\n\n“여기 뜨거운 거 파는 데가 있는 줄 몰랐네.” 다 먹고 그렇게 말했다. 카지노에서 백 걸음 거리였다.\n\n가게 앞에서 오 사장은 산 위를 올려다봤다. 아직 불이 켜져 있었다.\n\n“임 사장도 참 별나. 하지도 않으면서 매달 와. 내 차표까지 끊어서.” 오 사장이 주머니에 손을 넣었다. “환불도 안 되는 걸.”\n\n13번이었다. {name}이 뭐라고 하기 전에 오 사장이 “먼저 가” 하고 손을 저었다.",
+    "en": "“If you’re spending it anyway, why not just give me the money?”\n\n“Breakfast only.”\n\nMr. Oh studied {name}, put his glasses back on and took another look. “Tough customer.”\n\nOne soup place was open on the street. Mr. Oh ordered dried pollock soup and wiped his spoon. Then he wiped {name}’s. It took him an hour to finish a bowl. Every time he looked ready to say something, he took another spoonful of broth.\n\n“Didn’t know they served hot food around here.” He said it when he was done. The casino was a hundred paces away.\n\nOutside, Mr. Oh looked up the hill. The lights were still on.\n\n“Mr. Im’s a funny one. Comes every month and never plays. Gets a ticket for me, too.” He put his hands in his pockets. “Can’t even get a refund.”\n\nSeat 13. Before {name} could speak, Mr. Oh waved him on. “You go ahead.”",
+    "ja": "「飯代出すくらいなら、その金をくれりゃいいのに」\n\n「ご飯だけです」\n\nオ社長は{name}をじっと見た。眼鏡をかけ直してもう一度見た。「手堅いねえ」\n\n通りに一軒だけ、スープの店が開いていた。オ社長は干しダラのヘジャングクを頼み、スプーンを拭いた。自分のを拭いてから、{name}のも拭いた。一杯食べるのに一時間かかった。何か言いかけては、汁をすくった。\n\n「この辺に温かいもんを出す店があったんだな」食べ終わってそう言った。カジノから百歩のところだった。\n\n店を出るとオ社長は山の上を見上げた。まだ明かりがついていた。\n\n「イム社長も物好きだね。自分じゃやらないのに毎月来て、俺の切符まで買ってさ」オ社長はポケットに手を入れた。「払い戻しもきかないやつを」\n\n13番だ。{name}が何か言う前に、オ社長は「先に行きな」と手を振った。",
+    "zh-CN": "“有那饭钱，还不如直接给我呢。”\n\n“只能请您吃饭。”\n\n吴老板盯着{name}看了一会儿，重新戴上眼镜，又看了一眼。“还挺有原则。”\n\n街上有家醒酒汤店开着门。吴老板点了干明太鱼汤，擦了擦勺子。擦完自己的，又帮{name}擦了。吃一碗汤饭花了一个钟头。他每次像是要说点什么，最后都只舀了口汤。\n\n“还真不知道这附近有卖热乎饭的。”吃完他才说。离赌场不过一百步。\n\n出了店门，吴老板抬头看着山上。灯还亮着。\n\n“林老板也真够怪的。自己又不玩，每个月都来，还给我买票。”吴老板把手揣进口袋。“买的还是不能退的。”\n\n13号。没等{name}开口，吴老板就挥了挥手。“你先走吧。”",
+    "zh-TW": "「既然要花錢吃飯，不如直接給我吧。」\n\n「只能請您吃飯。」\n\n吳老闆盯著{name}看了一會兒，重新戴上眼鏡，又看了一眼。「還真有原則。」\n\n街上有家賣醒酒湯的店開著門。吳老闆點了明太魚乾湯，擦了擦湯匙。擦完自己的，又幫{name}擦了。吃一碗湯飯花了一個小時。他每次像是要說點什麼，最後都只舀了口湯。\n\n「還真不知道這附近有賣熱食的。」吃完他才說。離賭場不過一百步。\n\n出了店門，吳老闆抬頭看著山上。燈還亮著。\n\n「林老闆也真奇怪。自己又不玩，每個月都來，還給我買票。」吳老闆把手揣進口袋。「買的還是不能退的。」\n\n13號。沒等{name}開口，吳老闆就揮了揮手。「你先走吧。」"
+  },
+  "loan_choice2": {
+    "ko": "“죄송해요. 저는 못 빌려드려요.”",
+    "en": "“I’m sorry. I can’t lend you the money.”",
+    "ja": "「すみません。お貸しできません」",
+    "zh-CN": "“对不起，这钱我不能借给您。”",
+    "zh-TW": "「對不起，這錢我不能借給您。」"
+  },
+  "loan_reply2": {
+    "ko": "“허허.”\n\n잃을 때와 똑같은 웃음이었다. 오 사장은 안경을 도로 끼고 {name}의 어깨를 두드렸다.\n\n“잘했어. 그래야지.” 커피도 끝까지 마시라고 손짓했다. “나도 처음엔 그랬어.”",
+    "en": "“Ha.”\n\nThat same laugh as when he lost. Mr. Oh put his glasses back on and patted {name} on the shoulder.\n\n“Good. That’s the way.” He motioned for him to finish his coffee. “That’s how I was at first, too.”",
+    "ja": "「はは」\n\n負けた時と同じ笑い方だった。オ社長は眼鏡をかけ直し、{name}の肩をたたいた。\n\n「それでいいんだよ」コーヒーも飲み干せと手で促した。「俺も最初はそうだった」",
+    "zh-CN": "“呵呵。”\n\n跟输钱时一模一样的笑声。吴老板重新戴上眼镜，拍了拍{name}的肩膀。\n\n“做得好。就该这样。”他打手势，让他把咖啡喝完。“我起初也这样。”",
+    "zh-TW": "「呵呵。」\n\n跟輸錢時一模一樣的笑聲。吳老闆重新戴上眼鏡，拍了拍{name}的肩膀。\n\n「做得好。就該這樣。」他打手勢，讓他把咖啡喝完。「我起初也這樣。」"
+  },
+  "mist": {
+    "ko": "불이 켜지자 사람들이 한꺼번에 밀려 나왔다. 밝은 데서 보니 다들 얼굴색이 같았다. 산에서 안개가 내려와서 전당포 뒤 공터의 차들이 지붕만 보였다.\n\n상철이 난간에 기대서 있었다. 종이컵이 세 개 겹쳐져 있었다. 밤새 저기 있었던 모양이었다.\n\n“봤어?”\n\n“네.”\n\n“웃지.” 상철이 말했다. “처음부터 저랬어. 싫은 소리를 못 해. 외상도 다 깔아 주고.”\n\n안개 속에서 셔틀버스가 시동을 걸었다.\n\n“저 사람 여기 처음 데려온 게 누군지 알아?”\n\n대답하지 않았다. 알 것 같아서였다.\n\n“가게 이전하는 거 내가 해 줬거든. 권리금 잘 받았다고 고맙다길래, 하루 놀다 오자고 했지.” 상철이 컵을 하나씩 떼어 냈다가 도로 겹쳤다. “그날 나는 막차 타고 왔어. 저 사람은 조금만 더 한다고 하고.”\n\n“그래서 매달 오시는 거예요?”\n\n“이자만 내는 거야.” 상철이 말했다. “처음엔 나도 밥이 안 넘어갔어. 두 달 가데. 근데 차표를 끊기 시작하니까 잠이 와. 사람이 그래. 방법만 찾으면 다 살아져.”\n\n목소리가 따뜻했다. 살림 잘하는 법을 알려 주는 사람 같았다. {name}은 고개를 끄덕이다가 중간에 멈췄다.",
+    "en": "When the lights came up, everyone poured out at once. In daylight their faces all looked the same color. Mist rolled down the mountain until all he could see behind the pawnshops were the roofs of the cars.\n\nSangchul leaned against the railing. Three paper cups, one inside the other. He must have been out there all night.\n\n“Saw him?”\n\n“Yes.”\n\n“Laughs, doesn’t he?” Sangchul said. “Always been that way. Could never say no to anyone. Let everybody buy on credit.”\n\nA shuttle bus started up in the mist.\n\n“Know who brought him here the first time?”\n\nHe didn’t answer. He thought he knew.\n\n“I handled the move for his shop. Got him a good price for the lease premium. He wanted to thank me, so I said let’s go have some fun for a day.” Sangchul separated the cups one at a time, then stacked them again. “I took the last bus home. He said he’d stay a little longer.”\n\n“Is that why you come every month?”\n\n“Just paying the interest.” Sangchul said it lightly. “At first I couldn’t even get my food down. Lasted two months. Once I started buying that ticket, I could sleep again. Funny how people are. You find a way, you get by.”\n\nHe sounded so warm. He might have been giving him tips on running a household. {name} caught himself nodding and stopped.",
+    "ja": "明かりがつくと人が一斉に出てきた。明るいところで見ると、みんな同じ顔色だった。山から霧が下りて、質屋の裏の車は屋根しか見えなくなった。\n\nサンチョルが手すりにもたれていた。紙コップが三つ重ねてあった。一晩中そこにいたらしい。\n\n「見たか？」\n\n「はい」\n\n「笑うだろ」とサンチョルが言った。「昔からああでさ。人に嫌なことが言えない。誰にでもツケで売っちまう」\n\n霧の中で送迎バスのエンジンがかかった。\n\n「あの人を最初にここに連れてきたの、誰だと思う？」\n\n答えなかった。分かる気がしたからだ。\n\n「店の移転を俺が世話したんだよ。権利金が高く取れたって礼を言われてさ。じゃあ一日遊んでこようって誘ったんだ」サンチョルは紙コップを一つずつ外して、また重ねた。「俺はその日の最終で帰った。あの人はもう少しいるって」\n\n「それで毎月来てるんですか？」\n\n「利息だけ払ってるんだよ」とサンチョルは言った。「最初は俺だって飯が喉を通らなかった。二か月はな。ところが切符を買うようになったら眠れるんだよ。人間なんてそんなもんだ。やりようさえ分かりゃ、どうにか生きてける」\n\n優しい声だった。家計のやりくりでも教えてくれているような。{name}はうなずきかけて、途中でやめた。",
+    "zh-CN": "灯一亮，人一下子都涌了出来。到了亮处看，人人脸色都差不多。雾从山上漫下来，当铺后面那些车只剩车顶还看得见。\n\n相哲靠在栏杆上。三个纸杯摞在一起。看样子他在那儿待了一夜。\n\n“看见了？”\n\n“嗯。”\n\n“爱笑吧。”相哲说。“他从前就这样。说不出一句得罪人的话，谁来赊账都行。”\n\n雾里，一辆接驳车发动了。\n\n“知道头一回是谁带他来的吗？”\n\n他没回答。他想自己大概知道。\n\n“他的店搬家是我给办的。转让费谈了个好价钱，他要谢我，我就说那去玩一天吧。”相哲把纸杯一个个分开，又摞回去。“我坐末班车回去了。他说再待一会儿。”\n\n“所以您每个月都来？”\n\n“我也就付个利息。”相哲说。“刚开始我也吃不下饭。也就两个月吧。可自打开始买那张票，我就睡得着了。人就这样，总能想个办法把日子过下去。”\n\n声音很温和，像是在教人怎么精打细算过日子。{name}点头点到一半，停住了。",
+    "zh-TW": "燈一亮，人一下子都湧了出來。到了亮一點的地方一看，人人臉色都差不多。霧從山上漫下來，當舖後面那些車只剩車頂還看得見。\n\n相哲靠在欄桿上。三個紙杯疊在一起。看樣子他在那兒待了一夜。\n\n「看見了？」\n\n「嗯。」\n\n「愛笑吧。」相哲說。「他從前就這樣。說不出一句得罪人的話，誰來賒帳都行。」\n\n霧裡，一輛接駁車發動了。\n\n「知道第一次是誰帶他來的嗎？」\n\n他沒回答。他想自己大概知道。\n\n「他的店搬家是我給辦的。頂讓金談了個好價錢，他要謝我，我就說那去玩一天吧。」相哲把紙杯一個個分開，又疊了回去。「我坐末班車回去了。他說再待一會兒。」\n\n「所以您每個月都來？」\n\n「我也就付個利息。」相哲說。「剛開始我也吃不下飯。也就兩個月吧。可自打開始買那張票，我就睡得著了。人就這樣，總能想個辦法把日子過下去。」\n\n聲音很溫和，像是在教人怎麼精打細算過日子。{name}點頭點到一半，停住了。"
+  },
+  "ask_why": {
+    "ko": "“그럼 저는 왜 데려오셨어요?”",
+    "en": "“Then why bring me?”",
+    "ja": "「じゃあ、どうして僕を連れてきたんですか？」",
+    "zh-CN": "“那您为什么带我来？”",
+    "zh-TW": "「那您為什麼帶我來？」"
+  },
+  "why": {
+    "ko": "상철이 입을 열었다가 닫았다. 한참 뒤에 나온 대답은 짧았다.\n\n“모르겠어.” 그러고는 덧붙였다. “혼자 오기가 싫었나 봐.”",
+    "en": "Sangchul opened his mouth, then closed it. After a long silence came a short answer.\n\n“I don’t know.” Then he added, “Maybe I didn’t want to come alone.”",
+    "ja": "サンチョルは口を開いて閉じた。長い間を置いて返ってきた答えは短かった。\n\n「分からん」それから付け足した。「一人で来るのが嫌だったのかな」",
+    "zh-CN": "相哲张了张嘴，又闭上了。过了好久，回答却很短。\n\n“不知道。”他又补了一句。“可能是不想一个人来吧。”",
+    "zh-TW": "相哲張了張嘴，又閉上了。過了好久，回答卻很短。\n\n「不知道。」他又補了一句。「可能是不想一個人來吧。」"
+  },
+  "ask_me": {
+    "ko": "“저도 저렇게 될 줄 아셨어요?”",
+    "en": "“Did you think I’d end up like him?”",
+    "ja": "「僕もああなると思ったんですか？」",
+    "zh-CN": "“您觉得我也会变成他那样吗？”",
+    "zh-TW": "「您覺得我也會變成他那樣嗎？」"
+  },
+  "answer0": {
+    "ko": "“자네는 적더라고. 얼마까지인지.” 상철이 말했다. “저 사람은 첫날부터 안 적었어. 자네는 어디 데려가도 되겠어.”",
+    "en": "“You wrote it down,” Sangchul said. “How much you’d spend. He didn’t do that his first day. I could take you anywhere.”",
+    "ja": "「あんたは書き留めてたよな。いくらまでって」サンチョルが言った。「あの人は初日から書かなかった。あんたならどこへ連れて行っても大丈夫だな」",
+    "zh-CN": "“你会记下来啊。最多能花多少。”相哲说。“他头一天就没记。你这人，我带到哪儿都放心。”",
+    "zh-TW": "「你會記下來啊。最多能花多少。」相哲說。「他第一天就沒記。你這人，我帶到哪裡都放心。」"
+  },
+  "answer1": {
+    "ko": "“자네는 하고 싶어 죽겠는 얼굴로 밤새 서 있데.” 상철이 말했다. “저 사람은 첫날부터 못 서 있었어. 자네는 어디 데려가도 되겠어.”",
+    "en": "“You stood there all night looking like you’d give anything to play,” Sangchul said. “On his first day, he couldn’t wait to sit down and play. I could take you anywhere.”",
+    "ja": "「やりたくてたまらんって顔で一晩中立ってたよな」サンチョルが言った。「あの人は初日から立って見ちゃいられなかった。あんたならどこへ連れて行っても大丈夫だな」",
+    "zh-CN": "“你想玩得要命，愣是站了一夜。”相哲说。“他头一天就站不住了。你这人，我带到哪儿都放心。”",
+    "zh-TW": "「你想玩得要命，卻硬是站了一整晚。」相哲說。「他第一天就站不住了。你這人，我帶到哪裡都放心。」"
+  },
+  "answer2": {
+    "ko": "“자네는 남이 다 잃는 걸 몇 시간을 보고도 얼굴이 안 변하데.” 상철이 말했다. “그거 아무나 못 해. 자네는 어디 데려가도 되겠어.”",
+    "en": "“Watched people lose everything for hours, and your face never changed,” Sangchul said. “Not everybody can do that. I could take you anywhere.”",
+    "ja": "「人がすっからかんになるのを何時間見ても顔色一つ変えん」サンチョルが言った。「誰にでもできることじゃない。あんたならどこへ連れて行っても大丈夫だな」",
+    "zh-CN": "“看人家输个精光，看了好几个钟头，脸色一点儿都没变。”相哲说。“这可不是谁都做得到的。你这人，我带到哪儿都放心。”",
+    "zh-TW": "「看人家輸個精光，看了好幾個小時，臉色一點都沒變。」相哲說。「這可不是誰都做得到的。你這人，我帶到哪裡都放心。」"
+  },
+  "praise": {
+    "ko": "칭찬이었다. 서울에 와서 들은 것 중에 제일 큰 칭찬 같았다. 고맙다고 하려다가 난간 아래의 차들을 봤다.",
+    "en": "It was a compliment. Maybe the biggest he’d heard since coming to Seoul. He was about to say thank you when he caught sight of the cars below the railing.",
+    "ja": "褒められた。ソウルに来て一番の褒め言葉かもしれなかった。礼を言おうとして、手すりの下に並ぶ車が目に入った。",
+    "zh-CN": "是在夸他。来首尔以后，好像还没人这么夸过他。正想道谢，他看见了栏杆底下那些车。",
+    "zh-TW": "是在誇他。來首爾以後，好像還沒人這麼誇過他。正想道謝，他看見了欄桿底下那些車。"
+  },
+  "profession": {
+    "ko": "“소개하는 게 내 일이야.” 버스 쪽으로 걸으면서 상철이 혼잣말처럼 말했다. “집도 소개하고, 사람도 소개하고. 집은 나중에 물이 새면 고치면 되거든.”\n\n{name}은 다음 말을 기다렸다. 상철은 거기서 말을 끊고 차표를 꺼냈다. 세 장이었다.",
+    "en": "“I introduce people. That’s my job.” Sangchul was talking to himself as they walked to the bus. “Find homes for people, put people in touch. With a house, if it springs a leak, you can always fix it.”\n\n{name} waited for him to finish. Sangchul broke off and took out the tickets. Three of them.",
+    "ja": "「紹介するのが俺の仕事だ」バスに向かって歩きながら、サンチョルが独り言のように言った。「家も紹介するし、人も紹介する。家なら、あとから水が漏れても直せるんだけどな」\n\n{name}は続きを待った。サンチョルはそこで話を切り、切符を出した。三枚あった。",
+    "zh-CN": "“我干的就是给人介绍的活儿。”去坐车的路上，相哲自言自语似的说。“房子也介绍，人也介绍。房子嘛，往后漏了水，还能修。”\n\n{name}等着他往下说。相哲打住了，掏出车票。三张。",
+    "zh-TW": "「我的工作就是替人牽線。」去坐車的路上，相哲自言自語似的說。「房子也介紹，人也介紹。房子嘛，往後漏了水，還能修。」\n\n{name}等著他往下說。相哲打住了，掏出車票。三張。"
+  },
+  "departure": {
+    "ko": "상철은 12번에 앉아 13번에 점퍼를 놓지 않았다. 문 쪽을 보고 있었다. 기사가 시계를 봤다.",
+    "en": "Sangchul sat in 12. This time he didn’t put his jacket on 13. He kept watching the door. The driver checked the time.",
+    "ja": "サンチョルは12番に座り、13番には上着を置かなかった。ずっとドアのほうを見ていた。運転手が時計を見た。",
+    "zh-CN": "相哲坐在12号，没把外套放到13号上。他一直望着车门。司机看了看表。",
+    "zh-TW": "相哲坐在12號，沒把外套放到13號上。他一直望著車門。司機看了看手錶。"
+  },
+  "missing": {
+    "ko": "오 사장은 오지 않았다. 문이 닫히고 버스가 움직였다. 안주머니에서 휴지에 싼 안경을 꺼냈다.\n\n“이걸 맡기셨는데요.”\n\n상철이 안경을 봤다. 그러고는 자기 열쇠고리를 꺼내서 하나를 골라 보여 줬다. 작고 오래된 열쇠였다. 가게 셔터 열쇠 같았다.\n\n“나한테는 이걸 맡겼어.” 상철이 말했다. “3년 전에.”\n\n안경 너머로 산이 휘어 보였다. 안경다리에 감긴 테이프를 손톱으로 눌러 붙였다. 안 보일 텐데. 버스가 터널에 들어갈 때까지 그 생각만 했다.",
+    "en": "Mr. Oh never came. The doors shut and the bus pulled away. He took the glasses wrapped in tissue out of his inside pocket.\n\n“He left me these.”\n\nSangchul looked at them. Then he pulled out his key ring and picked out a small, worn key to show him. It looked like the key to a shop shutter.\n\n“This is what he left me,” Sangchul said. “Three years ago.”\n\nThrough the lenses, the mountains bent. He pressed down the tape on the arm with a fingernail. How would the man see? He was still wondering when the bus entered a tunnel.",
+    "ja": "オ社長は来なかった。ドアが閉まり、バスが動きだした。内ポケットからティッシュに包んだ眼鏡を取り出した。\n\n「これ、預かったんですけど」\n\nサンチョルは眼鏡を見た。それから自分のキーホルダーを取り出し、一つ選んで見せた。小さな古い鍵だった。店のシャッターの鍵のようだった。\n\n「俺にはこれを預けたよ」とサンチョルが言った。「3年前にな」\n\nレンズ越しに山がゆがんで見えた。つるのテープを爪で押さえ直した。見えないだろうな。バスがトンネルに入るまで、そのことばかり考えていた。",
+    "zh-CN": "吴老板没来。车门关上，车开了。他从内兜掏出纸巾包着的眼镜。\n\n“他把这个押给我了。”\n\n相哲看了看眼镜，然后掏出自己的钥匙串，挑了一把给他看。小小的旧钥匙，像是店铺卷帘门的钥匙。\n\n“他押给我的是这个。”相哲说。“3年前。”\n\n隔着镜片，山都弯了。他用指甲把眼镜腿上的胶带按紧。那人该看不清了吧。一直到车进了隧道，他都在想这件事。",
+    "zh-TW": "吳老闆沒來。車門關上，車開了。他從內袋掏出面紙包著的眼鏡。\n\n「他把這個押給我了。」\n\n相哲看了看眼鏡，然後掏出自己的鑰匙串，挑了一把給他看。小小的舊鑰匙，像是店裡鐵捲門的鑰匙。\n\n「他押給我的是這個。」相哲說。「3年前。」\n\n隔著鏡片，山都彎了。他用指甲把鏡腳上的膠帶按緊。那人該看不清了吧。一直到車進了隧道，他都在想這件事。"
+  },
+  "aboard": {
+    "ko": "문이 반쯤 닫혔을 때 누가 손으로 막았다.\n\n“환불이 안 된다며.” 오 사장이 숨을 몰아쉬었다. “그럼 아깝잖아.”\n\n상철은 아무 말도 안 했다. 일어나서 창가를 내줬다. 앉으면서 손잡이를 한 번 헛잡았다.\n\n영월을 지날 때 오 사장은 잠들었다. 상철은 서울까지 한숨도 안 잤다. 오 사장 쪽으로는 한 번도 안 봤는데, 햇빛이 들자 팔을 뻗어서 커튼을 쳐 줬다.\n\n터미널에 내려서 오 사장이 {name}에게 손을 내밀었다.\n\n“전화 한 통만 빌려줘. 이건 안 갚아도 되지?”\n\n번호는 외우고 있었다. 신호가 길게 갔다. 오 사장은 등을 돌리고 서서 파란 천으로 안경을 닦았다. 닦고 또 닦았다. 신호는 계속 가고 있었다.\n\n헤어질 때 그 천을 {name}에게 줬다. “화면 자주 닦아. 눈 나빠져.”",
+    "en": "The doors were halfway shut when a hand stopped them.\n\n“You said there’s no refund.” Mr. Oh was out of breath. “Be a shame to waste it.”\n\nSangchul got up without a word and gave him the window seat. His hand missed the rail the first time he reached for it as he sat down.\n\nBy Yeongwol, Mr. Oh was asleep. Sangchul stayed awake all the way to Seoul. He never once looked over at Mr. Oh, but when the sun came in he reached across and drew the curtain.\n\nAt the terminal, Mr. Oh held a hand out to {name}.\n\n“Lend me a phone call? That’s one I don’t have to pay back, right?”\n\nHe knew the number by heart. The phone rang and rang. Mr. Oh turned his back and polished his glasses with the blue cloth. He wiped them over and over. The ringing went on.\n\nWhen they parted, he handed {name} the cloth. “Wipe your screen often. It’s hard on the eyes.”",
+    "ja": "ドアが半分閉まったところで、誰かが手で押さえた。\n\n「払い戻しがきかないんだろ」オ社長が息を切らしていた。「じゃあ、もったいないじゃないか」\n\nサンチョルは黙って立ち上がり、窓側を譲った。座る時、一度手すりをつかみ損ねた。\n\nヨンウォルを過ぎる頃にはオ社長は眠っていた。サンチョルはソウルまで一睡もしなかった。一度も隣を見なかったくせに、日が差し込むと腕を伸ばしてカーテンを引いてやった。\n\nターミナルで降りると、オ社長が{name}に手を差し出した。\n\n「電話一本貸してくれよ。これは返さなくていいよな？」\n\n番号は覚えていた。呼び出し音が長く続いた。オ社長は背を向け、青い布で眼鏡を拭いた。何度も何度も拭いた。まだ呼び出し音がしていた。\n\n別れ際、その布を{name}にくれた。「画面はこまめに拭けよ。目に悪いからな」",
+    "zh-CN": "车门刚关到一半，一只手挡住了门。\n\n“不是说退不了吗？”吴老板喘着气。“那多可惜。”\n\n相哲一句话没说，站起来让出靠窗的座位。自己坐下时，伸手去抓扶手，头一下抓了个空。\n\n过宁越的时候，吴老板睡着了。相哲一直到首尔都没合眼。他一次也没往吴老板那边看，阳光照进来时，却伸手替他拉上了窗帘。\n\n下了车，吴老板朝{name}伸出手。\n\n“借我打个电话。这个不用还吧？”\n\n号码他记得。响了很久都没人接。吴老板背过身去，用蓝布擦眼镜。擦了又擦。听筒里还在响。\n\n分开时，他把那块布给了{name}。“常擦擦屏幕。对眼睛不好。”",
+    "zh-TW": "車門剛關到一半，一隻手擋住了門。\n\n「不是說退不了嗎？」吳老闆喘著氣。「那多可惜。」\n\n相哲一句話沒說，站起來讓出靠窗的座位。自己坐下時，伸手去抓扶手，第一下撲了個空。\n\n過寧越的時候，吳老闆睡著了。相哲一直到首爾都沒合眼。他一次也沒往吳老闆那邊看，陽光照進來時，卻伸手替他拉上了窗簾。\n\n下了車，吳老闆朝{name}伸出手。\n\n「借我打個電話。這個不用還吧？」\n\n號碼他記得。響了很久都沒人接。吳老闆背過身去，用藍布擦眼鏡。擦了又擦。聽筒裡還在響。\n\n分開時，他把那塊布給了{name}。「螢幕要常擦，太髒了傷眼睛。」"
+  },
+  "waving": {
+    "ko": "오 사장은 정류장까지 나와 있었다. 타지는 않았다. 버스가 움직이자 손을 흔들었다. 창 안에 누가 있는지 안 보일 것 같은데 끝까지 흔들었다.\n\n“매달 저래.” 상철이 말했다. “배웅은 꼭 나와.”\n\n13번 자리에 햇빛이 들었다. 상철이 점퍼를 벗어서 거기 놓았다.",
+    "en": "Mr. Oh was there at the stop. He didn’t board. As the bus moved off, he waved until the last moment, long after he could have made out anyone behind the glass.\n\n“Every month,” Sangchul said. “He’s always here to see us off.”\n\nSunlight fell on seat 13. Sangchul took off his jacket and put it there.",
+    "ja": "オ社長はバス停まで来ていた。乗りはしなかった。バスが動きだすと手を振った。窓の中なんかもう見えないだろうに、最後まで振っていた。\n\n「毎月ああなんだ」とサンチョルが言った。「見送りには必ず来る」\n\n13番の席に日が差した。サンチョルは上着を脱いでそこに置いた。",
+    "zh-CN": "吴老板一直送到了车站。没上车。车开了，他就挥手。隔着玻璃，应该早就看不清车里的人了，他还在挥。\n\n“每个月都这样。”相哲说。“送车他一定来。”\n\n阳光照在13号座上。相哲脱下外套，放在了那里。",
+    "zh-TW": "吳老闆一直送到了車站。沒上車。車開了，他就揮手。隔著玻璃，應該早就看不清車裡的人了，他還在揮。\n\n「每個月都這樣。」相哲說。「送車他一定來。」\n\n陽光照在13號座上。相哲脫下外套，放在了那裡。"
+  },
+  "ledger": {
+    "ko": "수첩을 폈다. 오늘 쓴 돈을 적었다. 차푯값은 상철이 끝까지 안 받았다.\n\n{name}은 맨 뒷장을 폈다.",
+    "en": "He opened his notebook and added up the day’s expenses. Sangchul had flatly refused to let him pay for the tickets.\n\n{name} turned to the very last page.",
+    "ja": "手帳を開いて今日使った金を書いた。サンチョルは最後まで切符代を受け取らなかった。\n\n{name}は一番後ろのページを開いた。",
+    "zh-CN": "他翻开笔记本，记下今天花的钱。相哲怎么也不肯收车票钱。\n\n{name}翻到最后一页。",
+    "zh-TW": "他翻開筆記本，記下今天花的錢。相哲怎麼也不肯收車票錢。\n\n{name}翻到最後一頁。"
+  },
+  "owed": {
+    "ko": "가을에 적어 둔 ‘복비 34만’ 밑에 한 줄을 더 썼다.",
+    "en": "Below “Agent’s fee, 340,000 won,” which he’d written in the fall, he added a line.",
+    "ja": "秋に書いた「仲介手数料34万ウォン」の下に一行書き足した。",
+    "zh-CN": "秋天记下的“中介费34万韩元”下面，又添了一行。",
+    "zh-TW": "秋天記下的「仲介費34萬韓元」下面，又添了一行。"
+  },
+  "paid": {
+    "ko": "줄을 그어 지운 ‘커피 2잔’밖에 없던 장이었다. 그 밑에 썼다.",
+    "en": "All that was on the page was “Two coffees,” crossed out. He wrote underneath it.",
+    "ja": "線を引いて消した「コーヒー2杯」しかないページだった。その下に書いた。",
+    "zh-CN": "那页只有划掉的“咖啡两杯”。他在下面写道。",
+    "zh-TW": "那頁只有划掉的「咖啡兩杯」。他在下面寫道。"
+  },
+  "eleven": {
+    "ko": "‘정선 왕복. 11번 것만.’\n\n상철에게서 문자가 왔다.\n\n‘잘 들어갔지.’",
+    "en": "“Round trip to Jeongseon. Seat 11 only.”\n\nA text from Sangchul.\n\n“Home safe?”",
+    "ja": "「チョンソン往復。11番の分だけ」\n\nサンチョルからメッセージが来た。\n\n「ちゃんと帰れたか」",
+    "zh-CN": "“旌善往返。只算11号座。”\n\n相哲发来一条消息。\n\n“到家了吧？”",
+    "zh-TW": "「旌善往返。只算11號座。」\n\n相哲發來一條訊息。\n\n「平安到家了吧？」"
+  },
+  "next_month": {
+    "ko": "‘다음 달에도 가세요?’",
+    "en": "“Are you going next month, too?”",
+    "ja": "「来月も行くんですか？」",
+    "zh-CN": "“您下个月还去吗？”",
+    "zh-TW": "「您下個月還去嗎？」"
+  },
+  "next_reply": {
+    "ko": "답이 안 왔다. 씻고 나왔을 때 와 있었다.\n\n‘가야지.’",
+    "en": "No reply. It was there when he got out of the shower.\n\n“Have to.”",
+    "ja": "返事が来なかった。風呂から上がると届いていた。\n\n「行かなきゃな」",
+    "zh-CN": "一直没回。洗完澡出来，回复到了。\n\n“得去啊。”",
+    "zh-TW": "一直沒回。洗完澡出來，才看到他的回覆。\n\n「得去啊。」"
+  },
+  "fare": {
+    "ko": "‘차푯값 계좌 보내 주세요.’",
+    "en": "“Send me your account number for the fare.”",
+    "ja": "「切符代を振り込むので口座番号を教えてください」",
+    "zh-CN": "“您把账号给我吧，我把车票钱转给您。”",
+    "zh-TW": "「給我您的帳號吧，我把車錢轉給您。」"
+  },
+  "fare_reply": {
+    "ko": "‘그냥 둬. 그건 내가 내야 되는 거야.’\n\n‘내야 되는’에서 잠깐 멈췄다. 사 준다는 말하고는 달랐다.",
+    "en": "“Leave it. That one’s mine to pay.”\n\nHe paused at “mine to pay.” It sounded different from “my treat.”",
+    "ja": "「いいよ。それは俺が払わなきゃならん金だ」\n\n「払わなきゃならん」のところで少し手が止まった。おごってやる、とは違った。",
+    "zh-CN": "“不用了。这钱该我出。”\n\n他在“该我出”三个字上停了停。和“我请客”听着不一样。",
+    "zh-TW": "「不用了。這錢本來就該我出。」\n\n他在「該我出」三個字上停了停。和「我請客」聽著不一樣。"
+  },
+  "name_jo": {
+    "ko": "조 이사",
+    "en": "Director Jo",
+    "ja": "チョ取締役",
+    "zh-CN": "赵董事",
+    "zh-TW": "趙董事"
+  },
+  "name_heo": {
+    "ko": "허 부장",
+    "en": "Manager Heo",
+    "ja": "ホ部長",
+    "zh-CN": "许部长",
+    "zh-TW": "許部長"
+  },
+  "name_neighbor": {
+    "ko": "옆자리 남자",
+    "en": "Man beside him",
+    "ja": "隣の男性",
+    "zh-CN": "旁边的男人",
+    "zh-TW": "旁邊的男人"
+  },
+  "name_oh": {
+    "ko": "오 사장",
+    "en": "Mr. Oh",
+    "ja": "オ社長",
+    "zh-CN": "吴老板",
+    "zh-TW": "吳老闆"
+  }
+}

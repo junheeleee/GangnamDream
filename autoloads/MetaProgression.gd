@@ -454,6 +454,27 @@ func validate_scene_replay_snapshot(scene_id: String, snapshot: Variant) -> Dict
 			return {}
 		return DEMO_CORE_LOOP_V2.validated_complete_first_bill_replay_snapshot(
 			decoded as Dictionary)
+	if common.has("autumn"):
+		# This format owns one read-only scene, never the old multi-choice
+		# closure. An exam rejection or attending as a friend is not a kiss.
+		if not _dictionary_has_exact_string_keys(common, [
+				"schema", "scene_id", "player_name", "turn", "moral_tint", "housing", "autumn"]):
+			return {}
+		var detail: Variant = common.autumn
+		if not detail is Dictionary or detail.get("answer") not in ["00", "10"]:
+			return {}
+		if scene_id == "arc_daeun_first_kiss":
+			if common.turn != 87 or detail.size() != 1:
+				return {}
+		elif scene_id == "arc_jiyeon_first_kiss":
+			if common.turn != 88 or detail.size() != 3 or not detail.get("asked") is bool \
+					or detail.get("daeun") not in ["left", "friend", "skip"]:
+				return {}
+		else:
+			return {}
+		common.turn = int(common.turn)
+		common.schema = SCENE_REPLAY_SCHEMA
+		return common
 	return _validated_generic_scene_replay_snapshot(decoded as Dictionary)
 
 func _validated_scene_replay_common(

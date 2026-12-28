@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arc_y2_autumn_store",
+    "title": "預留座",
+    "description": "窗邊的桌上貼了張巴掌大的紙。上頭畫了個鮪魚罐頭，底下寫著「已訂位」。",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_hill",
+    "title": "上坡路",
+    "description": "智妍在看雜誌。直到{name}在她對面坐下，她連一頁都沒翻。",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_guest",
+    "title": "客人",
+    "description": "七點了，智妍還沒來。",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_stall",
+    "title": "韓國路邊攤",
+    "description": "多恩先到了，把隔壁位子上的包包拿開。沒繫便利商店的圍裙，也沒穿那件深藍色針織外套。她穿了件他沒見過的淺綠色襯衫。有顆釦子扣錯了。他想提醒她，卻開不了口。",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_exam",
+    "title": "考試前夜",
+    "description": "「睡了嗎？」",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_package",
+    "title": "包裹",
+    "description": "寄來一個紙箱。是那雙藍色拖鞋。洗得乾乾淨淨，前端脫膠的地方也黏好了。裡面放著一張收據。",
+    "choices": [
+      {
+        "text": "繼續"
+      }
+    ]
+  }
+]

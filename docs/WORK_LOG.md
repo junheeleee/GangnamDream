@@ -1,14 +1,30 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
-## 2026-12-28
-
 - Claude: [중간 수정을 멈추고 지금 규칙으로 완성한다](DECISIONS.md)는 사용자 결정을 기록. 12월 22일 새 원고의 대사가 게임에 들어간 비율은 1년 차 24~69%, 3~5년 차는 대부분 0~6%라 해마다 기준이 갈려 있음을 확인.
 - Claude: 5년 차 원고 요청 일곱 건 처리. 현금으로 산 집, 계약 날짜, 답을 미룬 뒤의 다은, 두 번 나오던 퇴사, 마지막 서명(`plain-korean/event_texts24.json`·`scene_variants24.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28B.md)
 - Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
+- Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
+## 2026-12-29
+
+- [문손잡이 일정 이관](STORY_COMPLETION.md#문손잡이-일정-이관). 부모님이 다녀간 뒤 2년 차 연말을 거쳐 아버지에게 다시 전화가 오는 순서를 옮겼다. 같은 시드 16판과 진행 중 저장에서 고른 답까지 대조했다.
+
+- [갈림길과 손님](STORY_COMPLETION.md#갈림길과-손님-이야기). 첫해 약속과 두 사람에게 한 대답을 시험 날과 택배까지 이었다. 같은 시드 16판과 옛 저장 23개를 대조했다. 다음은 직접 병문안한 판과 돈만 보낸 판을 나누는 「문손잡이」다.
+
+## 2026-12-28
+
+- [갈림길과 손님 일정 이관](STORY_COMPLETION.md#갈림길과-손님-일정-이관). 이관 전후의 장면 순서, 주별 기록과 기존 저장을 비교했다. 다음은 81~88주 원고 연결이다.
+
+- [정선 동행과 귀경](STORY_COMPLETION.md#정선-동행과-귀경). 빌려준 돈, 식사, 배웅과 동행하지 않은 판을 구분했다. 옛 저장 23개를 확인했다. 영향 검사 142개 중 두 건이 실패했다. 직접 열리는 정선 결정 한 건을 검사 목록에 추가하고 대화창에서 말하는 사람의 이름이 문자열임을 명시했다. 관련 검사 83개를 다시 통과했다. 다음은 「갈림길」과 「손님」이다.
+
+- [정선 초대 시점](STORY_COMPLETION.md#통과한-범위)을 일정표로 옮겼다. 사무실 장면 이후, 지연 이야기를 듣기 전 순서를 유지한다. 검사 자료는 `build/schedule731/freeze28/jeongseon/schedule`에 있다.
+
+- [첫해와 두 번째 해 「20분」까지 대조](STORY_COMPLETION.md#통과한-범위). 다섯 언어에서 8주·49주 저장을 본편으로 이어 갔다. 다음 순서는 「정선」이다.
+
+- [12월 28일 사용자 결정](DECISIONS.md) 원문을 옮겼다. [다섯 해 차례표](STORY_COMPLETION.md)에 12월 22일 원고 전편과 연말 연결을 묶었다. 사람 확인은 완성 뒤로 옮기고 출시 판정은 그대로 열어 둔다.
 
 ## 2026-12-27
 
-- Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
+- [첫해 수첩과 4주 통화의 시각 10건 대조, 다섯 언어 30칸 확인](queue_archive/ORDER-846-FACT-CHECKS.md).
 - [민서의 200주 문자·통화와 계약 경로 구분, 옛 칭호 검사 재대조](queue_archive/ORDER-731-TITLES.md).
 - [첫해 소품과 음향, 다은 결혼식 신랑석 여섯 경우 재검](queue_archive/ORDER-844-B-D-EVIDENCE.md).
 - 846 [첫해 16장면 전제 추가, 54판 대조](queue_archive/ORDER-846-FACT-CHECKS.md).

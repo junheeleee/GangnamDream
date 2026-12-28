@@ -16,6 +16,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any, Callable
 
 import demo_localization_scope as demo_scope
@@ -397,6 +398,7 @@ class Inputs:
     fixture: dict[str, Any]
     fixture_bytes: bytes
     main_source: str
+    schedule: dict[str, Any]
     story_facts_source: str
     source_bytes: dict[str, bytes]
 
@@ -415,6 +417,7 @@ def load_inputs() -> Inputs:
     fixture_bytes = open(fixture_path, "rb").read()
     return Inputs(
         contract=contract,
+        schedule=load_json(str(story_schedule.TABLE)),
         story_map=load_json(MAP_PATH),
         rules=load_json(RULES_PATH),
         lifecycle=load_json(LIFECYCLE_PATH),
@@ -426,6 +429,45 @@ def load_inputs() -> Inputs:
         story_facts_source=open(os.path.join(ROOT, "systems", "StoryFacts.gd"), encoding="utf-8").read(),
         source_bytes=source_bytes,
     )
+
+
+def _check_family_windows(slots, errors):
+    """Recovery may fill a missing call, never manufacture a visit or undo a death."""
+    def expect(slot, week, flags, result, passed=False):
+        state = SimpleNamespace(t=week, flags=flags, money=0)
+        got = story_schedule.legacy_pick(slots[slot], state, father_passed=passed)
+        if got != result:
+            errors.append(f"{slot} W{week} {flags} passed={passed}: expected {result!r}, got {got!r}")
+
+    base = {"arc_father_02_done": True, "arc_father_medication_seen": True}
+    visited = dict(base, arc_34_parents_visit_seen=True)
+    for week in (81, 82, 88, 89, 92, 93):
+        expect("parents_visit", week, base, "arc_34_parents_visit" if 89 <= week <= 92 else "")
+        expect("parents_visit", week, visited, "arc_father_03_hospital" if 82 <= week <= 92 else "")
+        for flags in (base, visited):
+            expect("parents_visit", week, flags, "", passed=True)
+            expect("parents_visit", week, dict(flags, arc_father_03_seen=True), "")
+            for key in base:
+                expect("parents_visit", week, {**flags, key: False}, "")
+
+    hospital = {"arc_father_03_seen": True}
+    for week in (95, 96, 97):
+        close = "arc_year2_close" if week == 96 else ""
+        visit = "arc_father_04_visit" if week == 96 else ""
+        expect("year_two_close", week, hospital, visit)
+        expect("year_two_close", week, dict(hospital, arc_year2_close_seen=True), visit)
+        expect("year_two_close", week, hospital, close, passed=True)
+        for flags in ({}, dict(hospital, visited_father=True), dict(hospital, father_visit_deferred=True)):
+            expect("year_two_close", week, flags, close)
+            expect("year_two_close", week, dict(flags, arc_year2_close_seen=True), "")
+
+    calls = {"arc_father_01_seen": True, "arc_father_02_done": True, "visited_father": True}
+    for week in (99, 100, 240):
+        expect("father_calls", week, calls, "arc_father_05_after_visit" if week >= 100 else "")
+        expect("father_calls", week, calls, "", passed=True)
+        expect("father_calls", week, dict(calls, arc_father_05_seen=True), "")
+        expect("father_calls", week, dict(calls, visited_father=False, father_visit_deferred=True), "")
+        expect("father_calls", week, dict(calls, arc_father_02_done=False), "arc_father_02_signal")
 
 
 def validate(data: Inputs) -> list[str]:
@@ -961,13 +1003,11 @@ def validate(data: Inputs) -> list[str]:
         "if t >= 53 and t <= 56",
         "if t >= 57 and t <= 60",
         "if t >= 77 and t <= 80",
-        "if t >= 82 and t <= 88",
-        'f.get("arc_34_parents_visit_seen", false)',
+        'STORY_SCHEDULER.pick("parents_visit", t, f, {"father_passed": father_is_passed})',
         "if t >= 85 and t <= 88:",
-        "if t >= 89 and t <= 92",
         "if t == 93",
         "if t >= 94 and t <= 95",
-        "if t == 96",
+        'STORY_SCHEDULER.pick("year_two_close", t, f, {"father_passed": father_is_passed})',
         "if t == 95",
         'f.get("arc_daeun_money_gap_seen", false)',
         "if t == 132",
@@ -1012,7 +1052,24 @@ def validate(data: Inputs) -> list[str]:
     if not 0 <= helper.find(first_night) < helper.find("if t >= 193 and t <= 208"):
         errors.append("first night must recover before the year-five owner")
     try:
-        slots = story_schedule.read(source)
+        slots = story_schedule.validate(data.schedule, source)
+        # A broken save with a branch bit alone must not invent the original choice.
+        # Check the behavior of the live table, including mixed and completed saves.
+        _check_family_windows(slots, errors)
+        receipts = slots["fork_receipts"]
+        for branch, other, event in (
+            ("daeun_chose_her", "daeun_let_her_go", "arc_daeun_03_fork_hold_receipt"),
+            ("daeun_let_her_go", "daeun_chose_her", "arc_daeun_03_fork_release_receipt"),
+        ):
+            base = {"arc_daeun_fork_seen": True, branch: True}
+            for week, flags, expected in (
+                (84, base, ""), (85, base, event), (88, base, event), (89, base, ""),
+                (86, {branch: True}, ""), (86, {**base, other: True}, ""),
+                (86, {**base, "arc_daeun_fork_receipt_seen": True}, ""),
+            ):
+                state = SimpleNamespace(t=week, flags=flags, money=0)
+                if story_schedule.legacy_pick(receipts, state) != expected:
+                    errors.append(f"invalid M22 receipt W{week} {flags}")
         roots = [(slot, row) for slot, rows in slots.items() for row in rows
                  if "arc_housing_new_life" in story_schedule.targets([row])]
         if len(roots) != 1 or roots[0][0] != "first_night_recovery":
@@ -1032,11 +1089,8 @@ def validate(data: Inputs) -> list[str]:
         'not GameState.has_deferred_event("arc_37_reckoning")',
         'return "arc_37_reckoning"',
         'return "arc_final_year_start"',
-        'and (chose_daeun or released_daeun):',
-        'if f.get("arc_daeun_fork_seen", false) \\\n'
-        '\t\t\t\tand not f.get("arc_daeun_fork_receipt_seen", false):',
-        'return "arc_daeun_03_fork_hold_receipt"',
-        'return "arc_daeun_03_fork_release_receipt"',
+        'STORY_SCHEDULER.pick("fork_receipts", t, f)',
+        'STORY_SCHEDULER.pick("fork_opening", t, f)',
         'not f.get("arc_sangchul_mirror_receipt_seen", false)',
         'not f.get("sangchul_mirror_hospital_face_up", false)',
         'not f.get("sangchul_mirror_deal_face_up", false)',
@@ -1078,15 +1132,12 @@ def validate(data: Inputs) -> list[str]:
     ):
         if terminal_flag not in m34_clause:
             errors.append(f"M34 aftermath lost terminal ingress: {terminal_flag}")
-    if helper.count('f.get("arc_34_parents_visit_seen", false)') != 3:
-        errors.append("hospital recovery and inverse-safe M23 chain need three exact parent checks")
-    inverse_guard = 'not f.get("arc_34_parents_visit_seen", false) \\\n\t\t\t\tand not f.get("arc_father_03_seen", false)'
-    if inverse_guard not in helper:
-        errors.append("M23 inverse hospital receipt does not fail closed")
+    for event_id in ("arc_34_parents_visit", "arc_father_03_hospital", "arc_father_04_visit",
+                     "arc_year2_close", "arc_father_05_after_visit"):
+        if f'return "{event_id}"' in source:
+            errors.append(f"duplicate family ingress outside schedule: {event_id}")
     if source.find("var graph_contract_id := _story_graph_contract_event_id(") < 0:
         errors.append("typed story graph router is not called")
-    if helper.count('not f.get("arc_year2_close_seen", false)') != 1:
-        errors.append("W96 typed owner lost or duplicated the Year 2 close")
     forbidden_legacy_fragments = (
         'if t >= 55 and f.get("arc_sangchul_02_seen", false)',
         'if t >= 58 and not father_is_passed',
@@ -1205,24 +1256,27 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
 
     @case("hospital_without_parent_receipt")
     def _(data: Inputs) -> None:
-        data.main_source = data.main_source.replace(
-            'f.get("arc_34_parents_visit_seen", false)',
-            'f.get("arc_34_parents_visit_missing", false)',
-            1,
-        )
+        data.schedule["slots"]["parents_visit"][0]["when"]["all"].remove("arc_34_parents_visit_seen")
 
     @case("hospital_inverse_replays_parents")
     def _(data: Inputs) -> None:
-        guard = (
-            'not f.get("arc_34_parents_visit_seen", false) '
-            + "\\\n"
-            + '\t\t\t\tand not f.get("arc_father_03_seen", false)'
-        )
-        data.main_source = data.main_source.replace(
-            guard,
-            'not f.get("arc_34_parents_visit_seen", false)',
-            1,
-        )
+        data.schedule["slots"]["parents_visit"][1]["when"]["none"].remove("arc_father_03_seen")
+
+    @case("hospital_visit_before_m23")
+    def _(data: Inputs) -> None:
+        data.schedule["slots"]["parents_visit"][1]["weeks"][0] = 88
+
+    @case("year_close_hides_visit")
+    def _(data: Inputs) -> None:
+        data.schedule["slots"]["year_two_close"][1]["priority"] = 5
+
+    @case("year_close_lost_on_death")
+    def _(data: Inputs) -> None:
+        data.schedule["slots"]["year_two_close"][1]["when"]["father_passed"] = False
+
+    @case("after_visit_without_going")
+    def _(data: Inputs) -> None:
+        data.schedule["slots"]["father_calls"][-1]["when"]["all"] = ["father_visit_deferred"]
 
     @case("parent_result_surface_lost")
     def _(data: Inputs) -> None:
@@ -1321,10 +1375,15 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
 
     @case("daeun_receipt_source_guard_lost")
     def _(data: Inputs) -> None:
-        data.main_source = data.main_source.replace(
-            'if f.get("arc_daeun_fork_seen", false) \\\n'
-            '\t\t\t\tand not f.get("arc_daeun_fork_receipt_seen", false):',
-            'if not f.get("arc_daeun_fork_receipt_seen", false):', 1)
+        rows = data.schedule["slots"]["fork_receipts"]
+        row = next(r for r in rows if r["id"] == "arc_daeun_03_fork_hold_receipt")
+        row["when"]["all"].remove("arc_daeun_fork_seen")
+
+    @case("daeun_receipt_branch_conflict")
+    def _(data: Inputs) -> None:
+        rows = data.schedule["slots"]["fork_receipts"]
+        row = next(r for r in rows if r["id"] == "arc_daeun_03_fork_release_receipt")
+        row["when"]["none"].remove("daeun_chose_her")
 
     @case("daeun_receipt_completion_flag_lost")
     def _(data: Inputs) -> None:

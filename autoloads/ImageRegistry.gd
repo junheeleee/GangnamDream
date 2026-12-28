@@ -8,6 +8,7 @@ extends Node
 const CAST_VISUAL_YEARS_PATH := "res://content/meta/cast_visual_years.json"
 # In-scene inserts and alternate ending frames are excluded from gallery totals.
 const NARRATIVE_ONLY_CG_IDS := [
+	"autumn_lunch", "autumn_hill", "autumn_noodles",
 	"cg_cast_station", "cg_cast_supper", "cg_cast_gate",
 	"cg_cast_room", "cg_cast_flat", "cg_cast_skyline",
 	"cg_cast_bus", "cg_cast_threshold", "cg_cast_depart",
@@ -39,6 +40,9 @@ var _fixed_time_portraits: Dictionary = {}
 # ── 인물 초상화 ────────────────────────────────────────────────
 # 경로 규칙: assets/characters/ 플랫 구조 (Codex 생성 파일과 일치)
 const PORTRAITS = {
+	"daeun_autumn_button": "res://assets/characters/npc_daeun_autumn_button_v1.png",
+	"jiyeon_autumn_tear": "res://assets/characters/npc_jiyeon_autumn_tear_v1.png",
+	"jiyeon_autumn_exam": "res://assets/characters/npc_jiyeon_autumn_exam_v1.png",
 	# 주인공 (김민준, 33세) — player_* 일부는 get_portrait()에서 직업/상태 기반으로 동적 선택
 	"player_normal":      "res://assets/characters/main_character_neutral_goshiwon.png",
 	"player_tired":       "res://assets/characters/main_character_tired.png",
@@ -255,6 +259,15 @@ const DARK_CHOICE_PLATES := [
 	"sinchon_bus_stop_sedan_night", "year2_winter_last_night", "year3_hangang_winter_night",
 ]
 const BACKGROUNDS = {
+	"autumn_terminal": "res://assets/backgrounds/autumn_terminal_v1.png",
+	"autumn_vacant": "res://assets/backgrounds/autumn_vacant_v1.png",
+	"autumn_jamb": "res://assets/backgrounds/autumn_jamb_v1.png",
+	"autumn_gate_open": "res://assets/backgrounds/autumn_gate_open_v1.png",
+	"autumn_plaza": "res://assets/backgrounds/autumn_plaza_v1.png",
+	"autumn_basement": "res://assets/backgrounds/autumn_basement_v1.png",
+	"autumn_stairs": "res://assets/backgrounds/autumn_stairs_v1.png",
+	"autumn_gate_am": "res://assets/backgrounds/autumn_gate_am_v1.png",
+	"autumn_gate_pm": "res://assets/backgrounds/autumn_gate_pm_v1.png",
 	# 고시원/생활권
 	# Runtime sentinels. get_background() resolves these from the live run state.
 	"current_housing":   "res://assets/backgrounds/goshiwon_room.png",
@@ -540,6 +553,9 @@ const LIFE_PRINTS = {
 }
 
 const CG = {
+	"autumn_lunch": "res://assets/cg/story/autumn_lunch_v1.png",
+	"autumn_hill": "res://assets/cg/story/autumn_hill_v1.png",
+	"autumn_noodles": "res://assets/cg/story/autumn_noodles_v1.png",
 	"yoon_landing": "res://assets/cg/story/yoon_landing.png",
 	"cg_start":          "res://assets/cg/start.png",
 	"cg_final_week_phone_dark": "res://assets/cg/story/final_week_phone_dark_v1.png",

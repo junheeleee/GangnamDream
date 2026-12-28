@@ -196,6 +196,8 @@ func _score_choice(choice: Dictionary, policy: Dictionary) -> float:
 			score += float(keywords[word])
 	# 841 M1: a heroine policy follows hidden affinity a choice gives a person.
 	var cast_weights: Dictionary = policy.get("cast_weights", {})
+	if choice.has("relationship_intent"):
+		score += float(cast_weights.get(choice.relationship_intent, 0.0))
 	var cast_effects: Variant = choice.get("cast_effects", {})
 	if not cast_weights.is_empty() and cast_effects is Dictionary:
 		for person in (cast_effects as Dictionary).keys():
@@ -210,8 +212,15 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	_ensure_policy_seed()
 	if visible_indices.is_empty():
 		return -1
-	if _policy_pick_by_occurrence.has(_story_occurrence_id):
-		var cached := int(_policy_pick_by_occurrence[_story_occurrence_id])
+	# The trip's four conversations and its final text share a story entry.
+	# Cache a choice for retries of the same prompt, never for the next one.
+	var reply_id := _story_occurrence_id
+	if current.has("trip_replies"):
+		reply_id += ":trip:" + str(current.trip_replies)
+	if current.has("autumn_answers"):
+		reply_id += ":autumn:" + str(current.autumn_answers)
+	if _policy_pick_by_occurrence.has(reply_id):
+		var cached := int(_policy_pick_by_occurrence[reply_id])
 		if cached in visible_indices:
 			return cached
 	# Score the same two commitments through the new intermediate screens.
@@ -220,6 +229,21 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		current = DataRegistry.find_event(current.id)
 	var policy := _choice_policy()
 	var choices: Array = current.get("choices", [])
+	if current.has("autumn_answers"):
+		# Score the decision actually on screen. Only one of the two exam
+		# versions asks Minjun about a relationship. Never score the other as one.
+		choices = choices.duplicate(true)
+		var target: String = {"d_answer":"daeun", "d_future":"daeun", "j_answer":"jiyeon"}.get(current.autumn_question, "")
+		for index in visible_indices:
+			var next: Dictionary = preload("res://systems/AutumnMeetings.gd").new().advance(
+					current, index, LocaleManager.language)
+			if next.is_empty():
+				_fail("unavailable autumn policy option: %s[%d]" % [current.id, index])
+				return -1
+			if next.choices.size() == 1:
+				choices[index] = next.choices[0].duplicate(true)
+			if not target.is_empty() and index == 0:
+				choices[index].relationship_intent = target
 	# A profile may rule out choices that set given flags (839 T4: a trading
 	# measurement never deletes its app). Keep the rest when any remain.
 	var never: Array = _profile.get("never_choose_flags", [])
@@ -280,7 +304,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	# consumes exactly the same random draws as its paired control.
 	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
 		pick = _reader_entry_choice(current, choices, offered, pick)
-	_policy_pick_by_occurrence[_story_occurrence_id] = pick
+	_policy_pick_by_occurrence[reply_id] = pick
 	if _opens_gamble(choices, pick):
 		_gamble_last_open_week = int(GameState.turn)
 	return pick

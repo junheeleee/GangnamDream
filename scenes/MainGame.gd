@@ -8480,76 +8480,27 @@ func _story_graph_contract_event_id(
 			and not f.get("arc_34_doors_open_seen", false):
 		return "arc_34_doors_open"
 
-	# W82-W88 is recovery-only: a legacy/damaged save that already records the
-	# parents visit may recover its missing hospital call. A normal save cannot
-	# pre-fire the hospital before the M23 visit.
-	if t >= 82 and t <= 88 \
-			and not father_is_passed \
-			and f.get("arc_father_02_done", false) \
-			and f.get("arc_father_medication_seen", false) \
-			and f.get("arc_34_parents_visit_seen", false) \
-			and not f.get("arc_father_03_seen", false):
-		return "arc_father_03_hospital"
+	# W82–88 can recover a missing call only if the parents already visited.
+	var parent_id := STORY_SCHEDULER.pick("parents_visit", t, f, {"father_passed": father_is_passed})
+	if not parent_id.is_empty():
+		return parent_id
 
-	# M22 has one route owner. Daeun wins only when her established relationship
-	# qualifies; otherwise Jiyeon may enter through her store history, and a
-	# route-safe authored lease scene closes the unattached path.
+	# A decision recorded by an earlier save takes precedence over a new invitation.
 	if t >= 85 and t <= 88:
-		var knows_jiyeon := bool(f.get("arc_jiyeon_store_seen", false)) or bool(f.get("jiyeon_kept_cafe_appointment", false))
-		var chose_daeun: bool = bool(f.get("daeun_chose_her", false))
-		var released_daeun: bool = bool(f.get("daeun_let_her_go", false))
-		if not f.get("arc_daeun_fork_seen", false) \
-				and (chose_daeun or released_daeun):
-			return ""
+		var receipt_id := STORY_SCHEDULER.pick("fork_receipts", t, f)
+		if not receipt_id.is_empty():
+			return receipt_id
+		# Never touch an uninitialised cast record once either option has closed.
 		if f.get("arc_daeun_fork_seen", false) \
-				and not f.get("arc_daeun_fork_receipt_seen", false):
-			if chose_daeun and not released_daeun:
-				return "arc_daeun_03_fork_hold_receipt"
-			if released_daeun and not chose_daeun:
-				return "arc_daeun_03_fork_release_receipt"
-		# Letting Daeun go is not a choice to lose everyone: once her parting
-		# scenes have played (or M22's last week arrives), Jiyeon's offer still
-		# comes inside M22 if the player has already met her again.
-		# User decision 2026-11-26 — D1 re-measure: the release closed both doors.
-		if released_daeun and not chose_daeun \
-				and f.get("arc_daeun_fork_receipt_seen", false) \
-				and knows_jiyeon \
-				and not f.get("arc_jiyeon_offer_seen", false) \
-				and (f.get("arc_daeun_regret_seen", false) or t >= 88):
-			return "arc_jiyeon_03_offer"
-		if f.get("arc_daeun_fork_seen", false) \
+				or f.get("daeun_chose_her", false) \
+				or f.get("daeun_let_her_go", false) \
 				or f.get("arc_jiyeon_offer_seen", false) \
 				or f.get("arc_y2_relationship_fork_unattached_seen", false):
 			return ""
-		var daeun_eligible: bool = bool(f.get("arc_daeun_regular_seen", false)) \
-				and GameState.get_cast_affinity("daeun") >= 12
-		if daeun_eligible:
-			if not f.get("arc_daeun_fork_seen", false):
-				return "arc_daeun_03_fork"
-			return ""
-		if knows_jiyeon:
-			if not f.get("arc_jiyeon_offer_seen", false):
-				return "arc_jiyeon_03_offer"
-			return ""
-		if not f.get("arc_y2_relationship_fork_unattached_seen", false):
-			return "arc_y2_relationship_fork_unattached"
+		var opening_id := STORY_SCHEDULER.pick("fork_opening", t, f)
+		if not opening_id.is_empty():
+			return opening_id
 		return ""
-
-	# M23 owns the visit and four-day hospital time cut. The door itself remains
-	# the final Ch2 boss decision at W96, after mirror and career pressure.
-	if t >= 89 and t <= 92 \
-			and not father_is_passed \
-			and f.get("arc_father_02_done", false) \
-			and f.get("arc_father_medication_seen", false):
-		# Fail closed on the impossible inverse receipt. Reopening the parents
-		# visit when the hospital call is already recorded would replay its raw
-		# follow-up and duplicate the hospitalization scene.
-		if not f.get("arc_34_parents_visit_seen", false) \
-				and not f.get("arc_father_03_seen", false):
-			return "arc_34_parents_visit"
-		if f.get("arc_34_parents_visit_seen", false) \
-				and not f.get("arc_father_03_seen", false):
-			return "arc_father_03_hospital"
 
 	# The Ch2 boss ingress is typed rather than a raw mirror->office->hospital
 	# chain. The mirror needs a real hospital fact; the office ceiling happens
@@ -8582,14 +8533,9 @@ func _story_graph_contract_event_id(
 			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_money_gap_seen", false):
 		return "arc_daeun_money_gap"
-	if t == 96:
-		if not father_is_passed \
-				and f.get("arc_father_03_seen", false) \
-				and not f.get("visited_father", false) \
-				and not f.get("father_visit_deferred", false):
-			return "arc_father_04_visit"
-		if not f.get("arc_year2_close_seen", false):
-			return "arc_year2_close"
+	var closing_id := STORY_SCHEDULER.pick("year_two_close", t, f, {"father_passed": father_is_passed})
+	if not closing_id.is_empty():
+		return closing_id
 
 	# M25 owns the cost of the hospital door that was left unopened. It is not
 	# a broad living-Father fallback: only the exact W100 deferred receipt may
@@ -9078,16 +9024,7 @@ func _next_arc_id(
 	if not store_id.is_empty():
 		return store_id
 
-	# ── 다은 결말 — 붙잡은 경우 ──
-	if t >= 68 and f.get("daeun_chose_her", false) \
-			and not f.get("arc_daeun_03b_seen", false) \
-			and not f.get("arc_daeun_04_seen", false):
-		return "arc_daeun_03b_date"
-	if t >= 76 and f.get("daeun_chose_her", false) \
-			and not f.get("arc_daeun_04_seen", false):
-		return "arc_daeun_04_morning"
-
-	# 두 경로가 함께 남은 옛 저장에서는 미래에 관한 대화가 먼저다.
+	# Earlier dates, then the future conversation, take precedence in mixed saves.
 	var daeun_future := STORY_SCHEDULER.pick("daeun_future", t, f)
 	if not daeun_future.is_empty():
 		return daeun_future
@@ -9160,10 +9097,6 @@ func _next_arc_id(
 	if not call_id.is_empty():
 		return call_id
 
-	if t >= 100 and not father_is_passed \
-			and f.get("visited_father", false) \
-			and not f.get("arc_father_05_seen", false):
-		return "arc_father_05_after_visit"
 	# ── 아버지 고백 — 빚의 소개인 임상철 (방문 + 상철 커피 이후면 충분)
 	# arc_sangchul_02_seen: 커피 1회로 임상철 이름 인식 가능 (03 네트워크 불요)
 	if t >= 102 and not father_is_passed \
@@ -9229,12 +9162,9 @@ func _next_arc_id(
 			office_id, t, preview_only, resolve_bridges):
 		return office_id
 
-	# ── 임상철 정선 카지노 초대 — 커피(02) 이후, 자금 300만 이상이면 초대 가능 ──
-	if t >= 76 and f.get("arc_sangchul_02_seen", false) \
-			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-			and GameState.money >= 3_000_000 \
-			and not f.get("arc_sangchul_casino_seen", false):
-		return "arc_sangchul_casino_invite"
+	var trip_id := STORY_SCHEDULER.pick("jeongseon_invitation", t, f)
+	if not trip_id.is_empty():
+		return trip_id
 	var reveal_id := STORY_SCHEDULER.pick("sangchul_jiyeon", t, f)
 	if not reveal_id.is_empty():
 		return reveal_id

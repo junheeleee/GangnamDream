@@ -36,6 +36,7 @@ const STORY_DEMO_RETURN_SCENE := \
 	"res://playtests/order124/StoryChoiceM1M6Playtest.tscn"
 const STORY_DEMO_SESSION_SCHEMA := 1
 const STORY_DEMO_MANUAL_SLOT := 10
+const TRIP := preload("res://systems/JeongseonVisit.gd")
 const REUNION := preload("res://systems/BarracksReunion.gd")
 const LOCKER := preload("res://systems/FirstLocker.gd")
 const W4_TEMPTATION := "arc_temptation_01"
@@ -475,6 +476,10 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const AUTUMN := preload("res://systems/AutumnMeetings.gd")
+const AUTUMN_STAGE := preload("res://systems/AutumnStage.gd")
+var _autumn_playback := preload("res://systems/AutumnPlayback.gd").new()
+
 func _ready():
 	ControllerHints.input_mode_changed.connect(_refresh_story_input_hints.unbind(2))
 	SceneTransition.set_playtest_marker_context(
@@ -536,6 +541,50 @@ func _ready():
 			and OS.get_cmdline_user_args().has("--story-demo-real-flow-smoke"):
 		call_deferred("_run_story_demo_real_flow_smoke")
 
+func _autumn_present(source: int, force: bool) -> void:
+	var answer := _pending_result_choice_index if _pending_after_result else -1
+	var shot: Dictionary = AUTUMN_STAGE.cut(_current, answer, source)
+	var view: Dictionary = AUTUMN_STAGE.resolve(shot, _resolve_story_background_id("current_housing"))
+	if view.is_empty():
+		push_error("Autumn authored paragraph missing")
+		return
+	var pages: Array = _current.autumn_result_pages if answer >= 0 else _current.autumn_pages
+	if answer >= 0 and not _read_only_replay:
+		AUTUMN.new().remember(_current.id, pages[source])
+	_autumn_playback.prepare(self, pages[source], view)
+	var opaque: bool = view.blackout
+	var art: String = view.insert if view.insert != "" else view.background
+	var changed: bool = _event_background_id != art or _current_presentation.get("blackout",false) != opaque
+	_current_presentation = view
+	_event_background_id = art
+	_current_uses_cg = view.insert != ""
+	_event_cg_id = view.insert
+	if changed or force or opaque != (_bg_img.texture == null):
+		if opaque:
+			_bg_img.texture = null
+		elif _current_uses_cg:
+			_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_cg(art))
+		else:
+			_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(art))
+		_apply_story_surface_palette(_current_uses_cg, true)
+		_configure_living_scene()
+	if force or _visible_portrait_id != view.autumn_portrait:
+		_show_portrait(view.autumn_portrait)
+	if opaque:
+		_bg_dim.color = Color.BLACK
+	_sync_dialogue_band_speaker()
+
+func _autumn_caption() -> bool:
+	_story_handset.hide()
+	_place_story_name(false)
+	var speaker: String = "" if _showing_choices else str(_current_presentation.get("autumn_speaker",""))
+	_name_tag.text = AUTUMN_STAGE.caption(speaker, _story_player_display_name())
+	_name_panel.visible = not _name_tag.text.is_empty()
+	_update_communication_badge("" if _showing_choices else str(_current_presentation.get("channel","")),
+		str(_current_presentation.get("state","")))
+	return true
+
+
 func _prepare_gallery_replay() -> bool:
 	# Archive launch authority is exactly one catalog root. Extra queued events
 	# have no frozen closure owner and must not be rendered opportunistically.
@@ -594,6 +643,8 @@ func _gallery_replay_event_allowed(event_id: String) -> bool:
 	if not _read_only_replay or event_id.is_empty() \
 			or _gallery_replay_snapshot.is_empty():
 		return false
+	if _gallery_replay_snapshot.has("autumn"):
+		return event_id == _gallery_replay_root_id
 	if _gallery_replay_root_id == DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID:
 		var allowed: Array[String] = [
 			DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID,
@@ -2979,6 +3030,10 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("autumn_answers"):
+		resume_context["autumn_answers"] = _current.autumn_answers
+	if _current.has("trip_replies"):
+		resume_context["trip_replies"] = _current.trip_replies
 	if _current.has("reunion_replies"):
 		resume_context["reunion_replies"] = _current.reunion_replies
 	if _current.has("locker_step"):
@@ -3839,6 +3894,8 @@ func _draw_story_ink_transition() -> void:
 	_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, pulse * 0.08))
 
 func _uses_dialogue_band() -> bool:
+	if _current.has("autumn_pages"):
+		return true
 	return _ward_home_first_page or SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
 
 func _sync_ward_home_page() -> void:
@@ -4148,6 +4205,8 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
 	const SHOP := preload("res://systems/DaeunStore.gd")
+	if _read_only_replay and _gallery_replay_snapshot.has("autumn") and id == _gallery_replay_root_id:
+		return AUTUMN.new().replay(_gallery_replay_snapshot, LocaleManager.language)
 	if id.begins_with("callback_"):
 		var memory := ""
 		if _read_only_replay:
@@ -4171,6 +4230,10 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if id.begins_with("arc_y2_autumn_"):
+				return AUTUMN.new().resume(id, _pending_restore_context, result_page, LocaleManager.language)
+			if id in [TRIP.DECISION, TRIP.ARRIVAL]:
+				return TRIP.resolve(source, _pending_restore_context, result_page)
 			if id in REUNION.FOLLOW:
 				return REUNION.resolve(source, _pending_restore_context, result_page)
 			if id == REUNION.FIRST:
@@ -4200,6 +4263,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("autumn_answers") and not _read_only_replay:
+		return AUTUMN.new().resume(event_id, _current, _pending_after_result, LocaleManager.language)
+	if event_id in [TRIP.DECISION, TRIP.ARRIVAL] and _current.has("trip_replies") and not _read_only_replay:
+		return TRIP.resolve(localized, _current, _pending_after_result)
 	if event_id == REUNION.FIRST and _current.has("reunion_replies") and not _read_only_replay:
 		return REUNION.resolve(localized, _current, _pending_after_result)
 	if event_id in [LOCKER.OFFER, LOCKER.BANK] and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
@@ -5046,6 +5113,8 @@ func _w188_direct_choice_is_valid(event: Dictionary = {}) -> bool:
 		and not str(choice.get("result_text")).strip_edges().is_empty()
 
 func _uses_plain_continue(event_id: String) -> bool:
+	if event_id == AUTUMN.SCENES.nov or (_read_only_replay and _gallery_replay_snapshot.has("autumn")):
+		return true
 	return event_id in [
 		PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
 		"story_last_payment_wait", "story_last_payment_exit", "story_pressure",
@@ -6094,6 +6163,10 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 		else _resolved_event_portrait_id()
 
 func _resolved_story_surface_portrait_id() -> String:
+	if _current.has("autumn_pages"):
+		return str(_current_presentation.get("autumn_portrait",""))
+	if _current.has("trip_replies"):
+		return str(_current_presentation.get("trip_portrait", ""))
 	if _current.get("id") == YEAR_FOUR.FATHER_FINAL_PRESENT and _pending_after_result and _pending_result_choice_index == 0:
 		return ""
 	if _full_w19_reunion and _event_background_id.is_empty():
@@ -7125,7 +7198,8 @@ func _dialogue_log_display_entries() -> Array:
 	# Replies in a multi-step offer keep the same weekly event ID. Earlier
 	# prompts were read in full before their choices and are safe to show.
 	var last_reply := 0
-	if (_current.has("locker_step") or _current.has("reunion_replies")) and not _pending_after_result:
+	if (_current.has("locker_step") or _current.has("reunion_replies") or _current.has("trip_replies") \
+			or _current.has("autumn_answers")) and not _pending_after_result:
 		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
 			var row: Dictionary = _dialogue_log_entries[i]
 			if row.event_serial != _dialogue_log_event_serial:
@@ -7558,6 +7632,10 @@ func _render_current():
 	_w240_outbound_pen_consumed = false
 	_apply_story_page_data(_resolved_story_prose_pages())
 	_para_index = 0
+	# The beginning of a reply may already be dark, indoors, or a close-up.
+	# Resolve its first cut even when we never left the same background.
+	if _current.has("autumn_pages") and _pending_restore_context.is_empty():
+		_autumn_present(0, true)
 	if w53_network and str(_pending_restore_context.get("event_id", "")) != W53_SANGCHUL_NETWORK:
 		_apply_w53_network_surface()
 	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
@@ -7584,11 +7662,17 @@ func _resume_first_year_room_only() -> bool:
 	return _current.get("id") in [DECISION_PHONE.TABLE, _object_insert.BROKER, _object_insert.CLERK, _object_insert.HALLWAY_MEETING, M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL]
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
+	if _current.has("autumn_pages"):
+		return
 	var event_id := str(_current.get("id", ""))
 	if event_id == PROLOGUE_DAD and paragraph_index > 0:
 		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
+	if _current.has("trip_replies"):
+		if _current.id == TRIP.DECISION and not _pending_after_result and paragraph_index == 0:
+			AudioManager.play("phone_vibrate", -7.0)
+		return
 	if _current.has("reunion_replies"):
 		if not _pending_after_result and paragraph_index == _current.get("vibration_at", -1):
 			AudioManager.play("phone_vibrate", -7.0)
@@ -7729,6 +7813,8 @@ func _first_bill_replay_housing_ambience() -> String:
 			return "room"
 
 func _maybe_change_event_background(paragraph_index: int) -> void:
+	if _current.has("autumn_pages"):
+		return
 	if _current_uses_cg or _pending_after_result:
 		return
 	var bg_id := _event_background_id_for_paragraph(paragraph_index)
@@ -7748,7 +7834,7 @@ func _maybe_change_event_background(paragraph_index: int) -> void:
 	_configure_living_scene()
 	# Location-driven ambience follows the rendered place on every prose
 	# cut. Authored sound sequences retain their own paragraph cues.
-	if _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
+	if _current.has("trip_replies") or _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
 		BGMPlayer.update_event_ambience(_current, "", bg_id)
 
 func _w8_result_background_for_page(page_index: int) -> String:
@@ -8740,6 +8826,8 @@ func _apply_m23_parents_surface() -> void:
 		BGMPlayer.set_ambience("apartment", false)
 
 func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
+	if _current.has("autumn_pages"):
+		return
 	# Don't start the store's soundscape in the player's room.
 	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and not _pending_after_result and _event_cg_id.is_empty() \
 			and paragraph_index >= _event_cg_reveal_paragraph:
@@ -8779,6 +8867,8 @@ func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
 		_hud_panel.visible = false
 
 func _maybe_reveal_event_portrait(paragraph_index: int) -> void:
+	if _current.has("autumn_pages"):
+		return
 	if _event_portrait_revealed or _current_uses_cg:
 		return
 	if _event_portrait_reveal_paragraph <= 0 or paragraph_index < _event_portrait_reveal_paragraph:
@@ -8840,6 +8930,10 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
 	if event.get(JIYEON_SPEECH.CALL, false):
 		return JIYEON_SPEECH.article_presentation()
+	if event.has("autumn_pages"):
+		return AUTUMN_STAGE.cut(event, -1, 0)
+	if event.has("trip_replies"):
+		return TRIP.cut(event, -1, 0)
 	if event.has("reunion_replies"):
 		if event.reunion_replies.length() in [0, REUNION.LAST]:
 			return {"channel": "narration", "participants": ["player"], "portrait_role": "none"}
@@ -8937,6 +9031,16 @@ func _refresh_story_paragraph_presentation(
 	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
+	if _current.has("autumn_pages"):
+		_autumn_present(source_paragraph_index, force_refresh)
+		return
+	if _current.has("trip_replies"):
+		var answer := _pending_result_choice_index if _pending_after_result else -1
+		var shot := TRIP.cut(_current, answer, source_paragraph_index)
+		_current_presentation = shot
+		if force_refresh or _visible_portrait_id != shot.trip_portrait:
+			_show_portrait(shot.trip_portrait)
+		return
 	if _current.get(JIYEON_SPEECH.CALL, false):
 		var choice := _pending_result_choice_index if _pending_after_result else -1
 		var call := JIYEON_SPEECH.article_presentation(choice, source_paragraph_index)
@@ -9182,7 +9286,7 @@ func _place_story_name(by_portrait: bool) -> void:
 
 
 func _dialogue_section() -> Dictionary:
-	if _current.has("reunion_replies"):
+	if _current.has("trip_replies") or _current.has("reunion_replies"):
 		return {}
 	if not _pending_after_result and _current.get("id") == M23_PARENTS and not _visit_score.is_empty():
 		return _visit_score
@@ -9284,8 +9388,19 @@ func _sync_departure_speaker() -> void:
 
 
 func _sync_dialogue_band_speaker() -> bool:
+	if _current.has("autumn_pages"):
+		return _autumn_caption()
 	if not is_instance_valid(_story_handset):
 		return false
+	if _current.has("trip_replies"):
+		_story_handset.hide()
+		_place_story_name(false)
+		var voice: String = "" if _showing_choices else str(_current_presentation.get("trip_speaker", ""))
+		_name_tag.text = TRIP.caption(voice, _story_player_display_name())
+		_name_panel.visible = not voice.is_empty()
+		var message: bool = _current_presentation.get("channel", "") == "message" and not voice.is_empty()
+		_update_communication_badge("message" if message else "", str(_current_presentation.get("state", "")))
+		return true
 	if _current.has("store_lines") and str(_current.get("id", "")).begins_with("ep4_"):
 		_story_handset.hide()
 		_name_tag.text = preload("res://systems/DaeunStore.gd").caption(_current,
@@ -9479,12 +9594,14 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	# 초상화 이미지가 실제로 있을 때만 액자 표시. 없으면(배경전용/플레이스홀더) 프레임 통째로 숨김.
 	if path != "" and ImageRegistry.has_texture(path):
 		_portrait.texture = ImageRegistry.load_texture(path)
-		if (portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo" or (portrait_id.begins_with("jiyeon_") and str(_current.get("id", "")).begins_with("arc_y2_twenty_"))) and not _portrait_remote_inset and _portrait.texture:
+		if (_current.has("autumn_pages") or portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo" or (portrait_id.begins_with("jiyeon_") and str(_current.get("id", "")).begins_with("arc_y2_twenty_"))) and not _portrait_remote_inset and _portrait.texture:
 			# Keep the hem below the screen and both sleeves clear of the choice rail.
-			_bust_width = 464
+			# The existing cream suit is a close bust. Match its face to the later shots.
+			var close_bust := _current.has("autumn_pages") and portrait_id == "jiyeon_normal"
+			_bust_width = 344 if close_bust else 464
 			_portrait_frame.offset_left = _portrait_base_left()
 			_portrait_frame.offset_right = _portrait_base_right()
-			_portrait_frame.offset_bottom = 22
+			_portrait_frame.offset_bottom = -124 if close_bust else 22
 			_portrait_frame.offset_top = _portrait_frame.offset_bottom - _bust_width / _portrait.texture.get_size().aspect()
 		elif portrait_id in ["hyunsu_accounting", "hyunsu_civil_service"]:
 			_portrait.texture = _frame_hyunsu_portrait(_portrait.texture, portrait_id)
@@ -9719,11 +9836,11 @@ func _configure_living_scene(event_override: Dictionary = {}) -> void:
 	if is_instance_valid(_story_presence):
 		# Light and air belong to a room photograph, never to a CG or an insert.
 		_story_presence.configure(
-			"" if _current_uses_cg else _event_background_id,
+			"" if _current_uses_cg or _current_presentation.get("blackout",false) else _event_background_id,
 			event_override.get("tags", _current.get("tags", [])))
 	if not is_instance_valid(_living_scene):
 		return
-	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
+	if _current_presentation.get("blackout",false) or (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
 			or str(_current.get("id", "")) == W161_BODY_SIGNAL \
 			or _is_w167_family_table(str(_current.get("id", ""))) \
 			or _is_w181_intake_result() \
@@ -10186,6 +10303,8 @@ func _set_wedding_lights_out(enabled: bool, immediate: bool) -> void:
 			_wedding_lights_out, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE)
 
 func _complete_typing() -> void:
+	if _current.has("autumn_pages"):
+		_autumn_playback._finish_preview(self)
 	_type_pos = _type_full.length()
 	_typing = false
 	_body_lbl.text = _type_full
@@ -10861,6 +10980,8 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_sync_w240_final_week_lights()
 	_sync_w239_empty_chair()
 	_sync_wedding_lights_out(true)
+	if _current.has("autumn_pages"):
+		_autumn_playback.enter(self,live_advance)
 
 func _process(delta):
 	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
@@ -10905,6 +11026,8 @@ func _process(delta):
 		_direction_beat_remaining -= delta
 		if _direction_beat_remaining <= 0.0:
 			_finish_direction_beat()
+		return
+	if _current.has("autumn_pages") and _autumn_playback.tick(self, delta):
 		return
 	_process_advance_hold(delta)
 	if not _typing:
@@ -11328,6 +11451,10 @@ func _choice_effect_preview(choice: Dictionary) -> String:
 
 func _blocked_choice_text(choice: Dictionary) -> String:
 	var caption := _fmt(str(choice.get("text", "")))
+	if choice.has("autumn_fare"):
+		var fare := int(choice.autumn_fare)
+		var missing := maxi(0, fare - floori(GameState.money))
+		return "%s    ·    %s    ·    %s  %s" % [caption, LIVING.won(fare), Readout.word("short"), LIVING.won(missing)]
 	if "arc_y4_bill_chose_payment" in choice.get("flags", []):
 		var gap := GameState.chapter4_bill_shortfall(_current)
 		return "%s    ·    %s  %s" % [caption, Readout.word("short"), LIVING.won(gap)]
@@ -11445,6 +11572,9 @@ func _layout_choice_details(button: Button) -> void:
 func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 	const Career := preload("res://systems/CareerLife.gd")
 	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
+	if choice.has("autumn_fare"):
+		# The preview must never add actual effects. The validated final answer owns the fare.
+		quote = LIVING.choice_note({"effects":{"money":-int(choice.autumn_fare)}})
 	if index == 0 and YEAR_FOUR.is_hospital_bill(_current) and quote.get("left", 0) < 0:
 		# A funded transfer can still leave next week's living costs uncovered.
 		var budget := LIVING.position(quote.cost)
@@ -11494,6 +11624,8 @@ func _choice_caption(ch: Dictionary, i: int) -> String:
 
 
 func _show_choices():
+	if _current.has("autumn_pages"):
+		_autumn_playback.reset(self)
 	if _open_interaction_before_choices():
 		return
 	_reset_advance_hold()
@@ -11559,7 +11691,7 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") \
+		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") or ch.has("trip_commit") \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
@@ -11782,6 +11914,8 @@ func _gallery_choice_was_visible(event_id: String, choice_index: int) -> bool:
 	if _gallery_replay_snapshot.is_empty() \
 			or event_id.is_empty() or choice_index < 0:
 		return false
+	if _gallery_replay_snapshot.has("autumn"):
+		return event_id == _gallery_replay_root_id and choice_index == 0
 	var raw_by_event: Variant = _gallery_replay_snapshot.get(
 		"visible_choice_indices", {})
 	if not raw_by_event is Dictionary:
@@ -12204,6 +12338,34 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("autumn_answers"):
+		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
+			return
+		var next_page := AUTUMN.new().advance(_current, idx, LocaleManager.language)
+		if next_page.is_empty():
+			return
+		if next_page.choices.size() > 1:
+			_advance_prompt(next_page, idx)
+			return
+		_current = next_page
+		EventManager.current_event = _current
+		idx = 0
+		choices = _current.choices
+		choice = choices[idx]
+	if _current.has("trip_replies") and (choice.has("scene_prompt") or choice.has("trip_commit")):
+		if not _showing_choices:
+			return
+		var trip_page := TRIP.step(_current, idx)
+		if trip_page.is_empty():
+			return
+		if not TRIP.valid_ticket(trip_page.trip_replies):
+			_advance_prompt(trip_page, idx)
+			return
+		_current = trip_page
+		EventManager.current_event = trip_page
+		idx = 0
+		choices = _current.choices
+		choice = choices[idx]
 	if _current.has("reunion_replies") and choice.get("scene_prompt", false):
 		if _showing_choices:
 			var path := str(_current.reunion_replies) + str(idx)

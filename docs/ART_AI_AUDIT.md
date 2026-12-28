@@ -629,7 +629,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 185 CG / 113 portraits / 179 backgrounds / 477 total.
+Inventory: 188 CG / 116 portraits / 188 backgrounds / 492 total.
 
 2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 
@@ -807,3 +807,25 @@ Inventory: 185 CG / 113 portraits / 179 backgrounds / 477 total.
 |---|---|---|---|---|---|---|---|
 | Portrait | `assets/characters/npc_director_jo.png` | `director_jo` | 1024x1536 | yes | `a261ef0f6422` | PASS-B | 둥근 턱과 안경, 회색 외투. 상철과 구별하고 옆선과 양팔을 확인했다. |
 | Background | `assets/cg/first_fee_taxi.png` | `first_fee_taxi` | 1586x992 | no | `db94dfa84c93` | PASS-A | 재회 사진의 민준, 밤 한강과 뒷좌석 안전띠. 창틀 위 손목과 손가락, 얼굴을 대조했다. |
+
+## 두 번째 해의 가을과 시험 날
+
+이번 15장은 에이전트가 삽화 원본 세 장과 배경·초상 비교표, 게임의 문단별 연출 검사를 대조했다. 여기서 판정한 범위는 화면에 쓰이는 그림이다. 플레이어 감상과 출시 승인은 따로 남아 있다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| CG | `assets/cg/story/autumn_hill_v1.png` | `autumn_hill` | 1586x992 | no | `de1a86041aaa` | PASS-A | 계단에 나란히 앉은 높이와 서로를 향한 시선, 지연 손에 든 구두 한 켤레를 확인했다. |
+| CG | `assets/cg/story/autumn_lunch_v1.png` | `autumn_lunch` | 1585x992 | no | `847cd007c6af` | PASS-A | 그늘을 만드는 손과 종이, 다은의 어깨와 머리핀, 도시락 양쪽을 잡은 손을 확인했다. |
+| CG | `assets/cg/story/autumn_noodles_v1.png` | `autumn_noodles` | 1586x992 | no | `de03cf2fd22d` | PASS-A | 지연의 왼손이 닿은 문과 바닥의 양발, 파란 슬리퍼와 겹쳐 놓은 빈 그릇 두 개를 확인했다. |
+| Portrait | `assets/characters/npc_daeun_autumn_button_v1.png` | `daeun_autumn_button` | 1024x1536 | yes | `5debebcb1ee3` | PASS-B | 연둣빛 셔츠의 엇갈린 단추와 무릎 위 두 손, 대화창 아래 가려지는 부분을 확인했다. |
+| Portrait | `assets/characters/npc_jiyeon_autumn_exam_v1.png` | `jiyeon_autumn_exam` | 1024x1536 | yes | `a1f4961d3d8c` | PASS-B | 시험장에 멘 가방과 어깨끈을 쥔 두 손을 확인했다. |
+| Portrait | `assets/characters/npc_jiyeon_autumn_tear_v1.png` | `jiyeon_autumn_tear` | 1024x1536 | yes | `ddec42ab8017` | PASS-B | 국숫집의 검은 옷, 목걸이와 눈길을 확인했다. |
+| Background | `assets/backgrounds/autumn_basement_v1.png` | `autumn_basement` | 1586x992 | no | `ef2fc7945b4e` | PASS-B | 높은 창과 낮은 침구, 출입문이 열리는 방향을 확인했다. |
+| Background | `assets/backgrounds/autumn_gate_am_v1.png` | `autumn_gate_am` | 1586x992 | no | `bc345e92dbbc` | PASS-B | 교문 왼쪽에 기다리는 사람들과 닫힌 문을 확인했다. |
+| Background | `assets/backgrounds/autumn_gate_open_v1.png` | `autumn_gate_open` | 1585x992 | no | `0f518c6116ba` | PASS-B | 오전의 학교와 같은 위치에서 문이 밀려 열린 모습을 확인했다. |
+| Background | `assets/backgrounds/autumn_gate_pm_v1.png` | `autumn_gate_pm` | 1585x992 | no | `c2662a0c910f` | PASS-B | 같은 학교 앞에서 사람이 빠진 자리와 늦은 햇빛을 확인했다. |
+| Background | `assets/backgrounds/autumn_jamb_v1.png` | `autumn_jamb` | 1586x992 | no | `ffcb3422b695` | PASS-B | 문틀에 남은 키 표시와 밥상, 이불의 거리를 확인했다. |
+| Background | `assets/backgrounds/autumn_plaza_v1.png` | `autumn_plaza` | 1586x992 | no | `f790959baa01` | PASS-B | 점심 삽화와 같은 벤치와 유리 건물, 길의 방향을 확인했다. |
+| Background | `assets/backgrounds/autumn_stairs_v1.png` | `autumn_stairs` | 1586x992 | yes | `a72c804eb085` | PASS-B | 언덕의 난간과 벽돌담, 그늘에 남은 계단을 확인했다. |
+| Background | `assets/backgrounds/autumn_terminal_v1.png` | `autumn_terminal` | 1586x992 | no | `d93a3870ef4f` | PASS-B | 승강장에 선 버스와 대기석, 점자블록 사이의 거리를 확인했다. |
+| Background | `assets/backgrounds/autumn_vacant_v1.png` | `autumn_vacant` | 1585x992 | no | `3225587e9623` | PASS-B | 같은 승강장에서 버스가 떠난 뒤의 빈자리를 확인했다. |

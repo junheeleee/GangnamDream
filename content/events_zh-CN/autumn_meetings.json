@@ -1,0 +1,62 @@
+[
+  {
+    "id": "arc_y2_autumn_store",
+    "title": "预留座",
+    "description": "靠窗的桌上贴了张巴掌大的纸。上面画了个金枪鱼罐头，底下写着“此座已预订”。",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_hill",
+    "title": "上坡路",
+    "description": "智妍在看杂志。直到{name}在她对面坐下，她连一页都没翻。",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_guest",
+    "title": "客人",
+    "description": "七点了，智妍没来。",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_stall",
+    "title": "韩国路边摊",
+    "description": "多恩先到了，把包从旁边的座位上拿开。没系便利店的围裙，也没穿那件藏蓝色开衫。她穿了件他没见过的浅绿色衬衫。有颗扣子扣错了。他想提醒她，没好意思开口。",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_exam",
+    "title": "考试前夜",
+    "description": "“睡了吗？”",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_autumn_package",
+    "title": "包裹",
+    "description": "寄来一个纸箱。是那双蓝拖鞋。洗得干干净净，开胶的地方也粘好了。里面放着一张收据。",
+    "choices": [
+      {
+        "text": "继续"
+      }
+    ]
+  }
+]

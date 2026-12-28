@@ -1,0 +1,2438 @@
+{
+  "parent": "24120beef8e3526e09433477f8a9158766ec786d9fd8a1085bc7d52c9cb23157",
+  "routes": {
+    "firm_walk": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ]
+      ],
+      "before": "8c34d06bad4481de6c5274de1df5c35892e2c66953e870e8a33f12e871b58808",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "83": [
+          "health_checkup_00"
+        ],
+        "85": [
+          "callback_shared_doubt_echo"
+        ],
+        "86": [],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [],
+        "90": [],
+        "91": [],
+        "103": [
+          "callback_rushed_to_father_echo"
+        ],
+        "110": [
+          "callback_daeun_daily_life_echo",
+          "story_month_cash_note"
+        ],
+        "111": [
+          "arc_35_orthodox_weight"
+        ],
+        "113": [
+          "gamble_high_room_invite"
+        ],
+        "114": [
+          "story_month_cash_note"
+        ],
+        "116": [
+          "arc_daeun_first_night",
+          "arc_daeun_first_night_truth",
+          "arc_daeun_first_night_decision"
+        ],
+        "117": [
+          "arc_why_gangnam_real"
+        ],
+        "121": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_reply",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "122": [
+          "arc_35_alone",
+          "story_month_cash_note"
+        ],
+        "123": [
+          "arc_midpoint_reckoning"
+        ],
+        "125": [
+          "arc_year_two_half"
+        ],
+        "126": [
+          "arc_jaehyuk_04c_stand_up",
+          "story_month_cash_note"
+        ],
+        "127": [
+          "arc_daeun_hometown_1"
+        ],
+        "128": [
+          "arc_daeun_hometown_2",
+          "arc_daeun_hometown_table_daughter",
+          "arc_daeun_hometown_table_decision"
+        ],
+        "129": [
+          "arc_goal_vertigo"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_stairwell"
+        ],
+        "133": [
+          "arc_y3_cost_after_distanced"
+        ],
+        "136": [
+          "health_checkup_reminder"
+        ],
+        "138": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "149": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "151": [
+          "arc_35_path_cost"
+        ],
+        "152": [
+          "hyunsu_year4_echo"
+        ],
+        "154": [
+          "arc_35_habit_check",
+          "story_month_cash_note"
+        ],
+        "158": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "159": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "160": [
+          "arc_36_trust_crack"
+        ],
+        "162": [
+          "arc_minseo_02_real"
+        ],
+        "165": [
+          "callback_hid_room_parents_echo"
+        ],
+        "173": [
+          "callback_rushed_to_father_moment"
+        ],
+        "197": [
+          "callback_faced_comparison_echo"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_honest",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "209": [
+          "callback_father_promise"
+        ],
+        "217": [
+          "health_sleep_debt"
+        ],
+        "221": [
+          "callback_birthday_rest_echo"
+        ],
+        "225": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "233": [
+          "health_checkup_00"
+        ]
+      },
+      "decisions": "1a43660eb8cc74b391dae24e07907403820fcab17eb6fe9fac1939115f4d9a1c",
+      "ending": "with_daeun"
+    },
+    "firm_water": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          85,
+          "hill",
+          "100",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "1",
+          -12000
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ],
+        [
+          88,
+          "exam",
+          "0",
+          0
+        ],
+        [
+          92,
+          "package",
+          "",
+          0
+        ]
+      ],
+      "before": "5b9015af5cacadea1a66458c2b888999017344113560cac9e19f22a0f2297328",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "91": [
+          "arc_y2_hospital_door"
+        ],
+        "92": [
+          "arc_y2_autumn_package"
+        ],
+        "93": [
+          "arc_social_comparison"
+        ],
+        "94": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "99": [
+          "callback_sent_money_instead_echo"
+        ],
+        "102": [
+          "arc_jiyeon_year3"
+        ],
+        "103": [
+          "arc_daeun_year3_together"
+        ],
+        "106": [
+          "arc_jaehyuk_wait"
+        ],
+        "108": [
+          "arc_jaehyuk_hyunsu_warning"
+        ],
+        "109": [
+          "arc_35_orthodox_weight"
+        ],
+        "110": [
+          "callback_daeun_daily_life_echo"
+        ],
+        "111": [
+          "arc_y3_jiyeon_departure"
+        ],
+        "113": [
+          "startup_opportunity"
+        ],
+        "114": [
+          "gamble_high_room_invite"
+        ],
+        "115": [
+          "arc_why_gangnam_real"
+        ],
+        "117": [
+          "arc_jaehyuk_04a_ghost",
+          "arc_jaehyuk_ghost_read",
+          "arc_jaehyuk_ghost_decision",
+          "arc_jaehyuk_photo_in_dark"
+        ],
+        "118": [
+          "arc_jaehyuk_aftermath",
+          "story_month_cash_note"
+        ],
+        "119": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_father",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "121": [
+          "startup_first_user_traction"
+        ],
+        "122": [
+          "arc_midpoint_reckoning"
+        ],
+        "123": [
+          "arc_year_two_half"
+        ],
+        "125": [
+          "arc_jaehyuk_04c_stand_up"
+        ],
+        "126": [
+          "arc_35_alone"
+        ],
+        "127": [
+          "arc_goal_vertigo"
+        ],
+        "128": [
+          "arc_daeun_hometown_1"
+        ],
+        "129": [
+          "arc_daeun_hometown_2",
+          "arc_daeun_hometown_table_daughter",
+          "arc_daeun_hometown_table_decision"
+        ],
+        "130": [
+          "arc_minjun_first_call"
+        ],
+        "136": [],
+        "138": [
+          "callback_shared_doubt_echo"
+        ],
+        "147": [
+          "arc_jiyeon_year4_call"
+        ],
+        "148": [
+          "arc_minseo_01_meet"
+        ],
+        "149": [
+          "arc_35_path_cost"
+        ],
+        "151": [
+          "hyunsu_year4_echo"
+        ],
+        "152": [
+          "arc_35_habit_check"
+        ],
+        "154": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "156": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "157": [
+          "arc_36_unexpected_hand_father_deal"
+        ],
+        "158": [
+          "arc_36_trust_crack"
+        ],
+        "159": [
+          "arc_daeun_year4_together"
+        ],
+        "160": [
+          "arc_minseo_02_real"
+        ],
+        "162": [],
+        "165": [
+          "arc_jiyeon_year4_seoul_daeun"
+        ],
+        "168": [
+          "callback_daeun_gangnam_first_echo"
+        ],
+        "170": [
+          "arc_daeun_families_meet"
+        ],
+        "171": [
+          "arc_daeun_year4_quiet"
+        ],
+        "179": [],
+        "180": [
+          "arc_36_night_doubt"
+        ],
+        "181": [
+          "arc_y4_bill_night"
+        ],
+        "182": [
+          "arc_y4_first_list"
+        ],
+        "183": [],
+        "184": [],
+        "185": [
+          "arc_y4_father_crisis_contact",
+          "arc_y4_father_final_contact_present"
+        ],
+        "186": [],
+        "187": [],
+        "188": [
+          "arc_y4_father_crisis_stabilized"
+        ],
+        "189": [
+          "story_four_year"
+        ],
+        "190": [
+          "arc_y4_year_close_daeun"
+        ],
+        "191": [],
+        "192": [
+          "arc_year4_close",
+          "arc_year4_scene"
+        ],
+        "193": [
+          "chapter_card_37",
+          "arc_37_reckoning",
+          "arc_final_year_start"
+        ],
+        "194": [
+          "arc_jiyeon_year5_news"
+        ],
+        "195": [],
+        "196": [],
+        "197": [
+          "callback_hid_room_parents_echo"
+        ],
+        "198": [],
+        "199": [],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "203": [],
+        "204": [
+          "arc_37_burn_or_light"
+        ],
+        "205": [
+          "gamble_y5_last_table"
+        ],
+        "206": [],
+        "207": [],
+        "208": [],
+        "209": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "210": [
+          "arc_y5_first_table"
+        ],
+        "211": [],
+        "212": [],
+        "213": [
+          "age_39_final"
+        ],
+        "214": [],
+        "215": [],
+        "216": [
+          "arc_endgame_sixmonths"
+        ],
+        "217": [
+          "callback_honest_comparison_echo"
+        ],
+        "218": [
+          "arc_y5_first_call"
+        ],
+        "219": [],
+        "220": [],
+        "221": [
+          "callback_birthday_rest_echo"
+        ],
+        "222": [
+          "arc_37_ending_peace"
+        ],
+        "223": [],
+        "224": [],
+        "225": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "226": [
+          "arc_y5_saturday_daeun"
+        ]
+      },
+      "decisions": "b0a0efbb31e68cc1def24b79438f53b2ddbecf1988142a399c0a8a314ccf5ee6",
+      "ending": "startup_exit",
+      "terminal": [
+        "startup_acquisition_offer"
+      ],
+      "observed": [
+        "daeun",
+        "father_alive",
+        "job",
+        "startup"
+      ]
+    },
+    "firm_notes": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ]
+      ],
+      "before": "ad0b487551023d4986bbd6239730ce74842a24b6315e5cac1dbdcba2899acdd3",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "83": [
+          "health_checkup_00"
+        ],
+        "85": [
+          "callback_shared_doubt_echo"
+        ],
+        "86": [],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [],
+        "90": [],
+        "91": [],
+        "103": [
+          "callback_rushed_to_father_echo"
+        ],
+        "110": [
+          "callback_daeun_daily_life_echo",
+          "story_month_cash_note"
+        ],
+        "111": [
+          "arc_35_orthodox_weight"
+        ],
+        "113": [
+          "gamble_high_room_invite"
+        ],
+        "114": [
+          "story_month_cash_note"
+        ],
+        "116": [
+          "arc_daeun_first_night",
+          "arc_daeun_first_night_truth",
+          "arc_daeun_first_night_decision"
+        ],
+        "117": [
+          "arc_why_gangnam_real"
+        ],
+        "121": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_reply",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "122": [
+          "arc_35_alone",
+          "story_month_cash_note"
+        ],
+        "123": [
+          "arc_midpoint_reckoning"
+        ],
+        "125": [
+          "arc_year_two_half"
+        ],
+        "126": [
+          "arc_jaehyuk_04c_stand_up",
+          "story_month_cash_note"
+        ],
+        "127": [
+          "arc_daeun_hometown_1"
+        ],
+        "128": [
+          "arc_daeun_hometown_2",
+          "arc_daeun_hometown_table_daughter",
+          "arc_daeun_hometown_table_decision"
+        ],
+        "129": [
+          "arc_goal_vertigo"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_stairwell"
+        ],
+        "133": [
+          "arc_y3_cost_after_distanced"
+        ],
+        "136": [
+          "health_checkup_reminder"
+        ],
+        "138": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "149": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "151": [
+          "arc_35_path_cost"
+        ],
+        "152": [
+          "hyunsu_year4_echo"
+        ],
+        "154": [
+          "arc_35_habit_check",
+          "story_month_cash_note"
+        ],
+        "158": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "159": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "160": [
+          "arc_36_trust_crack"
+        ],
+        "162": [
+          "arc_minseo_02_real"
+        ],
+        "165": [
+          "callback_hid_room_parents_echo"
+        ],
+        "173": [
+          "callback_rushed_to_father_moment"
+        ],
+        "197": [
+          "callback_faced_comparison_echo"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_honest",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "209": [
+          "callback_father_promise"
+        ],
+        "217": [
+          "health_sleep_debt"
+        ],
+        "221": [
+          "callback_birthday_rest_echo"
+        ],
+        "225": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "233": [
+          "health_checkup_00"
+        ]
+      },
+      "decisions": "29f72cd8d46b3ab84aa91a557cbfa6b78133788e06635402a524ac26c72c6f3c",
+      "ending": "with_daeun"
+    },
+    "diligent_s01": {
+      "visits": []
+    },
+    "romance_jiyeon_s01": {
+      "visits": [
+        [
+          85,
+          "hill",
+          "100",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "0",
+          -12000
+        ],
+        [
+          88,
+          "exam",
+          "00",
+          0
+        ]
+      ],
+      "before": "1e29da9edf795d4a170092826a58a14a16fd504c8c514a7acae94afbd0ab666c",
+      "weeks": {
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "91": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "100": [
+          "arc_father_05_after_visit"
+        ],
+        "107": [],
+        "112": [
+          "arc_father_06_confession"
+        ],
+        "118": [
+          "arc_jaehyuk_04a_ghost",
+          "arc_jaehyuk_ghost_message",
+          "arc_jaehyuk_ghost_decision"
+        ],
+        "119": [
+          "arc_jaehyuk_photo_in_dark"
+        ],
+        "123": [
+          "arc_spec_climber_result"
+        ],
+        "124": [
+          "callback_father_confession_echo"
+        ],
+        "125": [
+          "arc_jaehyuk_04c_stand_up"
+        ],
+        "127": [
+          "arc_jaehyuk_aftermath"
+        ],
+        "128": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_reply",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "129": [
+          "arc_y3_sangchul_deeper_room"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_stairwell"
+        ],
+        "133": [
+          "arc_y3_cost_after_distanced"
+        ],
+        "134": [
+          "arc_y3_cost_of_knowing"
+        ],
+        "135": [
+          "arc_sangchul_year3"
+        ],
+        "137": [
+          "arc_y3_truth_heard_by_father"
+        ],
+        "138": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "149": [
+          "callback_hid_room_parents_echo"
+        ],
+        "157": [
+          "arc_36_unexpected_hand"
+        ],
+        "167": [
+          "arc_y4_family_table_missed"
+        ],
+        "170": [
+          "callback_rushed_to_father_moment"
+        ],
+        "173": [
+          "arc_first_real_win"
+        ],
+        "174": [
+          "arc_father_call_on_ktx",
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_missed_on_ktx"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_self"
+        ],
+        "181": [
+          "arc_y4_bill_night_unattached"
+        ],
+        "188": [
+          "arc_y4_father_crisis_stabilized"
+        ],
+        "190": [
+          "arc_y4_year_close_unattached"
+        ],
+        "192": [
+          "arc_year4_close",
+          "arc_year4_scene"
+        ],
+        "194": [
+          "arc_jiyeon_year5_news"
+        ],
+        "197": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "200": [
+          "hyunsu_year5_call"
+        ],
+        "205": [
+          "gamble_y5_last_table"
+        ],
+        "206": [],
+        "207": [],
+        "208": [],
+        "209": [
+          "callback_honest_comparison_echo"
+        ],
+        "217": [
+          "callback_birthday_work_echo"
+        ],
+        "218": [
+          "arc_y5_first_map"
+        ],
+        "219": [],
+        "220": [],
+        "221": [
+          "callback_congratulated_friend_echo"
+        ],
+        "224": [],
+        "225": [
+          "cb_weight_stayed_echo"
+        ],
+        "226": [
+          "arc_y5_saturday_solo"
+        ],
+        "227": [],
+        "228": [],
+        "229": [
+          "arc_y5_sangchul_petition"
+        ],
+        "230": [
+          "arc_y5_october_photo"
+        ],
+        "233": [
+          "callback_gangnam_reason_father_echo"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_jiyeon_busan_postcard"
+        ],
+        "240": [
+          "arc_final_countdown",
+          "arc_final_week"
+        ]
+      },
+      "decisions": "cb6d6c578aac3d4ba574a3cfb5c9dcd4ad182e66dd39a914feb3987377865323",
+      "ending": "late_call",
+      "observed": [
+        "father_alive",
+        "jiyeon",
+        "job"
+      ]
+    },
+    "care_s01": {
+      "visits": [
+        [
+          81,
+          "store",
+          "11000",
+          0
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ]
+      ],
+      "before": "690f933713e11614cf2276803fd47a4f7f4425f4609037951cfeb351af7b2906",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "callback_gangnam_doubt_echo"
+        ],
+        "86": [],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [],
+        "90": [],
+        "106": [
+          "health_sleep_debt"
+        ],
+        "109": [
+          "health_checkup_00"
+        ],
+        "113": [
+          "callback_shared_doubt_echo"
+        ],
+        "118": [
+          "arc_daeun_first_night",
+          "arc_daeun_first_night_silence",
+          "arc_daeun_first_night_decision"
+        ],
+        "119": [
+          "arc_jaehyuk_04b_counter"
+        ],
+        "122": [
+          "arc_spec_elite_result"
+        ],
+        "123": [
+          "arc_jaehyuk_aftermath"
+        ],
+        "126": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_reply",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "127": [
+          "arc_35_alone"
+        ],
+        "128": [
+          "arc_daeun_hometown_1"
+        ],
+        "129": [
+          "arc_daeun_hometown_2",
+          "arc_daeun_hometown_table_daughter",
+          "arc_daeun_hometown_table_decision"
+        ],
+        "130": [
+          "arc_minjun_first_call"
+        ],
+        "131": [
+          "callback_jaehyuk_exploited_retaliate"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_reckoning"
+        ],
+        "133": [
+          "arc_y3_cost_after_repaid"
+        ],
+        "135": [
+          "arc_first_real_win"
+        ],
+        "136": [
+          "arc_sangchul_year3"
+        ],
+        "138": [
+          "arc_y3_sangchul_deeper_room"
+        ],
+        "146": [
+          "callback_used_sangchul_after_echo"
+        ],
+        "147": [
+          "arc_35_path_cost"
+        ],
+        "148": [
+          "arc_minseo_01_meet"
+        ],
+        "149": [
+          "arc_daeun_year4_together"
+        ],
+        "150": [
+          "arc_35_habit_check"
+        ],
+        "151": [
+          "arc_daeun_proposal",
+          "arc_daeun_proposal_last_cup",
+          "arc_daeun_proposal_answer"
+        ],
+        "152": [
+          "hyunsu_year4_echo"
+        ],
+        "153": [
+          "arc_y4_three_promises"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "156": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "158": [
+          "callback_daeun_gangnam_first_echo"
+        ],
+        "159": [
+          "arc_36_trust_crack"
+        ],
+        "164": [
+          "arc_y4_body_witness"
+        ],
+        "165": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "167": [
+          "arc_y4_family_partner_collision"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "171": [
+          "arc_y4_first_room"
+        ],
+        "172": [],
+        "173": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "177": [
+          "arc_y4_borrowed_name"
+        ],
+        "181": [
+          "arc_y4_bill_night"
+        ],
+        "182": [
+          "arc_daeun_the_test"
+        ],
+        "183": [
+          "arc_y4_first_list"
+        ],
+        "190": [
+          "arc_y4_year_close_daeun"
+        ],
+        "191": [
+          "health_checkup_reminder"
+        ],
+        "197": [
+          "callback_called_about_medication_echo"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "205": [
+          "callback_rushed_to_father_moment"
+        ],
+        "209": [
+          "callback_honest_comparison_echo"
+        ],
+        "217": [
+          "arc_money_loneliness"
+        ],
+        "221": [
+          "callback_birthday_rest_echo"
+        ],
+        "225": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "226": [
+          "arc_y5_saturday_daeun"
+        ],
+        "230": [
+          "arc_y5_october_sound"
+        ],
+        "231": [],
+        "233": [
+          "callback_daeun_year3_stable_echo"
+        ],
+        "237": [
+          "arc_quit_job"
+        ],
+        "238": [
+          "arc_pre_ending_father_call",
+          "story_month_cash_note"
+        ],
+        "239": [
+          "health_sleep_debt"
+        ],
+        "240": [
+          "arc_final_countdown",
+          "arc_final_week"
+        ]
+      },
+      "decisions": "55912bde96e726520c1360eaef282ebae954f352d4503058f0d718f4daac664a",
+      "ending": "with_daeun",
+      "observed": [
+        "daeun",
+        "father_alive",
+        "job"
+      ]
+    },
+    "founder_s01": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ]
+      ],
+      "before": "2cad890921b5e440f45e333df913abd8f449168c3d8c60cca3714b2fe6335b3a",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "83": [
+          "health_checkup_00"
+        ],
+        "85": [
+          "callback_shared_doubt_echo"
+        ],
+        "86": [],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [],
+        "90": [],
+        "113": [
+          "gamble_high_room_invite"
+        ],
+        "114": [
+          "story_month_cash_note"
+        ],
+        "116": [
+          "arc_daeun_first_night",
+          "arc_daeun_first_night_silence",
+          "arc_daeun_first_night_decision"
+        ],
+        "118": [
+          "arc_jaehyuk_04a_ghost",
+          "arc_jaehyuk_ghost_message",
+          "arc_jaehyuk_ghost_decision",
+          "arc_jaehyuk_photo_in_dark",
+          "story_month_cash_note"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_stairwell"
+        ],
+        "133": [
+          "arc_y3_cost_after_distanced"
+        ],
+        "136": [
+          "health_checkup_reminder"
+        ],
+        "138": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [
+          "arc_daeun_year4_together"
+        ],
+        "148": [],
+        "149": [
+          "callback_hid_room_parents_echo"
+        ],
+        "155": [
+          "callback_daeun_gangnam_first_echo"
+        ],
+        "156": [
+          "arc_daeun_our_home"
+        ],
+        "165": [
+          "callback_rushed_to_father_moment"
+        ],
+        "173": [
+          "callback_honest_comparison_echo"
+        ],
+        "197": [
+          "callback_birthday_rest_echo"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_honest",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "209": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "217": [
+          "health_sleep_debt"
+        ],
+        "221": [
+          "callback_daeun_year3_stable_echo"
+        ],
+        "225": [
+          "callback_congratulated_friend_echo"
+        ],
+        "233": [
+          "health_checkup_00"
+        ]
+      },
+      "decisions": "6d5e7a1b8993e56eeec10ffdc1f461149b27820f9df97db3599cc825003f19bd",
+      "ending": "with_daeun"
+    },
+    "loss_s01": {
+      "visits": [
+        [
+          85,
+          "hill",
+          "000",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "0",
+          -12000
+        ],
+        [
+          88,
+          "exam",
+          "00",
+          0
+        ]
+      ],
+      "before": "f6dbeabd67718c99b28f97236897d2ec0c7ba090633a2ed39bfa02d5276d7829",
+      "weeks": {
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "93": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "101": [
+          "arc_35_birthday"
+        ],
+        "102": [
+          "arc_jiyeon_year3"
+        ],
+        "103": [],
+        "110": [
+          "arc_y3_jiyeon_departure"
+        ],
+        "111": [],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_reckoning"
+        ],
+        "133": [
+          "arc_y3_cost_after_repaid"
+        ],
+        "162": [],
+        "165": [
+          "arc_first_real_win"
+        ],
+        "166": [
+          "arc_jiyeon_year4_seoul"
+        ],
+        "188": [
+          "arc_father_passing",
+          "arc_father_passing_deal_room",
+          "arc_father_passing_deal_morning"
+        ],
+        "200": [
+          "callback_chose_money_father_echo"
+        ],
+        "201": [
+          "hyunsu_year5_call_father_passed"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ]
+      },
+      "decisions": "d3a732b280f0e60c97c679c8c373c367649e1f7c094d019974563e9b401776fe",
+      "ending": "healthy_retirement",
+      "observed": [
+        "father_passed",
+        "jiyeon",
+        "job"
+      ]
+    },
+    "people_s03": {
+      "visits": [
+        [
+          81,
+          "store",
+          "1001",
+          0
+        ],
+        [
+          85,
+          "hill",
+          "000",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "0",
+          -12000
+        ],
+        [
+          88,
+          "exam",
+          "00",
+          0
+        ]
+      ],
+      "before": "bec1a1487e19cc8985b15fb6ffe53ed61682704c8aa2f2764002d1f216e2ea98",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "93": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "94": [
+          "story_two_year"
+        ],
+        "95": [
+          "health_sleep_debt"
+        ],
+        "98": [
+          "gamble_high_room_invite"
+        ],
+        "99": [],
+        "102": [
+          "arc_jiyeon_year3"
+        ],
+        "107": [],
+        "110": [
+          "arc_y3_jiyeon_departure"
+        ],
+        "113": [
+          "callback_gangnam_vow_echo"
+        ],
+        "118": [
+          "arc_jaehyuk_04a_ghost",
+          "arc_jaehyuk_ghost_message",
+          "arc_jaehyuk_ghost_decision",
+          "arc_jaehyuk_photo_in_dark"
+        ],
+        "119": [
+          "arc_spec_climber_result"
+        ],
+        "123": [
+          "arc_jaehyuk_aftermath"
+        ],
+        "127": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_father",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "128": [
+          "arc_35_alone"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_buried_silence"
+        ],
+        "133": [
+          "arc_y3_cost_after_buried"
+        ],
+        "138": [
+          "callback_shared_doubt_echo"
+        ],
+        "146": [
+          "callback_sangchul_truth_buried_echo"
+        ],
+        "147": [
+          "arc_jiyeon_year4_call"
+        ],
+        "149": [
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "hyunsu_year4_echo"
+        ],
+        "152": [
+          "arc_36_trust_crack"
+        ],
+        "153": [
+          "arc_y4_three_promises_deal_only"
+        ],
+        "155": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "156": [],
+        "158": [],
+        "164": [
+          "arc_y4_body_witness_hyunsu"
+        ],
+        "165": [
+          "arc_jiyeon_year4_seoul"
+        ],
+        "166": [],
+        "167": [
+          "arc_y4_family_commitment_none"
+        ],
+        "168": [],
+        "170": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "173": [
+          "callback_hyunsu_drift_ignored_echo"
+        ],
+        "175": [],
+        "177": [
+          "arc_y4_borrowed_name_document_gap"
+        ],
+        "181": [
+          "arc_y4_bill_night_unattached"
+        ],
+        "188": [
+          "arc_y4_father_crisis_stabilized"
+        ],
+        "190": [
+          "arc_y4_year_close_unattached"
+        ],
+        "192": [
+          "arc_year4_close",
+          "arc_year4_scene"
+        ],
+        "194": [
+          "arc_jiyeon_year5_news"
+        ],
+        "197": [
+          "callback_hid_room_parents_echo"
+        ],
+        "200": [
+          "hyunsu_year5_call"
+        ],
+        "201": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "202": [],
+        "209": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "217": [
+          "callback_honest_comparison_echo"
+        ],
+        "218": [
+          "health_sleep_debt"
+        ],
+        "219": [
+          "arc_y5_first_call"
+        ],
+        "221": [
+          "health_insomnia"
+        ],
+        "223": [
+          "health_checkup_00"
+        ],
+        "224": [],
+        "225": [
+          "health_checkup_reminder"
+        ],
+        "226": [
+          "arc_y5_saturday_solo"
+        ],
+        "230": [
+          "arc_y5_october_photo"
+        ],
+        "233": [
+          "callback_congratulated_friend_echo"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "cb_weight_adjusted_echo"
+        ]
+      },
+      "decisions": "35bb19da8bf2fb0e8bd7ce500b330a6307236887324ba7b5eb9cf2d2911c290d",
+      "ending": "late_call",
+      "observed": [
+        "father_alive",
+        "jiyeon",
+        "job"
+      ]
+    },
+    "romance_daeun_s01": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          85,
+          "hill",
+          "100",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "1",
+          -12000
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ],
+        [
+          88,
+          "exam",
+          "0",
+          0
+        ],
+        [
+          92,
+          "package",
+          "",
+          0
+        ]
+      ],
+      "before": "e726e9aa6a55074af6ee3719bf3403a24a1c87d01a1fd143e1240c4a563fb578",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "91": [
+          "arc_y2_hospital_door"
+        ],
+        "92": [
+          "arc_y2_autumn_package"
+        ],
+        "93": [
+          "arc_social_comparison"
+        ],
+        "94": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "99": [
+          "callback_sent_money_instead_echo"
+        ],
+        "102": [
+          "arc_jiyeon_year3"
+        ],
+        "103": [
+          "arc_daeun_year3_together"
+        ],
+        "106": [
+          "arc_jaehyuk_wait"
+        ],
+        "111": [
+          "arc_y3_jiyeon_departure"
+        ],
+        "113": [
+          "startup_opportunity"
+        ],
+        "114": [
+          "gamble_high_room_invite"
+        ],
+        "131": [
+          "drama_startup_offer"
+        ],
+        "138": [
+          "callback_asked_hyunsu_plan_echo"
+        ],
+        "149": [
+          "arc_jiyeon_year4_call"
+        ],
+        "159": [
+          "arc_minseo_01_meet"
+        ],
+        "162": [
+          "arc_daeun_year4_together"
+        ],
+        "163": [
+          "health_checkup_00"
+        ],
+        "165": [
+          "arc_jiyeon_year4_seoul_daeun"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "170": [
+          "callback_daeun_gangnam_first_echo"
+        ],
+        "173": [
+          "callback_hid_room_parents_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_missed_on_ktx"
+        ],
+        "194": [
+          "arc_jiyeon_year5_news",
+          "story_month_cash_note"
+        ],
+        "197": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "203": [],
+        "209": [
+          "callback_honest_comparison_echo"
+        ],
+        "217": [
+          "callback_birthday_rest_echo"
+        ],
+        "221": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "225": [
+          "callback_daeun_year3_stable_echo"
+        ],
+        "230": [
+          "arc_y5_october_counter"
+        ],
+        "233": [
+          "callback_congratulated_friend_echo"
+        ],
+        "237": [
+          "health_sleep_debt"
+        ]
+      },
+      "decisions": "850f6c311a1523405e1e40c5fdffb4c4f026c8a8259a9e25fa936ae718fd2041",
+      "ending": "with_daeun"
+    },
+    "firm_job": {
+      "visits": [
+        [
+          81,
+          "store",
+          "00100",
+          0
+        ],
+        [
+          85,
+          "hill",
+          "100",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "1",
+          -12000
+        ],
+        [
+          87,
+          "stall",
+          "10",
+          0
+        ],
+        [
+          88,
+          "exam",
+          "0",
+          0
+        ],
+        [
+          92,
+          "package",
+          "",
+          0
+        ]
+      ],
+      "before": "3ec79268f9ae79f5428a04021ef22f871fcdfea6b627cc8ffbb37b3ce64c447f",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "87": [
+          "arc_34_two_years_in",
+          "arc_y2_autumn_stall"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "91": [
+          "arc_y2_hospital_door"
+        ],
+        "92": [
+          "arc_y2_autumn_package"
+        ],
+        "93": [
+          "arc_social_comparison"
+        ],
+        "94": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "99": [
+          "callback_sent_money_instead_echo"
+        ],
+        "102": [
+          "arc_jiyeon_year3"
+        ],
+        "103": [
+          "arc_daeun_year3_together"
+        ],
+        "106": [
+          "arc_jaehyuk_wait"
+        ],
+        "108": [
+          "arc_jaehyuk_hyunsu_warning"
+        ],
+        "109": [
+          "arc_35_orthodox_weight"
+        ],
+        "110": [
+          "callback_daeun_daily_life_echo"
+        ],
+        "111": [
+          "arc_y3_jiyeon_departure"
+        ],
+        "113": [
+          "startup_opportunity"
+        ],
+        "114": [
+          "gamble_high_room_invite"
+        ],
+        "115": [
+          "arc_why_gangnam_real"
+        ],
+        "117": [
+          "arc_jaehyuk_04a_ghost",
+          "arc_jaehyuk_ghost_read",
+          "arc_jaehyuk_ghost_decision",
+          "arc_jaehyuk_photo_in_dark"
+        ],
+        "118": [
+          "arc_jaehyuk_aftermath",
+          "story_month_cash_note"
+        ],
+        "119": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_father",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "121": [
+          "startup_first_user_traction"
+        ],
+        "122": [
+          "arc_midpoint_reckoning"
+        ],
+        "123": [
+          "arc_year_two_half"
+        ],
+        "125": [
+          "arc_jaehyuk_04c_stand_up"
+        ],
+        "126": [
+          "arc_35_alone"
+        ],
+        "127": [
+          "arc_goal_vertigo"
+        ],
+        "128": [
+          "arc_daeun_hometown_1"
+        ],
+        "129": [
+          "arc_daeun_hometown_2",
+          "arc_daeun_hometown_table_daughter",
+          "arc_daeun_hometown_table_decision"
+        ],
+        "130": [
+          "arc_minjun_first_call"
+        ],
+        "136": [],
+        "138": [
+          "callback_shared_doubt_echo"
+        ],
+        "147": [
+          "arc_jiyeon_year4_call"
+        ],
+        "148": [
+          "arc_minseo_01_meet"
+        ],
+        "149": [
+          "arc_35_path_cost"
+        ],
+        "151": [
+          "hyunsu_year4_echo"
+        ],
+        "152": [
+          "arc_35_habit_check"
+        ],
+        "154": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "156": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "157": [
+          "arc_36_unexpected_hand_father_deal"
+        ],
+        "158": [
+          "arc_36_trust_crack"
+        ],
+        "159": [
+          "arc_daeun_year4_together"
+        ],
+        "160": [
+          "arc_minseo_02_real"
+        ],
+        "162": [],
+        "165": [
+          "arc_jiyeon_year4_seoul_daeun"
+        ],
+        "168": [
+          "callback_daeun_gangnam_first_echo"
+        ],
+        "170": [
+          "arc_daeun_families_meet"
+        ],
+        "171": [
+          "arc_daeun_year4_quiet"
+        ],
+        "179": [],
+        "180": [
+          "arc_36_night_doubt"
+        ],
+        "181": [
+          "arc_y4_bill_night"
+        ],
+        "182": [
+          "arc_y4_first_list"
+        ],
+        "183": [],
+        "184": [],
+        "185": [
+          "arc_y4_father_crisis_contact",
+          "arc_y4_father_final_contact_present"
+        ],
+        "186": [],
+        "187": [],
+        "188": [
+          "arc_y4_father_crisis_stabilized"
+        ],
+        "189": [
+          "story_four_year"
+        ],
+        "190": [
+          "arc_y4_year_close_daeun"
+        ],
+        "191": [],
+        "192": [
+          "arc_year4_close",
+          "arc_year4_scene"
+        ],
+        "193": [
+          "chapter_card_37",
+          "arc_37_reckoning",
+          "arc_final_year_start"
+        ],
+        "194": [
+          "arc_jiyeon_year5_news"
+        ],
+        "195": [],
+        "196": [],
+        "197": [
+          "callback_hid_room_parents_echo"
+        ],
+        "198": [],
+        "199": [],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "203": [],
+        "204": [
+          "arc_37_burn_or_light"
+        ],
+        "205": [
+          "gamble_y5_last_table"
+        ],
+        "206": [],
+        "207": [],
+        "208": [],
+        "209": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "210": [
+          "arc_y5_first_table"
+        ],
+        "211": [],
+        "212": [],
+        "213": [
+          "age_39_final"
+        ],
+        "214": [],
+        "215": [],
+        "216": [
+          "arc_endgame_sixmonths"
+        ],
+        "217": [
+          "callback_honest_comparison_echo"
+        ],
+        "218": [
+          "arc_y5_first_call"
+        ],
+        "219": [],
+        "220": [],
+        "221": [
+          "callback_birthday_rest_echo"
+        ],
+        "222": [
+          "arc_37_ending_peace"
+        ],
+        "223": [],
+        "224": [],
+        "225": [
+          "callback_daeun_knows_struggle_echo"
+        ],
+        "226": [
+          "arc_y5_saturday_daeun"
+        ]
+      },
+      "decisions": "cbf1ca386c920151367f198dd63aba3ce3ecdac68e4ebdb380915d1a2b4a5a9e",
+      "ending": "startup_exit",
+      "terminal": [
+        "startup_acquisition_offer"
+      ],
+      "observed": [
+        "daeun",
+        "father_alive",
+        "job",
+        "startup"
+      ]
+    },
+    "trade_cycle_job": {
+      "visits": []
+    },
+    "gamble_small_job": {
+      "visits": []
+    },
+    "trade_index_job": {
+      "visits": []
+    },
+    "gamble_chase_job": {
+      "visits": [
+        [
+          81,
+          "store",
+          "1011",
+          -500
+        ],
+        [
+          85,
+          "hill",
+          "101",
+          0
+        ],
+        [
+          86,
+          "guest",
+          "1",
+          -12000
+        ],
+        [
+          88,
+          "exam",
+          "00",
+          0
+        ]
+      ],
+      "before": "6de31d48321a4671d25b9d4bdbc1768f1aaebf2262089123367b07317bd629c7",
+      "weeks": {
+        "81": [
+          "arc_y2_autumn_store"
+        ],
+        "85": [
+          "arc_y2_autumn_hill"
+        ],
+        "86": [
+          "arc_y2_autumn_guest"
+        ],
+        "88": [
+          "arc_y2_autumn_exam"
+        ],
+        "90": [
+          "arc_jiyeon_truth_moment"
+        ],
+        "92": [
+          "arc_social_comparison"
+        ],
+        "93": [
+          "arc_jiyeon_05_epilogue"
+        ],
+        "94": [
+          "story_two_year"
+        ],
+        "95": [],
+        "98": [
+          "drama_startup_offer"
+        ],
+        "99": [
+          "race_big_win"
+        ],
+        "103": [],
+        "108": [
+          "arc_35_unorthodox_weight"
+        ],
+        "109": [
+          "callback_cafe_kindness_reunion"
+        ],
+        "111": [],
+        "113": [
+          "callback_enjoyed_work_echo"
+        ],
+        "114": [],
+        "115": [
+          "arc_why_gangnam_real"
+        ],
+        "118": [
+          "arc_jaehyuk_mirror",
+          "arc_jaehyuk_mirror_reply",
+          "arc_jaehyuk_mirror_decision"
+        ],
+        "120": [
+          "age_35_checkpoint"
+        ],
+        "121": [
+          "arc_midpoint_reckoning"
+        ],
+        "122": [
+          "arc_year_two_half"
+        ],
+        "123": [
+          "health_insomnia"
+        ],
+        "125": [
+          "health_mental_burnout_signal"
+        ],
+        "126": [
+          "arc_goal_vertigo"
+        ],
+        "132": [
+          "arc_sangchul_card_at_confrontation",
+          "arc_sangchul_confrontation",
+          "arc_sangchul_buried_silence",
+          "arc_sangchul_reckoning"
+        ],
+        "133": [
+          "arc_y3_cost_after_reported"
+        ],
+        "138": [
+          "callback_pride_motive_check"
+        ],
+        "139": [],
+        "147": [
+          "arc_minseo_01_meet"
+        ],
+        "148": [
+          "arc_35_path_cost"
+        ],
+        "149": [
+          "callback_invest_mindset_echo"
+        ],
+        "150": [
+          "hyunsu_year4_echo"
+        ],
+        "151": [
+          "arc_35_habit_check"
+        ],
+        "158": [
+          "health_sleep_debt"
+        ],
+        "162": [],
+        "166": [
+          "work_burnout_monday"
+        ],
+        "171": [
+          "drama_burnout_warning"
+        ],
+        "172": [
+          "arc_y4_first_room"
+        ],
+        "173": [
+          "callback_gangnam_vow_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx"
+        ],
+        "175": [],
+        "176": [],
+        "177": [
+          "arc_y4_borrowed_name_jiyeon"
+        ],
+        "178": [],
+        "179": [
+          "health_checkup_00"
+        ],
+        "180": [
+          "arc_36_night_doubt"
+        ],
+        "181": [
+          "arc_y4_bill_night_jiyeon"
+        ],
+        "182": [
+          "arc_y4_first_list"
+        ],
+        "183": [],
+        "184": [],
+        "185": [
+          "arc_y4_father_crisis_contact",
+          "arc_y4_father_final_contact_missed"
+        ],
+        "186": [],
+        "187": [
+          "health_burnout_signal"
+        ]
+      },
+      "decisions": "279864274ef0a75382ff455dea444974eb890a83312b302ae745cbb363073ed6",
+      "ending": "burnout",
+      "terminal": [
+        "arc_y4_father_crisis_stabilized"
+      ],
+      "observed": [
+        "father_alive",
+        "gambling",
+        "jiyeon",
+        "job"
+      ]
+    }
+  },
+  "rest": {
+    "visits": [
+      [
+        81,
+        "store",
+        "1011",
+        -500
+      ],
+      [
+        85,
+        "hill",
+        "101",
+        0
+      ],
+      [
+        86,
+        "guest",
+        "1",
+        -12000
+      ],
+      [
+        88,
+        "exam",
+        "00",
+        0
+      ]
+    ],
+    "before": "6de31d48321a4671d25b9d4bdbc1768f1aaebf2262089123367b07317bd629c7",
+    "weeks": {
+      "81": [
+        "arc_y2_autumn_store"
+      ],
+      "85": [
+        "arc_y2_autumn_hill"
+      ],
+      "86": [
+        "arc_y2_autumn_guest"
+      ],
+      "88": [
+        "arc_y2_autumn_exam"
+      ],
+      "90": [
+        "arc_jiyeon_truth_moment"
+      ],
+      "92": [
+        "arc_social_comparison"
+      ],
+      "93": [
+        "arc_jiyeon_05_epilogue"
+      ],
+      "94": [
+        "story_two_year"
+      ],
+      "95": [],
+      "98": [
+        "drama_startup_offer"
+      ],
+      "99": [
+        "race_big_win"
+      ],
+      "103": [],
+      "108": [
+        "arc_35_unorthodox_weight"
+      ],
+      "109": [
+        "callback_cafe_kindness_reunion"
+      ],
+      "111": [],
+      "113": [
+        "callback_enjoyed_work_echo"
+      ],
+      "114": [],
+      "115": [
+        "arc_why_gangnam_real"
+      ],
+      "118": [
+        "arc_jaehyuk_mirror",
+        "arc_jaehyuk_mirror_reply",
+        "arc_jaehyuk_mirror_decision"
+      ],
+      "120": [
+        "age_35_checkpoint"
+      ],
+      "121": [
+        "arc_midpoint_reckoning"
+      ],
+      "122": [
+        "arc_year_two_half"
+      ],
+      "123": [
+        "health_insomnia"
+      ],
+      "125": [
+        "health_mental_burnout_signal"
+      ],
+      "126": [
+        "arc_goal_vertigo"
+      ],
+      "132": [
+        "arc_sangchul_card_at_confrontation",
+        "arc_sangchul_confrontation",
+        "arc_sangchul_buried_silence",
+        "arc_sangchul_reckoning"
+      ],
+      "133": [
+        "arc_y3_cost_after_reported"
+      ],
+      "138": [
+        "callback_pride_motive_check"
+      ],
+      "139": [],
+      "147": [
+        "arc_minseo_01_meet"
+      ],
+      "148": [
+        "arc_35_path_cost"
+      ],
+      "149": [
+        "callback_invest_mindset_echo"
+      ],
+      "150": [
+        "hyunsu_year4_echo"
+      ],
+      "151": [
+        "arc_35_habit_check"
+      ],
+      "158": [
+        "health_sleep_debt"
+      ],
+      "162": [],
+      "166": [
+        "work_burnout_monday"
+      ],
+      "171": [
+        "drama_burnout_warning"
+      ],
+      "172": [
+        "arc_y4_first_room"
+      ],
+      "173": [
+        "callback_gangnam_vow_echo"
+      ],
+      "174": [
+        "arc_father_call_on_ktx_number",
+        "arc_y4_father_call_answered_on_ktx"
+      ],
+      "182": [
+        "arc_y4_first_list"
+      ],
+      "183": [],
+      "185": [
+        "arc_y4_father_crisis_contact",
+        "arc_y4_father_final_contact_missed"
+      ],
+      "188": [
+        "arc_y4_father_crisis_stabilized"
+      ],
+      "192": [
+        "arc_year4_close",
+        "arc_year4_scene"
+      ],
+      "195": [
+        "gamble_y5_stop_ahead"
+      ],
+      "197": [
+        "arc_y4_marriage_talk"
+      ],
+      "200": [
+        "hyunsu_year5_call"
+      ],
+      "202": [],
+      "205": [
+        "arc_jiyeon_wedding_gap",
+        "arc_jiyeon_wedding_guest_list",
+        "arc_jiyeon_wedding_gap_decision"
+      ],
+      "206": [
+        "arc_jiyeon_wedding_night",
+        "arc_jiyeon_wedding_night_glass",
+        "arc_jiyeon_wedding_night_choice"
+      ],
+      "208": [
+        "gamble_y5_last_table"
+      ],
+      "209": [
+        "callback_shared_doubt_echo"
+      ],
+      "212": [
+        "health_checkup_00"
+      ],
+      "217": [
+        "callback_hyunsu_comforted_echo"
+      ],
+      "218": [
+        "arc_y5_first_call"
+      ],
+      "219": [],
+      "221": [
+        "health_burnout_signal"
+      ],
+      "224": [],
+      "225": [
+        "arc_money_loneliness"
+      ],
+      "226": [
+        "arc_y5_saturday_jiyeon"
+      ],
+      "227": [],
+      "228": [
+        "arc_jiyeon_verdict",
+        "arc_jiyeon_verdict_fear",
+        "arc_jiyeon_verdict_decision"
+      ],
+      "229": [
+        "work_burnout_monday"
+      ],
+      "233": [
+        "callback_hyunsu_drift_talked_echo"
+      ],
+      "234": [
+        "arc_pre_ending_winter"
+      ],
+      "237": [
+        "arc_pre_ending_father_call",
+        "drama_burnout_warning"
+      ]
+    },
+    "decisions": "11e99670eae22cc6f937d7c4d13011bfdb9cccbeead1d2202872251884ac539d",
+    "ending": "ordinary_life",
+    "observed": [
+      "father_alive",
+      "gambling",
+      "jiyeon",
+      "job"
+    ]
+  }
+}

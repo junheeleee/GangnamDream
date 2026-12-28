@@ -25,6 +25,7 @@ SLOT_CONTEXT = {
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
+    "parents_visit": FATHER_CONTEXT, "year_two_close": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
     "third_year_memories": FATHER_CONTEXT, "fourth_year_pressures": FATHER_CONTEXT,
 }
@@ -321,13 +322,42 @@ def validate_hanbit(rows):
         previous = replies[week]
 
 
+def _autumn_call(block, slots):
+    """Trace the receipt-gated pick inside YearTwoFilm, before the legacy fork."""
+    director = ("var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)\n"
+                "\t\tif not year_two.is_empty():\n\t\t\treturn year_two")
+    require(block.count(director) == 1 and 0 <= block.find('pick("first_year_returns"')
+            < block.find(director) < block.find('pick("fork_receipts"'), "autumn priority")
+    film = (ROOT / "systems/YearTwoFilm.gd").read_text(encoding="utf-8")
+    film = film.partition("static func scheduled(")[2].split("\nstatic func ", 1)[0]
+    handoff = ('if week >= 81 and week <= 92:\n'
+               '\t\treturn preload("res://systems/AutumnMeetings.gd").new().due(week)')
+    require(handoff in film, "missing autumn week window")
+    source = (ROOT / "systems/AutumnMeetings.gd").read_text(encoding="utf-8")
+    due = source.partition("func due(")[2].split("\nfunc ", 1)[0]
+    pick = 'var id := SCHEDULE.pick("autumn_meetings", week, GameState.flags)'
+    require(source.count(pick) == 1 and 0 <= due.find(pick) < due.find("committed(seed)")
+            < due.find("show(seed, paid, day,") < due.find("return id if"),
+            "autumn must return only an earned encounter")
+    rows = slots.get("autumn_meetings")
+    require(isinstance(rows, list) and rows, "autumn schedule missing")
+    owners = source.partition("const SCENES := {")[2].split("}", 1)[0]
+    expected = set(re.findall(r'"(arc_y2_autumn_\w+)"', owners))
+    require(len(rows) == len(expected) and all(
+        isinstance(row, dict) and isinstance(row.get("when"), dict)
+        and row["when"].get("full_run") is True and "fallback" not in row for row in rows)
+        and {row.get("id") for row in rows} == expected, "invalid autumn receipt calendar")
+
+
 def validate(table, main):
     block = _routing_source(main)
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
             "schema")
     slots = table["slots"]
-    calls = CALL.findall(block)
-    require(isinstance(slots, dict) and slots and len(slots) == len(calls)
+    require(isinstance(slots, dict), "slots")
+    _autumn_call(block, slots)
+    calls = CALL.findall(block) + [(None, "autumn_meetings")]
+    require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
@@ -348,6 +378,9 @@ def validate(table, main):
     require(order.index("father_calls") < order.index("jiyeon_recovery")
             < order.index("visit_followups") < order.index("first_salary"),
             "Gangnam visit recovery priority")
+    require(order.index("office_routine") < order.index("jeongseon_invitation")
+            < order.index("sangchul_jiyeon") < order.index("work_and_assets"),
+            "Jeongseon must follow the office bridge and precede the revelation")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
     require(order.index("specialization") < order.index("first_shift")
@@ -372,6 +405,10 @@ def validate(table, main):
             < block.find('STORY_SCHEDULER.pick("minseo_arrival"')
             < block.find('STORY_SCHEDULER.pick("late_year_reactions"'),
             "keep the meetings and article before the narrow room, then Minseo's answer")
+    require(order.index("first_month_home") < order.index("parents_visit")
+            < order.index("fork_receipts") < order.index("fork_opening")
+            < order.index("year_two_close") < order.index("corner_store") < order.index("daeun_future"),
+            "recover the prior answer before a new invitation or follow-up date")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -386,7 +423,8 @@ def validate(table, main):
         week = r"GameState\.turn" if slot == "specialization" else "t"
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", {week}, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n{effect}\1\treturn {var}$')
-        require(re.search(pattern, block), slot + " must return the chosen event")
+        if var is not None:  # Indirect call checked against its real owner above.
+            require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
         lazy_cast = False
         require(isinstance(slots[slot], list) and slots[slot], slot)
@@ -404,6 +442,8 @@ def validate(table, main):
             first, last = weeks
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
+            if slot == "autumn_meetings":
+                require(last is not None and 81 <= first <= last <= 92, where + " outside film window")
             validate_conditions(row["when"], where)
             if slot == "final_half":
                 require(row["when"].get("unless_finale_locked"), where + " missing finale lock")
@@ -447,7 +487,7 @@ def validate(table, main):
                 require(row["when"].get("free_week"), where + " missing choice history")
             if slot == "resignation":
                 require("just_quit_job" in row["when"].get("all", []), where + " missing pending notice")
-            if slot == "father_calls":
+            if slot in ("father_calls", "parents_visit") or row["id"] == "arc_father_04_visit":
                 require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
                 require("meta" in row["when"], where + " missing previous run")

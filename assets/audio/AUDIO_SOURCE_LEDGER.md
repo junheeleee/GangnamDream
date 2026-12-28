@@ -1,6 +1,6 @@
 # Audio Source Ledger
 
-Updated: 2026-11-30
+Updated: 2026-12-28
 
 ## Release Rule
 
@@ -11,7 +11,7 @@ Oscillators, generated noise, code-built waveforms, and runtime synthesized
 fallbacks are prohibited.
 
 The per-file source of truth is
-`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 155 output paths,
+`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 172 output paths,
 source pack and original filename, source SHA-256, output SHA-256, license, and
 edit history. Raw third-party libraries remain outside the repository.
 
@@ -19,15 +19,16 @@ edit history. Raw third-party libraries remain outside the repository.
 
 | Class | Count | Source palette |
 |---|---:|---|
-| BGM | 23 | Original scores rendered from recorded Yamaha C5 and cello section samples |
+| BGM | 32 | Original scores rendered from recorded Yamaha C5 and cello section samples |
 | Ambience | 51 | Field-recorded rooms, weather, transport, city, water, crowds, and machinery |
-| SFX | 81 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
-| **Total** | **155** | **155 recording/sample-backed assets; 0 synthesized assets** |
+| SFX | 89 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
+| **Total** | **172** | **172 recording/sample-backed assets; 0 synthesized assets** |
 
 ## Libraries
 
 | Library | Provider/author | License | Primary use |
 |---|---|---|---|
+| Steps (slipper on tiling) [0179] | BigSoundBank / Joseph SARDIN | CC0 1.0 | Two steps, a turn, and the run to the noodle shop |
 | GDC 2026 Game Audio Bundle | Sonniss and participating recordists | Sonniss GDC Bundle License | Modern ambience, transport, weather, mechanisms, crowd, paper, casino, fireworks |
 | Owlish Media Sound Effects | OwlishMedia | CC0 1.0 | Clock, cloth, footsteps, paper, phone, water, small impacts |
 | Casino Audio 1.1 | Kenney Vleugels | CC0 1.0 | Cards, chips, dice |
@@ -39,7 +40,7 @@ edit history. Raw third-party libraries remain outside the repository.
 | Crash Collision | qubodup | CC0 1.0 | Bicycle collision impact layer |
 | Thirteen scene-specific Freesound recordings | Eirikr, unreadpages, giovannapaludetto, DylanTheFish, aghirlandaio, takecoins, cMilan, ecfike, mzui, JohnsonBrandEditing, Pfannkuchn, Kinoton, LG | CC0 1.0 | Barcode scanner, bus, wedding, casino, slot, roulette, apartment, office, convenience store, gym, hospital, and public announcement chime |
 
-The manifest identifies 25 source records. Each take has its own author, sound page,
+The manifest identifies 28 source records. Each take has its own author, sound page,
 source hash, and edit history in the machine-readable manifest.
 
 Required and voluntary credits are in
@@ -65,12 +66,12 @@ cue silent; they never synthesize a substitute.
 Expected audit result:
 
 ```text
-AUDIO_SOURCE_AUDIT_OK assets=155 bgm=23 ambience=51 sfx=81 source_libraries=25 recordings_or_samples=155 procedural=0
+AUDIO_SOURCE_AUDIT_OK assets=172 bgm=32 ambience=51 sfx=89 source_libraries=28 recordings_or_samples=172 procedural=0
 ```
 
 The builder normalizes every Ogg page to a filename-derived stream serial and
 recomputed checksum. Two consecutive complete builds must therefore produce
-identical hashes for all 153 masters rather than changing RC provenance through
+identical hashes for all 172 masters rather than changing RC provenance through
 random container metadata.
 
 The audit also rejects known semantic substitutions such as metro halls behind
@@ -121,3 +122,7 @@ backspace. `queue_chime` is the recorded public-address chime on transfer
 completion. `phone_vibrate` uses the OwlishMedia recording of a vibrating phone
 on the surrounding story page. These four have separate timing or source
 material from the single-press, send and decision cues.
+
+## Year two, Jiyeon at the foot of the stairs and the noodle shop
+
+BigSoundBank / Joseph SARDIN, [Steps (slipper on tiling) [0179]](https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Keep the original English BWF at SOURCE_ROOT/bigsoundbank/0179.wav. The three edits use different takes from the same tile-floor recording. Two steps try the fit, three turn in place, four approach before the door opens. No cue plays when the repaired pair returns. Source and cut positions are in the audio manifest.

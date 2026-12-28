@@ -8,6 +8,78 @@
     "reduce_motion_preserves_order": true
   },
   "background_profiles": {
+    "autumn_terminal": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_vacant": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_jamb": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_gate_open": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_plaza": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_basement": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_stairs": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_gate_am": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "autumn_gate_pm": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "current_housing": {
       "environment": "dynamic",
       "depth": "mid",
@@ -2781,6 +2853,12 @@
       "arc_y1_relationship_reentry_none",
       "arc_y1_room_viewing",
       "arc_y1_sangchul_open_door",
+      "arc_y2_autumn_exam",
+      "arc_y2_autumn_guest",
+      "arc_y2_autumn_hill",
+      "arc_y2_autumn_package",
+      "arc_y2_autumn_stall",
+      "arc_y2_autumn_store",
       "arc_y2_bank_limit_review",
       "arc_y2_chosen_door_none",
       "arc_y2_fee_dinner",
@@ -3447,6 +3525,13 @@
       ],
       "arrival_cue_ko": "부모님이 서울에서 내려간 지 나흘째",
       "arrival_cue_en": "Four days after his parents returned from Seoul"
+    },
+    "arc_34_two_years_in->arc_y2_autumn_stall": {
+      "mode": "explicit_move",
+      "to_surface": "pojangmacha",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "current_housing"
     },
     "arc_36_reality_check->arc_year_three_crossroads": {
       "mode": "time_cut",

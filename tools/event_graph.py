@@ -65,6 +65,8 @@ def scheduled_sections():
                 label += " · 가능한 약속이 있을 때"
             if row["when"].get("can_upgrade_housing"):
                 label += " · 고시원에서 원룸으로 이사할 수 있을 때"
+            if slot == "jeongseon_invitation":
+                label += f" · 두 번째 커피 이후 · 현금 {row['when']['min_money']:,}원 이상 · 상철과 연락 중"
             if slot == "first_month_home":
                 label += " · 새집 첫날을 본 뒤"
             if slot == "track_regular":
@@ -232,6 +234,17 @@ def scheduled_sections():
                 label += f" · 두 경향의 합 {row['when']['min_route_total']} 이상"
             for target in story_schedule.targets([row]):
                 detail = ""
+                if target == "arc_father_03_hospital":
+                    detail = " · 부모님 방문 이후"
+                if target == "arc_father_05_after_visit":
+                    detail = " · 병문안 이후"
+                if slot == "fork_receipts" and target == "arc_jiyeon_03_offer":
+                    detail = " · 다은을 보내고 나서" + (" · 후회한 뒤" if first < 88 else " · 마지막 주")
+                if slot == "fork_opening":
+                    if target == "arc_jiyeon_03_offer":
+                        detail = " · 가게에서 다시 만나거나 카페 약속을 지킴"
+                    elif target == "arc_y2_relationship_fork_unattached":
+                        detail = " · 두 사람 모두 만나지 않는 경우"
                 if row.get("prefer", {}).get("orthodox_at_least_tied"):
                     detail = " · 정통 우세 또는 동점" if target == row["id"] else " · 비정통 우세"
                 if "father_passed" in row.get("prefer", {}):
@@ -243,6 +256,17 @@ def scheduled_sections():
                     detail = " · 서로 마음을 확인함" if target == row["id"] else " · 서로 마음을 확인하지 못함"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_34_parents_visit": ("부모님이 오신 날", "father"),
+        "arc_father_03_hospital": ("아버지 3: 병원", "father"),
+        "arc_father_04_visit": ("아버지 4: 방문", "father"),
+        "arc_father_05_after_visit": ("아버지 5: 방문 이후", "father"),
+        "arc_daeun_03_fork": ("다은 3: 분기", "daeun"),
+        "arc_daeun_03_fork_hold_receipt": ("남아 달라고 한 뒤", "daeun"),
+        "arc_daeun_03_fork_release_receipt": ("떠나보낸 뒤", "daeun"),
+        "arc_daeun_03b_date": ("포장마차", "daeun"),
+        "arc_daeun_04_morning": ("다음 날 아침", "daeun"),
+        "arc_jiyeon_03_offer": ("지연 3: 갚고 싶어요", "jiyeon"),
+        "arc_sangchul_casino_invite": ("정선 초대", "sangchul"),
         "arc_sangchul_year3": ("신문 기사", "sangchul"),
         "arc_sangchul_year3_father_passed": ("신문 기사", "sangchul"),
         "arc_jiyeon_year3": ("다시 묻는 안부", "jiyeon"),
@@ -287,12 +311,7 @@ ARC_SEQUENCE = [
     ("story_pressure",         "프롤로그 5: 더는 못 미룬다",      "prologue",   None),
     ("v2_opening_application_send", "V2 새 진입: 실제 지원",       "prologue",   "첫 계획 전"),
     *scheduled_sections(),
-    ("arc_jiyeon_03_offer",       "지연 3: 갚고 싶어요",               "jiyeon",  "t≥23, store_seen"),
     ("arc_jiyeon_03b_lunch",      "지연 3b: 그녀의 세계",              "jiyeon",  "t≥27, offer_seen"),
-    ("arc_daeun_03_fork",         "다은 3: 분기",                      "daeun",   "t≥23, 호감도≥12"),
-    ("arc_father_03_hospital",    "아버지 3: 병원",                    "father",  "t≥32"),
-    ("arc_father_04_visit",       "아버지 4: 방문",                    "father",  "t≥35"),
-    ("arc_father_05_after_visit", "아버지 5: 방문 이후",               "father",  "father_hospital_seen"),
     ("arc_jaehyuk_hyunsu_warning","재혁↔현수: 너무 늦은 연락",         "jaehyuk", "t≥39, pitch_seen"),
     ("arc_jaehyuk_04a_ghost",     "재혁 4a: 연락 두절",                "jaehyuk", "t≥42, invested"),
     ("arc_jaehyuk_04b_counter",   "재혁 4b: 역으로",                   "jaehyuk", "t≥42, suspected"),

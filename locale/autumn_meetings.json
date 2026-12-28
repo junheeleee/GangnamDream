@@ -1,0 +1,758 @@
+{
+  "d_store": {
+    "ko": "창가 탁자에 손바닥만 한 종이가 붙어 있었다. 참치 캔 그림 밑에 ‘예약석’이라고 적혀 있었다.\n\n“저거 저예요?”\n\n“아뇨. 참치요.” 다은은 웃지도 않고 말했다. “손님이 자꾸 앉아서 붙여 놨어요. 거기 콘센트 되잖아요.”\n\n예약석에 앉았다. 냉장고 유리에는 김밥 들어오는 시각을 그린 시계가 붙어 있었다. 긴바늘까지 제대로 있었다. 물에 젖으면 새로 그려서, 지금 것이 벌써 아홉 번째였다.",
+    "en": "A slip of paper the size of his palm was taped to the table by the window. Under a drawing of a can of tuna, it said ‘Reserved.’\n\n“Is that supposed to be me?”\n\n“No, it’s a can of tuna.” Daeun kept a straight face. “People kept sitting there, so I put up a sign. There’s an outlet right there, you know.”\n\nHe took the reserved seat. On the glass door of the fridge was a drawing of a clock showing what time the gimbap came in. She’d even drawn in the minute hand. Every time it got wet, she drew another one. This was her ninth.",
+    "ja": "窓際のテーブルに、手のひらほどの紙が貼ってあった。ツナ缶の絵の下に『予約席』と書いてある。\n\n「これ、僕ですか？」\n\n「いえ、ツナです」ダウンは真顔で答えた。「ほかのお客さんがそこに座っちゃうんで、貼っときました。コンセントがあるでしょう」\n\n予約席に座った。冷蔵庫のガラスには、キンパの入荷時刻を示す時計の絵が貼ってあった。長針までちゃんと描いてある。濡れるたびに描き直して、もう九枚目だ。",
+    "zh-CN": "靠窗的桌上贴了张巴掌大的纸。上面画了个金枪鱼罐头，底下写着“此座已预订”。\n\n“画的是我吗？”\n\n“不是，是金枪鱼。”多恩一本正经地说。“老有别的客人坐那儿，我就贴了这张纸。那儿不是有插座嘛。”\n\n他在预留的位子上坐下。冷柜的玻璃门上贴着一幅画，画了个钟，指针指着紫菜包饭送到的时间。连分针都画得一丝不差。纸一沾水，多恩就重画一张。这都第九张了。",
+    "zh-TW": "窗邊的桌上貼了張巴掌大的紙。上頭畫了個鮪魚罐頭，底下寫著「已訂位」。\n\n「畫的是我嗎？」\n\n「不是，是鮪魚。」多恩一本正經地說。「老是有別的客人坐那裡，我就貼了這張。那邊不是有插座嗎？」\n\n他在預留的位子坐下。冷藏櫃的玻璃門上貼著一張圖，畫了個鐘，指針指著海苔飯捲送來的時間。連分針都畫得清清楚楚。紙一弄溼，多恩就重畫一張。這已經是第九張了。"
+  },
+  "d_spoke": {
+    "ko": "다은이 사고 일지를 꺼내 펴 놓았다. 목격자 칸에 {name}의 글씨가 그대로 있었다. ‘뒷자리 37.’ “저 진상 손님 오시면 이거 펴 봐요.” 다은이 말했다. “그럼 좀 웃겨서 버텨져요.”",
+    "en": "Daeun took out the incident log and laid it open on the counter. There was {name}’s handwriting in the witness box. ‘Ends in 37.’ “When I get a difficult customer, I turn to this page,” she said. “It still makes me laugh a little. Gets me through it.”",
+    "ja": "ダウンがトラブル記録簿を出して広げた。目撃者の欄に、{name}の字がそのまま残っていた。『下二桁、37』「私、困ったお客さんが来ると、ここを開くんです」とダウンが言った。「ちょっと笑えて、なんとか乗り切れるんですよ」",
+    "zh-CN": "多恩拿出店里的事故记录簿，摊开来。目击人那一栏还留着{name}的笔迹。‘末尾37。’“碰上难缠的客人，我就翻到这页。”多恩说，“看了就有点想笑，也就熬过去了。”",
+    "zh-TW": "多恩拿出店裡的事故紀錄簿，攤開來。目擊者那一欄還留著{name}的筆跡。『末兩碼37。』「遇到奧客，我就翻到這一頁。」多恩說。「看了就有點想笑，也就撐過去了。」"
+  },
+  "d_water": {
+    "ko": "예약석 종이 귀퉁이에 작은 생수병이 그려져 있었다. 1,100원이라고 적혀 있었다. “그날 저 다리 풀려서 주저앉을 뻔했잖아요. 근데 뒤에서 누가 생수를 들고 딱.” 다은이 말했다.",
+    "en": "In one corner of the sign she’d drawn a little bottle of water and written ‘1,100 won’ beside it. “My knees almost gave out that day,” Daeun said. “Then there you were, right behind me with a bottle of water.”",
+    "ja": "予約席の紙の隅に、小さな水のペットボトルが描いてあった。横に『1,100ウォン』。「あの日、私、膝に力が入らなくて、へたり込みそうだったでしょう。そしたら後ろから、すっと水を持った人が現れて」とダウンが言った。",
+    "zh-CN": "那张纸的一角画了瓶矿泉水，旁边写着“1,100韩元”。“那天我腿都软了，差点一屁股坐地上。”多恩说，“这时候，身后正好有个人，手里还拿了瓶水。”",
+    "zh-TW": "那張紙的角落畫了瓶礦泉水，旁邊寫著「1,100韓元」。「那天我腿都軟了，差點一屁股坐到地上。」多恩說。「結果背後剛好出現一個人，手裡還拿著一瓶水。」"
+  },
+  "d_repair": {
+    "ko": "다은은 돈을 세다가 {name}이 앉는 걸 보고 뒤로 돌아서서 마저 셌다. 화가 난 건 아니었다. 혼자 세는 버릇이 든 것 같았다. {name}이 갈아 준 등이 그 등을 비추고 있었다.",
+    "en": "Daeun was counting the cash. When she saw {name} sit down, she turned away to finish counting. She wasn’t angry. She’d just got used to doing it alone, it seemed. The light {name} had replaced shone on her back.",
+    "ja": "お金を数えていたダウンは、{name}が座るのを見ると、後ろを向いて残りを数えた。怒っているわけじゃなかった。一人で数えるのが癖になったらしい。{name}が取り替えた照明が、その背中を照らしていた。",
+    "zh-CN": "多恩正数着钱。看见{name}坐下，她转过身，把剩下的数完了。她没生气，好像只是习惯了一个人数钱。{name}换的那盏灯照在她背上。",
+    "zh-TW": "多恩正在數錢。看到{name}坐下，她轉過身，把剩下的數完了。她沒生氣，似乎只是習慣了自己一個人數錢。{name}換的那盞燈照在她背上。"
+  },
+  "d_sheets": {
+    "ko": "“오늘은 뭐 그려요?”\n\n계산대에 종이가 깔려 있었는데 다은은 그리고 있지 않았다. 두 장을 나란히 놓고 보고만 있었다. {name}이 다가가자 치우려다가 그냥 두었다.\n\n한 장은 다음 달 근무표였다. 야간 칸에 ‘김다은’이 스물두 번 적혀 있었다. 다른 한 장에는 마트 이름과 전화번호가 있었다. 지역번호가 서울이 아니었다.\n\n“엄마 집 앞 마트요. 낮에만 일하면 된대요.” 다은이 근무표 모서리를 접었다 폈다. “엄마가 넘어지셨거든요. 저한테는 어제라고 했는데, 이모 말로는 지난달이래요.”\n\n“많이 다치셨어요?”\n\n“괜찮대요. 맨날 괜찮대요.” 다은은 그 말을 하면서 웃었다. “토요일까지 답을 달래요. 저, 서울 정리하고 내려갈까 봐요.”\n\n냉장고 모터가 돌다가 멈췄다.\n\n근무표를 봤다. 머릿속에서 벌써 더하기가 시작됐다. 방값, 약값, 버스비.\n\n“얼마가 모자라요?”\n\n다은이 고개를 들었다.\n\n“{name}씨는 꼭 그것부터 물어보더라.”",
+    "en": "“What are you drawing today?”\n\nThere was paper on the counter, but Daeun wasn’t drawing. She was staring at two sheets side by side. As {name} came over, she started to put them away, then left them where they were.\n\nOne was next month’s shift schedule. ‘Kim Daeun’ appeared twenty-two times in the night column. On the other sheet was the name of a supermarket and a phone number. The area code wasn’t Seoul’s.\n\n“It’s the supermarket across from my mom’s place. They said I’d only have to work days.” Daeun folded the corner of the schedule back and forth. “Mom had a fall. She told me it happened yesterday, but my aunt says it was last month.”\n\n“Was she hurt badly?”\n\n“She says she’s fine. She always says she’s fine.” Daeun smiled as she said it. “They need an answer by Saturday. I’m thinking I might pack up and move back home.”\n\nThe fridge motor cut out.\n\nHe looked at the schedule. He was already adding it all up in his head. Rent, medicine, bus fare.\n\n“How much are you short?”\n\nDaeun looked up.\n\n“That’s always the first thing you ask, {name}.”",
+    "ja": "「今日は何を描いてるんですか？」\n\nレジ台には紙が広げてあったが、ダウンは絵を描いていなかった。二枚並べて、じっと見ているだけだった。{name}が近づくと、片づけかけて、やめた。\n\n一枚は来月のシフト表だった。夜勤の欄に『キム・ダウン』が二十二回。もう一枚にはスーパーの名前と電話番号が書いてあった。ソウルの市外局番ではなかった。\n\n「母の家の前のスーパーです。昼間だけでいいって」ダウンはシフト表の角を折ったり伸ばしたりした。「母が転んだんです。私には昨日だって言ったんですけど、おばに聞いたら先月だって」\n\n「大けがですか？」\n\n「大丈夫だって。いつも大丈夫って言うんです」そう言いながらダウンは笑った。「土曜日までに返事が欲しいそうです。私、ソウルの部屋を引き払って、実家に帰ろうかなって」\n\n冷蔵庫のモーターの音が止んだ。\n\nシフト表を見た。もう頭の中で足し算を始めていた。家賃、薬代、バス代。\n\n「いくら足りないんですか？」\n\nダウンが顔を上げた。\n\n「{name}さんって、いつも真っ先にそれを聞きますよね」",
+    "zh-CN": "“今天画什么呢？”\n\n收银台上铺着纸，多恩却没在画画。两张纸并排放着，她就这么看着。{name}走近时，她伸手想把纸收起来，想了想又没动。\n\n一张是下个月的排班表。夜班那一栏，“金多恩”出现了二十二次。另一张上写着一家超市的名字和电话号码。区号不是首尔的。\n\n“我妈家门口那家超市。他们说只上白班就行。”多恩把排班表的一角折起来，又抚平。“我妈摔了一跤。她跟我说是昨天摔的，我听我姨说，都是上个月的事了。”\n\n“摔得严重吗？”\n\n“她说没事。她哪回不说没事啊。”多恩说着笑了笑。“超市那边要我最迟周六给个答复。我想，要不把首尔这边的房子退了，回老家去。”\n\n冷柜的马达声停了。\n\n他看着排班表，脑子里已经算了起来。房租、药钱、车费。\n\n“还差多少钱？”\n\n多恩抬起头。\n\n“{name}，你每次开口先问的都是这个。”",
+    "zh-TW": "「今天在畫什麼？」\n\n櫃檯上攤著紙，多恩卻沒在畫畫。兩張紙並排放著，她就這麼看著。{name}走近時，她伸手想把紙收起來，最後還是沒收。\n\n一張是下個月的班表。大夜班那一欄寫了二十二次「金多恩」。另一張上寫著一家超市的名字和電話號碼。區碼不是首爾的。\n\n「我媽家門口那間超市。他們說只上白班就好。」多恩把班表的一角摺起來，又攤平。「我媽跌了一跤。她跟我說是昨天跌的，可是我阿姨說，已經是上個月的事了。」\n\n「摔得很嚴重嗎？」\n\n「她說沒事。她每次都說沒事。」多恩說著笑了笑。「超市那邊要我最晚星期六答覆。我在想，要不要把首爾的房子退了，搬回老家。」\n\n冷藏櫃的馬達聲停了。\n\n他看著班表，腦子裡已經算了起來。房租、藥錢、車錢。\n\n「還差多少錢？」\n\n多恩抬起頭。\n\n「{name}，你每次第一個問的都是這個。」"
+  },
+  "d_numbers0": {
+    "ko": "“그거밖에 할 줄 몰라서요.”",
+    "en": "“It’s the only thing I know how to do.”",
+    "ja": "「ほかにできることがなくて」",
+    "zh-CN": "“我也就会算个账。”",
+    "zh-TW": "「我也只會算算錢。」"
+  },
+  "d_adding": {
+    "ko": "“그건 저도 하는데.” 다은이 자기 앞의 종이를 톡톡 쳤다. 구석에 뺄셈이 세 줄 있었다. 동그라미가 네 번 쳐져 있었다. “밤새 해도 똑같더라고요. 답이.”",
+    "en": "“I can do the math, too.” Daeun tapped the paper in front of her. Three lines of subtraction in the corner. She’d circled the answer four times. “I spent all night on it. Still got the same answer.”",
+    "ja": "「計算なら私だってできますよ」ダウンが目の前の紙をとんとんと叩いた。隅に引き算が三行。答えに四重の丸がついていた。「一晩中やっても、同じなんですよね。答えが」",
+    "zh-CN": "“算账我也会啊。”多恩轻轻敲了敲面前的纸。角落里列着三行减法，得数上连画了四个圈。“我算了一晚上，还是那个数。”",
+    "zh-TW": "「算錢我也會啊。」多恩輕輕敲了敲面前的紙。角落列著三行減法，答案上頭連畫了四個圈。「我算了一整晚，還是那個數字。」"
+  },
+  "d_numbers1": {
+    "ko": "“…가지 말라고 하면 이상하죠.”",
+    "en": "“…Would it be weird if I asked you to stay?”",
+    "ja": "「……行かないでって言ったら、変ですよね」",
+    "zh-CN": "“……我要是说，别走，是不是挺奇怪的？”",
+    "zh-TW": "「……我要是叫你別走，會不會很奇怪？」"
+  },
+  "d_wish": {
+    "ko": "“아니, 이상하진 않은데.” 다은이 펜 뚜껑을 닫았다. “그럼 제가 또 물어보죠. 그래서 어떻게 할 건데요, 하고.”\n\n{name}은 입을 다물었다. 거기까지는 생각하지 않았다.",
+    "en": "“No, it wouldn’t.” Daeun capped her pen. “But then I’d ask you, ‘Okay, so what do we do?’”\n\n{name} fell silent. He hadn’t thought that far ahead.",
+    "ja": "「いえ、変じゃないですけど」ダウンはペンにキャップをはめた。「そしたら私、また聞きますよ。じゃあ、どうするんですかって」\n\n{name}は黙った。そこまでは考えていなかった。",
+    "zh-CN": "“倒也不奇怪。”多恩盖上笔帽。“那我可就要接着问了。要我留下来，那你打算怎么办？”\n\n{name}没再说话。他没想那么远。",
+    "zh-TW": "「也不會很奇怪。」多恩蓋上筆蓋。「那我就要接著問了。要我留下來，那你打算怎麼辦？」\n\n{name}沒再說話。他沒想那麼遠。"
+  },
+  "d_tomorrow": {
+    "ko": "손님이 들어왔다. 다은이 “어서 오세요” 하고 일어났다. 목소리가 금방 올라갔다.\n\n계산을 마치고 돌아와서는 다른 이야기를 했다.\n\n“내일 저녁에 시간 있어요? 창문에 은박지가 또 떨어졌는데 손이 안 닿아요.”",
+    "en": "A customer came in. “Welcome!” Daeun got to her feet, her voice suddenly bright.\n\nWhen she came back from the register, she changed the subject.\n\n“Are you free tomorrow evening? The foil’s coming off my window again. I can’t reach it.”",
+    "ja": "客が入ってきた。「いらっしゃいませ」ダウンが立ち上がった。急に声が明るくなった。\n\n会計を済ませて戻ってくると、ダウンは話を変えた。\n\n「明日の夜、空いてますか？　窓のアルミホイルがまた剥がれちゃって。手が届かないんです」",
+    "zh-CN": "有客人进来了。多恩说着“欢迎光临”，站起身，嗓音一下子亮了起来。\n\n多恩结完账回来，换了个话题。\n\n“明天晚上有空吗？我窗户上的铝箔纸又掉下来了，我够不着。”",
+    "zh-TW": "有客人進來了。多恩說了聲「歡迎光臨」，站起身來，聲音一下子亮了起來。\n\n多恩結完帳回來，換了個話題。\n\n「明天晚上有空嗎？我窗戶上的鋁箔紙又掉下來了，我搆不到。」"
+  },
+  "d_foil": {
+    "ko": "계단을 여덟 개 내려갔다. 다은이 먼저 들어가서 뭔가를 발로 밀어 넣었다.\n\n“보지 마세요. 못 봤죠?”\n\n“뭘요?”\n\n“됐어요.”\n\n방은 고시원 방보다 넓었고 공기는 더 축축했다. 창문이 천장 가까이에 하나 있었다. 창밖으로 사람들 발목이 지나갔다. 낮에 자려고 붙인 은박지가 한쪽에서 말려 있었다.\n\n{name}이 의자에 올라가자 다은이 테이프를 잘라 줬다. 한 조각씩 엄지에 붙여서 올려 보냈다.\n\n“이쪽으로 햇빛이 딱 눈에 들어와요. 열한 시부터 한 시까지. 저를 찾아와요, 거의.”\n\n바깥에서 강아지가 창으로 코를 들이밀었다. 다은이 “어, 안녕” 했다. 아는 사이 같았다.\n\n내려오다가 {name}은 벽을 봤다. 옷장 옆이 전부 영수증이었다. 뒤집어서 압정으로 꽂아 놓았는데 다 그림이었다. 우산을 접는 할아버지. 라면을 불면서 우는 여자. 교복 넥타이를 머리에 맨 남자애. 새벽에 온 사람들이었다.\n\n가운데쯤에 탁자에 엎드려 자는 남자가 있었다. 볼에 스프링 자국이 나 있었다.\n\n“이거.”\n\n“못 봤다고 했잖아요!”\n\n다은이 두 손으로 그림을 가렸다. 귀까지 빨개졌다. 가려지지도 않았다. 손보다 그림이 컸다.\n\n그때 다은의 휴대폰이 울렸다. 화면에 ‘엄마’라고 떴다. 다은이 손가락을 입에 대고 전화를 받았다. 목소리가 한 칸 올라갔다.\n\n“응, 엄마. 지금 퇴근했지. 낮에 일하니까 저녁엔 집에 있지. 밥? 먹었어. 고기 먹었어.”\n\n싱크대에는 컵라면 용기 두 개가 포개져 있었다.\n\n“엄마는? 허리는? …괜찮긴 뭐가 괜찮아. 알았어. 응. 나도 괜찮아. 나 진짜 괜찮다니까.”\n\n전화를 끊고 다은은 그 자리에 서 있었다. 창밖으로 구두가 하나 지나갔다.",
+    "en": "They went down eight steps. Daeun went in first and nudged something out of sight with her foot.\n\n“Don’t look. You didn’t see that, did you?”\n\n“See what?”\n\n“Good.”\n\nHer room was bigger than a room at the gosiwon, and much damper. There was one window, high up near the ceiling. He could see people’s ankles going by. Daeun had covered the glass with foil so she could sleep during the day. One side had curled up.\n\n{name} climbed onto a chair. Daeun tore off strips of tape and passed them up to him one at a time, each one stuck to the tip of her thumb.\n\n“The sun hits me right in the eyes through here. From eleven to one. It’s like it comes looking for me.”\n\nA dog poked its nose in through the window. “Oh, hi,” Daeun said. They seemed to know each other.\n\nOn his way down, {name} noticed the wall. Next to the wardrobe, it was covered in receipts pinned up back to front. On the back of each was a drawing. An old man folding his umbrella. A woman crying as she blew on her ramyeon. A boy with his school tie around his head. Customers from the small hours.\n\nNear the middle was a man asleep at a table, his head down. The spiral binding of a notebook had left marks on his cheek.\n\n“This one…”\n\n“You said you didn’t see it!”\n\nDaeun covered the drawing with both hands. Even her ears had gone red. She couldn’t hide the whole thing. The drawing was bigger than her hands.\n\nJust then Daeun’s phone rang. The screen said ‘Mom.’ Daeun held a finger to her lips and picked up. Her voice went up a notch.\n\n“Hi, Mom. Yeah, I just got off work. Of course I’m home in the evening. I work days now. Dinner? I ate. I had meat.”\n\nTwo empty ramyeon cups sat one inside the other in the sink.\n\n“What about you? How’s your back? …What do you mean, you’re fine? Okay. Yeah. I’m fine, too. Mom, I really am.”\n\nDaeun hung up and stood where she was. A dress shoe went past the window.",
+    "ja": "階段を八段下りた。先に部屋に入ったダウンが、何かを足で奥へ押し込んだ。\n\n「見ないでくださいね。見てませんよね？」\n\n「何をですか？」\n\n「ならいいです」\n\n部屋はコシウォンの一室よりも広く、ずっと湿っぽかった。天井近くに窓が一つあった。窓の外を人の足首が行き過ぎた。昼間に眠れるように貼ったアルミホイルが、片方だけめくれていた。\n\n{name}が椅子に上がると、ダウンがテープを切ってくれた。一切れずつ親指の先に貼って、下から差し出した。\n\n「ここから、ちょうど目に日が差すんですよ。十一時から一時まで。わざわざ私を探しに来るみたいに」\n\n外から犬が窓に鼻先を突っ込んできた。ダウンが「あ、こんにちは」と言った。顔見知りらしかった。\n\n椅子から下りかけて、{name}は壁に目を留めた。洋服だんすの横は一面、レシートだった。裏返して画びょうで留めてあり、どれにも絵が描いてあった。傘を畳むおじいさん。ラーメンをふうふう吹きながら泣く女の人。制服のネクタイを頭に巻いた男の子。夜明け前に店に来た人たちだ。\n\n真ん中あたりに、テーブルに突っ伏して眠る男がいた。頬にノートのリングの跡がついていた。\n\n「これ……」\n\n「見てないって言ったじゃないですか！」\n\nダウンが両手で絵を隠した。耳まで真っ赤だった。隠しきれていなかった。両手より絵のほうが大きかった。\n\nそのときダウンの携帯が鳴った。画面には『お母さん』。ダウンは口元に指を当てて電話に出た。声が一段高くなった。\n\n「うん、お母さん。今、仕事終わったとこ。昼間働いてるんだから、夜は家にいるよ。ごはん？　食べたよ。お肉食べた」\n\n流しには、空のカップ麺の容器が二つ重ねてあった。\n\n「お母さんは？　腰は？　……大丈夫なわけないでしょ。わかった。うん。私も大丈夫。ほんとに大丈夫だってば」\n\n電話を切ったあとも、ダウンはその場に立っていた。窓の外を革靴が一つ通り過ぎた。",
+    "zh-CN": "往下走了八级台阶。多恩先进了屋，用脚把什么东西往里推了推。\n\n“不许看。你没看见吧？”\n\n“看见什么？”\n\n“那就好。”\n\n这间屋子比考试院的单间大，空气却潮得多。靠近天花板的地方有一扇窗，窗外不时有人走过，只看得见脚踝。多恩为了白天能睡着，在窗上贴了铝箔纸，有一边已经卷了起来。\n\n{name}站上椅子，多恩在底下帮他撕胶带。每撕下一截，就粘在拇指尖上，举起来递给他。\n\n“阳光就从这儿照进来，正好照在我眼睛上。十一点到一点。跟专门来找我似的。”\n\n一只小狗从窗外探进鼻子。多恩说了声“嗨，你好啊”。看样子他俩认识。\n\n从椅子上下来时，{name}看见了那面墙。衣柜旁边贴满了小票，反过来用图钉钉着，背面全是画。收伞的老爷爷。边吹拉面边掉眼泪的女人。把校服领带绑在脑袋上的男孩。都是凌晨来店里的人。\n\n中间有个男人趴在桌上睡着了。脸颊上还印着笔记本的线圈印。\n\n“这张……”\n\n“你不是说没看见吗！”\n\n多恩赶紧用两只手捂住那幅画，连耳朵都红了。没捂住。那幅画比她两只手加起来还大。\n\n这时多恩的手机响了。屏幕上写着“妈妈”。多恩把手指竖在唇边，接起电话，声音高了一个调。\n\n“嗯，妈，刚下班啊。我上白班，晚上当然在家了。饭？吃过了，吃的肉。”\n\n水槽里摞着两个空泡面碗。\n\n“妈，你呢？腰怎么样了？……什么没事，怎么可能没事。知道了。嗯，我也没事。我真没事。”\n\n多恩挂了电话，还站在原地。窗外，一只皮鞋一晃而过。",
+    "zh-TW": "往下走了八階。多恩先進了屋，用腳把什麼東西往裡頭推了推。\n\n「不准看。你沒看到吧？」\n\n「看到什麼？」\n\n「那就好。」\n\n這間屋子比考試院的單人房大，空氣卻潮溼得多。靠近天花板的地方有扇窗，窗外不時有人走過，只看得見腳踝。多恩為了白天能睡覺，在窗上貼了鋁箔紙，有一邊已經捲了起來。\n\n{name}站上椅子，多恩在底下幫他撕膠帶。每撕下一段，就黏在拇指尖上，舉起來遞給他。\n\n「陽光就從這裡照進來，剛好照在我眼睛上。從十一點到一點。簡直像特地來找我的。」\n\n一隻小狗從窗外探進鼻子。多恩跟牠打了聲招呼。「嗨，你好啊。」看來他們認識。\n\n從椅子上下來時，{name}看見了那面牆。衣櫃旁釘滿了收據，反過來用圖釘固定著，背面全是畫。收傘的老先生。邊吹泡麵邊掉眼淚的女人。把制服領帶綁在頭上的男孩。都是凌晨來店裡的人。\n\n中間有個男人趴在桌上睡著了。臉頰上還留著筆記本線圈的壓痕。\n\n「這張……」\n\n「你不是說沒看到嗎！」\n\n多恩趕緊用兩隻手遮住那幅畫，連耳朵都紅了。沒遮住。那幅畫比她兩隻手合起來還大。\n\n這時多恩的手機響了。螢幕上寫著「媽媽」。多恩把手指豎在唇邊，接起電話，聲音高了一個調。\n\n「嗯，媽，剛下班啊。我上白班，晚上當然在家。飯？吃過了，有吃肉。」\n\n水槽裡疊著兩個空泡麵碗。\n\n「媽，妳呢？腰怎麼樣了？……什麼沒事，怎麼可能沒事。知道了。嗯，我也沒事。我真的沒事啦。」\n\n多恩掛了電話，還站在原地。窗外晃過一隻皮鞋。"
+  },
+  "d_room0": {
+    "ko": "“저도 아버지한테 그렇게 말해요.”",
+    "en": "“I tell my dad the same thing.”",
+    "ja": "「僕も父にそう言います」",
+    "zh-CN": "“我也这么跟我爸说。”",
+    "zh-TW": "「我也這樣跟我爸說。」"
+  },
+  "d_ramen": {
+    "ko": "“뭐라고요?”\n\n“밥 먹었다고요.”\n\n다은이 {name}을 봤다. 그러고는 싱크대 위 선반을 열었다. 컵라면이 여섯 개 있었다. “고기 맛으로 줄게요.”\n\n둘은 바닥에 앉아서 먹었다. 진짜로 고기 그림이 그려져 있었다.",
+    "en": "“Tell him what?”\n\n“That I’ve eaten.”\n\nDaeun looked at {name}. Then she opened the cupboard above the sink. There were six cups of instant ramyeon inside. “I’ll give you the meat flavor.”\n\nThey sat on the floor and ate. There really was a picture of meat on the cup.",
+    "ja": "「何をですか？」\n\n「ごはん、食べたって」\n\nダウンは{name}を見た。それから流しの上の戸棚を開けた。カップ麺が六つあった。「お肉の味のにしますね」\n\n二人は床に座って食べた。容器にはちゃんと肉の絵がついていた。",
+    "zh-CN": "“说什么？”\n\n“说我吃过饭了。”\n\n多恩看了看{name}，然后打开水槽上方的柜子。里面有六碗泡面。“给你拿个肉味的。”\n\n两人坐在地板上吃了起来。碗上还真印着肉的图片。",
+    "zh-TW": "「說什麼？」\n\n「說我吃過飯了。」\n\n多恩看了看{name}，接著打開水槽上方的櫥櫃。裡頭有六碗泡麵。「給你吃肉味的。」\n\n兩人坐在地板上吃了起來。碗上還真的印著肉的照片。"
+  },
+  "d_room1": {
+    "ko": "아무 말 하지 않고 남은 테이프를 마저 붙인다",
+    "en": "Say nothing and finish taping up the foil",
+    "ja": "黙って残りのテープを貼る",
+    "zh-CN": "什么也不说，把剩下的胶带贴好",
+    "zh-TW": "什麼也不說，把剩下的膠帶貼好"
+  },
+  "d_tape": {
+    "ko": "은박지 네 귀퉁이를 다 눌렀다. 방이 깜깜해졌다.\n\n“와.” 다은의 목소리가 어둠 속에서 났다. “하나도 안 보여요.”\n\n“너무 잘 붙였나.”\n\n“아뇨. 좋아요.” 잠깐 뒤에 코를 훌쩍이는 소리가 났다. “지금 불 켜지 마요. 조금만 있다가요.”\n\n의자 위에 서서 기다렸다. 스위치가 바로 옆에 있었다.",
+    "en": "He pressed down all four corners of the foil. The room went pitch black.\n\n“Wow.” Daeun’s voice came out of the dark. “I can’t see a thing.”\n\n“Did I do too good a job?”\n\n“No. I like it.” A moment later he heard her sniff. “Don’t turn the light on yet. Just give me a minute.”\n\nHe waited, still standing on the chair. The switch was right beside him.",
+    "ja": "アルミホイルの四隅を押さえた。部屋が真っ暗になった。\n\n「わあ」暗闇からダウンの声がした。「何にも見えない」\n\n「ちょっとうまく貼りすぎたかな」\n\n「いえ。これがいいです」少しして、鼻をすする音がした。「まだ電気、つけないでください。もう少しだけ」\n\n椅子の上に立ったまま待った。スイッチはすぐ横にあった。",
+    "zh-CN": "他把铝箔纸的四个角都按紧了。屋里一片漆黑。\n\n“哇。”黑暗里传来多恩的声音。“什么都看不见了。”\n\n“我是不是贴得太严实了？”\n\n“没有，这样挺好。”过了一会儿，他听见多恩吸了吸鼻子。“先别开灯。再等一会儿。”\n\n他站在椅子上等着。开关就在手边。",
+    "zh-TW": "他把鋁箔紙的四個角都壓緊了。屋裡一片漆黑。\n\n「哇。」黑暗裡傳來多恩的聲音。「什麼都看不到了。」\n\n「我是不是貼得太密了？」\n\n「不會，這樣很好。」過了一會兒，他聽見多恩吸了吸鼻子。「先別開燈。再等一下。」\n\n他站在椅子上等著。開關就在手邊。"
+  },
+  "d_thursday": {
+    "ko": "나올 때 다은이 불렀다.\n\n“{name}씨. 목요일 낮에 뭐 해요?”\n\n“왜요?”\n\n“제가 하루 쉬거든요.” 다은이 신발 끝을 내려다봤다. “가기로 하든 안 가기로 하든요. 그 전에 한 번은 해 보려고요. 점심에 점심 먹는 거.”",
+    "en": "As he was leaving, Daeun called after him.\n\n“{name}, what are you doing around noon on Thursday?”\n\n“Why?”\n\n“I’ve got the day off.” Daeun looked down at the toes of her shoes. “Whether I go or stay, there’s something I want to try at least once before I decide. Having lunch at lunchtime.”",
+    "ja": "帰り際にダウンが呼び止めた。\n\n「{name}さん、木曜のお昼、何してますか？」\n\n「どうしてですか？」\n\n「その日、休みなんです」ダウンは自分の靴のつま先を見た。「帰るにしても、帰らないにしても。その前に一度やってみたくて。お昼にお昼ごはんを食べるの」",
+    "zh-CN": "他正要出门，多恩叫住了他。\n\n“{name}，你周四中午有事吗？”\n\n“怎么了？”\n\n“我那天休息。”多恩低头看着自己的鞋尖。“不管最后走不走，在那之前，有件事我想试一次。中午吃午饭。”",
+    "zh-TW": "他正要出門，多恩叫住了他。\n\n「{name}，你星期四中午有事嗎？」\n\n「怎麼了？」\n\n「我那天休假。」多恩低頭看著自己的鞋尖。「不管最後要不要回去，在那之前，有件事我想試一次。中午吃午餐。」"
+  },
+  "d_bench": {
+    "ko": "장소는 다은이 골랐다. 서울에서 제일 점심 같은 데가 어디냐고 물었을 때 {name}은 대답을 못 했고, 다은은 “강남 아니에요?” 했다.\n\n열두 시가 되자 건물마다 사람들이 쏟아져 나왔다. 목에 다들 이름표를 걸고 있었다. 다은은 벤치에 앉아서 그걸 구경했다. 입을 조금 벌리고 있었다.\n\n“진짜다. 진짜 다 같이 나온다.”\n\n“안 피곤해요?”\n\n“아침 일곱 시에 끝나고 바로 도시락 쌌어요. 자면 못 일어날 것 같아서.”\n\n다은이 무릎 위에 반찬통을 펼쳤다. 밥, 김, 볶은 어묵. 가운데에 계란말이가 있었다. 노랗고 도톰하고, 끝이 반듯하게 말려 있었다. 여섯 조각이었다.\n\n“이건 자신 있어요. 엄마한테 배운 거예요.” 다은이 젓가락을 짝 맞춰서 건넸다. “먹어 봐요. 아니, 잠깐만요. 같이 먹어요. 하나, 둘 하면.”\n\n“네.”\n\n“근데 햇빛 진짜 좋다.” 다은이 눈을 감았다. “낮에는 이렇구나. 하나…….”\n\n둘은 오지 않았다.\n\n젓가락을 든 채로 기다렸다. 다은의 고개가 옆으로 조금씩 기울었다. 그러다가 {name}의 어깨에 닿았다. 숨소리가 고르게 났다.\n\n다은은 점심을 앞에 놓고 잠들어 있었다.\n\n햇빛이 왼쪽 눈으로 들어왔다. 자면서도 미간이 찡그려졌다. 손을 들어 가려 봤다. 손바닥으로는 모자랐다. 가방에서 삐져나온 종이가 있었다. 근무표였다. 그걸 펴서 들었다. 다은의 얼굴에 네모난 그늘이 졌다.",
+    "en": "Daeun picked the spot. She’d asked {name} where in Seoul it felt most like lunchtime. He’d drawn a blank. “Gangnam, don’t you think?” she’d said.\n\nAt noon, people poured out of every building, all of them wearing ID badges around their necks. Daeun sat on the bench watching them, her mouth slightly open.\n\n“It’s true. They really do all come out at once.”\n\n“Aren’t you tired?”\n\n“I got off at seven this morning and went straight home to pack lunch. If I’d gone to bed, I’d have slept right through it.”\n\nDaeun opened the containers on her lap. Rice, sheets of seaweed, stir-fried fish cake. In the middle sat six thick slices of rolled omelet, bright yellow and neatly squared at the ends.\n\n“This is the one thing I know I make well. Mom taught me.” Daeun lined up a pair of chopsticks and handed them to him. “Try it. No, wait. Let’s start together. On two.”\n\n“Okay.”\n\n“Oh, this sun feels so good.” Daeun closed her eyes. “So this is what it’s like in the daytime. One…”\n\nHe waited for “two.”\n\nHe waited, chopsticks in hand. Daeun’s head tilted sideways, little by little, until it came to rest on {name}’s shoulder. Her breathing settled into a steady rhythm.\n\nDaeun had fallen asleep with lunch right in front of her.\n\nThe sun fell across her left eye. Even in her sleep she frowned. He tried to shade her eyes with his hand, but his palm wasn’t wide enough. A sheet of paper stuck out of her bag. It was her shift schedule. He unfolded it and held it up. A square of shade fell across Daeun’s face.",
+    "ja": "場所はダウンが決めた。ソウルでいちばん昼休みらしい場所ってどこですか、と聞かれて、{name}は答えに詰まった。「江南じゃないですか？」とダウンが言った。\n\n十二時になると、どのビルからも人がどっと出てきた。みんな首から社員証を下げていた。ダウンはベンチに座り、少し口を開けたまま眺めていた。\n\n「ほんとだ。ほんとにみんな一斉に出てくるんだ」\n\n「眠くないですか？」\n\n「朝七時に上がって、すぐお弁当を作りました。一度寝たら起きられそうになくて」\n\nダウンが膝の上で弁当を広げた。ごはん、海苔、さつま揚げの炒めもの。真ん中に卵焼きがあった。黄色くて厚みがあり、端まできっちり巻いてあった。六切れあった。\n\n「これだけは自信あるんです。母に教わりました」ダウンは箸先を揃えて差し出した。「食べてみてください。あ、ちょっと待って。一緒に食べましょう。いち、に、で」\n\n「はい」\n\n「ああ、お日さまって気持ちいい」ダウンが目を閉じた。「昼間ってこんななんだ。いち……」\n\n「に」が聞こえてこなかった。\n\n箸を持ったまま待った。ダウンの頭が少しずつ横に傾いて、やがて{name}の肩に触れた。規則正しい寝息が聞こえた。\n\nダウンはお弁当を目の前にして眠っていた。\n\n左目に日が当たっていた。眠ったまま眉間にしわが寄った。手をかざしてみたが、手のひらだけでは足りなかった。バッグから紙がはみ出していた。シフト表だ。広げてかざすと、ダウンの顔に四角い影ができた。",
+    "zh-CN": "地方是多恩挑的。她问{name}，首尔哪儿最有午休的气氛？他答不上来。多恩说：“不就是江南吗？”\n\n十二点一到，每栋楼里都涌出一大群人，脖子上个个都挂着工牌。多恩坐在长椅上看着，嘴微微张着。\n\n“真的哎。还真是所有人一起出来的。”\n\n“你不累吗？”\n\n“我早上七点下班，回去就开始做便当了。怕一睡下去就起不来。”\n\n多恩把饭盒摊在膝上。米饭、海苔、炒鱼饼。中间是鸡蛋卷，黄澄澄的，厚厚的，连两头都卷得整整齐齐。一共六块。\n\n“这个我最拿手。我妈教的。”多恩把一双筷子对齐了递给他。“尝尝。哎，等一下。我们一起吃吧。我数一、二。”\n\n“好。”\n\n“晒着太阳真舒服啊。”多恩闭上了眼睛。“原来白天是这样的。一……”\n\n他没等到那声“二”。\n\n他举着筷子等着。多恩的头一点点歪向一边，最后靠在了{name}肩上。呼吸声渐渐均匀了。\n\n午饭就摆在眼前，多恩却睡着了。\n\n阳光照在她左眼上。睡着了，多恩还皱着眉头。他抬手去挡，手掌不够大。包里露出一张纸，是那张排班表。他把纸展开，举了起来。多恩脸上多了一块方方正正的阴影。",
+    "zh-TW": "地點是多恩挑的。她問{name}，首爾哪裡最有午休的氣氛？他答不上來。多恩說：「不就是江南嗎？」\n\n十二點一到，每棟大樓都湧出一大群人，脖子上個個都掛著識別證。多恩坐在長椅上看得嘴巴微微張開。\n\n「真的耶。大家真的一起走出來了。」\n\n「你不累嗎？」\n\n「我早上七點下班，回去就開始做便當了。怕一睡就起不來。」\n\n多恩把便當盒一一打開，擺在膝上。白飯、海苔、炒魚板。中間是煎蛋捲，黃澄澄、厚厚的，連兩頭都捲得整整齊齊。一共六塊。\n\n「這個我最拿手。我媽教的。」多恩把一雙筷子對齊了遞給他。「吃吃看。啊，等一下。我們一起吃吧。我數一、二。」\n\n「好。」\n\n「曬太陽真舒服。」多恩閉上眼睛。「原來白天是這樣的。一……」\n\n他沒等到那聲「二」。\n\n他拿著筷子等著。多恩的頭一點一點往旁邊歪，最後靠在{name}肩上。呼吸聲漸漸平穩了。\n\n午餐就擺在眼前，多恩卻睡著了。\n\n陽光照在她左眼上。多恩睡著了還皺著眉。他舉起手替她遮，手掌不夠大。包包裡露出一張紙，是那張班表。他把紙攤開舉起來。多恩臉上多了一塊方方正正的陰影。"
+  },
+  "d_lunch0": {
+    "ko": "깨우지 않는다",
+    "en": "Let her sleep",
+    "ja": "起こさずにおく",
+    "zh-CN": "让她睡吧",
+    "zh-TW": "讓她睡吧"
+  },
+  "d_sleep": {
+    "ko": "사람들이 밥을 먹고, 커피를 들고, 도로 들어갔다. 팔이 저렸다. 바꿔 들면 깰 것 같아서 못 바꿨다. 종이가 자꾸 떨렸다.",
+    "en": "People finished lunch, picked up coffee and went back inside. His arm went numb. He was afraid he’d wake her if he switched hands. The paper kept trembling.",
+    "ja": "みんな食事を済ませ、コーヒーを手にビルへ戻っていった。腕がしびれた。持ち替えると起こしてしまいそうで、そのままでいた。紙が小刻みに震えた。",
+    "zh-CN": "人们吃完午饭，端着咖啡回楼里去了。他胳膊麻了，怕换只手会吵醒她，没敢换。那张纸一直在抖。",
+    "zh-TW": "大家吃完午餐，拿著咖啡回大樓裡去了。他手臂都麻了，怕換手會吵醒她，沒敢換。手裡的紙一直在抖。"
+  },
+  "d_lunch1": {
+    "ko": "“다은 씨. 밥 먹어요.”",
+    "en": "“Daeun. Let’s eat.”",
+    "ja": "「ダウンさん。食べましょう」",
+    "zh-CN": "“多恩，吃饭了。”",
+    "zh-TW": "「多恩，吃飯了。」"
+  },
+  "d_try": {
+    "ko": "작게 불렀다. 다은이 “응, 엄마” 하고 대답했다. 그러고는 어깨에 얼굴을 더 묻었다. {name}은 두 번 부르지 않았다.",
+    "en": "He called her name softly. “Okay, Mom,” Daeun murmured, nestling closer into his shoulder. {name} didn’t call her again.",
+    "ja": "小さな声で呼んだ。「うん、お母さん」とダウンは答えた。そして肩にいっそう深く顔をうずめた。{name}はもう一度呼ぶのをやめた。",
+    "zh-CN": "他轻轻喊了她一声。多恩应了句“嗯，妈”，把脸往他肩上又埋了埋。{name}没再叫她。",
+    "zh-TW": "他輕聲叫了她一下。多恩應了聲「嗯，媽」，把臉往他肩上埋得更深了。{name}沒再叫她。"
+  },
+  "d_list": {
+    "ko": "햇빛이 종이를 뚫고 뒷면 글씨가 비쳤다. 서울에서 하고 싶었던 것들이라고 적혀 있었다.\n\n‘한강에서 라면. ✓’\n\n‘남산. 케이블카 비쌈. 걸어서.’\n\n‘내 이름 적힌 명함.’\n\n‘점심에 점심.’\n\n그 밑에 작은 글씨가 더 있었다.",
+    "en": "The sun shone through the paper. He could make out the writing on the back. ‘Things I wanted to do in Seoul.’\n\n‘Eat ramyeon by the Han River. ✓’\n\n‘Namsan. Cable car too expensive. Walk up.’\n\n‘A business card with my name on it.’\n\n‘Lunch at lunchtime.’\n\nThere was more below, in smaller writing.",
+    "ja": "紙に日が透けて、裏の文字が読めた。『ソウルでやりたかったこと』と書いてあった。\n\n『漢江でラーメン。✓』\n\n『南山。ロープウェイは高い。歩いて登る。』\n\n『自分の名前が入った名刺。』\n\n『お昼にお昼ごはん。』\n\nその下に、もっと小さな字で続きがあった。",
+    "zh-CN": "阳光透过纸，背面的字显了出来。上面写着“在首尔想做的事”。\n\n“在汉江边吃泡面。✓”\n\n“南山。缆车太贵。走上去。”\n\n“一张印着我名字的名片。”\n\n“中午吃午饭。”\n\n下面还有一行字，写得更小。",
+    "zh-TW": "陽光穿過紙，背面的字透了出來。上面寫著「在首爾想做的事」。\n\n「在漢江邊吃泡麵。✓」\n\n「南山。纜車太貴。走上去。」\n\n「一張印著我名字的名片。」\n\n「中午吃午餐。」\n\n下面還有一行字，寫得更小。"
+  },
+  "d_credit": {
+    "ko": "‘참치 손님한테 오백 원 받기. 받으면 끝나니까 맨 나중에.’",
+    "en": "‘Collect 500 won from Tuna Guy. Save this for last. Once he pays up, it’s over.’",
+    "ja": "『ツナのお客さんから500ウォンもらう。もらったら終わりだから、いちばん最後に。』",
+    "zh-CN": "“收金枪鱼先生欠我的500韩元。收了就结束了，留到最后。”",
+    "zh-TW": "「跟鮪魚先生收那500韓元。收了就結束了，留到最後。」"
+  },
+  "d_shade": {
+    "ko": "거기서 읽기를 그만뒀다.\n\n광장이 비었다. 고개를 들면 바로 앞이 강남에서 제일 높은 건물이었다. 이름이 뭔지는 못 봤다.\n\n한 시 십 분에 다은이 눈을 떴다. 어깨, 근무표, 식은 밥을 차례로 봤다.\n\n“…몇 시예요?”\n\n“한 시 십 분이요.”\n\n“점심시간 끝났네.”\n\n“네.”\n\n다은은 계란말이를 하나 집었다. 다 식은 걸 오래 씹었다. 그러다가 갑자기 웃음을 터뜨렸다. 웃다가 눈을 닦았다. 여섯 조각 중에 하나도 줄지 않은 걸 그제야 본 모양이었다.\n\n“먼저 먹지. 왜 안 먹었어요?”\n\n“같이 먹자면서요. 하나, 둘 하면.”\n\n다은은 더 웃지 않았다. {name}의 왼팔을 봤다. 아직 떨리고 있었다.\n\n“둘.” 다은이 말했다.\n\n둘은 계란말이를 먹었다. 한 시 십이 분이었다.",
+    "en": "He stopped reading there.\n\nThe plaza had emptied out. When he looked up, the tallest building in Gangnam was right in front of him. He hadn’t noticed its name.\n\nDaeun woke up at ten past one. She looked at his shoulder, then the shift schedule, then the cold rice.\n\n“…What time is it?”\n\n“Ten past one.”\n\n“Lunch break’s over.”\n\n“Yeah.”\n\nDaeun picked up a slice of omelet. It was cold. She chewed for a long time, then burst out laughing. She wiped her eyes as she laughed. It must have just dawned on her that all six slices had still been there.\n\n“You could’ve started without me. Why didn’t you?”\n\n“You said we’d start together. On two.”\n\nDaeun stopped laughing. She looked at {name}’s left arm. It was still shaking.\n\n“Two,” Daeun said.\n\nThey ate the omelet together. It was twelve minutes past one.",
+    "ja": "そこで読むのをやめた。\n\n広場から人がいなくなった。顔を上げると、江南でいちばん高いビルが目の前にあった。名前は見ていなかった。\n\n一時十分にダウンが目を覚ました。肩、シフト表、冷めたごはんの順に見た。\n\n「……今、何時ですか？」\n\n「一時十分です」\n\n「お昼休み、終わっちゃった」\n\n「はい」\n\nダウンは卵焼きを一切れつまんだ。すっかり冷めたのを長いこと噛んでいた。急に吹き出して、笑いながら目を拭いた。六切れとも残っていたことに、やっと気づいたらしい。\n\n「先に食べればよかったのに。どうして食べなかったんですか？」\n\n「一緒に食べようって言ったでしょう。いち、に、で」\n\nダウンはもう笑っていなかった。{name}の左腕を見た。まだ震えていた。\n\n「に」とダウンが言った。\n\n二人で卵焼きを食べた。一時十二分だった。",
+    "zh-CN": "他没再往下读。\n\n广场上已经没人了。他抬起头，眼前就是江南最高的那座楼。他没留意楼叫什么。\n\n一点十分，多恩醒了。她先看了看他的肩膀，又看了看排班表，最后看了看已经凉了的饭。\n\n“……几点了？”\n\n“一点十分。”\n\n“午休都结束了。”\n\n“嗯。”\n\n多恩夹起一块鸡蛋卷。早就凉透了，她嚼了好久，忽然笑出声来，边笑边擦眼睛。她好像这才发现，刚才六块鸡蛋卷一块都没少。\n\n“你先吃嘛。怎么没吃啊？”\n\n“你说要一起吃的啊。数一、二。”\n\n多恩不笑了。她看了看{name}的左胳膊，还在抖。\n\n“二。”多恩说。\n\n两人一起吃了鸡蛋卷。那时是一点十二分。",
+    "zh-TW": "他沒再往下看。\n\n廣場上已經沒人了。他抬頭一看，眼前就是江南最高的那棟大樓。他沒注意大樓叫什麼名字。\n\n一點十分，多恩醒了。她先看了看他的肩膀，再看看班表，最後看看已經涼掉的飯。\n\n「……幾點了？」\n\n「一點十分。」\n\n「午休結束了。」\n\n「嗯。」\n\n多恩夾起一塊煎蛋捲。早就涼透了，她嚼了好久，忽然笑出聲來，邊笑邊擦眼睛。她好像這才發現，剛剛六塊煎蛋捲一塊都沒少。\n\n「你可以先吃啊。怎麼沒吃？」\n\n「妳說要一起吃啊。數一、二。」\n\n多恩不笑了。她看著{name}的左手臂，還在抖。\n\n「二。」多恩說。\n\n兩人一起吃了煎蛋捲。那時是一點十二分。"
+  },
+  "d_signature": {
+    "ko": "다은은 앞치마를 두르고 있었다. 계산대에 종이 두 장이 다시 놓여 있었다. 월요일과 똑같은 자리였다.\n\n“내일 아침에 전화해야 돼요.” 다은이 말했다. “근데 어디가 더 낫냐고는 묻지 마요. 저도 몰라서 이러고 있는 거니까. 여기 있으면 엄마가 걸리고, 내려가면, 아, 저 여기서 진짜 열심히 버텼는데.”\n\n두 장을 봤다. 어느 쪽에도 답이 적혀 있지 않았다.",
+    "en": "Daeun had her apron on. The two sheets of paper were back on the counter, right where they’d been on Monday.\n\n“I have to call them in the morning,” Daeun said. “Don’t ask me which job I’d rather take. If I knew, I wouldn’t be standing here like this. If I stay, I’ll worry about Mom. If I go home… God, it took so much just to make it this far here.”\n\nHe looked at the two sheets. Neither one had an answer for him.",
+    "ja": "ダウンはエプロンをつけていた。レジ台にはまた紙が二枚並んでいた。月曜と同じ場所だ。\n\n「明日の朝、電話しなきゃいけないんです」とダウンが言った。「でも、どっちがいいかなんて聞かないでくださいね。私もわからなくて、こうしてるんですから。ここにいたら母が気になるし、帰ったら……ああ、私、ここでほんとに頑張ってきたのにな」\n\n二枚の紙を見た。どちらにも答えは書いていなかった。",
+    "zh-CN": "多恩系着围裙。两张纸又摆在了收银台上，位置跟星期一一模一样。\n\n“明早就得给人家打电话了。”多恩说。“可别问我哪边好啊。我要是知道，也不至于这样了。留下来吧，我又放不下我妈。可要是回去……唉，我好不容易才在这儿撑到今天的。”\n\n他看着那两张纸。哪张上面都没写答案。",
+    "zh-TW": "多恩繫著圍裙。兩張紙又擺在收銀台上，位置跟星期一一模一樣。\n\n「明天一早就得打電話過去了。」多恩說。「別問我哪邊比較好喔。我要是知道，也不會這樣了。留下來，又放不下我媽。可是回去的話……唉，我好不容易才在這裡撐到今天耶。」\n\n他看著那兩張紙。兩張紙上都沒寫答案。"
+  },
+  "d_answer0": {
+    "ko": "“가지 마요.”",
+    "en": "“Please stay.”",
+    "ja": "「行かないでください」",
+    "zh-CN": "“别走。”",
+    "zh-TW": "「別走。」"
+  },
+  "d_rules": {
+    "ko": "“어떻게요?”\n\n바로 되물었다. 월요일에 말한 그대로였다. 이번에는 {name}도 준비해 온 것이 있었다. 별것 아니었다.\n\n“모르겠어요. 근데 같이 볼게요. 답 나올 때까지.”\n\n다은은 대답 대신 볼펜을 딸깍거렸다. 네 번 했다. 그러고는 근무표를 뒤집었다. ‘점심에 점심’ 옆에 ‘반만’이라고 새로 적혀 있었다. 그 밑으로 자리가 조금 남아 있었다.\n\n“그럼 세 개만 정해요.”\n\n다은이 썼다.\n\n‘1. 매달 돈 보태지 않기.’\n\n“이건 {name}씨 때문에 쓰는 거예요.”\n\n‘2. 한 달에 한 번은 엄마한테 가는 날. 그날은 안 미루기.’\n\n‘3. 안 괜찮으면 안 괜찮다고 하기.’\n\n세 번째를 쓰고 다은은 볼펜을 떼지 않았다. “이게 제일 어렵네. 저도 못 하는 건데.”\n\n그 밑에 줄을 두 개 그었다. 첫 줄에 ‘김다은’이라고 썼다. 볼펜을 돌려서 {name}에게 내밀었다.\n\n받지 못했다. 빈 줄 하나였다. 이름을 쓰는 칸이었다. 손끝이 차가워졌다.",
+    "en": "“Okay, so what do we do?”\n\nShe asked him straight away, just as she’d said she would on Monday. This time {name} had come with an answer. It wasn’t much.\n\n“I don’t know. But I’ll sit down with you and go over it. As many times as it takes.”\n\nInstead of answering, Daeun clicked her pen. Four clicks. Then she turned the shift schedule over. She’d added ‘Only half’ beside ‘Lunch at lunchtime.’ There was a little space left underneath.\n\n“Then let’s agree on three things. Just three.”\n\nDaeun wrote them down.\n\n‘1. No chipping in every month.’\n\n“That one’s for you, {name}.”\n\n‘2. One day a month to go see Mom. No putting it off.’\n\n‘3. If you’re not okay, say so.’\n\nAfter the third one, Daeun kept the tip of the pen on the paper. “That’s the hardest. I can’t even do it myself.”\n\nShe drew two lines underneath. On the first she wrote ‘Kim Daeun.’ She turned the pen around and held it out to {name}.\n\nHe couldn’t take it. One blank line. A place to sign his name. His fingertips went cold.",
+    "ja": "「じゃあ、どうするんですか？」\n\n月曜に言っていたとおり、すぐに聞き返された。今度は{name}にも用意してきた答えがあった。大したものじゃない。\n\n「わかりません。でも、一緒に考えます。答えが出るまで」\n\nダウンは返事の代わりにボールペンをカチカチ鳴らした。四回。それからシフト表を裏返した。『お昼にお昼ごはん。』の横に『半分だけ』と書き足してあった。その下に少し空きがあった。\n\n「じゃあ、三つだけ決めましょう」\n\nダウンが書き始めた。\n\n『1. 毎月お金を出してもらわないこと。』\n\n「これは{name}さんのために書くんですからね」\n\n『2. 月に一度、母に会いに行く日を決める。先延ばしにしない。』\n\n『3. 大丈夫じゃないときは、大丈夫じゃないって言う。』\n\n三つ目を書き終えても、ダウンは紙からペン先を離さなかった。「これがいちばん難しいな。私もできないのに」\n\nその下に線を二本引いた。一本目に『キム・ダウン』と書き、ペンの向きを変えて{name}に差し出した。\n\n受け取れなかった。一本だけ空いた線。名前を書く欄だ。指先が冷たくなった。",
+    "zh-CN": "“那你打算怎么办？”\n\n她马上问了回来，跟星期一说的一样。这回{name}也想好了怎么答。其实没什么。\n\n“我不知道。不过我陪你一起想，想到有办法为止。”\n\n多恩没回答，按了几下圆珠笔。四下。接着她翻过排班表。“中午吃午饭。”旁边多了几个字，“只吃了一半”。下面还空着一点。\n\n“那咱们就说好三件事。”\n\n多恩提笔写了起来。\n\n“1. 不许每个月贴钱给我。”\n\n“{name}，这条是专门写给你看的。”\n\n“2. 每个月定一天回去看妈妈。定了就不往后拖。”\n\n“3. 有事就直说，别说没事。”\n\n写完第三条，多恩的笔尖还停在纸上。“这条最难了。连我自己都做不到。”\n\n她在下面画了两条横线，在第一条线上写下“金多恩”，把笔掉了个头递给{name}。\n\n他没能伸手去接。还空着一行。那是签名的地方。他的指尖凉了下来。",
+    "zh-TW": "「那你打算怎麼辦？」\n\n她果然馬上反問他，跟星期一說的一樣。這回{name}也想好怎麼回答了。其實沒什麼。\n\n「我不知道。可是我陪妳一起想，想到有辦法為止。」\n\n多恩沒回答，按了幾下原子筆。四下。接著她把班表翻過來。「中午吃午餐。」旁邊又寫了幾個字，「只吃了一半」。下面還空著一小塊。\n\n「那我們就說好三件事。」\n\n多恩提筆寫了起來。\n\n「1. 不准每個月都拿錢貼補我。」\n\n「{name}，這條是特地寫給你看的喔。」\n\n「2. 每個月挑一天回去看媽媽。說好哪天就哪天，不往後延。」\n\n「3. 有事就說，別說沒事。」\n\n寫完第三條，多恩的筆尖還停在紙上。「這條最難耶。連我自己都做不到。」\n\n她在下面畫了兩條橫線，在第一條線上寫下「金多恩」，把筆轉個方向遞給{name}。\n\n他沒辦法伸手去接。還空著一行。那是簽名的地方。他的指尖冷了起來。"
+  },
+  "d_told": {
+    "ko": "“이거 보증 아니에요.” 다은이 말했다. 라면이 불도록 들은 이야기를 기억하고 있었다.",
+    "en": "“You’re not signing as a guarantor,” Daeun said. She remembered the story he’d told her while their ramyeon went soggy.",
+    "ja": "「これ、保証人の欄じゃないですよ」とダウンが言った。ラーメンがのびるまで聞いていた話を覚えていた。",
+    "zh-CN": "“这可不是让你签字担保。”多恩说。那天她听他讲家里的事，听得面都泡软了。她还记得。",
+    "zh-TW": "「這可不是要你簽名當保人喔。」多恩說。那天她聽他說家裡的事，聽到麵都泡爛了。她還記得。"
+  },
+  "d_untold": {
+    "ko": "“왜 그래요?” “아버지가 이런 데 이름을 한 번 잘못 썼거든요.” 다은이 빈 줄을 보고, {name}의 손을 봤다. “이건 그런 거 아니에요.”",
+    "en": "“What’s wrong?” “My dad signed on a line like that once. It was a mistake.” Daeun looked at the blank line, then at {name}’s hand. “This isn’t like that.”",
+    "ja": "「どうしたんですか？」「父が一度、こういうところに名前を書いて、大変なことになったんです」ダウンは空欄を見て、それから{name}の手を見た。「これは、そういうのじゃないですよ」",
+    "zh-CN": "“怎么了？”“我爸以前就有一回，不该在这种地方签字，结果签了。”多恩看了看那条空线，又看了看{name}的手。“这跟那不一样。”",
+    "zh-TW": "「怎麼了？」「我爸以前有一次，就是不該在這種地方簽名，結果簽了。」多恩看了看那條空白的線，又看了看{name}的手。「這個跟那個不一樣。」"
+  },
+  "d_pen": {
+    "ko": "“알아요.”\n\n“그럼 왜요?”\n\n“이름을 좋은 데다 써 본 적이 없어서요.”\n\n다은은 재촉하지 않았다. 손님이 왔다 갔다. {name}은 볼펜을 잡고 천천히 썼다. {name}. 획 하나가 삐뚤어졌다.\n\n다은이 종이를 들고 형광등에 비춰 봤다. “됐다. 이제 도망 못 가요.”\n\n누구한테 하는 말인지는 알 수 없었다.",
+    "en": "“I know.”\n\n“Then what is it?”\n\n“I’ve never signed my name to anything good before.”\n\nDaeun didn’t rush him. A customer came and went. {name} took the pen and wrote slowly. {name}. One stroke came out crooked.\n\nDaeun held the paper up to the fluorescent light. “There. Can’t run away now.”\n\nHe couldn’t tell which of them she meant.",
+    "ja": "「わかってます」\n\n「じゃあ、どうして？」\n\n「いいことに自分の名前を使ったことがないんです」\n\nダウンは急かさなかった。客が来て、帰っていった。{name}はペンを握ってゆっくり書いた。{name}。一画だけ曲がった。\n\nダウンが紙を持ち上げて蛍光灯に透かした。「よし。もう逃げられませんよ」\n\nどっちに言ったのかわからなかった。",
+    "zh-CN": "“我知道。”\n\n“那是怎么了？”\n\n“我还是头一回碰上好事要我签名。”\n\n多恩没催他。有个顾客进来，又走了。{name}握住笔，慢慢写下了自己的名字。{name}。有一笔写歪了。\n\n多恩举起那张纸，对着日光灯照了照。“好了。这下跑不掉了。”\n\n他不知道她说的是谁。",
+    "zh-TW": "「我知道。」\n\n「那怎麼了？」\n\n「我還是頭一次遇到好事要我簽名。」\n\n多恩沒催他。有個客人進來，又走了。{name}握住筆，慢慢寫下自己的名字。{name}。有一筆寫歪了。\n\n多恩舉起那張紙，對著日光燈照了照。「好了。這下跑不掉了。」\n\n他不知道她說的是誰。"
+  },
+  "d_answer1": {
+    "ko": "아무 말도 하지 못한다",
+    "en": "He can’t say a word.",
+    "ja": "何も言えない",
+    "zh-CN": "什么也说不出来",
+    "zh-TW": "什麼話都說不出來"
+  },
+  "d_silence": {
+    "ko": "가지 말라고 하면, 그다음은 뭐라고 해야 하나. 거기서 막혔다. 자기도 아직 여기서 버티는 중이었다.\n\n자동문이 열렸다 닫혔다. 밖에는 아무도 없었다. 바람이었다.\n\n“네.” 한참 만에 다은이 말했다. {name}은 아무 말도 하지 않았는데 대답을 들은 사람처럼 고개를 끄덕였다. “저도 그럴 것 같았어요.”\n\n다은은 근무표를 반으로 접었다. 또 반으로 접었다.\n\n“미안해요.”\n\n“아닙니다. 괜찮습니다.” 다은이 종이를 앞치마 주머니에 넣었다. 계산대에서 쓰는 말투였다. “그래도 조금은 잡을 줄 알았는데.”\n\n그 말만 원래 목소리로 나왔다. {name}은 다은의 얼굴을 오래 못 봤다.",
+    "en": "Say he asked her to stay. What would he say next? That was as far as he got. He was barely hanging on here himself.\n\nThe automatic doors opened and closed. There was no one outside. Just the wind.\n\n“Okay,” Daeun said at last. {name} hadn’t said a word, but she nodded as if he’d given her an answer. “That’s what I figured, too.”\n\nDaeun folded the schedule in half, then in half again.\n\n“I’m sorry.”\n\n“Not at all. That’s quite all right.” Daeun slipped the paper into her apron pocket. It was her voice from behind the register. “I did think you might try to stop me, though. Just a little.”\n\nOnly that last bit sounded like her. {name} couldn’t look her in the face for long.",
+    "ja": "行かないでと言って、そのあと何と言えばいいのか。そこで詰まった。自分だって、まだここで踏ん張っているところだった。\n\n自動ドアが開いて閉まった。外には誰もいなかった。風だった。\n\n「はい」と、ずいぶんたってからダウンが言った。{name}は何も言っていないのに、返事をもらったようにうなずいた。「私も、そうだろうなって思ってました」\n\nダウンはシフト表を半分に折った。もう一度、半分に折った。\n\n「ごめんなさい」\n\n「いえ、お気になさらないでください」ダウンが紙をエプロンのポケットにしまった。レジで使う声だった。「でも、ちょっとくらいは引き止めてくれるかと思ったのにな」\n\n最後のひと言だけ、いつもの声に戻った。{name}はダウンの顔を長くは見ていられなかった。",
+    "zh-CN": "就算开口叫她别走，接下来呢？他想不下去了。他自己也还在这儿苦撑着。\n\n自动门开了又关。外面一个人也没有。是风。\n\n过了好一会儿，多恩才说：“嗯。”{name}什么都没说，她却点了点头，好像已经听到了回答。“我也猜到了。”\n\n多恩把排班表对折，又对折了一次。\n\n“对不起。”\n\n“您客气了，没关系的。”多恩把纸收进围裙口袋。是她在收银台招呼顾客的语气。“不过，我还以为你多少会留我一下。”\n\n只有最后那句话才是她平时的声音。{name}没敢多看多恩的脸。",
+    "zh-TW": "就算開口叫她別走，接著呢？他想不下去了。他自己也還在這裡苦撐著。\n\n自動門開了又關。外頭一個人也沒有。是風。\n\n過了好一會兒，多恩才說：「嗯。」{name}什麼都沒說，她卻點了點頭，像是已經聽見了回答。「我也猜到了。」\n\n多恩把班表對折，又對折了一次。\n\n「對不起。」\n\n「不會，沒關係的。」多恩把紙收進圍裙口袋。那是她在櫃檯招呼客人的口氣。「可是，我還以為你多少會留我一下。」\n\n只有最後那句話才是她平常的聲音。{name}沒辦法一直看著多恩的臉。"
+  },
+  "d_phone": {
+    "ko": "아침에 다은은 마트에 전화해서 못 간다고 했다. 그다음에 엄마한테 전화했다. {name}은 옆에서 들었다.\n\n“엄마. 나 사실 밤에 일해.” 목소리가 올라가지 않았다. “편의점. 응. 3년 됐어. 고기 안 먹었어. 라면 먹었어.”\n\n수화기 너머가 조용했다. 그러다가 말이 쏟아졌다. 무슨 말인지는 안 들렸다. 다은은 고개를 끄덕이면서 울었다. 끊고 나서 소매로 얼굴을 닦고 말했다.\n\n“엄마도 안 괜찮대요. 허리.”\n\n“네.”\n\n“둘이 되게 오래 거짓말했네.”",
+    "en": "In the morning Daeun called the supermarket to turn down the job. Then she called her mother. {name} listened beside her.\n\n“Mom. I actually work nights.” Her voice stayed level. “At the convenience store. Yeah. It’s been 3 years. I didn’t have meat. I had ramyeon.”\n\nFor a moment the other end went quiet. Then the words came pouring out. He couldn’t make them out. Daeun nodded and cried. After she hung up, she wiped her face on her sleeve.\n\n“Mom says she’s not okay either. Her back.”\n\n“Yeah.”\n\n“We’ve been lying to each other for a long time, haven’t we?”",
+    "ja": "朝、ダウンはスーパーに電話して、働きに行けないと伝えた。次に母に電話をかけた。{name}は隣で聞いていた。\n\n「お母さん。私、ほんとは夜働いてるの」声の調子は変わらなかった。「コンビニ。うん。もう3年。お肉、食べてない。ラーメン食べた」\n\n電話の向こうが静かになった。それから、言葉が一気にあふれ出した。何を言っているのかまでは聞き取れなかった。ダウンはうなずきながら泣いた。電話を切ると、袖で顔を拭いて言った。\n\n「母も大丈夫じゃないんですって。腰」\n\n「はい」\n\n「二人とも、ずいぶん長いこと嘘ついてたなあ」",
+    "zh-CN": "天亮后，多恩给超市打了个电话，说她去不了了。接着她又打给妈妈。{name}在旁边听着。\n\n“妈，其实我上的是夜班。”她没像往常那样扬起嗓门。“便利店。嗯。干了3年了。没吃肉，吃的泡面。”\n\n电话那头静了一会儿，接着就说个不停。他听不清说了些什么。多恩边点头边哭。挂了电话，她用袖子擦了擦脸，说：\n\n“我妈说她也不是没事。她的腰。”\n\n“嗯。”\n\n“我俩这谎撒了可真够久的。”",
+    "zh-TW": "天亮後，多恩打電話去超市，說沒辦法過去上班了。接著她又打給媽媽。{name}在旁邊聽著。\n\n「媽，其實我上的是大夜班。」她沒像平常那樣揚起聲音。「便利商店。嗯。做了3年了。沒吃肉，吃的是泡麵。」\n\n電話那頭安靜了一會兒，接著就說個不停。他聽不清楚說了些什麼。多恩一邊點頭一邊哭。掛了電話，她用袖子擦了擦臉，說：\n\n「我媽說她也不是沒事。她的腰。」\n\n「嗯。」\n\n「我們兩個互相騙了好久喔。」"
+  },
+  "d_saturday0": {
+    "ko": "“방부터 봐요. 창문 큰 데로.”",
+    "en": "“Let’s look at rooms first. Somewhere with a big window.”",
+    "ja": "「まず部屋を探しましょう。窓の大きいところ」",
+    "zh-CN": "“先去看房吧，找个窗户大的。”",
+    "zh-TW": "「先去看房子吧，找間窗戶大一點的。」"
+  },
+  "d_flat": {
+    "ko": "세 군데를 봤다. 첫 번째는 비쌌고 두 번째는 화장실이 밖에 있었다. 세 번째 방에 들어가자마자 다은이 창문 앞에 가서 섰다. 2층이었다. 지금 방보다 오만 원이 쌌다. 대신 언덕을 십오 분 올라와야 했다.\n\n“여기는 빨래가 마르겠다.”\n\n“언덕이 좀 심한데요.”\n\n“오만 원이면 야간 하루 뺄 수 있어요.” 다은이 창밖으로 손을 내밀었다. 햇빛이 손바닥에 앉았다. “와, 따뜻해. 이런 게 왜 저희 집에는 안 와요?”",
+    "en": "They saw three places. The first was expensive. The second had a bathroom outside. At the third, Daeun went straight to the window. The room was on the 2nd floor, 50,000 won cheaper than hers. The catch was the fifteen-minute walk uphill.\n\n“My laundry would actually dry here.”\n\n“It’s a pretty steep hill, though.”\n\n“For 50,000 won I could drop a night shift.” Daeun reached out the window. Sunlight fell across her palm. “Oh, that’s warm. How come I don’t get any of this at my place?”",
+    "ja": "三軒見た。一軒目は高く、二軒目はトイレが外にあった。三軒目に入るなり、ダウンは窓の前に立った。2階だった。家賃は今より5万ウォン安い。ただし坂道を十五分上らなければならなかった。\n\n「ここなら洗濯物が乾きそう」\n\n「でも、坂がかなりきついですよ」\n\n「5万ウォンあれば、夜勤を一回減らせます」ダウンが窓から手を出した。手のひらに日が差した。「わあ、あったかい。なんでうちには来てくれないのかな、これ」",
+    "zh-CN": "他们看了三处。第一处太贵，第二处厕所在外头。到了第三处，多恩一进门就走到窗前。房间在2楼，租金比现在便宜5万韩元，就是得爬十五分钟的坡。\n\n“在这儿洗的衣服能晾干了。”\n\n“可这坡挺陡的啊。”\n\n“省下5万韩元，我就能少上一天夜班。”多恩把手伸出窗外，阳光落在她手心里。“哇，好暖和。我家怎么就晒不到呢？”",
+    "zh-TW": "兩人看了三間。第一間太貴，第二間廁所在外面。第三間，多恩一進門就走到窗前。房間在2樓，房租比現在便宜5萬韓元，只是得走十五分鐘的上坡路。\n\n「這裡衣服應該曬得乾了。」\n\n「可是這個坡滿陡的耶。」\n\n「省下5萬韓元，就能少上一天大夜班。」多恩把手伸出窗外，陽光落在她的手心。「哇，好暖喔。怎麼都不來我家照一下啊？」"
+  },
+  "d_saturday1": {
+    "ko": "“버스 두 장 끊어요. 어머니부터 보고 와요.”",
+    "en": "“Let’s get two bus tickets. We’ll go see your mom first.”",
+    "ja": "「バスの切符、二枚取りましょう。まずお母さんに会いに行きましょう」",
+    "zh-CN": "“买两张车票吧。先回去看看你妈妈。”",
+    "zh-TW": "「買兩張客運票吧。先回去看看妳媽媽。」"
+  },
+  "d_hometown": {
+    "ko": "“저 엄마한테 {name}씨 얘기 안 했어요.”\n\n“그럼 터미널까지만 갈게요.”\n\n다은이 휴대폰을 들고 한참 있었다. 그러더니 두 장을 눌렀다. “그냥 짐꾼이라고 할게요.”\n\n어머니는 집에서 허리에 파스를 붙이고 서 있었다. 딸을 보고 등짝을 때렸다. 그다음에 {name}을 봤다.\n\n“짐꾼이래.” 다은이 말했다.\n\n“짐이 없는데?” 어머니가 말했다.\n\n돌아오는 버스에서 다은은 두 시간 내내 잤다. {name}은 이번에는 커튼을 쳤다.",
+    "en": "“I haven’t told Mom about you, {name}.”\n\n“Then I’ll just see you off at the terminal.”\n\nDaeun held her phone for a long time. Then she tapped the option for two tickets. “I’ll just say you’re there to carry my bags.”\n\nWhen they got to the house, her mother was standing there with a pain relief patch on her lower back. She gave her daughter a swat on the back, then noticed {name}.\n\n“He says he’s here to carry my bags,” Daeun said.\n\n“What bags?” her mother asked.\n\nOn the ride back, Daeun slept the whole two hours. This time {name} drew the curtain.",
+    "ja": "「母に{name}さんのこと、話してないんですけど」\n\n「じゃあ、バスターミナルまで送ります」\n\nダウンはずっとスマホを手にしたままだった。やがて二枚のところを押した。「荷物持ちってことにします」\n\n家では、母が腰に湿布を貼って立っていた。娘の顔を見るなり背中をひっぱたいた。それから{name}を見た。\n\n「荷物持ちだって」とダウンが言った。\n\n「荷物なんてないじゃない」と母が言った。\n\n帰りのバスで、ダウンは二時間ずっと眠っていた。今度は{name}がカーテンを引いた。",
+    "zh-CN": "“{name}，我还没跟我妈提过你呢。”\n\n“那我送你到车站就好。”\n\n多恩握着手机，好半天才点了两张。“我就说你是帮我拎行李的。”\n\n到家时，她妈妈腰上贴着膏药，正站在屋里。一看见女儿，就往她背上拍了一巴掌。这才看见{name}。\n\n“他说他是帮我拎行李的。”多恩说。\n\n“哪儿有行李啊？”她妈妈问。\n\n回程的两个小时，多恩在车上睡了一路。这回{name}拉上了窗帘。",
+    "zh-TW": "「{name}，我還沒跟我媽提過你耶。」\n\n「那我送妳到轉運站就好。」\n\n多恩拿著手機，過了好久才按了兩張。「我就說你是幫忙提行李的。」\n\n到家時，媽媽腰上貼著痠痛貼布，正站在屋裡。一看到女兒，就往她背上拍了一下。這才看到{name}。\n\n「他說他是來幫我提行李的。」多恩說。\n\n「哪來的行李？」媽媽問。\n\n回程的兩個小時，多恩在車上睡了一路。這次{name}拉上了窗簾。"
+  },
+  "d_terminal": {
+    "ko": "짐은 가방 두 개였다. 서울에서 몇 년을 산 짐치고는 적었다. {name}이 들고 온 쪽이 더 무거웠는데 다은이 자꾸 바꾸자고 했다.\n\n“그림은요?”\n\n“가져가요. 손님들이니까.” 다은이 가방을 두드렸다. “한 장은 안 가져가고요.”\n\n영수증 한 장을 내밀었다. 탁자에 엎드려 자는 남자였다. 스프링 자국까지 그대로였다.",
+    "en": "Two bags. It wasn’t much for the years she’d spent in Seoul. {name} was carrying the heavier one. Daeun kept asking him to swap.\n\n“What about your drawings?”\n\n“I’m taking them. They’re my customers.” Daeun patted her bag. “All but one.”\n\nShe handed him a receipt. A man was asleep with his head on a table. She’d even drawn the marks the spiral binding had left on him.",
+    "ja": "荷物はバッグ二つだった。何年もソウルにいたわりに少なかった。{name}が持ってきたほうが重くて、ダウンは何度も取り替えようと言った。\n\n「絵はどうするんですか？」\n\n「持っていきますよ。うちのお客さんですから」ダウンがバッグをたたいた。「一枚だけ、置いていきます」\n\nレシートを一枚差し出した。テーブルに突っ伏して眠る男。ノートのリングの跡まで描いてあった。",
+    "zh-CN": "行李只有两个包。在首尔住了好几年，就这么点东西。{name}拎的那个更沉，多恩一路上总说要跟他换。\n\n“画呢？”\n\n“带着呢。都是我的顾客嘛。”多恩拍了拍包。“就一张不带走。”\n\n她递来一张小票。上面画着个趴在桌上睡着的男人，连本子上的线圈压出的印子都有。",
+    "zh-TW": "行李只有兩袋。在首爾住了好幾年，東西算少了。{name}提的那袋比較重，多恩一路上老說要跟他換。\n\n「那些畫呢？」\n\n「帶著啊。都是我的客人嘛。」多恩拍了拍袋子。「有一張我不帶走。」\n\n她遞來一張收據。上面畫著一個趴在桌上睡著的男人，連筆記本線圈壓出來的痕跡都畫了。"
+  },
+  "d_refund": {
+    "ko": "그걸 받고 지갑을 열었다. 오백 원짜리가 있었다. 1년 넘게 그 칸에 따로 넣어 둔 것이었다. 내밀어도 늘 “다음에요” 하고 안 받던 돈이었다. 그냥 버릇처럼 꺼냈다.\n\n다은이 동전을 봤다.\n\n이번에는 손을 내밀었다.\n\n“네. 받을게요.”\n\n손바닥에 동전이 올라갔다. 다은이 그걸 꼭 쥐었다. {name}은 그제야 도로 달라고 하고 싶었다.\n\n“이제 다 갚았네요.” 다은이 말했다.",
+    "en": "He took it and opened his wallet. There was the 500 won coin. He’d kept it in that pocket on its own for over a year. Every time he offered it, she’d say, “Next time.” He took it out by force of habit.\n\nDaeun looked at the coin.\n\nThis time she held out her hand.\n\n“Okay. I’ll take it.”\n\nThe coin landed in her palm. Daeun closed her hand tight around it. Only then did {name} want to ask for it back.\n\n“Now we’re even,” Daeun said.",
+    "ja": "受け取って財布を開けると、500ウォン玉があった。もう一年以上、そこに一枚だけ入れていた。渡そうとするたびに「今度で」と断られた硬貨だ。いつもの癖で取り出した。\n\nダウンが硬貨を見た。\n\n今度は手を出した。\n\n「はい。いただきます」\n\n手のひらに硬貨がのった。ダウンはぎゅっと握りしめた。そのときになって、{name}は返してほしくなった。\n\n「これで、もう貸し借りなしですね」とダウンが言った。",
+    "zh-CN": "他接过来，打开钱包。那枚500韩元的硬币还在。他把这枚硬币单独放在那个夹层里，放了一年多了。每回递给她，她都说“下次吧”，不肯收。他习惯性地又拿了出来。\n\n多恩看了看硬币。\n\n这次她伸出了手。\n\n“好，我收下了。”\n\n硬币落到多恩掌心，她紧紧攥住了。直到这时，{name}才想开口要回来。\n\n“这下全还清了。”多恩说。",
+    "zh-TW": "他接過來，打開皮夾。那枚500韓元的硬幣還在。他把硬幣單獨放在那一格，放了一年多。每回拿給她，她都說「下次吧」，不肯收。他習慣性地又拿了出來。\n\n多恩看了看硬幣。\n\n這回她伸出了手。\n\n「好，我收下了。」\n\n硬幣落在多恩掌心，她緊緊握住。直到這時，{name}才想開口要回來。\n\n「這下都還清了。」多恩說。"
+  },
+  "d_departure": {
+    "ko": "승차하라는 방송이 나왔다. 다은은 창가에 앉아서 뭔가를 유리에 댔다. 근무표였다. 뒷면에 줄이 하나 더 그어져 있었다. 멀어서 글씨는 안 보였다. 어떤 줄인지는 알았다.",
+    "en": "They called for passengers to board. Daeun took a window seat and held something up against the glass. Her shift schedule. One more line on the back had been crossed off. He was too far away to read it. He knew which one it was.",
+    "ja": "乗車を知らせるアナウンスが流れた。窓側に座ったダウンが、ガラスに何かを押し当てた。シフト表だった。裏の項目に、もう一本線が引いてあった。遠くて字は読めなかった。どの項目かはわかった。",
+    "zh-CN": "广播通知乘客上车。多恩坐到靠窗的位置，把什么东西贴在玻璃上。是那张排班表。背面又划掉了一行。隔得太远，看不清字。他知道是哪一行。",
+    "zh-TW": "廣播通知乘客上車。多恩坐在靠窗的位子，把什麼東西貼在玻璃上。是那張班表。背面又劃掉了一行。隔得太遠，看不清字。他知道是哪一行。"
+  },
+  "d_wallet": {
+    "ko": "버스가 나가고 나서도 {name}은 빈 지갑 칸을 만졌다. 빚을 다 갚았는데 하나도 가볍지 않은 건 처음이었다.",
+    "en": "Even after the bus pulled away, {name} kept running his fingers over the empty pocket in his wallet. He’d never paid off a debt before without feeling any lighter.",
+    "ja": "バスが出たあとも、{name}は財布の空いたところを指でなぞっていた。借りを返し終えて、少しも気が楽にならなかったのは初めてだった。",
+    "zh-CN": "车开走了，{name}还在摸钱包里空出来的那一格。还清了债，心里却一点都没轻松，这是头一回。",
+    "zh-TW": "車開走了，{name}還摸著皮夾裡空出來的那一格。還清了債，心裡卻一點都沒輕鬆，這還是頭一回。"
+  },
+  "d_pancake": {
+    "ko": "먼저 온 다은이 옆자리에서 가방을 치웠다. 편의점 앞치마도, 남색 카디건도 아니었다. 처음 보는 연두색 셔츠였다. 단추 하나가 어긋나 있었다. 말해 줄까 하다가 못 했다.\n\n김치전이 나왔다. 접시보다 전이 컸다. {name}은 바삭한 가장자리부터 떼어 먹었다. 다은이 젓가락으로 반대쪽을 가리켰다.\n\n“저기도 바삭하겠죠?”\n\n“드세요.”\n\n“아까부터 바삭한 데만 드시던데요.”\n\n“…들켰네요.”\n\n다은이 바삭한 조각을 떼어서 {name}의 접시에 놓았다. 그러고는 자기는 말랑한 가운데를 먹었다. “저는 이쪽이 좋아요. 잘 맞네.”",
+    "en": "Daeun had got there first. She moved her bag off the seat next to her. No apron from the store, no navy cardigan. She had on a light green shirt he’d never seen before. She’d missed a button. He almost told her.\n\nThe kimchi pancake came. It was bigger than the plate. {name} tore off a bit of the crisp edge first. Daeun pointed to the far side with her chopsticks.\n\n“Think it’s crispy over there, too?”\n\n“Go ahead.”\n\n“You’ve been picking off all the crispy bits.”\n\n“…You caught me.”\n\nDaeun tore off a crispy piece and put it on {name}’s plate. Then she helped herself to the soft middle. “I like this part. That works out nicely.”",
+    "ja": "先に来ていたダウンが隣の席からバッグをどけた。店のエプロンでも、紺のカーディガンでもない。初めて見る若草色のシャツだった。ボタンが一つずれていた。言おうかと思ったけれど、言えなかった。\n\nキムチチヂミが来た。皿からはみ出していた。{name}はカリッと焼けた縁からちぎって食べた。ダウンが箸で反対側を指した。\n\n「あっちもカリカリですかね？」\n\n「どうぞ」\n\n「さっきからカリカリのところばっかり食べてますよね」\n\n「……バレました？」\n\nダウンはカリカリのところをちぎって、{name}の取り皿にのせた。自分は柔らかい真ん中を食べた。「私、こっちが好きなんです。ちょうどいいな」",
+    "zh-CN": "多恩先到了，把包从旁边的座位上拿开。没系便利店的围裙，也没穿那件藏蓝色开衫。她穿了件他没见过的浅绿色衬衫。有颗扣子扣错了。他想提醒她，没好意思开口。\n\n泡菜饼端上来了，饼比盘子还大。{name}先撕了点焦脆的饼边吃。多恩拿筷子指了指另一头。\n\n“那边也挺脆吧？”\n\n“你吃啊。”\n\n“我看你从刚才起就专挑脆的吃。”\n\n“……被你发现了。”\n\n多恩撕下一块脆的，放进{name}的盘子里，自己吃了中间软的那块。“我喜欢这边。咱俩正好。”",
+    "zh-TW": "多恩先到了，把隔壁位子上的包包拿開。沒繫便利商店的圍裙，也沒穿那件深藍色針織外套。她穿了件他沒見過的淺綠色襯衫。有顆釦子扣錯了。他想提醒她，卻開不了口。\n\n泡菜煎餅上桌了，餅比盤子還大。{name}先撕了一小塊酥脆的邊來吃。多恩拿筷子指了指另一頭。\n\n「那邊應該也很酥吧？」\n\n「妳吃啊。」\n\n「你從剛剛就一直挑酥的地方吃耶。」\n\n「……被妳發現了。」\n\n多恩撕了一塊酥的，放進{name}的盤子裡，自己吃了中間軟的那塊。「我喜歡這邊。我們兩個剛好耶。」"
+  },
+  "d_stall0": {
+    "ko": "“단추 잘못 끼웠어요.”",
+    "en": "“You’ve got a button in the wrong hole.”",
+    "ja": "「ボタン、掛け違えてますよ」",
+    "zh-CN": "“你扣子扣错了。”",
+    "zh-TW": "「妳釦子扣錯了。」"
+  },
+  "d_button": {
+    "ko": "다은이 내려다봤다. 비명을 참는 소리가 났다. “언제부터 알았어요?”\n\n“앉을 때부터요.”\n\n“왜 이제 말해요!”\n\n“3번이요.” {name}이 말했다. “안 괜찮으면 안 괜찮다고 하기.”\n\n다은이 단추를 다시 끼우다가 손을 멈췄다. 그 말이 무슨 뜻인지 생각하는 얼굴이었다. “아니, 이건 그런 게 아니잖아요.” 그러면서도 웃고 있었다.",
+    "en": "Daeun looked down. A stifled squeal came out. “How long have you known?”\n\n“When I sat down.”\n\n“And you tell me now?”\n\n“Number 3,” {name} said. “If you’re not okay, say so.”\n\nDaeun stopped halfway through fixing the button, working out what he meant. “That’s not what that’s for!” She was laughing, though.",
+    "ja": "ダウンは自分の胸元を見下ろした。悲鳴をこらえる声がした。「いつから気づいてたんですか？」\n\n「座ったときから」\n\n「なんで今言うんですか！」\n\n「3番です」と{name}が言った。「大丈夫じゃないときは、大丈夫じゃないって言う」\n\nダウンはボタンを直す手を止めた。今の言葉の意味を考えている顔だった。「いや、あれはそういうことじゃないでしょう」そう言いながら笑っていた。",
+    "zh-CN": "多恩低头看了一眼，差点叫出声。“你什么时候发现的？”\n\n“刚坐下的时候。”\n\n“你怎么现在才说！”\n\n“第3条。”{name}说。“有事就直说，别说没事。”\n\n多恩扣到一半，手停住了。看样子是在琢磨他这话什么意思。“这哪是一回事啊！”嘴上这么说，脸上却在笑。",
+    "zh-TW": "多恩低頭一看，差點叫出來。「你什麼時候發現的？」\n\n「一坐下就看到了。」\n\n「你怎麼現在才講！」\n\n「第3條。」{name}說。「有事就說，別說沒事。」\n\n多恩釦子扣到一半，手停了下來。看表情是在想他那句話的意思。「不是，那個又不是這個意思！」嘴上這麼說，卻笑了起來。"
+  },
+  "d_stall1": {
+    "ko": "“다음 달 가는 날, 저도 같이 가도 돼요?”",
+    "en": "“Can I come along next month when you go see your mom?”",
+    "ja": "「来月、お母さんに会いに行く日、僕も一緒に行っていいですか？」",
+    "zh-CN": "“下个月你回去看妈妈那天，我能一起去吗？”",
+    "zh-TW": "「下個月妳回去看媽媽那天，我可以一起去嗎？」"
+  },
+  "d_visit": {
+    "ko": "다은이 젓가락을 든 채로 {name}을 봤다.\n\n“2번은 제 건데요.”\n\n“짐꾼 필요하실까 봐요.”\n\n“짐 없는데.” 다은이 전을 한 조각 더 떼어 {name}의 접시에 놓았다. 이번에도 바삭한 쪽이었다. “버스는 제가 창가예요.”",
+    "en": "Daeun looked at {name}, her chopsticks still in the air.\n\n“Number 2’s mine, though.”\n\n“I thought you might need someone to carry your bags.”\n\n“I don’t have any bags.” Daeun put another piece on {name}’s plate. Another crispy one. “I get the window seat on the bus.”",
+    "ja": "ダウンは箸を持ったまま{name}を見た。\n\n「2番は私の分ですよ」\n\n「荷物持ちがいるかと思って」\n\n「荷物なんてないのに」ダウンはもう一切れちぎって{name}の皿にのせた。またカリカリのほうだった。「バスは私が窓側ですよ」",
+    "zh-CN": "多恩举着筷子，看着{name}。\n\n“第2条是给我自己定的呀。”\n\n“我怕你缺个拎行李的。”\n\n“我又没行李。”多恩又撕了一块饼放进{name}的盘子里。这回也是脆的。“车上我坐靠窗的位子啊。”",
+    "zh-TW": "多恩筷子還舉在半空，看著{name}。\n\n「第2條是我自己的耶。」\n\n「想說妳可能需要人幫忙提行李。」\n\n「我又沒行李。」多恩又撕了一塊煎餅放進{name}的盤子裡。這次也是酥的。「車上我要坐靠窗喔。」"
+  },
+  "d_ask": {
+    "ko": "전이 두 조각 남았을 때 다은이 가방에서 근무표를 꺼냈다. 뒷면이 위로 왔다. 세 줄 밑에 이름이 두 개 있었다.\n\n“저 이거 밤에 가끔 봐요. 근데요.” 다은이 빈 젓가락으로 세 줄을 짚었다. “여기 나중 얘기가 하나도 없더라고요.”\n\n“나중이요?”\n\n“{name}씨 강남 가잖아요. 5년이라면서요.” 다은이 웃으려다가 말았다. “그때도 저랑 같이 있고 싶어요?”\n\n주인아주머니가 옆 상을 치웠다. 그릇 부딪치는 소리가 컸다.",
+    "en": "With two pieces left, Daeun took the shift schedule out of her bag and laid it face down. Beneath the three lines were two names.\n\n“Sometimes I look at this at night. And you know what?” Daeun pointed to the three lines with the tips of her chopsticks. “There’s nothing here about what happens later.”\n\n“Later?”\n\n“You’re going to move to Gangnam, {name}. In 5 years, you said.” Daeun tried to smile and gave up. “Would you still want me there with you?”\n\nThe woman who ran the place cleared the next table. The dishes clattered loudly.",
+    "ja": "チヂミが残り二切れになったところで、ダウンはバッグからシフト表を出した。裏が上だった。三行の下に名前が二つ並んでいた。\n\n「私、夜にときどきこれ見るんです。そしたらね」ダウンは何もつまんでいない箸の先で三行を指した。「この先のこと、何も書いてないなって」\n\n「この先？」\n\n「{name}さん、江南に行くんですよね。5年って言ってたでしょう」ダウンは笑いかけて、やめた。「そのときも、私と一緒にいたいですか？」\n\n店のおばさんが隣のテーブルを片づけた。食器のぶつかる音が大きく響いた。",
+    "zh-CN": "盘子里还剩两块饼时，多恩从包里拿出了排班表，背面朝上。三行字底下签着两个人的名字。\n\n“我晚上有时候会拿出来看看。可你看啊。”多恩用空筷子点了点那三行字。“这里头一句都没提以后。”\n\n“以后？”\n\n“{name}，你不是要搬去江南吗？你说过，给自己5年。”多恩想笑，没笑出来。“到时候你还想跟我在一起吗？”\n\n老板娘在收拾旁边那桌，碗碟碰得哐当响。",
+    "zh-TW": "煎餅剩下兩塊的時候，多恩從包包裡拿出班表，背面朝上。三行字底下簽著兩個人的名字。\n\n「我晚上有時候會拿出來看。可是你看喔。」多恩拿筷子點了點那三行字。「這上面一句都沒提到以後耶。」\n\n「以後？」\n\n「{name}，你要搬去江南，對吧？你說給自己5年。」多恩想笑，卻沒笑出來。「到時候你還會想跟我在一起嗎？」\n\n老闆娘在收隔壁桌，碗盤碰在一起，聲音好大。"
+  },
+  "d_future0": {
+    "ko": "“네. 그때도요.”",
+    "en": "“Yes. Even then.”",
+    "ja": "「はい。そのときも」",
+    "zh-CN": "“想。到时候也想。”",
+    "zh-TW": "「想。到時候也想。」"
+  },
+  "d_yes": {
+    "ko": "다은은 고개를 끄덕였다. 한 번 더 끄덕였다. 귀가 빨개지고 있었다.\n\n“다은씨는요?” {name}이 물었다. “저만 대답했는데.”\n\n“저요? 저는 어제부터 연습했어요. 뭐라고 할지. 혼자서요.”\n\n“뭐라고 하려고 했는데요?”\n\n“저랑 사귈래요?”\n\n“네.”\n\n“아니, 지금 건 연습을 보여 준 거고요!” 다은이 탁자를 쳤다. 젓가락이 굴러떨어졌다. 옆 상에서 누가 박수를 쳤다. “진짜로 다시 할게요. 잠깐만요. 저랑,”\n\n“네.”\n\n다은은 두 손으로 얼굴을 덮었다. 손가락 사이로 웃음소리가 새어 나왔다.",
+    "en": "Daeun nodded. Then she nodded again. Her ears were turning red.\n\n“What about you, Daeun?” {name} asked. “I’m the only one who’s answered.”\n\n“Me? I’ve been practicing since yesterday. What I’d say. By myself.”\n\n“What were you going to say?”\n\n“Will you go out with me?”\n\n“Yes.”\n\n“No, I was showing you how I practiced!” Daeun slapped the table. Her chopsticks rolled off. Somebody at the next table clapped. “Let me do it properly. Just a second. Will you go…”\n\n“Yes.”\n\nDaeun covered her face with both hands. He could hear her laughing through her fingers.",
+    "ja": "ダウンがうなずいた。もう一度うなずいた。耳が赤くなってきた。\n\n「ダウンさんは？」と{name}が聞いた。「答えたの、僕だけですよ」\n\n「私ですか？　昨日から練習してましたよ。何て言うか。一人で」\n\n「何て言うつもりだったんですか？」\n\n「私と付き合ってくれませんか？」\n\n「はい」\n\n「今のは練習をお見せしただけですって！」ダウンがテーブルをたたいた。箸が転がり落ちた。隣の席で誰かが拍手した。「もう一回、本番やります。ちょっと待って。私と……」\n\n「はい」\n\nダウンは両手で顔を覆った。指の隙間から笑い声が漏れた。",
+    "zh-CN": "多恩点了点头。又点了一下。耳朵渐渐红了。\n\n“多恩，你呢？”{name}问。“光我一个人答了。”\n\n“我？我从昨天就开始练了。练怎么说。自己一个人。”\n\n“那你打算怎么说？”\n\n“你愿意跟我交往吗？”\n\n“愿意。”\n\n“哎呀，刚才是演给你看我怎么练的！”多恩拍了一下桌子，筷子滚到了地上。旁边那桌有人鼓起了掌。“我重新来，来真的了。等一下。你愿意跟我……”\n\n“愿意。”\n\n多恩用双手捂住脸，笑声从指缝里漏了出来。",
+    "zh-TW": "多恩點了點頭。又點了一次。耳朵慢慢紅了。\n\n「多恩，妳呢？」{name}問。「只有我回答了耶。」\n\n「我喔？我從昨天就在練了。練要怎麼說。自己一個人。」\n\n「那妳本來想說什麼？」\n\n「你願意跟我交往嗎？」\n\n「我願意。」\n\n「不是啦，剛剛是讓你看我怎麼練的！」多恩拍了一下桌子，筷子滾到地上。隔壁桌有人鼓起掌來。「再來一次，這次是真的。等一下喔。你願意跟我……」\n\n「我願意。」\n\n多恩用雙手摀住臉，笑聲從指縫裡漏了出來。"
+  },
+  "d_future1": {
+    "ko": "“…아직 모르겠어요.”",
+    "en": "“…I don’t know yet.”",
+    "ja": "「……まだわかりません」",
+    "zh-CN": "“……我还不知道。”",
+    "zh-TW": "「……我還不知道。」"
+  },
+  "d_friend": {
+    "ko": "“그렇구나.” 다은이 근무표를 접었다. 한 번만 접었다.\n\n“미안해요. 저 하나도 5년 뒤에 어디 있을지 몰라서요.”\n\n“아니에요. 3번이잖아요. 안 괜찮으면 안 괜찮다고 하기.” 다은이 남은 전을 집었다. 바삭한 쪽이었다. “이건 제가 먹을게요. 오늘은.”\n\n버스가 왔다. 다은은 첫 번째 버스를 탔다. 창 안에서 손을 흔들었다. 새벽에 가게 앞에서 흔들던 것과 똑같이 흔들었다. 버스가 모퉁이를 돌았다. {name}은 정류장에 남아서 자기 손을 봤다. 아직 들고 있었다.",
+    "en": "“I see.” Daeun folded the schedule. Just once.\n\n“I’m sorry. I don’t even know where I’ll be in 5 years.”\n\n“It’s okay. Remember number 3? If you’re not okay, say so.” Daeun picked up a piece of the pancake, one of the crispy bits. “I’ll have this one. Today.”\n\nThe bus came. Daeun got on the first one. She waved through the window, just as she used to outside the store at dawn. The bus turned the corner. Still at the stop, {name} looked at his hand. It was still up.",
+    "ja": "「そっか」ダウンはシフト表を折った。一度だけ。\n\n「ごめんなさい。5年後、自分がどこにいるのかさえわからなくて」\n\n「いいんです。3番でしょう。大丈夫じゃないときは、大丈夫じゃないって言う」ダウンは残ったチヂミをつまんだ。カリカリのほうだった。「これは私が食べます。今日は」\n\nバスが来た。ダウンは最初の一台に乗った。窓の中から手を振った。明け方に店の前で振っていたのと同じ振り方だった。バスが角を曲がった。停留所に残った{name}は自分の手を見た。まだ上げたままだった。",
+    "zh-CN": "“这样啊。”多恩把排班表折了起来。只折了一下。\n\n“对不起。我连5年后自己在哪儿都不知道。”\n\n“没关系。第3条嘛，有事就直说，别说没事。”多恩夹起剩下的饼，挑的是脆的那块。“这块我自己吃。今天。”\n\n车来了。多恩上了第一辆车。她隔着车窗挥了挥手，跟清早在店门口挥手时一模一样。车拐过了街角。{name}站在车站，看了看自己的手。还举着。",
+    "zh-TW": "「這樣啊。」多恩把班表摺了起來。只摺了一次。\n\n「對不起。連我自己都不知道5年後會在哪裡。」\n\n「沒關係啊。第3條嘛，有事就說，別說沒事。」多恩夾起剩下的煎餅，挑的是酥的那塊。「這塊我自己吃。今天。」\n\n公車來了。多恩上了第一班車。她隔著車窗揮手，跟清晨在店門口揮手時一模一樣。公車轉過街角。{name}留在站牌旁，看了看自己的手。還舉著。"
+  },
+  "d_first_kiss": {
+    "ko": "정류장까지 걸었다. 다은의 버스가 왔다. 문이 열리고, 닫히고, 그냥 갔다.\n\n“안 탔네요.”\n\n“네.” 다은이 앞만 보고 말했다. “안 괜찮은 거 하나 있어서요.”\n\n“뭔데요?”\n\n“지금 가는 거요.”\n\n다은 쪽으로 돌아섰다. 다은은 물러서지 않았다. 눈을 감았는데 왼쪽 눈이 조금 늦게 감겼다. 짧게 닿았다 떨어졌다. 김치전 냄새가 났다. 누구한테서 나는 건지는 몰랐다.\n\n둘 다 땅을 봤다.\n\n“저기요.” 다은이 말했다. 귀가 새빨갰다. “이거 하나 더 가져가셔야 돼요.”\n\n“네?”\n\n“1+1이라.”\n\n이번에는 다은이 먼저였다.",
+    "en": "They walked to the stop. Daeun’s bus came. The doors opened, closed, and off it went.\n\n“You didn’t get on.”\n\n“No.” Daeun kept looking straight ahead. “There’s one thing I’m not okay with.”\n\n“What’s that?”\n\n“Leaving now.”\n\nHe turned to face her. Daeun didn’t step back. Her eyes closed, the left a fraction later. Their lips touched briefly, then parted. He could smell kimchi pancake. He couldn’t tell which of them it was coming from.\n\nThey both looked down at the ground.\n\n“Excuse me,” Daeun said. Her ears were bright red. “You need to take one more of those.”\n\n“Sorry?”\n\n“It’s a 1+1 deal.”\n\nThis time Daeun kissed him first.",
+    "ja": "二人で停留所まで歩いた。ダウンの乗るバスが来た。ドアが開いて、閉まって、そのまま行ってしまった。\n\n「乗りませんでしたね」\n\n「はい」ダウンは正面を向いたまま言った。「一つ、大丈夫じゃないことがあって」\n\n「何ですか？」\n\n「今、帰ることです」\n\nダウンのほうを向いた。ダウンは下がらなかった。目を閉じた。左目だけほんの少し遅れた。唇が触れて、すぐ離れた。キムチチヂミの匂いがした。どっちからかはわからなかった。\n\n二人とも地面を見た。\n\n「あの」とダウンが言った。耳が真っ赤だった。「もう一つ、お持ちください」\n\n「え？」\n\n「1＋1ですから」\n\n今度はダウンからだった。",
+    "zh-CN": "两人走到车站。多恩要坐的车来了。门开了，又关了，车就这么开走了。\n\n“你没上车啊。”\n\n“嗯。”多恩一直看着前面。“有件事，我没法说没事。”\n\n“什么事？”\n\n“现在就走。”\n\n他转过身来面对多恩。多恩没往后退。她闭上眼睛，左眼慢了那么一点。两人的嘴唇碰了碰就分开了。有股泡菜饼的味道。分不清是谁身上的。\n\n两个人都低头看着地面。\n\n“您好。”多恩说。她的耳朵红透了。“这个您还得再拿一个。”\n\n“啊？”\n\n“1+1，买一送一。”\n\n这回是多恩先吻了他。",
+    "zh-TW": "兩人走到站牌。多恩要搭的公車來了。車門開了，又關了，車就這樣開走了。\n\n「妳沒上車耶。」\n\n「嗯。」多恩眼睛一直看著前面。「有件事，我沒辦法說沒事。」\n\n「什麼事？」\n\n「現在就走。」\n\n他轉過身來面對多恩。多恩沒往後退。她閉上眼睛，左眼慢了一點點。兩人的嘴唇輕輕碰了一下就分開了。有股泡菜煎餅的味道。分不清是誰身上的。\n\n兩個人都低頭看著地上。\n\n「不好意思。」多恩說。她的耳朵紅透了。「這個還要再拿一個喔。」\n\n「啊？」\n\n「1+1，買一送一。」\n\n這次是多恩先吻了他。"
+  },
+  "d_number": {
+    "ko": "다음 버스를 기다리는 동안 다은이 {name}의 휴대폰을 가져가서 자기 번호로 전화를 걸었다. 주머니에서 벨이 울리자 끊었다. 1년 반 동안 번호도 몰랐다.\n\n“이제 편의점에 안 와도 돼요.” 그러고는 급하게 덧붙였다. “와도 되고요.”",
+    "en": "While they waited for the next bus, Daeun took {name}’s phone and called her own number. As soon as her pocket rang, she hung up. A year and a half, and they hadn’t even known each other’s numbers.\n\n“Now you don’t have to come to the store anymore.” She hurried to add, “You still can, though.”",
+    "ja": "次のバスを待つ間にダウンが{name}のスマホを取って、自分の番号にかけた。ポケットで着信音が鳴ると、すぐに切った。一年半、電話番号すら知らなかった。\n\n「これでもう、お店に来なくてもいいですよ」慌てて付け足した。「来てもいいですけど」",
+    "zh-CN": "等下一班车的时候，多恩拿过{name}的手机，拨了自己的号码。口袋里铃声一响，她就挂了。认识一年半了，连对方的号码都不知道。\n\n“以后你就不用来便利店了。”她又赶紧补了一句。“来也行啊。”",
+    "zh-TW": "等下一班公車的時候，多恩拿過{name}的手機，撥了自己的號碼。口袋裡的手機一響，她就掛了。認識一年半了，連對方的電話號碼都不知道。\n\n「以後你就不用來便利商店了。」她又趕緊補了一句。「要來也可以啦。」"
+  },
+  "d_blanket": {
+    "ko": "새벽 세 시에 문자가 왔다.\n\n‘자요?’\n\n‘아뇨’\n\n‘저도요. 모처럼 밤에 자는 날인데 잠이 안 와요. 그래서 이불 빨았어요’\n\n‘지금요?’\n\n‘네. 근데 빨고 나니까 졸려요. 덮을 게 없는데’\n\n{name}은 이불을 코까지 끌어 올렸다. 웃음소리가 벽을 넘어갈까 봐서였다.\n\n‘안 괜찮아요?’\n\n답이 조금 늦게 왔다.\n\n‘네. 안 괜찮아요. 추워요’\n\n그다음 문자는 바로 왔다.\n\n‘와 이거 진짜 말하니까 좀 낫네’",
+    "en": "At three in the morning a text came in.\n\n‘Asleep?’\n\n‘No’\n\n‘Me neither. I finally get a night off and I can’t sleep. So I washed my blanket’\n\n‘Now?’\n\n‘Yeah. And now that I’ve washed it I’m sleepy. I’ve got nothing to sleep under’\n\n{name} pulled his blanket up to his nose, afraid they’d hear him laughing through the wall.\n\n‘Are you okay?’\n\nIt took her a little while to answer.\n\n‘No. I’m not okay. I’m cold’\n\nThe next text came right away.\n\n‘Wow, that actually does feel a little better. Saying it’",
+    "ja": "午前三時にメッセージが来た。\n\n『寝てます？』\n\n『いえ』\n\n『私も。せっかく夜に寝られる日なのに眠れなくて。だから毛布洗いました』\n\n『今ですか？』\n\n『はい。でも洗ったら眠くなりました。掛けるものがないのに』\n\n{name}は布団を鼻まで引き上げた。笑い声が壁の向こうに聞こえそうだった。\n\n『大丈夫じゃないんですか？』\n\n返事が来るまで少し間があった。\n\n『はい。大丈夫じゃないです。寒い』\n\n次のメッセージはすぐに来た。\n\n『わ、ほんとに言ってみたらちょっと楽になった』",
+    "zh-CN": "凌晨三点，收到一条消息。\n\n“睡了吗？”\n\n“没”\n\n“我也没。难得晚上能睡觉，又睡不着。我就把被子洗了”\n\n“现在？”\n\n“嗯。可一洗完就困了。这下没被子盖了”\n\n{name}把被子拉到鼻子底下，怕隔壁听见他笑。\n\n“真有事了？”\n\n过了一会儿，她才回。\n\n“嗯，有事。我冷”\n\n下一条消息马上就来了。\n\n“哇，说出来还真好受点了”",
+    "zh-TW": "凌晨三點，傳來一則訊息。\n\n「睡了嗎？」\n\n「還沒」\n\n「我也沒。難得晚上可以睡覺，結果睡不著。我就把被子洗了」\n\n「現在？」\n\n「對啊。結果洗完就想睡了。現在沒被子蓋了」\n\n{name}把被子拉到鼻子底下，怕隔壁聽見他笑。\n\n「真的有事了？」\n\n過了一會兒才收到回覆。\n\n「嗯，有事。我好冷」\n\n下一則訊息馬上就來了。\n\n「哇，講出來真的有好一點耶」"
+  },
+  "j_noodles": {
+    "ko": "지연은 잡지를 읽고 있었다. {name}이 앞에 앉을 때까지 한 장도 안 넘어갔다.\n\n“두 주 만이네요.” 지연이 말했다.",
+    "en": "Jiyeon was reading a magazine. She hadn’t turned a page by the time {name} sat down across from her.\n\n“It’s been two weeks,” Jiyeon said.",
+    "ja": "ジヨンは雑誌を読んでいた。{name}が向かいに座るまで、一ページもめくらなかった。\n\n「二週間ぶりですね」とジヨンが言った。",
+    "zh-CN": "智妍在看杂志。直到{name}在她对面坐下，她连一页都没翻。\n\n“有两个星期没见了。”智妍说。",
+    "zh-TW": "智妍在看雜誌。直到{name}在她對面坐下，她連一頁都沒翻。\n\n「兩個禮拜沒見了。」智妍說。"
+  },
+  "j_left": {
+    "ko": "“…사람을 하나 보냈어요. 고향으로.” 지연은 누구냐고 묻지 않았다. 물통을 들어 {name}의 컵을 채웠다. 넘칠 때까지 채웠다. “미안해요. 이거 어디까지 따르는 거예요?”",
+    "en": "“…I saw someone off. She went back home.” Jiyeon didn’t ask who. She picked up the pitcher and filled {name}’s cup until it overflowed. “I’m sorry. Where am I supposed to stop?”",
+    "ja": "「……一人、見送りに行ってました。地元に帰る人を」ジヨンは誰かとは聞かなかった。水差しを取って、{name}のコップに水を注いだ。あふれるまで。「すみません。これ、どこまで注ぐものなんですか？」",
+    "zh-CN": "“……去送了个人。她回老家了。”智妍没问是谁。她拿起水壶，给{name}倒水，一直倒到水从杯子里溢出来。“对不起。这水该倒到哪儿啊？”",
+    "zh-TW": "「……去送一個人。她回老家了。」智妍沒問是誰。她拿起水壺，往{name}的杯子裡倒水，倒到滿出來了。「對不起。這個要倒到哪裡才對？」"
+  },
+  "j_busy": {
+    "ko": "“일이 밀려서요.” “알아요. 얼굴에 써 있어요.” 지연이 물통을 들어 {name}의 컵을 채웠다. 넘칠 때까지 채웠다. “미안해요. 이거 어디까지 따르는 거예요?”",
+    "en": "“Work piled up.” “I know. It’s written all over your face.” Jiyeon picked up the pitcher and filled {name}’s cup until it overflowed. “I’m sorry. Where am I supposed to stop?”",
+    "ja": "「仕事がたまってて」「わかります。顔に書いてありますよ」ジヨンは水差しを取って、{name}のコップに水を注いだ。あふれるまで。「すみません。これ、どこまで注ぐものなんですか？」",
+    "zh-CN": "“手头的活儿堆起来了。”“看出来了。都写在脸上了。”智妍拿起水壶，给{name}倒水，一直倒到水从杯子里溢出来。“对不起。这水该倒到哪儿啊？”",
+    "zh-TW": "「工作都堆在一起了。」「我知道。都寫在臉上了。」智妍拿起水壺，往{name}的杯子裡倒水，倒到滿出來了。「對不起。這個要倒到哪裡才對？」"
+  },
+  "j_magazine": {
+    "ko": "휴지로 탁자를 닦다가 {name}은 잡지를 들었다. 이상하게 무거웠다. 표지만 잡지였다. 안에는 글씨가 빽빽했다. ‘민법 및 민사특별법’.\n\n지연이 얼른 덮었다.\n\n“엄마가 제 방에 들어오시거든요.”\n\n“이게 뭔데요?”\n\n“공인중개사요. 이달 마지막 토요일이 시험이에요.” 목소리가 점점 작아졌다. “누구한테 말하는 거 처음이에요.”\n\n책 사이에 영수증이 꽂혀 있었다. 접은 데가 닳아 있었다. 바퀴 사만 오천 원. 고무 만 팔천 원. 원래 닳음.\n\n“그날부터예요.” 지연이 말했다. “뭐가 얼마인지 적어 주는 사람이 되면 좋을 것 같아서요.”\n\n뭐라고 해야 할지 몰라서 단무지 그릇을 밀어 줬다. 지연이 하나 집었다.\n\n“그래서 부탁이 있는데요. 손님 좀 해 주세요.”\n\n“네?”\n\n지연이 의자를 당겨 앉았다. 허리를 폈다. 얼굴이 딴사람이 됐다.\n\n“어서 오세요. 손님, 어떤 집 찾으세요?”\n\n“…싼 집이요.”\n\n지연이 공책에 ‘싼 집’이라고 썼다. 그러고는 볼펜을 든 채로 기다렸다.\n\n“그다음은요?”\n\n입을 열었다가 닫았다. 싼 집이라고 하면 다들 거기서 수첩을 덮었다.",
+    "en": "As he wiped the table with a tissue, {name} lifted the magazine. It was oddly heavy. Only the cover belonged to a magazine. Inside, the print was packed tight. ‘Civil Law and Special Civil Acts.’\n\nJiyeon quickly closed it.\n\n“My mother comes into my room.”\n\n“What’s it for?”\n\n“I’m studying for my real estate agent’s license. The exam’s on the last Saturday of this month.” Her voice grew quieter. “You’re the first person I’ve told.”\n\nThere was a receipt tucked between the pages. The fold was worn thin. Wheel, 45,000 won. Pads, 18,000. Already worn.\n\n“It started that day,” Jiyeon said. “I thought I’d like to be the one who writes down how much each thing costs.”\n\nHe didn’t know what to say, so he slid the dish of pickled radish over to her. Jiyeon took a slice.\n\n“So I have a favor to ask. Would you be my client?”\n\n“Sorry?”\n\nJiyeon pulled her chair in and straightened her back. Her face changed completely.\n\n“Welcome. What sort of place are you looking for, sir?”\n\n“…A cheap one.”\n\nJiyeon wrote ‘A cheap place’ in her notebook. Then she waited, pen in hand.\n\n“What else?”\n\nHe opened his mouth, then closed it. When he said he wanted a cheap place, that was usually when they shut their notebooks.",
+    "ja": "ティッシュでテーブルを拭きながら、{name}は雑誌を持ち上げた。妙に重かった。雑誌なのは表紙だけで、中はびっしりと字で埋まっていた。『民法および民事特別法』。\n\nジヨンは慌てて本を閉じた。\n\n「母が私の部屋に入ってくるので」\n\n「何の本ですか？」\n\n「公認仲介士の試験です。今月最後の土曜日なんです」だんだん声が小さくなった。「人に話すの、初めてです」\n\n本に領収書が挟まっていた。折り目が擦り切れかけていた。車輪、四万五千ウォン。ゴム、一万八千ウォン。元から摩耗。\n\n「あの日からです」とジヨンが言った。「何がいくらって、一つずつ書いてあげられる人になれたらいいなと思って」\n\n何と言えばいいかわからず、たくあんの小皿を押しやった。ジヨンが一切れつまんだ。\n\n「それで、お願いがあるんです。お客さんの役をしていただけませんか？」\n\n「え？」\n\nジヨンは椅子を引き寄せて、背筋を伸ばした。別人のような顔になった。\n\n「いらっしゃいませ。お客様、どんなお住まいをお探しですか？」\n\n「……安い家です」\n\nジヨンはノートに『安い家』と書いた。それからペンを持ったまま待っていた。\n\n「ほかには？」\n\n口を開きかけて、閉じた。安い家と言ったら、みんなそこで手帳を閉じた。",
+    "zh-CN": "{name}一边拿纸巾擦桌子，一边提起杂志。怎么这么沉。原来只有封皮是杂志，里面密密麻麻全是字。《民法及民事特别法》。\n\n智妍赶紧合上了书。\n\n“我妈会进我房间。”\n\n“这是什么书？”\n\n“我在考房地产经纪人资格证。这月最后一个星期六考试。”她的声音越来越轻。“我还是头一回跟人说。”\n\n书里夹着一张收据，折痕都磨薄了。轮子四万五千韩元。刹车皮一万八千韩元。原有磨损。\n\n“就是从那天开始的。”智妍说。“我想，我要是也能帮人把每一项多少钱都写清楚就好了。”\n\n他不知道该说什么，把腌萝卜碟子推了过去。智妍夹了一片。\n\n“所以想请你帮个忙。能不能当一回我的客户？”\n\n“啊？”\n\n智妍把椅子往前挪了挪，挺直腰，神情一下就变了。\n\n“欢迎光临。先生，您想找什么样的房子？”\n\n“……便宜的。”\n\n智妍在本子上写下“便宜的房子”，握着笔等他往下说。\n\n“还有呢？”\n\n他张了张嘴，又闭上了。以前只要他说想找个便宜的，人家就把本子合上了。",
+    "zh-TW": "{name}邊拿面紙擦桌子，邊拿起雜誌。沉甸甸的。原來只有封面是雜誌，裡頭密密麻麻都是字。《民法及民事特別法》。\n\n智妍趕緊把書闔上。\n\n「我媽會進我房間。」\n\n「這是什麼書？」\n\n「我在準備不動產經紀人考試。這個月最後一個星期六考。」她的聲音越來越小。「我第一次跟別人說。」\n\n書裡夾著一張收據，摺痕都磨薄了。輪子四萬五千韓元。煞車皮一萬八千韓元。原有磨損。\n\n「就是從那天開始的。」智妍說。「我想，要是我也能幫人把每一項多少錢都寫清楚就好了。」\n\n他不知道該說什麼，把那碟醃蘿蔔推了過去。智妍夾了一片。\n\n「所以想請你幫個忙。可以當一下我的客人嗎？」\n\n「嗯？」\n\n智妍把椅子往前拉，背挺直了。表情一下子就變了個人。\n\n「歡迎光臨。先生，請問您想找什麼樣的房子？」\n\n「……便宜的。」\n\n智妍在筆記本上寫下「便宜的房子」，握著筆等他繼續說。\n\n「還有呢？」\n\n他張了張嘴，又閉上了。以前只要他說要便宜的，對方就把本子闔上了。"
+  },
+  "j_home0": {
+    "ko": "“창문이요. 열리는 거.”",
+    "en": "“A window. One that opens.”",
+    "ja": "「窓です。開く窓」",
+    "zh-CN": "“窗户。能打开的那种。”",
+    "zh-TW": "「窗戶。能打開的那種。」"
+  },
+  "j_window": {
+    "ko": "지연이 ‘열리는 창문’이라고 쓰고 밑줄을 그었다. 쓰다가 연기가 풀렸다.\n\n“안 열리는 창문도 있어요?”\n\n“많아요.”\n\n“왜요?”\n\n대답을 못 했다. 그건 한 번도 생각해 본 적이 없었다.",
+    "en": "Jiyeon wrote ‘A window that opens’ and underlined it. Halfway through, she slipped out of character.\n\n“There are windows that don’t open?”\n\n“Plenty.”\n\n“Why?”\n\nHe couldn’t answer. He’d never thought to ask.",
+    "ja": "ジヨンは『開く窓』と書いて下線を引いた。書いているうちに素に戻った。\n\n「開かない窓もあるんですか？」\n\n「たくさんあります」\n\n「どうして？」\n\n答えられなかった。考えたこともなかった。",
+    "zh-CN": "智妍写下“能打开的窗户”，画了道下划线。写着写着，忘了还在演。\n\n“还有打不开的窗户？”\n\n“多了去了。”\n\n“为什么？”\n\n他答不上来。从来没想过这个问题。",
+    "zh-TW": "智妍寫下「能打開的窗戶」，在底下畫了條線。寫著寫著就忘了還在演。\n\n「也有打不開的窗戶嗎？」\n\n「很多啊。」\n\n「為什麼？」\n\n他答不出來。他從來沒想過這個問題。"
+  },
+  "j_home1": {
+    "ko": "“벽이요. 두꺼운 거.”",
+    "en": "“Walls. Thick ones.”",
+    "ja": "「壁です。厚い壁」",
+    "zh-CN": "“墙。要厚的。”",
+    "zh-TW": "「牆。要厚一點的。」"
+  },
+  "j_wall": {
+    "ko": "“옆집이 시끄러우세요?”\n\n“제가요. 밤에 계산기 두드리면 벽 너머에 다 들려서요.”\n\n지연이 ‘두꺼운 벽’이라고 썼다. 그 옆에 작게 ‘계산기’라고 썼다. 쓰고 나서 혼자 웃었다.",
+    "en": "“Noisy neighbors?”\n\n“I’m the noisy one. When I use my calculator at night, they can hear every tap through the wall.”\n\nJiyeon wrote ‘Thick walls.’ Next to it she wrote ‘calculator’ in tiny letters. Then she smiled to herself.",
+    "ja": "「お隣がうるさいんですか？」\n\n「僕のほうです。夜に電卓をたたくと、壁の向こうまで筒抜けで」\n\nジヨンは『厚い壁』と書いた。横に小さく『電卓』と書き添えて、一人で笑った。",
+    "zh-CN": "“邻居太吵吗？”\n\n“吵的是我。夜里我按计算器，隔壁听得一清二楚。”\n\n智妍写下“厚墙”，又在旁边小小地写了个“计算器”。写完自己笑了。",
+    "zh-TW": "「鄰居很吵嗎？」\n\n「是我吵到人家。晚上按計算機，隔壁都聽得一清二楚。」\n\n智妍寫下「厚牆」，又在旁邊用小小的字寫了「計算機」。寫完自己笑了。"
+  },
+  "j_sunday": {
+    "ko": "지연이 공책을 덮었다.\n\n“일요일에 집을 보러 가 주실 수 있나요? 책에서는 냄새가 안 나서요.”",
+    "en": "Jiyeon closed her notebook.\n\n“Would you come look at a few places with me on Sunday? I can’t tell what they smell like from a book.”",
+    "ja": "ジヨンがノートを閉じた。\n\n「日曜に一緒に家を見に行っていただけませんか？　本じゃ匂いまではわからなくて」",
+    "zh-CN": "智妍合上了本子。\n\n“星期天能陪我去看看房吗？书里闻不出味道。”",
+    "zh-TW": "智妍闔上筆記本。\n\n「星期天可以陪我去看房子嗎？看書聞不到味道。」"
+  },
+  "j_hill": {
+    "ko": "언덕은 반이 계단이었다. 지연은 크림색 정장에 구두를 신고 왔다. 중개사는 첫인상이라고 책에 나온다고 했다. 세 번째 계단참에서 벌써 뒤꿈치를 손으로 잡고 있었다.\n\n앞서 걷던 부동산 사장이 돌아봤다.\n\n“신혼이세요?”\n\n“아니요.”\n\n“네.”\n\n동시에 나왔다. ‘네’가 지연이었다.\n\n사장이 둘을 번갈아 봤다. 지연이 발뒤꿈치를 들고 {name}의 귀에 대고 말했다. “구경만 한다고 하면 안 보여 줄까 봐요.” 귀가 간지러웠다.\n\n첫 번째 집에서 지연은 화장실로 가서 물을 내렸다. 그러고는 바로 부엌으로 뛰어가 수도를 틀었다. 물줄기가 실처럼 가늘어졌다. 장판 위에 구슬을 하나 놓았다. 구슬이 문 쪽으로 또르르 굴러갔다. 옷장을 열고 고개를 집어넣었다. 나왔을 때 머리에 먼지가 붙어 있었다.\n\n“곰팡이요. 도배는 새로 했는데 냄새는 못 덮었어요.”\n\n사장이 헛기침을 했다. “젊은 분이 뭘 그렇게.”\n\n“관리비가 작년보다 사만 원 올랐네요.” 이번에는 {name}이 말했다. 벽에 붙은 고지서를 보고 있었다. “수도가 이런데요.”\n\n지연이 {name}을 봤다. 구슬을 주워 주머니에 넣으면서 소리 없이 웃었다. 남의 집 흠을 잡는 게 이렇게 재밌을 줄은 둘 다 몰랐다.\n\n세 번째 집에는 사람이 살고 있었다. 할머니가 문을 열어 주고 도로 앉아서 콩나물을 다듬었다. 다음 달에 나간다고 했다.\n\n방문 문틀에 볼펜 줄이 그어져 있었다. 밑에서부터 여섯 개였다. 줄마다 날짜가 있었다.\n\n“우리 손주.” 할머니가 말했다. “지금은 저기보다 커.”\n\n지연은 구슬을 꺼내지 않았다. 문틀 앞에 쪼그려 앉아서 제일 밑의 줄부터 하나씩 손바닥으로 높이를 쟀다. 마지막 줄까지 재고 나서 할머니한테 인사를 했다. 꾸벅, 하고 길게.",
+    "en": "Half the climb was stairs. Jiyeon had come in a cream suit and heels. Her book said first impressions mattered for an agent. By the third landing she was already clutching her heel.\n\nThe agent up ahead turned around.\n\n“Newlyweds?”\n\n“No.”\n\n“Yes.”\n\nThey’d answered at the same time. It was Jiyeon who’d said yes.\n\nThe agent looked from one to the other. Jiyeon stood on tiptoe and whispered in {name}’s ear. “He might not show us anything if we say we’re just looking.” It tickled.\n\nAt the first place Jiyeon flushed the toilet, ran to the kitchen and turned on the tap. The water dwindled to a thread. She set a marble on the vinyl floor. It rolled toward the door. She stuck her head in the closet and came out with dust in her hair.\n\n“Mold. They put up new wallpaper, but they couldn’t cover up the smell.”\n\nThe agent cleared his throat. “You’re awfully thorough for someone so young…”\n\n“The maintenance fee’s up 40,000 won from last year.” This time it was {name}. He was looking at a bill on the wall. “With water pressure like that?”\n\nJiyeon glanced at {name}. She grinned as she picked up the marble and slipped it into her pocket. Neither of them had known how much fun it could be to find fault with someone else’s place.\n\nSomeone still lived in the third place. An elderly woman let them in, then sat back down to trim bean sprouts. She said she was moving out next month.\n\nThere were pen marks on the bedroom doorframe. Six, counting from the bottom. A date beside each one.\n\n“My grandchild,” the woman said. “Taller than that now.”\n\nJiyeon left the marble in her pocket. She crouched by the doorframe and held her palm level with each mark, starting at the bottom. When she reached the last one she turned to the woman and bowed, deep and slow.",
+    "ja": "坂道の半分は階段だった。ジヨンはクリーム色のスーツにパンプスで来た。不動産の仲介は第一印象が大事だと本にあったそうだ。三つ目の踊り場で、もうかかとを押さえていた。\n\n先を歩いていた不動産屋の店主が振り返った。\n\n「新婚さんですか？」\n\n「いいえ」\n\n「はい」\n\n同時だった。「はい」はジヨンだった。\n\n店主が二人の顔を見比べた。ジヨンは背伸びして{name}の耳元でささやいた。「見るだけだと、案内してもらえないかと思って」耳がくすぐったかった。\n\n一軒目でジヨンはトイレを流すと、すぐ台所に走って蛇口をひねった。水が糸のように細くなった。床のビニールシートにビー玉を置いた。ころころとドアのほうへ転がった。洋服だんすを開けて頭を突っ込んだ。出てきたときには髪にほこりがついていた。\n\n「カビです。壁紙は張り替えてあるけど、匂いまでは隠せなかったみたいですね」\n\n店主がせき払いした。「若いのに、そこまで見なくても……」\n\n「管理費、去年より四万ウォン上がってますね」今度は{name}だった。壁に貼られた請求書を見ていた。「この水の出で？」\n\nジヨンが{name}を見た。ビー玉を拾ってポケットにしまいながら、声を立てずに笑った。よその家のあら探しがこんなに楽しいなんて、二人とも知らなかった。\n\n三軒目にはまだ人が住んでいた。おばあさんがドアを開けてくれた。すぐに座り直して、もやしのひげ根を取っていた。来月出ていくそうだ。\n\n部屋のドア枠にボールペンで線が引いてあった。下から六本。一本ずつ日付がついていた。\n\n「うちの孫」とおばあさんが言った。「今はあそこより高いよ」\n\nジヨンはビー玉を出さなかった。ドア枠の前にしゃがみ、いちばん下から一本ずつ、手のひらを線の高さに合わせた。最後の一本まで測ると、おばあさんに深く、長く頭を下げた。",
+    "zh-CN": "上坡的路有一半是台阶。智妍穿了套米白色西装，配高跟鞋。她说书上写了，做中介第一印象最要紧。才爬到第三个转角，她就捂着脚后跟了。\n\n走在前面的房产中介老板回过头来。\n\n“两位刚结婚？”\n\n“不是。”\n\n“是。”\n\n两个人同时开的口。说“是”的是智妍。\n\n老板看看这个，又看看那个。智妍踮起脚，凑到{name}耳边说：“怕说只是来看看，人家就不带我们看了。”耳朵痒痒的。\n\n看第一家，智妍先去冲了马桶，马上跑去厨房拧开水龙头，水流细得像根线。她在地板革上放了颗玻璃弹珠，弹珠骨碌碌滚向门口。又拉开衣柜，把头探了进去。出来时头发上沾了灰。\n\n“霉味。墙纸是换新的了，可这味儿盖不住。”\n\n老板清了清嗓子。“年纪轻轻的，怎么连这都……”\n\n“管理费比去年涨了四万韩元。”这回开口的是{name}。他正看着墙上贴的缴费单。“水压这么小，还涨？”\n\n智妍看了{name}一眼，捡起弹珠放进口袋，抿着嘴笑了。他俩都没想到，给别人家挑毛病能这么有意思。\n\n第三家还住着人。老太太给他们开了门，又坐回去掐豆芽，说下个月就搬走。\n\n卧室门框上用圆珠笔画了几道线。从下往上数，一共六道，每道旁边都写了日期。\n\n“我家小孙子。”老太太说。“现在比那儿还高了。”\n\n智妍没掏弹珠。她在门框前蹲下，从最底下那道线开始，一道一道用手掌比着高度。比完最后一道，她朝老太太深深鞠了一躬，过了好一会儿才直起身。",
+    "zh-TW": "上坡路有一半是階梯。智妍穿了套米白色西裝，配高跟鞋。她說書上寫的，做房仲第一印象最重要。才到第三個樓梯轉角，她就摀著腳後跟了。\n\n走在前面的房仲老闆回過頭來。\n\n「兩位新婚嗎？」\n\n「不是。」\n\n「對。」\n\n兩人同時開口。說「對」的是智妍。\n\n老闆看看這個，又看看那個。智妍踮起腳，湊到{name}耳邊說：「怕說只是來看看，人家就不帶我們看了。」耳朵癢癢的。\n\n看第一間時，智妍先去沖馬桶，立刻跑到廚房打開水龍頭。水細得像一條線。她在塑膠地板上放了顆玻璃彈珠，彈珠一路滾向門口。又打開衣櫃把頭探進去。出來時頭髮上沾了灰。\n\n「有霉味。壁紙換新了，味道還是蓋不住。」\n\n老闆清了清喉嚨。「年紀輕輕的，怎麼看這麼細……」\n\n「管理費比去年多了四萬韓元。」這次開口的是{name}。他正看著牆上的繳費單。「水壓這麼小還漲？」\n\n智妍看了{name}一眼，撿起彈珠放進口袋，抿著嘴笑了。兩個人都沒想到，挑別人家的毛病這麼好玩。\n\n第三間還有人住。阿婆替他們開了門，又坐回去摘豆芽菜，說下個月就要搬走了。\n\n房門的門框上有幾條原子筆畫的線。從下面數上來，一共六條。每一條旁邊都寫了日期。\n\n「我孫子。」阿婆說。「現在比那裡還高了。」\n\n智妍沒拿出彈珠。她在門框前蹲下，從最下面那條線開始，一條一條用手掌比著高度。比到最後一條，她向阿婆深深鞠了個躬，過了一會兒才直起身。"
+  },
+  "j_line": {
+    "ko": "내려오다가 계단에 앉았다. 동네가 다 보였다. 옥상마다 빨래가 널려 있었다. 지연은 구두 굽으로 계단 모서리를 톡톡 쳤다.\n\n“저 이 동네 알아요.” 지연이 말했다. “지도로 봤어요. 아빠 책상에서.”\n\n손가락으로 빨래 너머를 빙 둘렀다.\n\n“빨간 선이 이렇게 있었거든요. 여기부터 저기까지.”\n\n그게 무슨 뜻인지 알았다. 이 동네는 없어진다. 그리고 그걸 아는 사람은 아직 몇 명 없다.\n\n“근데 문틀은 안 그려져 있더라고요.” 지연이 말했다. “지도에는.”\n\n머릿속에서 벌써 더하기가 시작됐다. 보증금을 빼고, 조금만 빌리고, 제일 작은 것으로 하나만. 6년 동안 이런 걸 먼저 아는 사람들이 부러웠다. 그 사람이 지금 옆에서 구두를 벗고 뒤꿈치를 문지르고 있었다.",
+    "en": "On the way down they sat on the steps. They could see the whole neighborhood. Laundry hung on every rooftop. Jiyeon tapped the heel of her shoe against the edge of a step.\n\n“I know this neighborhood,” Jiyeon said. “I saw it on a map on my father’s desk.”\n\nShe traced a wide arc in the air beyond the laundry.\n\n“There was a red line like this. From here to there.”\n\nHe knew what it meant. This neighborhood would be gone. Only a handful of people knew yet.\n\n“But they left out the doorframe,” Jiyeon said. “On the map.”\n\nHe was already adding it up in his head. Get his deposit back, borrow a little, buy just one of the smallest units. For 6 years he’d envied the people who knew these things first. One of them was sitting beside him now, shoes off, rubbing her heels.",
+    "ja": "帰り道、二人は階段に腰を下ろした。町が一望できた。どの屋上にも洗濯物が干してあった。ジヨンは靴のヒールで段の角をトントンとたたいた。\n\n「ここ、知ってます」とジヨンが言った。「地図で見ました。父の机の上で」\n\n洗濯物の向こうを指でぐるりと囲んだ。\n\n「こうやって赤い線が引いてあったんです。ここから、あそこまで」\n\n何を意味するのかわかった。この町はなくなる。それを知っている人はまだほんの少ししかいない。\n\n「でも、ドアの枠は描いてなかったんですよね」とジヨンが言った。「地図には」\n\nもう頭の中で足し算が始まっていた。敷金を引き上げて、少しだけ借りて、いちばん小さいのを一つだけ。6年もの間、こういう話を誰より先に知る人がうらやましかった。その一人が今、隣で靴を脱いでかかとをさすっていた。",
+    "zh-CN": "下坡时，两人在台阶上坐了下来。整个街区尽收眼底，家家楼顶都晾着衣服。智妍用鞋跟轻轻敲着台阶边。\n\n“这片地方我认识。”智妍说。“在地图上见过，在我爸的书桌上。”\n\n她伸出手指，朝晾着的衣服那头画了一大圈。\n\n“有道红线，就像这样。从这儿到那儿。”\n\n他听懂了。这片街区要拆了。知道这件事的人还没几个。\n\n“可是没画那个门框。”智妍说。“地图上。”\n\n他脑子里已经算起来了。把押金退出来，再借一点，买套最小的。6年来，他一直羡慕那些能先知道这种消息的人。这样的人现在就坐在他身边，脱了鞋，揉着脚后跟。",
+    "zh-TW": "下坡時，兩人在階梯上坐了下來。整個社區一覽無遺，每戶人家的頂樓都曬著衣服。智妍用鞋跟輕敲著階梯邊緣。\n\n「這一帶我認得。」智妍說。「在地圖上看過。在我爸的書桌上。」\n\n她伸出手指，往曬衣服的那頭畫了一大圈。\n\n「有條紅線，就像這樣。從這裡到那裡。」\n\n他聽懂了。這一帶要拆了。知道這件事的人還沒幾個。\n\n「可是沒畫那個門框。」智妍說。「地圖上。」\n\n他腦中已經開始算了。把押金拿回來，再借一點，買一間最小的。這6年來，他一直羨慕那些能先知道這種消息的人。這樣的人現在就坐在他旁邊，脫了鞋，揉著腳後跟。"
+  },
+  "j_ask0": {
+    "ko": "“그 얘기는 저한테 하지 마세요.”",
+    "en": "“Please don’t tell me about it.”",
+    "ja": "「その話、僕にはしないでください」",
+    "zh-CN": "“这事别跟我说了。”",
+    "zh-TW": "「這件事就別跟我說了。」"
+  },
+  "j_not_asking": {
+    "ko": "지연이 고개를 돌렸다.\n\n“왜요? 다들 물어보는데.”\n\n“들으면 저도 그것만 물어볼 것 같아서요.”\n\n지연은 대답하지 않았다. 구두를 들고 뒤꿈치만 봤다. 그러다가 이쪽을 안 보고 말했다.\n\n“그럼 {name} 씨는 금요일에 왜 와요?”\n\n“국수 먹으러요.”\n\n“거짓말.”\n\n“…네.”\n\n지연이 웃었다. 빨래가 한꺼번에 부풀었다가 내려앉았다.",
+    "en": "Jiyeon turned to him.\n\n“Why? Everyone asks.”\n\n“If you tell me, I’m afraid that’s all I’ll ever ask you about.”\n\nJiyeon said nothing. She held her shoes and stared at her heels. Then, without looking up, she spoke.\n\n“Then why do you come on Fridays, {name}?”\n\n“For the noodles.”\n\n“That’s a lie.”\n\n“…It is.”\n\nJiyeon laughed. All the laundry billowed up at once and settled again.",
+    "ja": "ジヨンが顔を向けた。\n\n「どうしてですか？　みんな聞きたがるのに」\n\n「聞いたら、僕もそればかり聞くようになりそうで」\n\nジヨンは答えなかった。靴を手に持って、じっとかかとを見ていた。やがて、こちらを見ないまま口を開いた。\n\n「じゃあ、{name}さんは金曜日、どうして来るんですか？」\n\n「麺を食べに」\n\n「うそ」\n\n「……はい」\n\nジヨンが笑った。洗濯物が一斉にふくらんで、またしぼんだ。",
+    "zh-CN": "智妍转头看他。\n\n“为什么？别人都抢着问。”\n\n“听了以后，恐怕我也只会问你这些了。”\n\n智妍没回答。她提着鞋，一直看着自己的脚后跟。过了一会儿，没看他就开了口。\n\n“那{name}，你星期五为什么来？”\n\n“来吃面。”\n\n“骗人。”\n\n“……嗯。”\n\n智妍笑了。晾着的衣服一齐鼓了起来，又落了下去。",
+    "zh-TW": "智妍轉過頭來看他。\n\n「為什麼？大家都會問啊。」\n\n「我怕聽了以後，我也只會問妳這些。」\n\n智妍沒回答。她提著鞋，一直看著自己的腳後跟。過了一會兒，沒看他就開了口。\n\n「那{name}，你星期五為什麼來？」\n\n「來吃麵。」\n\n「騙人。」\n\n「……嗯。」\n\n智妍笑了。曬著的衣服一起鼓了起來，又落了下去。"
+  },
+  "j_ask1": {
+    "ko": "“…언제래요?”",
+    "en": "“…When did they say?”",
+    "ja": "「……いつだそうですか？」",
+    "zh-CN": "“……说是什么时候？”",
+    "zh-TW": "「……有說什麼時候嗎？」"
+  },
+  "j_timing": {
+    "ko": "“내년 봄이요.”\n\n대답이 바로 나왔다. 늘 하던 대답 같았다.\n\n달을 셌다. 고개를 들었을 때 지연이 {name}의 입을 보고 있었다.\n\n“신기해요.” 지연이 말했다. “다들 거기서 입술이 움직여요.”\n\n웃고 있었는데 아까 구슬을 줍던 얼굴이 아니었다. 지연은 구두를 도로 신었다. 뒤꿈치가 까져 있었는데 끝까지 신었다.",
+    "en": "“Next spring.”\n\nShe answered right away, as if she’d said it often.\n\n{name} counted the months. When he looked up, Jiyeon was watching his lips.\n\n“It’s funny,” Jiyeon said. “That’s when everyone starts moving their lips.”\n\nShe was smiling, but it wasn’t the smile he’d seen when she picked up the marble. Jiyeon put her shoes back on. The skin on her heels was raw. She pulled them all the way on anyway.",
+    "ja": "「来年の春です」\n\nすぐに答えが返ってきた。言い慣れた答えのようだった。\n\nあと何か月か数えた。顔を上げると、ジヨンは{name}の口元を見ていた。\n\n「不思議ですね」とジヨンが言った。「そこでみんな、唇が動くんです」\n\n笑ってはいたけれど、ビー玉を拾ったときの顔ではなかった。ジヨンは靴を履き直した。かかとの皮がむけていたのに、きっちりと足を入れた。",
+    "zh-CN": "“明年春天。”\n\n她答得很快，像是说过很多遍了。\n\n他数了数还剩几个月。抬头时，智妍正盯着{name}的嘴。\n\n“真有意思。”智妍说。“一说到这儿，谁的嘴唇都会动。”\n\n她在笑，却不是刚才捡弹珠时的笑。智妍把鞋穿了回去。脚后跟都磨破了，她还是把鞋提到了底。",
+    "zh-TW": "「明年春天。」\n\n她答得很快，像是說過很多次了。\n\n他算了算還剩幾個月。抬起頭，智妍正看著{name}的嘴。\n\n「好有意思。」智妍說。「說到這裡，每個人的嘴唇都會動。」\n\n她在笑，卻不是剛才撿彈珠時的笑。智妍把鞋穿了回去。腳後跟都磨破皮了，她還是把鞋子穿好。"
+  },
+  "j_heels": {
+    "ko": "골목을 다 내려와서 굽이 부러졌다. 하수구 뚜껑에 끼었는데 발을 빼니까 발만 나왔다. 지연이 한 발로 서서 구두를 봤다.\n\n“이거는 원래 닳은 게 아닌데.”\n\n{name}의 방이 제일 가까웠다. 5분만 기다리라고 하고 뛰어갔다 왔다. 손에 슬리퍼를 들고 있었다. 파란색에 흰 줄이 세 개였다. 한쪽 앞코가 조금 벌어져 있었다.\n\n“이거밖에 없어요.”\n\n지연이 발을 넣었다. 뒤로 세 손가락이 남았다. 두 걸음 걸었다. 찍, 찍 소리가 났다. 크림색 정장에 파란 슬리퍼였다. 지나가던 아이가 돌아봤다.\n\n“얼마예요?”\n\n“오천 원이요.”\n\n지연이 발가락을 꼼지락거렸다. 한 바퀴를 돌았다. 찍, 찍, 찍.\n\n“제 신발 중에 제일 편해요.”\n\n“그럴 리가요.”\n\n“정말이에요. 엄마가 늘 반 치수 작은 걸 사 주세요. 그게 예쁘다고 하셔서요.”\n\n말해 놓고 지연은 자기 발을 내려다봤다. {name}도 봤다. 뒤꿈치에 오래된 굳은살이 있었다. 부잣집 딸의 발에 그런 게 있을 줄은 몰랐다.",
+    "en": "At the bottom of the alley a heel snapped. It had caught in a drain cover. When she tried to pull her foot free, only her foot came out. Jiyeon balanced on one leg and stared at the shoe.\n\n“This one wasn’t ‘already worn.’”\n\n{name}’s place was closest. He asked her to wait 5 minutes and ran there and back. He came back with a pair of blue slides with three white stripes. The sole was coming loose at the toe of one.\n\n“These are all I’ve got.”\n\nJiyeon slipped them on. Three fingers’ worth of room behind her heels. She took two steps. Squeak, squeak. A cream suit and blue slides. A kid walking past turned around to look.\n\n“How much were they?”\n\n“5,000 won.”\n\nJiyeon wiggled her toes. She turned in a circle. Squeak, squeak, squeak.\n\n“These are more comfortable than any of my shoes.”\n\n“Oh, come on.”\n\n“They are. My mother always buys mine half a size too small. She says they look prettier that way.”\n\nJiyeon looked down at her feet as she said it. {name} looked too. She had old calluses on her heels. He’d never imagined a girl who’d grown up rich would have those.",
+    "ja": "路地を下りきったところでヒールが折れた。排水溝のふたに挟まって、足を抜いたら足だけが抜けた。ジヨンは片足で立ったまま靴を見た。\n\n「これは『元から摩耗』じゃなかったのに」\n\nいちばん近いのは{name}の部屋だった。5分待ってほしいと言って、走って往復した。手には青地に白い線が三本入ったサンダル。片方のつま先が少しはがれていた。\n\n「これしかなくて」\n\nジヨンが足を入れた。かかとの後ろに指が三本入るほど余った。二歩、歩いた。キュッ、キュッ。クリーム色のスーツに青いサンダル。通りがかった子供が振り返った。\n\n「おいくらですか？」\n\n「五千ウォンです」\n\nジヨンは足の指をもぞもぞ動かした。くるりと一周した。キュッ、キュッ、キュッ。\n\n「私のどの靴よりも楽です」\n\n「まさか」\n\n「本当です。母はいつも半サイズ小さいのを買ってくれるんです。そのほうがきれいだって」\n\nそう言ってジヨンは自分の足を見下ろした。{name}も見た。かかとに古いたこがあった。裕福な家の娘の足にたこがあるなんて、思ってもみなかった。",
+    "zh-CN": "走到巷子底，鞋跟断了。鞋跟卡在下水道盖上，她一拔，光脚出来了。智妍单脚站着，看着那只鞋。\n\n“这个可不是‘原有磨损’啊。”\n\n{name}住得最近。他让她等5分钟，跑了个来回，手里多了双拖鞋。蓝底三道白杠。有一只前面有点开胶。\n\n“我就这双。”\n\n智妍把脚伸了进去。后跟还空出三指宽。她走了两步。吱，吱。米白色西装，蓝拖鞋。路过的小孩回头看了一眼。\n\n“多少钱买的？”\n\n“五千韩元。”\n\n智妍动了动脚趾，原地转了一圈。吱，吱，吱。\n\n“比我哪双鞋穿着都舒服。”\n\n“怎么可能。”\n\n“真的。我妈给我买鞋总买小半码的。她说那样好看。”\n\n智妍说完低头看着自己的脚。{name}也看了过去。脚后跟上有层老茧。他没想过有钱人家的女儿脚上也会长这种茧。",
+    "zh-TW": "走到巷子底，鞋跟斷了。鞋跟卡在水溝蓋裡，她一拔，只有腳出來了。智妍單腳站著，看著那隻鞋。\n\n「這個可不是『原有磨損』耶。」\n\n離這裡最近的是{name}的住處。他請她等5分鐘，跑了一趟，回來時手裡多了雙拖鞋。藍底三條白線，其中一隻前端有點脫膠。\n\n「我只有這雙。」\n\n智妍把腳套進去，腳跟後面還空了三指寬。她走了兩步。吱、吱。米白色西裝配藍色拖鞋。路過的小孩回頭看了一眼。\n\n「多少錢？」\n\n「五千韓元。」\n\n智妍動了動腳趾，原地轉了一圈。吱、吱、吱。\n\n「比我每一雙鞋都好穿。」\n\n「怎麼可能。」\n\n「真的。我媽幫我買鞋都買小半號。她說那樣比較好看。」\n\n智妍說完低頭看著自己的腳。{name}也跟著看。腳後跟有一層厚厚的老繭。他沒想過有錢人家的女兒腳上也會有這樣的繭。"
+  },
+  "j_slipper0": {
+    "ko": "“가지세요. 오천 원인데.”",
+    "en": "“Keep them. They were only 5,000 won.”",
+    "ja": "「差し上げますよ。五千ウォンですし」",
+    "zh-CN": "“送你了。才五千韩元。”",
+    "zh-TW": "「送妳吧。才五千韓元。」"
+  },
+  "j_borrow": {
+    "ko": "“아니요, 빌리는 걸로 할게요.” 지연이 바로 말했다. “받으면 그걸로 끝나는 거잖아요.”",
+    "en": "“No, I’ll borrow them,” Jiyeon said at once. “If I keep them, that’s the end of it.”",
+    "ja": "「いいえ、お借りします」とジヨンは即答した。「いただいたら、それで終わりでしょう」",
+    "zh-CN": "“不，算我借的。”智妍马上说。“收下了不就到此为止了吗？”",
+    "zh-TW": "「不用，算我借的。」智妍馬上說。「收下的話，不就這樣結束了嗎？」"
+  },
+  "j_slipper1": {
+    "ko": "“언제 돌려줄 거예요?”",
+    "en": "“When will I get them back?”",
+    "ja": "「いつ返してくれますか？」",
+    "zh-CN": "“那你什么时候还我？”",
+    "zh-TW": "「那妳什麼時候還我？」"
+  },
+  "j_when": {
+    "ko": "“날짜를 정해야 되는 건가요?” 지연이 찍 소리를 냈다. “지난번에는 바로 받아서 바로 끝났거든요. 이번에는 그렇게 안 하고 싶어요.”",
+    "en": "“Do we have to set a date?” Jiyeon made a shoe squeak. “Last time I took what you gave me right away, and that was it. I’d rather not do that again.”",
+    "ja": "「日にち、決めなきゃいけませんか？」ジヨンがキュッと音を立てた。「この前はすぐに受け取って、すぐに終わってしまったから。今度はそうしたくないんです」",
+    "zh-CN": "“非得定个日子吗？”智妍把拖鞋踩得吱了一声。“上回一接过来，事情马上就结束了。这回我不想那样。”",
+    "zh-TW": "「一定要訂個日子嗎？」智妍把拖鞋踩得吱了一聲。「上次馬上就收下了，馬上就結束了。這次我不想那樣。」"
+  },
+  "j_return": {
+    "ko": "“시험 붙으면 돌려드릴게요.”\n\n지연은 부러진 구두를 손에 들고 차까지 찍찍거리며 걸어갔다. 차를 한 번에 뺐다.",
+    "en": "“I’ll give them back when I pass the exam.”\n\nBroken shoe in hand, Jiyeon squeaked her way back to the car. She pulled out of the space in one go.",
+    "ja": "「試験に受かったらお返しします」\n\nジヨンは壊れた靴を手に、キュッキュッと車まで歩いていった。切り返さずに一度で車を出した。",
+    "zh-CN": "“等我考过了就还你。”\n\n智妍提着断了跟的鞋，吱吱响着走回车边，一把就把车开出了车位。",
+    "zh-TW": "「等我考上就還你。」\n\n智妍提著斷了跟的鞋，吱吱作響地走回車旁，一次就把車開了出來。"
+  },
+  "j_two": {
+    "ko": "일곱 시에 지연은 없었다.\n\n‘오늘 조금 늦어요. 엄마가 책을 봤어요’\n\n그 뒤로는 아무 말도 없었다.\n\n일곱 시 반에 잔치국수를 시켰다. 여덟 시 반에 한 그릇을 더 시켰다. 아주머니는 두 번째 그릇에 달걀을 하나 더 얹어 줬다. 아무것도 물어보지 않았다.\n\n아홉 시 사십 분에 골목에서 소리가 났다. 찍, 찍, 찍, 찍. 뛰는 소리였다.\n\n문이 열렸다. 지연은 검은 원피스에 진주 목걸이를 하고 파란 슬리퍼를 신고 있었다. 숨이 차서 한참 말을 못 했다.\n\n“갔을 줄 알았어요.”\n\n“국수가 맛있어서요.”\n\n지연이 탁자를 봤다. 빈 그릇이 두 개 포개져 있었다.\n\n“두 그릇 먹었어요?”\n\n“네.”\n\n“저 기다리느라고요?”\n\n“자리만 차지하기 미안해서요.”\n\n지연이 의자에 앉았다. 앉자마자 코끝이 빨개졌다.\n\n“엄마가요. 그런 건 사람을 시키면 된대요.”\n\n“뭐라고 했어요?”\n\n“제가 사람인데요, 했어요.”\n\n지연은 그 말을 하고 자기 입을 막았다.\n\n“아빠는 웃으셨어요. 귀엽다고. 그래서 일어났어요. 밥 먹다가 먼저 일어난 거 처음이에요. 현관에 구두가 여덟 켤레 있었는데요.” 발을 들어 보였다. “이것밖에 안 보이더라고요.”\n\n아주머니가 쫄면을 내려놓았다. 시키지도 않았는데.\n\n“먹을 거지?”\n\n지연이 고개를 끄덕였다. 그제야 눈물이 떨어졌다. 그릇을 가리키면서 말했다.\n\n“이거 매워서 그래요.”\n\n아직 한 입도 안 먹었다.",
+    "en": "At seven, Jiyeon wasn’t there.\n\n‘I’ll be a little late today. My mother saw the book’\n\nNothing after that.\n\nAt seven thirty he ordered noodles in broth. At eight thirty he ordered another bowl. The owner gave him an extra egg in the second one. She didn’t ask a thing.\n\nAt nine forty he heard it in the alley. Squeak, squeak, squeak, squeak. Someone was running.\n\nThe door opened. Jiyeon stood there in a black dress, a pearl necklace and blue slides. It took a while before she had enough breath to speak.\n\n“I thought you’d be gone.”\n\n“The noodles are good.”\n\nJiyeon looked at the table. Two empty bowls, one on top of the other.\n\n“You had two bowls?”\n\n“Yes.”\n\n“Waiting for me?”\n\n“I felt bad taking up a table.”\n\nJiyeon sat down. The tip of her nose turned red the moment she did.\n\n“My mother said I could just hire someone to do that.”\n\n“What did you say?”\n\n“I told her, ‘I’m someone.’”\n\nJiyeon put a hand over her mouth as soon as she said it.\n\n“My father laughed. Said I was cute. So I got up. I’ve never left the table before anyone else. There were eight pairs of shoes by the door.” She raised a foot. “These were all I could see.”\n\nThe owner set down a bowl of spicy jjolmyeon. They hadn’t ordered it.\n\n“You’re eating, right?”\n\nJiyeon nodded. Only then did the tears fall. She pointed to the bowl.\n\n“It’s because it’s so spicy.”\n\nShe hadn’t taken a bite.",
+    "ja": "七時になってもジヨンは来なかった。\n\n『今日は少し遅れます。母が本を見ました』\n\nそれっきりだった。\n\n七時半に温かいそうめんを頼んだ。八時半にもう一杯頼んだ。店のおばさんは二杯目に卵を一つおまけしてくれた。何も聞かなかった。\n\n九時四十分、路地から音がした。キュッ、キュッ、キュッ、キュッ。走ってくる音だった。\n\nドアが開いた。ジヨンは黒いワンピースに真珠のネックレス、足元は青いサンダルだった。息が切れて、しばらく声が出なかった。\n\n「もう帰ったかと思いました」\n\n「麺がおいしくて」\n\nジヨンがテーブルに目をやった。空の丼が二つ重なっていた。\n\n「二杯も食べたんですか？」\n\n「はい」\n\n「私を待ってて？」\n\n「席だけ取ってるのも悪くて」\n\nジヨンは椅子に腰を下ろした。座ったとたん、鼻の頭が赤くなった。\n\n「母に言われました。そんなの、人にやらせればいいって」\n\n「何て答えたんですか？」\n\n「私だって人です、って」\n\nそう言って、ジヨンは自分の口を押さえた。\n\n「父は笑いました。かわいいって。だから席を立ったんです。食事の途中で私が先に立ったの、初めてです。玄関には靴が八足あったんですよ」片足を上げて見せた。「これしか目に入らなくて」\n\n店のおばさんがチョルミョンを置いた。頼んでもいないのに。\n\n「食べるだろ？」\n\nジヨンはうなずいた。そのとき初めて涙がこぼれた。丼を指さして言った。\n\n「これ、辛いからです」\n\nまだ一口も食べていなかった。",
+    "zh-CN": "七点了，智妍没来。\n\n“今天要晚一点。我妈看见那本书了”\n\n之后就没消息了。\n\n七点半，他叫了碗清汤面。八点半又叫了一碗。老板娘给第二碗面多加了个鸡蛋，什么都没问。\n\n九点四十，巷子里传来一阵响声。吱，吱，吱，吱。有人跑过来了。\n\n门开了。智妍一身黑色连衣裙，戴着珍珠项链，脚上穿着蓝拖鞋。她跑得上气不接下气，好半天才说出话来。\n\n“我还以为你走了。”\n\n“面好吃。”\n\n智妍看向桌上。两个空碗摞在一起。\n\n“你吃了两碗？”\n\n“嗯。”\n\n“为了等我？”\n\n“光占着桌子，不好意思。”\n\n智妍坐了下来。刚一坐下，鼻尖就红了。\n\n“我妈说，这种事找个人去做就行了。”\n\n“你怎么说的？”\n\n“我说，我也是人啊。”\n\n智妍说完就捂住了嘴。\n\n“我爸笑了，说我可爱。我就站起来了。饭吃到一半就先离席，我还是头一回。门口摆了八双鞋呢。”她抬起一只脚给他看。“可我眼里只有这双。”\n\n老板娘端来一碗辣拌筋面。明明没点。\n\n“吃吧？”\n\n智妍点点头。眼泪这才掉下来。她指着碗说：\n\n“是这面太辣了。”\n\n她还一口都没吃。",
+    "zh-TW": "七點了，智妍還沒來。\n\n「今天會晚一點。我媽看到那本書了」\n\n之後就沒消息了。\n\n七點半，他點了碗清湯麵。八點半，又叫了一碗。老闆娘在第二碗裡多加了顆蛋。什麼都沒問。\n\n九點四十分，巷子裡傳來一陣聲音。吱、吱、吱、吱。有人跑過來了。\n\n門開了。智妍穿著黑色洋裝，戴著珍珠項鍊，腳上是藍色拖鞋。她喘得好一會兒說不出話來。\n\n「我以為你走了。」\n\n「麵好吃。」\n\n智妍看了看桌上。兩個空碗疊在一起。\n\n「你吃了兩碗？」\n\n「嗯。」\n\n「為了等我？」\n\n「不好意思一直占著位子。」\n\n智妍坐了下來。才剛坐下，鼻頭就紅了。\n\n「我媽說，這種事找個人去做就好了。」\n\n「妳怎麼回答？」\n\n「我說，我也是人啊。」\n\n智妍說完就摀住了嘴。\n\n「我爸笑了。說我可愛。我就站起來了。飯吃到一半就先離席，這是我第一次。玄關放了八雙鞋喔。」她抬起一隻腳給他看。「我只看得到這雙。」\n\n老闆娘端來一碗辣拌筋麵。他們明明沒點。\n\n「要吃吧？」\n\n智妍點點頭。眼淚這才掉下來。她指著碗說：\n\n「是這個太辣了。」\n\n她還一口都沒吃。"
+  },
+  "j_two_weeks": {
+    "ko": "그릇을 비우고 지연이 말했다. “시험까지 금요일에 못 와요. 두 주 남았는데 아직도 반을 몰라요.”",
+    "en": "When Jiyeon finished the bowl, she said, “I can’t come on Fridays until the exam. Two weeks left, and I still don’t know half the material.”",
+    "ja": "食べ終えるとジヨンが言った。「試験が終わるまで金曜日は来られません。あと二週間なのに、まだ半分もわからないんです」",
+    "zh-CN": "吃完面，智妍说：“考完以前，星期五我来不了了。就剩两个星期了，我还有一半没弄懂。”",
+    "zh-TW": "吃完麵，智妍說：「考完以前，星期五我不能來了。只剩兩個禮拜，還有一半我都不懂。」"
+  },
+  "j_guest0": {
+    "ko": "“그럼 손님은 그만하는 거예요?”",
+    "en": "“Does that mean I’m out of a job as your client?”",
+    "ja": "「じゃあ、お客さん役はおしまいですか？」",
+    "zh-CN": "“那我这客户就当到今天了？”",
+    "zh-TW": "「那我這個客人就當到今天嗎？」"
+  },
+  "j_customer": {
+    "ko": "“휴업이요.” 지연이 공책을 폈다. 제일 앞장에 ‘첫 손님’이라고 적혀 있었다. 그 밑에 싼 집, 하고 {name}이 말한 것이 그대로 있었다. “이분 집은 제가 찾아 드릴 거예요. 첫 손님이니까.”",
+    "en": "“We’re closed for a short break.” Jiyeon opened her notebook. ‘My first client’ was written on the very first page. Underneath, ‘A cheap place’ and then exactly what {name} had asked for. “I’m going to find this man a home. He’s my first client.”",
+    "ja": "「臨時休業です」ジヨンはノートを開いた。最初のページに『初めてのお客様』とあった。その下には『安い家』と、{name}が言ったことがそのまま書いてあった。「この方の家は私が探します。初めてのお客様ですから」",
+    "zh-CN": "“暂停营业。”智妍翻开本子。第一页写着“第一位客户”，下面是“便宜的房子”，还有{name}说的原话。“这位客户的房子，我一定帮他找到。他是我的第一位客户。”",
+    "zh-TW": "「暫停營業。」智妍翻開筆記本。第一頁寫著「第一位客人」，下面是「便宜的房子」，還有{name}說過的原話。「這位客人的房子，我會幫他找到。他是我的第一位客人。」"
+  },
+  "j_guest1": {
+    "ko": "책을 달라고 해서 잡지 표지를 벗긴다",
+    "en": "Ask for the book and take off the magazine cover.",
+    "ja": "本を借りて、雑誌の表紙を外す",
+    "zh-CN": "向她要过书，取下杂志封皮",
+    "zh-TW": "跟她借書，把雜誌封面拆下來"
+  },
+  "j_cover": {
+    "ko": "표지를 반으로 접어 자기 주머니에 넣었다. “이건 제가 갖고 있을게요.”\n\n맨얼굴이 된 책을 지연이 내려다봤다. 글씨가 생각보다 컸다. “오늘은 이대로 책상에 두려고요. 엄마가 물어보시면 대답할 거예요.”",
+    "en": "He folded the cover in half and slipped it into his pocket. “I’ll hang on to this.”\n\nJiyeon looked down at the uncovered book. The lettering was bigger than he’d thought. “I’ll leave it on my desk like this tonight. If my mother asks, I’ll tell her.”",
+    "ja": "表紙を二つに折って、自分のポケットに入れた。「これは僕が預かります」\n\nジヨンはむき出しになった本を見下ろした。思ったより大きな字だった。「今日はこのまま机に置いておきます。母に聞かれたら、答えます」",
+    "zh-CN": "他把封皮对折，放进自己口袋里。“这个我先替你收着。”\n\n智妍低头看着露出原本封面的书。书名的字比想象中大。“今晚我就这么放在书桌上。我妈要是问，我就告诉她。”",
+    "zh-TW": "他把封面對摺，放進自己口袋。「這個我先幫妳收著。」\n\n智妍低頭看著露出原本封面的書。書名的字比想像中大。「今天就這樣放在書桌上。我媽要是問，我就告訴她。」"
+  },
+  "j_circle": {
+    "ko": "찍찍 소리가 골목 끝까지 들렸다. 집에 와서 달력을 열었다. 마지막 토요일에 동그라미를 쳤다. 무슨 날인지는 안 적었다. 안 적어도 알았다.",
+    "en": "He could hear the squeaking all the way to the end of the alley. Back home he opened his calendar and circled the last Saturday. He didn’t write down what it was for. He’d remember.",
+    "ja": "路地の突き当たりまでキュッキュッという音が聞こえた。家に帰り、カレンダーを開いて最後の土曜日に丸をつけた。何の日かは書かなかった。書かなくてもわかった。",
+    "zh-CN": "吱吱声一直响到巷子尽头。他回到住处，翻开日历，把最后一个星期六圈了起来。没写是什么日子。不写他也知道。",
+    "zh-TW": "吱吱聲一直響到巷子底。他回到住處，翻開月曆，把最後一個星期六圈起來。沒寫是什麼日子。不寫他也知道。"
+  },
+  "j_evening": {
+    "ko": "‘자요?’\n\n‘아뇨’\n\n‘내일 여덟 시 반까지예요. 다들 누가 데려다준대요’\n\n말풍선이 떴다가 사라졌다. 다시 떴다.\n\n‘와 줄 수 있어요?’\n\n‘응원 말고요’\n\n{name}은 일어나 앉았다. 다음 문자는 한참 뒤에 왔다.\n\n‘그다음에도 계속요. 20분 말고요’\n\n옆방에서 물 내리는 소리가 났다. 화면이 어두워지면 다시 눌러서 켰다. 세 번을 그랬다.",
+    "en": "‘Are you asleep?’\n\n‘No’\n\n‘I have to be there by eight thirty tomorrow. Everyone else has someone taking them’\n\nThe typing bubble appeared, vanished, then appeared again.\n\n‘Could you come?’\n\n‘Not just to wish me luck’\n\n{name} sat up. The next message took a long time to come.\n\n‘I’d like you to keep coming after that, too. For more than 20 minutes’\n\nA toilet flushed next door. Each time the screen dimmed, he tapped it to light it up again. He did that three times.",
+    "ja": "『起きてますか？』\n\n『はい』\n\n『明日は八時半までに行かないと。みんな誰かが送ってくれるそうです』\n\n入力中の吹き出しが出て、消えた。また出た。\n\n『来ていただけますか？』\n\n『応援だけじゃなくて』\n\n{name}は起き上がった。次のメッセージが来るまでずいぶんかかった。\n\n『それからもずっと。20分だけじゃなくて』\n\n隣の部屋で水を流す音がした。画面が暗くなるたびに、指で触れて明るくした。三度そうした。",
+    "zh-CN": "“睡了吗？”\n\n“没有”\n\n“明天八点半前要到。他们都说有人送”\n\n屏幕上显示对方正在输入。一会儿消失了，又跳了出来。\n\n“你能来吗？”\n\n“不只是来给我加油”\n\n{name}坐了起来。过了好久，下一条消息才来。\n\n“以后也一直来。别只待20分钟”\n\n隔壁传来冲水声。屏幕一暗，他就伸手点亮。点了三回。",
+    "zh-TW": "「睡了嗎？」\n\n「還沒」\n\n「明天八點半以前要到。大家都說有人送他們去」\n\n螢幕上出現了正在輸入的對話框。消失了，又出現了。\n\n「你能來嗎？」\n\n「不只是來幫我加油」\n\n{name}坐了起來。過了好久，下一則訊息才傳來。\n\n「以後也一直來。不要只有20分鐘」\n\n隔壁傳來沖水聲。螢幕一暗，他就伸手點亮。點了三次。"
+  },
+  "j_bus": {
+    "ko": "달력을 봤다. 버스가 나간 지 한 달이 조금 넘었다. 벌써, 하고 아직, 이 같이 떠올랐다.",
+    "en": "He looked at the calendar. It had been just over a month since the bus pulled away. A whole month already. Only a month. Both thoughts came at once.",
+    "ja": "カレンダーを見た。バスが出ていってから、ひと月と少し。「もう」と「まだ」が同時に浮かんだ。",
+    "zh-CN": "他看了看日历。那辆车开走才一个多月。都一个多月了。两个念头同时冒了出来。",
+    "zh-TW": "他看了看月曆。那班車開走才一個多月。已經一個多月了。兩個念頭一起冒了出來。"
+  },
+  "j_text0": {
+    "ko": "‘갈게요’",
+    "en": "‘I’ll be there’",
+    "ja": "『行きます』",
+    "zh-CN": "“我去”",
+    "zh-TW": "「我會去」"
+  },
+  "j_alarms": {
+    "ko": "보내 놓고 알람을 맞췄다. 다섯 개를 맞췄다.",
+    "en": "He hit send and set an alarm. Five alarms, in fact.",
+    "ja": "送信してからアラームをセットした。五つセットした。",
+    "zh-CN": "发完消息，他定了闹钟。一口气定了五个。",
+    "zh-TW": "傳完訊息，他設了鬧鐘。一共設了五個。"
+  },
+  "j_text1": {
+    "ko": "‘저 말할 게 있어요. 내일 갈게요’",
+    "en": "‘I have something to tell you. I’ll be there tomorrow’",
+    "ja": "『話したいことがあります。明日行きます』",
+    "zh-CN": "“我有话想跟你说。明天我去”",
+    "zh-TW": "「我有話想跟妳說。明天我會去」"
+  },
+  "j_later": {
+    "ko": "‘나쁜 얘기예요?’\n\n‘모르겠어요’\n\n‘그럼 시험 끝나고 들을래요. 외운 거 쏟아질까 봐’",
+    "en": "‘Is it bad news?’\n\n‘I don’t know’\n\n‘Then tell me after the exam. I’m afraid I’ll forget everything I memorized’",
+    "ja": "『悪い話ですか？』\n\n『わかりません』\n\n『じゃあ試験が終わってから聞きます。覚えたことが全部抜けてしまいそうで』",
+    "zh-CN": "“是坏消息吗？”\n\n“我不知道”\n\n“那等考完再听吧。我怕背的东西全忘了”",
+    "zh-TW": "「是壞消息嗎？」\n\n「我不知道」\n\n「那我考完再聽。怕背的東西全忘了」"
+  },
+  "j_morning": {
+    "ko": "보온병을 든 어머니들이 있었다. 남편 가방을 대신 멘 여자도 있었고, 아버지를 데려다주는 딸도 있었다. 지연은 교문 기둥 옆에 혼자 서서 자기 신발을 보고 있었다. 운동화였다. 새것인데 발에 맞아 보였다.\n\n“왔네요.”\n\n“네.”\n\n“신발 제가 샀어요. 원래 치수로.” 지연이 발끝을 들었다가 놓았다. “손 줘 봐요.”\n\n{name}이 손을 내밀자 지연이 볼펜을 꺼내 손등에 썼다. 처음 만난 날 번호를 적어 준 자리였다.\n\n‘4시 20분’\n\n“이때 끝나요.” 지연이 볼펜 뚜껑을 닫았다. “있어 달라는 거 아니에요. 그냥 알고 있으라고요.”\n\n문이 열렸다. 지연은 세 걸음 가다가 돌아보고, 또 세 걸음 가다가 돌아봤다. 옆에 있던 아주머니가 “아가씨, 시험은 저쪽이야” 했다.",
+    "en": "There were mothers with thermoses, a woman carrying her husband’s bag, a daughter seeing her father off. Jiyeon stood alone by the gatepost looking down at her shoes. New sneakers. They looked like they fit.\n\n“You came.”\n\n“I did.”\n\n“I bought these myself. In my size.” Jiyeon lifted her toes and set them down again. “May I see your hand?”\n\n{name} held out his hand. Jiyeon took out a pen and wrote on the back of it, right where she’d written her number the day they met.\n\n‘4:20 p.m.’\n\n“That’s when I finish.” Jiyeon capped the pen. “I’m not asking you to wait. I just wanted you to know.”\n\nThe gate opened. Jiyeon went three steps and looked back. Three more and she looked back again. A woman beside her said, “The exam’s that way, dear.”",
+    "ja": "魔法瓶を手にした母親たちがいた。夫のバッグを肩に掛けた人も、父親を送りに来た娘もいた。ジヨンは校門の柱のそばに一人で立って、自分の靴を見ていた。新品のスニーカーだった。足に合っているようだった。\n\n「来てくれたんですね」\n\n「はい」\n\n「靴、自分で買いました。ちゃんと自分のサイズで」ジヨンはつま先を上げて、下ろした。「手、出してください」\n\n{name}が手を出すと、ジヨンはボールペンを取り出してその甲に書いた。初めて会った日、電話番号を書いてくれた場所だった。\n\n『4時20分』\n\n「この時間に終わります」ジヨンはペンにキャップをした。「待っててほしいってことじゃないんです。ただ、知っておいてほしくて」\n\n門が開いた。ジヨンは三歩進んで振り返り、また三歩進んで振り返った。そばのおばさんが「お嬢さん、試験はあっちよ」と言った。",
+    "zh-CN": "有提着保温瓶的妈妈，有替丈夫背包的妻子，还有送父亲来考试的女儿。智妍一个人站在校门柱子旁边，低头看着自己的鞋。是一双新运动鞋，看起来挺合脚。\n\n“你来了。”\n\n“嗯。”\n\n“鞋是我自己买的。按我的尺码买的。”智妍翘了翘脚尖，又放下。“手伸出来一下。”\n\n{name}伸出手。智妍掏出圆珠笔，在他手背上写了几个字。第一次见面那天，她把电话号码写在了同一个地方。\n\n“4点20分”\n\n“我这个点考完。”智妍盖上笔帽。“没让你等我。就是想让你知道。”\n\n校门开了。智妍走了三步回头看，又走三步又回头。旁边的大婶说：“姑娘，考场在那头。”",
+    "zh-TW": "有拿著保溫瓶的媽媽，有幫丈夫背著包包的太太，也有送爸爸來考試的女兒。智妍一個人站在校門的柱子旁，低頭看著自己的鞋。一雙新球鞋，看起來很合腳。\n\n「你來了。」\n\n「嗯。」\n\n「鞋是我自己買的。買我自己的尺寸。」智妍翹起腳尖，又放了下來。「手借我一下。」\n\n{name}把手伸出去。智妍拿出原子筆，在他手背上寫了幾個字。第一次見面那天，她就是在這裡寫下電話號碼的。\n\n「4點20分」\n\n「我這個時間考完。」智妍蓋上筆蓋。「不是要你等我。只是想讓你知道。」\n\n校門開了。智妍走三步回頭看，又走三步又回頭。旁邊的阿姨說：「小姐，考場在那邊喔。」"
+  },
+  "j_afternoon": {
+    "ko": "손등의 글씨가 땀에 번져 있었다. {name}은 그 자리에 있었다. 점심에 김밥을 사러 한 번, 화장실에 두 번 갔다 온 것만 빼면.\n\n사람들이 다 나오고 맨 마지막에 지연이 나왔다. 머리가 다 헝클어져 있었다. 손가락에 까만 자국이 있었다.\n\n“한 문제를 도저히 못 골랐어요.”\n\n“어떻게 했어요?”\n\n“찍었어요. 3번으로.”\n\n“왜 3번이요?”\n\n“고추가 세 개라서.”\n\n{name}은 웃었다. 지연도 웃다가 멈췄다.",
+    "en": "The ink on the back of his hand had run with the sweat. {name} was still there. Apart from one trip to buy gimbap for lunch and two to the bathroom, he hadn’t moved.\n\nEveryone else came out first. Jiyeon was last, hair all over the place, a black smudge on one finger.\n\n“There was one question I couldn’t pick an answer for.”\n\n“What did you do?”\n\n“I guessed. Number 3.”\n\n“Why number 3?”\n\n“Because there were three peppers.”\n\n{name} laughed. Jiyeon did too, then stopped.",
+    "ja": "手の甲の字は汗でにじんでいた。{name}は同じ場所にいた。昼にキンパを買いに一度、トイレに二度行ったほかは、ずっと。\n\nみんなが出てきて、いちばん最後にジヨンが出てきた。髪はすっかり乱れ、指に黒い跡がついていた。\n\n「一問だけ、どうしても選べなくて」\n\n「どうしたんですか？」\n\n「勘で決めました。3番に」\n\n「どうして3番に？」\n\n「唐辛子が三つだったから」\n\n{name}は笑った。ジヨンも笑って、ふとやめた。",
+    "zh-CN": "手背上的字被汗洇开了。{name}还在原地。除了中午去买了一趟紫菜包饭，上了两趟厕所。\n\n等人都出来了，最后才看见智妍。头发全乱了，手指上有道黑印。\n\n“有道题，我怎么都选不出来。”\n\n“那怎么办？”\n\n“蒙了一个。选的第3个。”\n\n“怎么选了第3个？”\n\n“因为画了三根辣椒。”\n\n{name}笑了。智妍也跟着笑了笑，又停了下来。",
+    "zh-TW": "手背上的字被汗水暈開了。{name}還在原地。只在中午去買過一次紫菜飯捲，去了兩次洗手間。\n\n等大家都出來了，最後才看到智妍。頭髮全亂了，手指上有道黑印子。\n\n「有一題，我怎麼都選不出來。」\n\n「那妳怎麼辦？」\n\n「用猜的。選了第3個。」\n\n「怎麼會選第3個？」\n\n「因為畫了三根辣椒。」\n\n{name}笑了。智妍也跟著笑了，又停了下來。"
+  },
+  "j_departure": {
+    "ko": "“저 지난달에 사람을 보냈다고 했잖아요.” {name}이 말했다. 하루 종일 연습한 말이었다. “아직 다 괜찮은 건지 모르겠어요. 지연 씨가 두 번째 같으면….”\n\n“저기요.” 지연이 말을 잘랐다. “{name} 씨가 몇 번째로 골랐는지는 {name} 씨 일이고요. 저는 제가 고른 거면 돼요.”",
+    "en": "“Remember I said I’d seen someone off last month?” {name} had practiced this all day. “I don’t know if I’m over it yet. If that makes you feel like my second choice, Jiyeon…”\n\n“Listen, {name}.” Jiyeon cut him off. “Your choices are yours. I chose you, {name}. That’s enough for me.”",
+    "ja": "「先月、一人見送ったって言ったでしょう」{name}が一日中練習した言葉だった。「もう大丈夫なのか、まだ自分でもわからなくて。ジヨンさんに、二番目だと思わせてしまったら……」\n\n「あの」ジヨンが遮った。「{name}さんが何番目に選んだかは、{name}さんのことです。私は自分で選べたら、それでいいんです」",
+    "zh-CN": "“上次我说，上个月去送了个人，还记得吗？”这句话{name}练了一整天。“我不知道自己是不是已经放下了。要是让你觉得我把你当成第二选择，智妍……”\n\n“等一下，{name}。”智妍打断了他。“你把我排在第几，那是你的事。我选的是你，{name}。这就够了。”",
+    "zh-TW": "「我說過上個月去送了一個人，還記得嗎？」這句話{name}練了一整天。「我還不知道自己是不是放下了。智妍，要是讓妳覺得自己是第二個選擇……」\n\n「等一下，{name}。」智妍打斷了他。「你把我排在第幾，那是你的事。我選的是你，{name}。這樣就夠了。」"
+  },
+  "j_friend": {
+    "ko": "“저 지난주에 누가 물어본 걸 대답 못 했어요.” {name}이 말했다. 하루 종일 연습한 말이었다. “나중에도 같이 있고 싶냐고요. 근데 오늘은 여덟 시간을 서 있었거든요. 여기.” “저기요.” 지연이 말을 잘랐다. “그건 {name} 씨가 고르는 거고요. 저는 제가 고른 거면 돼요.”",
+    "en": "“Someone asked me something last week, and I couldn’t answer.” {name} had practiced this all day. “Whether I’d still want to be with her years from now. But today I stood here for eight hours. Right here.” “Listen, {name},” Jiyeon interrupted. “That’s your choice. I’m happy as long as I get to make mine.”",
+    "ja": "「先週、人に聞かれて答えられなかったんです」{name}が一日中練習した言葉だった。「この先も一緒にいたいかって。でも今日は八時間も立ってました。ここに」「あの」とジヨンが遮った。「それは{name}さんが選ぶことです。私は自分で選べたら、それでいいんです」",
+    "zh-CN": "“上周有人问了我一句话，我答不上来。”这句话{name}练了一整天。“问我以后还想不想跟她在一起。可我今天站了八个钟头。就在这儿。”“等一下，{name}。”智妍打断了他。“那是你的选择。我只要是自己选的就好。”",
+    "zh-TW": "「上禮拜有人問了我一句話，我答不出來。」這句話{name}練了一整天。「問我以後還想不想跟她在一起。可是我今天站了八個鐘頭。就在這裡。」「等一下，{name}。」智妍打斷了他。「那是你的選擇。我只要是自己選的就好。」"
+  },
+  "j_asked": {
+    "ko": "“그날 언제냐고 물어봤잖아요. 계단에서.” 지연이 말했다. “그래서 오래 생각했어요. 문제 푸는 것보다 오래. 입술 움직이는 거 또 보면 어떡하지, 하고.” “…미안해요.” “그 말은 빨리 나오네요.” 지연이 조금 웃었다. “다음에는 움직이기 전에 말해 줘요.”",
+    "en": "“You asked when it would happen. On the steps,” Jiyeon said. “I thought about that for a long time. Longer than I spent on the questions. What if I saw your lips moving like that again?” “…I’m sorry.” “That came out quickly.” Jiyeon smiled a little. “Next time, tell me before you start counting.”",
+    "ja": "「あの日、いつかって聞きましたよね。階段で」とジヨンが言った。「だからずっと考えてました。問題を解くより長く。また唇が動くのを見たらどうしようって」「……すみません」「それはすぐに出てくるんですね」ジヨンが少し笑った。「次は、動く前に言ってください」",
+    "zh-CN": "“那天在台阶上，你问我是什么时候。”智妍说。“所以我想了好久。比做题想得还久。要是再看见你嘴唇动起来，怎么办？”“……对不起。”“这句话倒是说得挺快。”智妍笑了笑。“下次嘴唇动之前，就跟我说吧。”",
+    "zh-TW": "「那天在階梯上，你問我是什麼時候。」智妍說。「所以我想了很久。比想考題還久。要是又看到你嘴唇在動，怎麼辦？」「……對不起。」「這句倒是說得很快。」智妍笑了笑。「下次嘴唇動之前，就告訴我。」"
+  },
+  "j_choose": {
+    "ko": "지연이 한 걸음 다가왔다. 운동화 두 켤레의 앞코가 닿았다.\n\n“저 하나만 더 고를게요.” 지연이 말했다. “이건 안 찍고요.”",
+    "en": "Jiyeon stepped closer. The toes of their sneakers touched.\n\n“I’ll choose one more,” Jiyeon said. “No guessing this time.”",
+    "ja": "ジヨンが一歩近づいた。二人のスニーカーのつま先が触れた。\n\n「もう一つだけ選びます」とジヨンが言った。「今度は勘じゃなくて」",
+    "zh-CN": "智妍走近一步。两双运动鞋的鞋尖碰到了一起。\n\n“我再选一次。”智妍说。“这次不蒙。”",
+    "zh-TW": "智妍靠近了一步。兩雙球鞋的鞋尖碰在一起。\n\n「我再選一次。」智妍說。「這次不用猜的。」"
+  },
+  "j_answer0": {
+    "ko": "“네.”",
+    "en": "“Yes.”",
+    "ja": "「はい」",
+    "zh-CN": "“好。”",
+    "zh-TW": "「好。」"
+  },
+  "j_accept": {
+    "ko": "지연은 눈을 감지 않았다. 고르는 사람처럼 끝까지 보고 있었다. 입술이 닿았다가 떨어졌다. 짧았다.\n\n“맞았어요?” 지연이 물었다.\n\n말이 안 나와서 고개를 끄덕였다. 아침에 봤던 아주머니가 교문을 나오다가 “아이고, 붙었네, 붙었어” 했다.\n\n지연이 {name}의 어깨에 얼굴을 묻었다. 웃음소리가 옷 속에서 났다. 그러다가 갑자기 고개를 들었다.\n\n“저 지금 배가 고파요. 뭐 먹고 싶은지도 알아요.”",
+    "en": "Jiyeon kept her eyes open. She looked at him until the very end, as if she were making her choice. Their lips touched and parted. It was brief.\n\n“Did I get it right?” Jiyeon asked.\n\nHe couldn’t get a word out, so he nodded. The woman from that morning came through the gate. “Well, look at that! You passed!”\n\nJiyeon buried her face in {name}’s shoulder. He could hear her laughing into his shirt. Then she looked up suddenly.\n\n“I’m hungry. And I know what I want to eat.”",
+    "ja": "ジヨンは目を閉じなかった。選ぶ人の目で、最後まで見ていた。唇が触れて離れた。短かった。\n\n「合ってました？」とジヨンが聞いた。\n\n声が出なくて、うなずいた。朝のおばさんが門を出てきて、「あらまあ、合格ね、合格」と言った。\n\nジヨンが{name}の肩に顔をうずめた。服の中から笑い声がした。急に顔を上げた。\n\n「今、おなかがすいてます。何を食べたいかもわかります」",
+    "zh-CN": "智妍没有闭眼。她像在做选择，直到最后都看着他。两人的嘴唇碰了一下就分开了。很短。\n\n“选对了吗？”智妍问。\n\n他说不出话，点了点头。早上那位大婶从校门里出来，说：“哎哟，考上了，考上了！”\n\n智妍把脸埋在{name}肩上，衣服里传来闷闷的笑声。她忽然抬起头。\n\n“我饿了。我还知道自己想吃什么。”",
+    "zh-TW": "智妍沒有閉眼。她像在做選擇，一直看著他。兩人的嘴唇碰了一下就分開了。很短。\n\n「選對了嗎？」智妍問。\n\n他說不出話，點了點頭。早上那位阿姨走出校門，說：「哎唷，考上了，考上了！」\n\n智妍把臉埋進{name}的肩窩，隔著衣服傳來悶悶的笑聲。她忽然抬起頭。\n\n「我餓了。而且我知道自己想吃什麼。」"
+  },
+  "j_answer1": {
+    "ko": "“…저는 아직 못 고르겠어요.”",
+    "en": "“…I can’t choose yet.”",
+    "ja": "「……僕はまだ選べません」",
+    "zh-CN": "“……我还没法选。”",
+    "zh-TW": "「……我還沒辦法選。」"
+  },
+  "j_decline": {
+    "ko": "지연은 한 걸음 물러났다. 운동화 앞코가 떨어졌다.\n\n“그렇군요.” 화난 얼굴이 아니었다. 답을 맞춰 보는 얼굴이었다. “이건 틀렸네요.”\n\n“틀린 게 아니라요.”\n\n“괜찮아요. 제가 고르고 제가 틀린 거니까.” 지연이 가방을 고쳐 멨다. “이런 것도 처음이에요. 아픈데 하나도 안 아까워요.”\n\n지연은 혼자 지하철을 타러 갔다. 개찰구 앞에서 카드를 어디다 대는지 앞사람을 보고 따라 했다.",
+    "en": "Jiyeon took a step back. Their shoes no longer touched.\n\n“I see.” She didn’t look angry. She looked as if she were checking her answers. “I got this one wrong.”\n\n“You didn’t get it wrong.”\n\n“It’s okay. I chose, and I got it wrong.” Jiyeon adjusted her bag. “That’s a first for me, too. It hurts, but I don’t regret it one bit.”\n\nJiyeon headed for the subway alone. At the gate she watched the person in front of her to see where to tap her card, then did the same.",
+    "ja": "ジヨンは一歩下がった。靴のつま先が離れた。\n\n「そうですか」怒った顔ではなかった。答え合わせをしている顔だった。「これは間違えましたね」\n\n「間違いじゃなくて」\n\n「いいんです。自分で選んで、自分で間違えたんですから」ジヨンはバッグを掛け直した。「こういうのも初めてです。痛いけど、ちっとも惜しくないんです」\n\nジヨンは一人で地下鉄に向かった。改札の前で、前の人がどこにカードをかざすのかを見て、まねをした。",
+    "zh-CN": "智妍退后一步。两双鞋的鞋尖分开了。\n\n“这样啊。”她没生气，神情倒像是在对答案。“这道我选错了。”\n\n“不是你选错了。”\n\n“没关系。我自己选的，错也是我自己选错的。”智妍把包重新背好。“这也是头一回。挺难受的，可我一点儿也不后悔。”\n\n智妍一个人去坐地铁。到了闸机前，她先看前面的人在哪儿刷卡，才跟着刷了一下。",
+    "zh-TW": "智妍退後一步。兩雙鞋的鞋尖分開了。\n\n「這樣啊。」她看起來沒有生氣，比較像在對答案。「這一題我選錯了。」\n\n「不是妳選錯了。」\n\n「沒關係。是我自己選的，選錯了也是我自己選的。」智妍把包背好。「這也是我第一次。很難受，但我一點都不後悔。」\n\n智妍一個人去搭地鐵。到了閘門前，她先看前面的人在哪裡刷卡，再跟著刷了一下。"
+  },
+  "j_package": {
+    "ko": "상자가 하나 왔다. 파란 슬리퍼였다. 깨끗이 빨려 있었고 벌어졌던 앞코가 붙어 있었다. 영수증이 한 장 들어 있었다.\n\n‘합격했어요. 약속대로 돌려드려요.’\n\n‘접착제 2,000원. 원래 벌어져 있던 것. 이건 제가 내요.’\n\n{name}은 슬리퍼를 신어 봤다. 찍 소리가 나지 않았다.",
+    "en": "A package arrived. The blue slides. They’d been washed clean and the loose sole glued back on. There was a receipt inside.\n\n‘I passed. Here they are, as promised.’\n\n‘Glue, 2,000 won. Already coming apart. This one’s on me.’\n\n{name} tried the slides on. They didn’t squeak.",
+    "ja": "箱が届いた。青いサンダルだった。きれいに洗ってあり、はがれていたつま先も貼り直してあった。領収書が一枚入っていた。\n\n『合格しました。約束どおりお返しします。』\n\n『接着剤、2,000ウォン。元からはがれあり。ここは私が払います。』\n\n{name}はサンダルを履いてみた。キュッと鳴らなかった。",
+    "zh-CN": "寄来一个纸箱。是那双蓝拖鞋。洗得干干净净，开胶的地方也粘好了。里面放着一张收据。\n\n“我考过了。说好要还你的。”\n\n“胶水2,000韩元。原有开胶。这笔我付。”\n\n{name}穿上拖鞋试了试。没有吱吱声了。",
+    "zh-TW": "寄來一個紙箱。是那雙藍色拖鞋。洗得乾乾淨淨，前端脫膠的地方也黏好了。裡面放著一張收據。\n\n「我考上了。照約定還給你。」\n\n「黏著劑2,000韓元。原有脫膠。這筆我付。」\n\n{name}穿上拖鞋試了試。沒有吱吱聲了。"
+  },
+  "j_read_together": {
+    "ko": "“누구 거예요?” 다은이 물었다. “빌려줬던 거요.” “돌려받았네요.” “네.” 다은이 영수증을 끝까지 읽었다. “글씨 예쁘다. 이분 잘되겠다.”",
+    "en": "“Whose are those?” Daeun asked. “Mine. I lent them out.” “You got them back.” “Yeah.” Daeun read the receipt all the way through. “Nice handwriting. I bet she’ll do well.”",
+    "ja": "「誰のですか？」とダウンが聞いた。「貸してたんです」「返ってきたんですね」「はい」ダウンは領収書を最後まで読んだ。「きれいな字。この人、きっとうまくいきますね」",
+    "zh-CN": "“谁的呀？”多恩问。“我借出去的。”“还回来了啊。”“嗯。”多恩从头到尾看完了收据。“字真好看。这个人以后肯定有出息。”",
+    "zh-TW": "「誰的啊？」多恩問。「我借出去的。」「還回來啦。」「嗯。」多恩把收據讀到最後。「字好漂亮。這個人以後一定會很順利。」"
+  },
+  "j_other_night": {
+    "ko": "‘자요?’\n\n‘아뇨’\n\n‘내일 여덟 시 반까지예요. 다들 누가 데려다준대요’\n\n말풍선이 떴다가 사라졌다. {name}이 먼저 썼다.\n\n‘끝나는 시간에 갈게요. 할 말이 있어요’\n\n말풍선이 다시 뜨는 데 오래 걸렸다.\n\n‘나쁜 얘기예요?’\n\n‘좋은 얘기예요. 근데 지연 씨한테는 잘 모르겠어요’\n\n‘그럼 시험 끝나고 들을래요. 외운 거 쏟아질까 봐’",
+    "en": "‘Are you asleep?’\n\n‘No’\n\n‘I have to be there by eight thirty tomorrow. Everyone else has someone taking them’\n\nThe typing bubble appeared, then vanished. {name} wrote first.\n\n‘I’ll come when you finish. I have something to tell you’\n\nIt was a long time before the bubble came back.\n\n‘Is it bad news?’\n\n‘It’s good news. I’m not so sure it is for you, Jiyeon’\n\n‘Then tell me after the exam. I’m afraid I’ll forget everything I memorized’",
+    "ja": "『起きてますか？』\n\n『はい』\n\n『明日は八時半までに行かないと。みんな誰かが送ってくれるそうです』\n\n入力中の吹き出しが出て、消えた。{name}が先に打った。\n\n『終わる時間に行きます。話したいことがあります』\n\n次に吹き出しが出るまで、ずいぶん時間がかかった。\n\n『悪い話ですか？』\n\n『いい話です。ジヨンさんにとってはどうかわかりません』\n\n『じゃあ試験が終わってから聞きます。覚えたことが全部抜けてしまいそうで』",
+    "zh-CN": "“睡了吗？”\n\n“没有”\n\n“明天八点半前要到。他们都说有人送”\n\n对方正在输入的提示出现了，又消失了。{name}先打了几个字。\n\n“你考完的时候我去。我有话想跟你说”\n\n过了好久，对方正在输入的提示才又出现。\n\n“是坏消息吗？”\n\n“是好消息。智妍，可我不知道对你来说算不算”\n\n“那等考完再听吧。我怕背的东西全忘了”",
+    "zh-TW": "「睡了嗎？」\n\n「還沒」\n\n「明天八點半以前要到。大家都說有人送他們去」\n\n正在輸入的對話框出現，又消失了。{name}先打了幾個字。\n\n「妳考完的時候我會去。有話想跟妳說」\n\n過了好一會兒，正在輸入的對話框才又出現。\n\n「是壞消息嗎？」\n\n「是好消息。智妍，只是對妳來說，我就不知道了」\n\n「那我考完再聽。怕背的東西全忘了」"
+  },
+  "j_other_gate": {
+    "ko": "지연은 맨 마지막에 나왔다. 운동화를 신고 있었다. 새것인데 발에 맞아 보였다.\n\n“한 문제를 도저히 못 골랐어요.” 지연이 말했다. “그래서 찍었어요. 3번으로. 고추가 세 개라서.”\n\n{name}은 웃었다. 지연도 웃었다. 그러고는 둘 다 신발을 봤다.\n\n“저 만나는 사람 생겼어요.”\n\n지연이 가방끈을 두 손으로 잡았다. “어떤 사람이에요?”\n\n“점심에 점심 먹는 게 소원이었던 사람이요.”\n\n버스가 한 대 지나갔다. 지연은 그게 다 지나갈 때까지 보고 있었다. “좋은 소원이네요. 저는 뭐가 소원인지도 모르고 살았는데.”",
+    "en": "Jiyeon was the last to come out. She was wearing new sneakers. They looked like they fit.\n\n“There was one question I couldn’t pick an answer for,” Jiyeon said. “So I guessed. Number 3. Because there were three peppers.”\n\n{name} laughed. So did Jiyeon. Then they both looked down at their shoes.\n\n“I’ve started seeing someone.”\n\nJiyeon gripped her bag strap with both hands. “What’s she like?”\n\n“Her wish was to have lunch at lunchtime.”\n\nA bus went by. Jiyeon watched until it had gone past. “That’s a nice wish. I spent so long without even knowing what I wanted.”",
+    "ja": "ジヨンはいちばん最後に出てきた。スニーカーを履いていた。新品で、足に合っているようだった。\n\n「一問だけ、どうしても選べなくて」とジヨンが言った。「だから勘で決めました。3番に。唐辛子が三つだったから」\n\n{name}は笑った。ジヨンも笑った。それから二人とも靴を見た。\n\n「付き合ってる人ができました」\n\nジヨンがバッグのひもを両手で握った。「どんな方ですか？」\n\n「お昼にお昼ごはんを食べるのが夢だった人です」\n\nバスが一台通り過ぎた。ジヨンは通り過ぎるまで見ていた。「いい夢ですね。私は自分の夢が何かも知らずに過ごしてきたのに」",
+    "zh-CN": "智妍最后一个出来。她穿了双新运动鞋，看起来挺合脚。\n\n“有道题，我怎么都选不出来。”智妍说。“就蒙了一个。选的第3个。因为画了三根辣椒。”\n\n{name}笑了。智妍也笑了。接着两个人都低头看着鞋。\n\n“我谈恋爱了。”\n\n智妍两手攥住包带。“她是个什么样的人？”\n\n“她以前的愿望，是能在中午吃午饭。”\n\n一辆公交车开过。智妍一直看到整辆车开过去。“真是个好愿望。我以前连自己有什么愿望都不知道。”",
+    "zh-TW": "智妍最後一個出來。她穿著一雙新球鞋，看起來很合腳。\n\n「有一題，我怎麼都選不出來。」智妍說。「就用猜的。選了第3個。因為畫了三根辣椒。」\n\n{name}笑了。智妍也笑了。接著兩個人都低頭看著鞋。\n\n「我有交往的對象了。」\n\n智妍雙手握住背帶。「她是個什麼樣的人？」\n\n「她以前的願望，是能在中午吃午餐。」\n\n一輛公車開過。智妍一直看著，直到整輛車開過去。「很好的願望呢。我以前連自己有什麼願望都不知道。」"
+  },
+  "j_tell0": {
+    "ko": "“미리 말 못 해서 미안해요.”",
+    "en": "“I’m sorry I didn’t tell you sooner.”",
+    "ja": "「もっと早く言えなくて、すみません」",
+    "zh-CN": "“对不起，没能早点告诉你。”",
+    "zh-TW": "「對不起，沒能早點告訴妳。」"
+  },
+  "j_sorry": {
+    "ko": "“지난주에 생긴 일이면 지난주에는 몰랐겠네요.” 지연이 말했다. “오늘 말했으니까 바로 말한 거예요.”",
+    "en": "“If it happened last week, you couldn’t have known a week ago,” Jiyeon said. “You told me today. That’s right away.”",
+    "ja": "「先週のことなら、一週間前にはまだわからなかったんですよね」とジヨンが言った。「今日言ってくれたんだから、すぐですよ」",
+    "zh-CN": "“要是上周的事，一个星期前你也还不知道吧。”智妍说。“今天就告诉我了，这已经很快了。”",
+    "zh-TW": "「如果是上禮拜的事，一個禮拜前你也還不知道吧。」智妍說。「今天就告訴我了，已經很快了。」"
+  },
+  "j_tell1": {
+    "ko": "“시험 전에 말하면 안 될 것 같았어요.”",
+    "en": "“I didn’t think I should tell you before the exam.”",
+    "ja": "「試験の前には言わないほうがいいと思って」",
+    "zh-CN": "“我觉得不该在考试前说。”",
+    "zh-TW": "「我想考試前還是不要說比較好。」"
+  },
+  "j_test": {
+    "ko": "“맞아요. 한 문제 더 틀렸을걸요.” 지연이 웃었다. 코끝이 조금 빨갰다. “바람이 차네요.”",
+    "en": "“You’re right. I’d have got one more wrong.” Jiyeon smiled. The tip of her nose was a little red. “That wind’s cold.”",
+    "ja": "「そうですね。もう一問間違えるところでした」ジヨンが笑った。鼻の頭が少し赤かった。「風が冷たいですね」",
+    "zh-CN": "“是啊。那样我可能还得多错一道题。”智妍笑了。鼻尖有点红。“风真凉啊。”",
+    "zh-TW": "「對啊。不然大概會再錯一題。」智妍笑了。鼻頭有點紅。「風好冷。」"
+  },
+  "j_wave": {
+    "ko": "“저도 할 말이 있었는데요.” 지연이 말했다. “그건 안 할래요. 이것도 제가 고른 거예요.”\n\n뭐냐고 물으면 안 될 것 같았다. {name}은 고개를 끄덕였다.\n\n“금요일은 이제 그만할게요. 그분이 기다리시니까. 슬리퍼는 시험 붙으면 돌려드릴게요.”\n\n“지연 씨.”\n\n“네?”\n\n“찍은 거 고치지 마세요. 맞았을 거예요.”\n\n지연이 웃으면서 돌아섰다. 지하철 쪽으로 가다가 한 번 돌아봤다. 손을 흔들지는 않았다.",
+    "en": "“I had something to tell you, too,” Jiyeon said. “I’m going to keep it to myself. That’s my choice, too.”\n\nIt didn’t seem right to ask what it was. {name} nodded.\n\n“No more Fridays for me. She’ll be waiting for you. I’ll give the slides back when I pass.”\n\n“Jiyeon.”\n\n“Yes?”\n\n“Don’t change that guess. I bet you got it right.”\n\nJiyeon smiled and turned away. She glanced back once on her way to the subway. She didn’t wave.",
+    "ja": "「私も話したいことがありました」とジヨンが言った。「でも、言わないことにします。これも私が選んだことです」\n\n何かと聞いてはいけない気がした。{name}はうなずいた。\n\n「金曜日はもうやめておきます。その方が待ってますから。サンダルは試験に受かったらお返しします」\n\n「ジヨンさん」\n\n「はい？」\n\n「勘で選んだ答え、変えないでください。きっと合ってますよ」\n\nジヨンは笑って背を向けた。地下鉄のほうへ歩きながら、一度振り返った。手は振らなかった。",
+    "zh-CN": "“我也有话想跟你说。”智妍说。“不过我不说了。这也是我自己选的。”\n\n他觉得不该再问是什么。{name}点了点头。\n\n“以后星期五我就不来了。她在等你呢。等我考过了，就把拖鞋还你。”\n\n“智妍。”\n\n“嗯？”\n\n“蒙的那个答案别改。肯定对了。”\n\n智妍笑着转过身。往地铁站走的时候回了一次头。没挥手。",
+    "zh-TW": "「我也有話想跟你說。」智妍說。「不過我不說了。這也是我自己選的。」\n\n他覺得不該再問了。{name}點點頭。\n\n「以後星期五我就不來了。她在等你。等我考上了，就把拖鞋還你。」\n\n「智妍。」\n\n「嗯？」\n\n「猜的那一題別改。一定猜對了。」\n\n智妍笑著轉身。往地鐵站走的時候回頭看了一次。沒有揮手。"
+  },
+  "continue_label": {
+    "ko": "계속",
+    "en": "Continue",
+    "ja": "次へ",
+    "zh-CN": "继续",
+    "zh-TW": "繼續"
+  }
+}

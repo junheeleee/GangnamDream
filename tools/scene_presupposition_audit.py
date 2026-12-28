@@ -376,11 +376,21 @@ def eval_clause(clause: dict[str, Any], state: dict[str, Any], history: dict[str
     return ok, f"{path} {op} {want} (actual {shown})"
 
 
+def dated_record(text: str) -> bool:
+    """A dated entry or a page being opened need not be the current month."""
+    return bool(re.match(
+        r"^(?:[1-9]|1[0-2])월 (?:"
+        r"월세 옆에(?:는)? [^.!?]{1,64}라고 적혀 있었다(?:[.]|$)"
+        r"|달력을 (?:열어|펴서) [^.!?]{1,64}에 [^.!?]{1,32} 적었다(?:[.]|$))",
+        text))
+
+
 def run_check(ledger: dict[str, Any], runs_dir: Path,
               events: dict[str, dict[str, Any]]) -> dict[str, Any]:
     entries = ledger.get("events", {})
     violations: list[dict[str, Any]] = []
     auto: list[dict[str, Any]] = []
+    records: list[dict[str, Any]] = []
     fired = Counter()
     seen_events: Counter = Counter()
     sources = knowledge_sources()
@@ -412,8 +422,9 @@ def run_check(ledger: dict[str, Any], runs_dir: Path,
             for text in scene["texts"]:
                 m = re.match(r"(?:\d{4}년 )?(\d{1,2})월[ ,.]", text)
                 if m and int(m.group(1)) != month:
-                    auto.append({"run": log.stem, "week": scene["week"], "event": eid,
-                                 "rule": "month_word", "detail": f"text opens with {m.group(1)}월 in month {month}"})
+                    findings = records if dated_record(text) else auto
+                    findings.append({"run": log.stem, "week": scene["week"], "event": eid,
+                                     "rule": "month_word", "detail": f"text opens with {m.group(1)}월 in month {month}"})
             for check in entries.get(eid, {}).get("checks", []):
                 if norm(check["quote"]) not in shown:
                     continue
@@ -425,7 +436,7 @@ def run_check(ledger: dict[str, Any], runs_dir: Path,
                                            "kind": check["kind"], "quote": check["quote"], "failed": note})
             observe(history, scene, sources)
     unreviewed = sorted(e for e in seen_events if e not in entries)
-    return {"violations": violations, "auto": auto, "fired": len(fired),
+    return {"violations": violations, "auto": auto, "dated_records": records, "fired": len(fired),
             "scenes_seen": len(seen_events), "unreviewed": unreviewed}
 
 
@@ -741,6 +752,18 @@ def fact_reference_self_test() -> None:
         assert valid == (not errors), (path, value, errors)
 
 
+def month_reference_self_test() -> None:
+    for text in ("1월 월세 옆에는 새벽 4시 20분이라고 적혀 있었다.",
+                 "1월 월세 옆에 ‘아침 조 6시 반’이라고 적혀 있었다.",
+                 "10월 달력을 열어 토요일 하나에 주소를 적었다."):
+        assert dated_record(text)
+    for text in ("1월 월세를 냈다.", "1월 1일. 월세 옆에 ‘6시’라고 적혀 있었다.",
+                 "1월 월세 옆에는 금액을 적었다.", "1월 월세 옆에서 만났다. 반장이라고 적혀 있었다.",
+                 "1월 달력을 열어 봤다.", "10월 첫째 주. 달력을 열어 토요일 하나에 주소를 적었다.",
+                 "13월 월세 옆에는 4시라고 적혀 있었다.", "2026년 1월, 서울"):
+        assert not dated_record(text)
+
+
 def gate_self_test() -> None:
     def clause(path, op, value):
         return {"path": path, "op": op, "value": value}
@@ -833,6 +856,7 @@ def main() -> int:
     if args.self_test:
         fact_reference_self_test()
         gate_self_test()
+        month_reference_self_test()
         print("GATE_REACHABILITY_SELF_TEST_OK")
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     events = load_events()
@@ -878,6 +902,8 @@ def main() -> int:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     for key, runs in dedupe(result["violations"], ("event", "kind", "quote", "failed")):
         print(f"VIOLATION {key[0]} [{key[1]}] '{key[2]}' :: {key[3]} :: {len(runs)} runs e.g. {runs[0]}")
+    for key, runs in dedupe(result["dated_records"], ("event", "detail")):
+        print(f"RECORD_MONTH {key[0]} :: {key[1]} :: {len(runs)} runs e.g. {runs[0]}")
     for key, runs in dedupe(result["auto"], ("event", "rule", "detail")):
         print(f"AUTO {key[1]} {key[0]} :: {key[2]} :: {len(runs)} runs e.g. {runs[0]}")
     print(f"SCENE_PRESUPPOSITION_RUNS events={len(ledger['events'])} checks={n_checks} "

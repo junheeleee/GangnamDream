@@ -764,9 +764,9 @@ func update_event_ambience(
 	if scene_audio_intent_mode(event_id) == "intentional_silence":
 		clear_ambience()
 		return
-	# This version moves from home to the stall, river and train. Keep
-	# the fixed street mix only for the original four-paragraph reunion.
-	var contract: Dictionary = {} if ev.has("reunion_replies") else scene_audio_contract(event_id, cg_id)
+	# The reunion and Jeongseon trip move between locations. Only the
+	# original versions use one fixed soundscape for the whole scene.
+	var contract: Dictionary = {} if ev.has("reunion_replies") or ev.has("trip_replies") else scene_audio_contract(event_id, cg_id)
 	var ambience_key := _resolve_dynamic_ambience_key(
 		str(contract.get("ambience", "")), str(contract.get("gosiwon_ambience", "room")))
 	if ambience_key.is_empty():
