@@ -61,9 +61,9 @@
 
 ### 갈림길과 손님 일정 이관
 
-85~88주에 다은에게 한 대답, 이후의 만남, 지연과의 약속을 확인하는 순서를 일정표로 옮긴다. 기존 저장의 선택 순서와 후속 장면을 대조한다. 두 편의 새 원고 연결은 다음 단계다.
-
-담당 파일은 `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `scenes/MainGame.gd`, `tools/StoryScheduleCheck.gd`, `tools/arc_flow_sim.py`, `tools/event_graph.py`, `tools/story_graph_contract_audit.py`, `tools/story_schedule.py`이다.
+- 85~88주에 다은에게 이미 한 대답을 먼저 확인한다. 만남과 아침 장면을 고르는 순서, 지연이 제안하는 조건은 그대로다. 기존 저장에서 두 답을 모두 골라 봤다. 다섯 언어에서 뒤따르는 세 장면까지 20건이 이관 전과 같았다.
+- 정선 동행을 반영한 판과 같은 시드로 비교했다. 13판 3,120주 3,066장면과 조기 결말 3판의 순서, 총 3,646주 마감 기록과 옛 저장 23개가 일치했다. 영향 검사 120개를 통과했다. 근거는 `build/schedule731/freeze28/fork81/move85verified`와 `jeongseon/upgrade76/move85.log`다.
+- 여기까지는 순서만 옮겼다. 다은의 토요일 대답과 지연의 시험 날을 새 원고로 잇는 일은 진행 중이다.
 
 ## 완성 뒤
 
