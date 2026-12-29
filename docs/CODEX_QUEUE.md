@@ -54,7 +54,7 @@
 
 ### 실행 오더 인덱스
 
-> [12월 28일 차례표](STORY_COMPLETION.md)와 [29일 배치](STORY_COMPLETION.md#12월-29일-원고별-배치)를 따른다. 앞 여섯 행은 유지한다.
+> [수정 원고](STORY_COMPLETION.md)와 [29일 배치](STORY_COMPLETION.md#12월-29일-원고별-배치)를 따른다. 앞 여섯 행은 유지한다.
 > [문손잡이 일정 이관](STORY_COMPLETION.md#문손잡이-일정-이관) 뒤 방문과 송금을 나눈다.
 > 아래 표는 오더별 상태다. 출시 후 보류는 실행에서 제외한다.
 > `[~]`는 착수 후 미완료 이력일 뿐 동시 실행·출시 차단이 아니다.
@@ -71,7 +71,7 @@
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 맥 .27.1 · 소품 확인 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | [x] 첫 마권 회상 · 10월 8판 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도·음향 확인 |
-| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [~] 5개년 원고 연결 |
+| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [~] 수정 원고 연결 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | [5판](queue_archive/ORDER-834-RUNS.md) · 단독 방문 |
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 1,028개월 · 상한 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | [174주](queue_archive/ORDER-836-DEC27.md) |
