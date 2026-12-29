@@ -67,7 +67,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         "max_mental", "has_item", "daeun_photo_ready", "daeun_recall_ready",
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "first_arrival", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -179,6 +179,9 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(name(conditions[field]), where + " " + field)
     require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("daeun_weekend", False)) is bool, where + " April visit")
+    if "first_arrival" in conditions:
+        require(not alternative and conditions.get("full_run") is True and conditions["first_arrival"] is True,
+                where + " first_arrival")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
     if "player_route" in conditions:
         require(conditions["player_route"] in ("none", "직장형", "투자형", "창업형"), where + " player route")
@@ -399,6 +402,11 @@ def validate(table, main):
     require(all(guarantor.count(f'SCHEDULE.pick("{slot}",') == 1 for slot in family_slots)
             and "GUARANTOR.prepend(roots)" in flow, "unwired guarantor story")
     calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door"), (None, "april_sunday")]
+    arrival = (ROOT / "systems/FirstArrival.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("first_arrival",' in arrival and "ARRIVAL.due()" in flow
+            and all(row["when"].get("first_arrival") for row in slots.get("first_arrival", [])),
+            "unwired first arrival")
+    calls.append((None, "first_arrival"))
     calls += [(None, slot) for slot in family_slots]
     require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
