@@ -7,6 +7,14 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("deadline"):
+		var next := preload("res://systems/DeadlineStage.gd").cut(pages[source],event.deadline.home)
+		if not event.deadline.get("friend",true) and next.participants.has("hyunsu"):
+			next.participants.erase("hyunsu")
+			next.portrait = ""
+			next.portrait_role = "none"
+			next.channel = "narration"
+		return next
 	var shot := STAGE.cut(pages[source],event.family_door.home)
 	if not shot.is_empty():
 		shot.detail = ""
@@ -45,6 +53,11 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if frame._current.has("deadline"):
+		if speaker in ["jaehyuk","hyunsu"]:
+			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
+		elif speaker in ["mother","shop"]:
+			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word(speaker,LocaleManager.language)
 	frame._name_panel.visible = not frame._name_tag.text.is_empty()
 	frame._update_communication_badge("" if frame._showing_choices else view.get("channel",""), view.get("state",""))
 	return true

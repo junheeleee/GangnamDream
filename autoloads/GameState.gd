@@ -2589,6 +2589,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if not choice_available(event, authored_choice):
 		return false
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	if event.has("deadline") or event.get("id") in DEADLINE.SCENE.EPISODE:
+		if not DEADLINE.can_commit(event, authored_choice, LocaleManager.language):
+			return false
 	if event.has("family_door") or event.has("family_choice") or event.get("id") in DOOR.H.ORDER:
 		if not DOOR.can_commit(event, authored_choice, LocaleManager.language):
 			return false
@@ -2877,6 +2881,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry["result"] = LOCKER.line("lawyer_short")
 	if id == AUTUMN.AGE and AUTUMN.new().on_card(preload("res://systems/FullStoryFlow.gd").snapshot().get("chain", {})):
 		flags[AUTUMN.HANDOFF] = true
+	if event.has("deadline"):
+		event_entry.deadline = event.deadline.duplicate()
 	if event.has("family_door"):
 		event_entry["family_door"] = event.family_door.duplicate()
 	if event.has("autumn_answers"):

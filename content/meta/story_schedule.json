@@ -252,6 +252,9 @@
       {"id":"arc_jaehyuk_01_reunion","weeks":[50,null],"priority":20,"when":{"full_run":true,"none":["arc_jaehyuk_reunion_seen"],"room_for_introduction":true}},
       {"id":"arc_jaehyuk_01b_real_face","weeks":[56,null],"priority":30,"when":{"all":["arc_jaehyuk_reunion_seen"],"none":["arc_jaehyuk_01b_seen","arc_jaehyuk_bond_seen"],"any_of":[{"full_run":false},{"from_week":60}]}},
       {"id":"arc_jaehyuk_02_bond","weeks":[68,null],"priority":40,"when":{"all":["arc_jaehyuk_reunion_seen","arc_jaehyuk_01b_seen"],"none":["arc_jaehyuk_bond_seen"]}},
+      {"id":"arc_jaehyuk_03_pitch","weeks":[100,100],"priority":44,"when":{"full_run":true,"all":["arc_jaehyuk_bond_seen","arc_jaehyuk_reunion_seen"],"none":["arc_jaehyuk_pitch_seen","father_passed","arc_father_passing_seen"]}},
+      {"id":"arc_jaehyuk_wait","weeks":[104,104],"priority":45,"when":{"full_run":true,"all":["jaehyuk_deadline_started","arc_jaehyuk_pitch_seen"],"none":["arc_jaehyuk_wait_seen","jaehyuk_refused"],"any_of":[{"all":["jaehyuk_trusted_fully"]},{"all":["jaehyuk_partial"]}]}},
+      {"id":"arc_jaehyuk_hyunsu_warning","weeks":[108,108],"priority":46,"when":{"full_run":true,"all":["jaehyuk_deadline_started","arc_jaehyuk_pitch_seen"],"none":["arc_jaehyuk_hyunsu_warning_seen"],"any_of":[{"all":["arc_jaehyuk_wait_seen"]},{"all":["jaehyuk_refused"]}]}},
       {"id":"arc_jaehyuk_02b_favor","weeks":[80,null],"priority":50,"when":{"all":["arc_jaehyuk_bond_seen"],"none":["arc_jaehyuk_02b_seen","arc_jaehyuk_pitch_seen"]}},
       {"id":"arc_jaehyuk_03_pitch","weeks":[104,null],"priority":60,"when":{"all":["arc_jaehyuk_bond_seen"],"none":["arc_jaehyuk_pitch_seen"]}}
     ],

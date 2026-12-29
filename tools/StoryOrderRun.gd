@@ -37,6 +37,11 @@ func _record_family_prompt(reply: Dictionary) -> void:
 
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var event_id := str(current.get("id", ""))
+	if current.has("deadline") and current.choices[0].has("scene_prompt") and not visible_indices.is_empty():
+		# Chat replies are not additional campaign choices.
+		_ensure_policy_seed()
+		var seed_key := _policy_rng.seed + str(current.deadline.path).length()
+		return visible_indices[posmod(seed_key,visible_indices.size())]
 	if current.has("family_ward") and not visible_indices.is_empty():
 		# An extra reply to Mother must not reshuffle the next unrelated choice.
 		_ensure_policy_seed()

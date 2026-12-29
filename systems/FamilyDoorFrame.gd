@@ -1,7 +1,7 @@
 extends RefCounted
-## Only these three pictures require letterboxing on ultra-wide displays.
+## These table and family pictures require letterboxing on ultra-wide displays.
 ## Keep the mode on the departing snapshot independent of the incoming cut.
-const INSERTS := ["y2_door_room", "y2_door_home", "y2_door_ward"]
+const INSERTS := ["y3_six_bowls", "y2_door_room", "y2_door_home", "y2_door_ward"]
 const META := &"_family_door_insert"
 
 static func show(layer: TextureRect, key: String) -> void:
