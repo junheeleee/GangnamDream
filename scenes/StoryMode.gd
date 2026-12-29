@@ -647,7 +647,7 @@ func _gallery_replay_event_allowed(event_id: String) -> bool:
 	if not _read_only_replay or event_id.is_empty() \
 			or _gallery_replay_snapshot.is_empty():
 		return false
-	if _gallery_replay_snapshot.has("autumn"):
+	if _gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"):
 		return event_id == _gallery_replay_root_id
 	if _gallery_replay_root_id == DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID:
 		var allowed: Array[String] = [
@@ -4223,6 +4223,8 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
 	const SHOP := preload("res://systems/DaeunStore.gd")
+	if _read_only_replay and _gallery_replay_snapshot.has("weekend") and id == _gallery_replay_root_id:
+		return WEEKEND.replay(_gallery_replay_snapshot,LocaleManager.language)
 	if _read_only_replay and _gallery_replay_snapshot.has("autumn") and id == _gallery_replay_root_id:
 		return AUTUMN.new().replay(_gallery_replay_snapshot, LocaleManager.language)
 	if id.begins_with("callback_"):
@@ -5157,7 +5159,7 @@ func _w188_direct_choice_is_valid(event: Dictionary = {}) -> bool:
 		and not str(choice.get("result_text")).strip_edges().is_empty()
 
 func _uses_plain_continue(event_id: String) -> bool:
-	if event_id == AUTUMN.SCENES.nov or (_read_only_replay and _gallery_replay_snapshot.has("autumn")):
+	if event_id == AUTUMN.SCENES.nov or (_read_only_replay and (_gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"))):
 		return true
 	return event_id in [
 		PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
@@ -6099,7 +6101,7 @@ func _load_next_event():
 		== DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID
 	if not _read_only_replay and not is_continuous_fragment:
 		if MetaProgression.is_gallery_replay_root(event_id):
-			if not delays_first_bill_unlock:
+			if not delays_first_bill_unlock and not _current.has("weekend"):
 				# Pair creation owns the only meta write. A valid earlier pair is a
 				# write-once no-op; damaged legacy data is repaired only here, at a
 				# trusted live encounter before the first rendered paragraph.
@@ -11978,7 +11980,7 @@ func _gallery_choice_was_visible(event_id: String, choice_index: int) -> bool:
 	if _gallery_replay_snapshot.is_empty() \
 			or event_id.is_empty() or choice_index < 0:
 		return false
-	if _gallery_replay_snapshot.has("autumn"):
+	if _gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"):
 		return event_id == _gallery_replay_root_id and choice_index == 0
 	var raw_by_event: Variant = _gallery_replay_snapshot.get(
 		"visible_choice_indices", {})
@@ -12414,7 +12416,7 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("deadline") or _current.has("weekend"):
+	if _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
 		if _read_only_replay or not _showing_choices:
 			return
 		var episode := WEEKEND if _current.has("weekend") else DEADLINE

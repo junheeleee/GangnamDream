@@ -154,8 +154,38 @@ func _test(route: String, lang: String, receipt: int, together: bool) -> bool:
 	if read.get("weekend") != ctx.weekend:
 		failure += " saved weekend"
 		return false
+	if not _gallery(event,last,lang,hidden):
+		failure += " gallery"
+		return false
 	ctx.weekend.path = "111111"
 	return D.resume(raw,ctx,true,lang).is_empty()
+
+
+func _gallery(event: Dictionary, answer: int, lang: String, hidden: bool) -> bool:
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	var roots := [H.ID,D.NIGHT]
+	for root in roots:
+		var snapshot := {"scene_id":root,"turn":H.WEEK,"player_name":"김민준","schema":MetaProgression.SCENE_REPLAY_SCHEMA,
+			"moral_tint":0.0,"housing":"gosiwon","weekend":event.weekend,"weekend_answer":answer}
+		var frozen := MetaProgression.validate_scene_replay_snapshot(root,snapshot)
+		if root == D.NIGHT and hidden:
+			if not frozen.is_empty(): return false
+			continue
+		var clip := D.replay(frozen,lang)
+		if clip.is_empty() or clip.choices.size() != 1 or clip.choices[0].has("effects"):
+			return false
+		if clip.description.contains(H.word(147,lang)) != (root == D.NIGHT):
+			return false
+		if clip.description.contains(H.word(164,lang)) != hidden:
+			return false
+		if root == H.ID and clip.description.contains(H.word(76,lang)) != event.weekend.receipt:
+			return false
+		if clip.family_pages.size() != clip.description.split("\n\n").size():
+			return false
+		snapshot.weekend_answer = 2
+		if not MetaProgression.validate_scene_replay_snapshot(root,snapshot).is_empty():
+			return false
+	return before == GameState.serialize()
 
 
 func _run() -> void:

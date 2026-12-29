@@ -112,3 +112,45 @@ static func proof(index: int) -> Dictionary:
 	if row.get("choice_index") == index and valid_record(SCENE.ID,GameState.turn,index,row.get("weekend")):
 		return row.weekend.duplicate()
 	return {}
+
+
+# Keep the two gallery entries separate. The old gallery deliberately
+# preserves the first valid recording across runs, including the train.
+const NIGHT := "arc_daeun_first_night"
+
+
+static func remember(event: Dictionary, answer: int, source: int) -> void:
+	if source != event.family_result_pages.size()-1 or not active() or proof(answer) != event.weekend:
+		return
+	var roots := [SCENE.ID]
+	if not SCENE.at_door(event.weekend.path):
+		roots.append(NIGHT)
+	for root in roots:
+		GameState.record_run_scene_seen(root)
+		MetaProgression.record_scene_replay_pair(root,{
+			"scene_id":root,"schema":MetaProgression.SCENE_REPLAY_SCHEMA,
+			"player_name":GameState.player_name,"housing":GameState.housing,
+			"turn":GameState.turn,"moral_tint":GameState.moral_tint,
+			"weekend":event.weekend.duplicate(),"weekend_answer":answer})
+
+
+static func valid_memory(snapshot: Dictionary) -> bool:
+	var id: String = snapshot.get("scene_id","")
+	var answer: Variant = snapshot.get("weekend_answer")
+	if id not in [SCENE.ID,NIGHT] or not HISTORY._index(answer,2) or snapshot.get("turn") != SCENE.WEEK:
+		return false
+	if not valid_record(SCENE.ID,SCENE.WEEK,int(answer),snapshot.get("weekend")):
+		return false
+	return id == SCENE.ID or not SCENE.at_door(snapshot.weekend.path)
+
+
+static func replay(snapshot: Dictionary, lang: String) -> Dictionary:
+	if not valid_memory(snapshot):
+		return {}
+	var stamp: Dictionary = snapshot.weekend.duplicate()
+	var answer := int(snapshot.weekend_answer)
+	var rows := SCENE.memory_rows(stamp,answer,snapshot.scene_id == NIGHT)
+	var body := SCENE._passage(rows,lang,stamp.receipt)
+	return {"id":snapshot.scene_id, "weekend":stamp, "family_pages":body.pages,
+		"description":body.text, "background":SCENE.STAGE.cut(body.pages.front(),stamp.home).background,
+		"choices":[{"text":preload("res://locale/autumn_meetings.json").data.continue_label[lang]}]}

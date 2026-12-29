@@ -59,11 +59,11 @@ static func _rows(stamp: Dictionary) -> Array:
 		4:
 			if p[3] == "1":
 				return [range(87,90) + range(108,112), [112,121]]
-			return [range(83,86) + range(90,108) + [124,125,126,128] + range(130,136), [136,138]]
+			return [range(83,86) + range(90,108) + [126,128,124,125] + range(130,136), [136,138]]
 		5:
 			if at_door(p):
 				return [[122,123,148,149,150], [151,160]]
-			return [range(113,121) + [124,125,127,129] + range(130,136), [136,138]]
+			return [range(113,121) + [127,129,124,125] + range(130,136), [136,138]]
 		6:
 			# They are already at her door. Do not repeat the bus or invitation.
 			return [range(152,160) + [124,125] + range(132,136), [136,138]]
@@ -104,6 +104,10 @@ static func _settlement(path: String) -> Dictionary:
 		"cast_effects":{"daeun":{"affinity":8}}}
 
 
+static func _ending(path: String, index: int) -> Array:
+	return range(161,165) if at_door(path) else [137 if index == 0 else 139] + range(140,148)
+
+
 static func menu(stamp: Dictionary, lang: String, answer := -1) -> Dictionary:
 	var rows := _rows(stamp)
 	var body := _passage(rows[0],lang,stamp.receipt)
@@ -118,7 +122,7 @@ static func menu(stamp: Dictionary, lang: String, answer := -1) -> Dictionary:
 		if final_choice(stamp.path,i):
 			option = _settlement(stamp.path)
 			option.flags.append(VISITED)
-			var ending := _passage(range(161,165) if at_door(stamp.path) else [137 if i == 0 else 139] + range(140,148),lang,stamp.receipt)
+			var ending := _passage(_ending(stamp.path,i),lang,stamp.receipt)
 			option.result_text = ending.text
 			if i == answer:
 				event.family_result_pages = ending.pages
@@ -127,3 +131,21 @@ static func menu(stamp: Dictionary, lang: String, answer := -1) -> Dictionary:
 		option.text = word(rows[1][i],lang)
 		event.choices.append(option)
 	return event
+
+
+static func memory_rows(stamp: Dictionary, answer: int, night: bool) -> Array:
+	# Follow the actual replies, including the conversation at the door.
+	# Never run the live choices or read another playthrough's facts.
+	var saved: String = stamp.path
+	var shown := stamp.duplicate()
+	var rows := []
+	for i in saved.length()+1:
+		shown.path = saved.left(i)
+		var scene := _rows(shown)
+		rows.append_array(scene[0])
+		rows.append(scene[1][int(saved[i]) if i < saved.length() else answer])
+	rows.append_array(_ending(saved,answer))
+	if at_door(saved):
+		return [] if night else rows
+	var cut := rows.find(124)
+	return rows.slice(cut) if night else rows.slice(0,cut)

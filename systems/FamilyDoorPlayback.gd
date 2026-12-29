@@ -31,6 +31,8 @@ static func present(frame, source: int, force: bool) -> void:
 		push_error("Missing family visit paragraph %s/%s/%s" % [event.id,result,source])
 		return
 	var pages: Array = event.family_result_pages if result else event.family_pages
+	if event.has("weekend") and result and not frame._read_only_replay:
+		preload("res://systems/DaeunWeekend.gd").remember(event,frame._pending_result_choice_index,source)
 	frame._autumn_playback.prepare(frame,pages[source],shot)
 	var art: String = shot.insert if shot.insert != "" else shot.background
 	var changed: bool = frame._event_background_id != art

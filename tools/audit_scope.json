@@ -5281,6 +5281,7 @@
         "tools/DaeunWeekendCheck.*",
         "systems/DaeunWeekend*.gd",
         "locale/daeun_weekend.json",
+        "autoloads/MetaProgression.gd",
         "systems/FamilyDoor*.gd",
         "systems/AutumnMeetings.gd",
         "systems/YearOneFilm.gd",
