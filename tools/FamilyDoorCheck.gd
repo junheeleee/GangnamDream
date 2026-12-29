@@ -144,6 +144,18 @@ func _case(way: int, lang: String) -> bool:
 	GameState.load_from_dict(prefix.duplicate(true))
 	var blocked := way == 1
 	GameState.flags.sangchul_reported = blocked
+	# The reunion stores first_train on Jaehyuk, never on the run itself.
+	# Reading a legacy visit must not create a missing cast member.
+	const REUNION := preload("res://systems/BarracksReunion.gd")
+	GameState.cast.erase("jaehyuk")
+	if D.MEMORY.received_scarf() or GameState.cast.has("jaehyuk"):
+		return _fail("invented reunion")
+	var scarf := (way + LANGUAGES.find(lang)) % 2 == 0
+	if scarf:
+		var prior := REUNION.resolve(DataRegistry.find_event(REUNION.FIRST),
+				{"event_id":REUNION.FIRST, "reunion_replies":"0000"}, false)
+		GameState.apply_cast_effect("jaehyuk", prior.choices[way % 2].cast_effects.jaehyuk)
+
 	GameState.housing = ["gosiwon", "oneroom", "villa", "apartment", "gangnam"][LANGUAGES.find(lang)]
 	if not F.begin_chain([H.VISIT]) or not D.active(H.VISIT):
 		return _fail("no visit")
@@ -204,6 +216,12 @@ func _case(way: int, lang: String) -> bool:
 			return _fail("confession date")
 	var diary := way % 3
 	var notebook := _open(H.CLOSE, lang)
+	var first_line := "thanks" if way == 3 else "thanks_no_ward"
+	if not scarf:
+		first_line = "thanks_no_scarf" if way == 3 else "thanks_pears"
+	if menu.family_door.scarf != scarf or notebook.family_pages[0][0] != first_line \
+			or not str(notebook.description).begins_with(D.SCENE.WORDS.data[first_line][lang]):
+		return _fail("scarf and room in the year-end notebook")
 	const NICKNAME := {"ko":"다섯 그릇", "en":"Five Bowls", "ja":"ご飯五杯", "zh-CN":"五碗饭", "zh-TW":"五碗飯"}
 	var contact: String = preload("res://locale/barracks_reunion.json").data.saved1[lang]
 	var message: String = D.SCENE.WORDS.data.friend[lang]

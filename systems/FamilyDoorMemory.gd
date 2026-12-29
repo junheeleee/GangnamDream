@@ -61,9 +61,10 @@ static func can_call(week: int) -> bool:
 # not create an actor in a save where the reunion never happened.
 static func received_scarf() -> bool:
 	var actor: Variant = GameState.cast.get("jaehyuk")
-	if not actor is Dictionary or not actor.get("flags") is Dictionary:
+	var markers: Variant = actor.get("flags") if actor is Dictionary else null
+	if not markers is Dictionary:
 		return false
-	var flag: Variant = actor.flags.get("first_train")
+	var flag: Variant = markers.get("first_train")
 	return flag is bool and flag
 
 

@@ -7551,11 +7551,11 @@ func _render_current():
 		and str(_pending_restore_context.get("event_id", "")) == SINCHON_OFFER \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 1
-	var cold_first_ktx := not _current.has("family_pages") and str(_current.get("id", "")) == M23_MOTHER_CALL \
+	var cold_first_ktx: bool = not _current.has("family_pages") and str(_current.get("id", "")) == M23_MOTHER_CALL \
 		and str(_pending_restore_context.get("event_id", "")) == M23_MOTHER_CALL \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 0
-	var cold_w96_return := not _current.has("family_pages") and str(_current.get("id", "")) == W96_FATHER_VISIT \
+	var cold_w96_return: bool = not _current.has("family_pages") and str(_current.get("id", "")) == W96_FATHER_VISIT \
 		and str(_pending_restore_context.get("event_id", "")) == W96_FATHER_VISIT \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 3

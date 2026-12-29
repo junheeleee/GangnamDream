@@ -62,7 +62,7 @@ static func menu(id: String, at: int, prior: Dictionary, stamp: Dictionary, lang
 	var start := STAGE.cut(body.pages.front(), stamp.home)
 	if start.is_empty():
 		return {}
-	var event := {"id":id, "title":DataRegistry.find_event(id).get("title",""),
+	var event: Dictionary = {"id":id, "title":DataRegistry.find_event(id).get("title",""),
 		"description":body.text, "background":start.background, "family_pages":body.pages,
 		"family_door":stamp.duplicate(), "choices":[]}
 	if ward != -1:
