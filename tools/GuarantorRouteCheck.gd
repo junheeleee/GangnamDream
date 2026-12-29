@@ -116,6 +116,16 @@ func _legacy() -> bool:
 	return GameState.has_deferred_event("arc_father_06_confession") and not G.prepend([])
 
 
+func start_news(train: bool, lang: String) -> bool:
+	_at(116,lang)
+	_prior(S.DEADLINE.WARNING,108,0,{"deadline":{"friend":false}})
+	GameState.flags.shovel_missing = true
+	GameState.flags.joined_victims = true
+	GameState.flags.shovel_station_photo = train
+	GameState.cast.jaehyuk.flags.first_train = train
+	return _start([S.PHOTO if train else S.REPORT])
+
+
 func _routes(lang: String) -> bool:
 	for index in 4:
 		_at(114,lang)
@@ -134,14 +144,8 @@ func _routes(lang: String) -> bool:
 			if GameState.money != (6000000 if index == 0 else 9000000): return false
 		elif not GameState.flags.get("shovel_station_photo",false): return false
 	for train in [false,true]:
-		_at(116,lang)
-		_prior(S.DEADLINE.WARNING,108,0,{"deadline":{"friend":false}})
-		GameState.flags.shovel_missing = true
-		GameState.flags.joined_victims = true
-		GameState.flags.shovel_station_photo = train
-		GameState.cast.jaehyuk.flags.first_train = train
 		var id := S.PHOTO if train else S.REPORT
-		if not _start([id]) or not _answer(id,[0],0,S.line(174,lang)): return false
+		if not start_news(train,lang) or not _answer(id,[0],0,S.line(174,lang)): return false
 	for partner in [false,true]:
 		_at(120,lang)
 		if partner:

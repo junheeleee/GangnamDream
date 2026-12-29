@@ -56,11 +56,14 @@ func _run() -> void:
 		LocaleManager.set_language(lang)
 		DataRegistry.reload()
 		for way in 6:
-			path = "%s/%d" % [lang, way]
-			if not _case(way, lang):
-				ok = false
+			for legacy in [false, true]:
+				path = "%s/%d/legacy=%s" % [lang, way, legacy]
+				if not _case(way, lang, legacy):
+					ok = false
+					break
+				runs += 1
+			if not ok:
 				break
-			runs += 1
 		await get_tree().process_frame
 	await AudioManager.drain_pending_timers_for_exit()
 	BGMPlayer.stop()
@@ -73,11 +76,11 @@ func _run() -> void:
 	while Time.get_ticks_msec() < until:
 		OS.delay_msec(5)
 		await get_tree().process_frame
-	if not ok or runs != 30 or receipts != 80:
+	if not ok or runs != 60 or receipts != 160:
 		push_error("DEADLINE_CHECK_FAIL %s %s W%d receipt=%d" % [path, error, GameState.turn, receipts])
 		get_tree().quit(1)
 		return
-	print("DEADLINE_CHECK_OK runs=30 receipts=80 langs=5")
+	print("DEADLINE_CHECK_OK runs=60 receipts=160 langs=5")
 	get_tree().quit()
 
 
@@ -141,8 +144,11 @@ func _commit(event: Dictionary, id: String, answer: int, expense: int, lang: Str
 	return true
 
 
-func _load_prefix(train: bool, lang: String) -> void:
-	GameState.load_from_dict(prefix.duplicate(true))
+func _load_prefix(train: bool, lang: String, legacy: bool) -> void:
+	var start := prefix.duplicate(true)
+	if legacy:
+		start.flags.erase(F.GUARANTOR.OPT_IN)
+	GameState.load_from_dict(start)
 	GameState.cast.erase("hyunsu")
 	GameState.flags.arc_intro_hyunsu_seen = true
 	GameState.housing = ["gosiwon","oneroom","villa","apartment","gangnam"][LANGUAGES.find(lang)]
@@ -150,14 +156,14 @@ func _load_prefix(train: bool, lang: String) -> void:
 		GameState.apply_cast_effect("jaehyuk",{"flags":["first_train","answered_mother"]})
 
 
-func _case(way: int, lang: String) -> bool:
+func _case(way: int, lang: String, legacy: bool) -> bool:
 	var train := way < 3
 	var route := way % 3
-	_load_prefix(train,lang)
+	_load_prefix(train,lang,legacy)
 	var roots := ["arc_y3_father_avoidance_document"]
 	if D.due() != H.PITCH or not F.begin_chain(roots) or roots != [H.PITCH,"arc_y3_father_avoidance_document"]:
 		return _fail("parallel document")
-	_load_prefix(train,lang)
+	_load_prefix(train,lang,legacy)
 	if not F.begin_chain([H.PITCH]):
 		return _fail("no pitch")
 	var event := _open(H.PITCH,lang)
@@ -253,6 +259,10 @@ func _case(way: int, lang: String) -> bool:
 	var paid := answer == 0 and route < 2
 	if not _commit(D.advance(warning,answer,lang),H.WARNING,answer,-500000 if paid else 0,lang):
 		return false
-	if GameState.flags.get("tried_to_withdraw",false) != paid or not GameState.has_deferred_event("arc_jaehyuk_04a_ghost" if route < 2 else "arc_jaehyuk_04b_counter"):
+	# Only the original campaign schedules a fixed confrontation. The
+	# roster choice in the new run must leave W114 up to the player.
+	if GameState.flags.get("tried_to_withdraw",false) != paid \
+			or GameState.has_deferred_event("arc_jaehyuk_04a_ghost") != (legacy and route < 2) \
+			or GameState.has_deferred_event("arc_jaehyuk_04b_counter") != (legacy and route == 2):
 		return _fail("follow up")
 	return F.close_chain()

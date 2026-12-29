@@ -150,6 +150,9 @@ W188_LEGACY_CHOICES_SHA256 = {
 
 SANGCHUL_LIVE_ID = "arc_sangchul_year3"
 SANGCHUL_PASSED_ID = "arc_sangchul_year3_father_passed"
+# Original zero-based index in arc_year3_drama. Appending a new story
+# must never move this scene in an existing save.
+SANGCHUL_PASSED_INDEX = 33
 
 GROUPS = {
     "m39": (
@@ -565,9 +568,11 @@ def validate_late_father_content(
     if ko_year3_order != en_year3_order:
         errors.append("Sangchul Year 3 KO/EN event order drifted")
     for label, order in (("KO", ko_year3_order), ("EN", en_year3_order)):
-        if not order or order[-1] != SANGCHUL_PASSED_ID:
+        if (not order or len(order) <= SANGCHUL_PASSED_INDEX
+                or order[SANGCHUL_PASSED_INDEX] != SANGCHUL_PASSED_ID
+                or order.count(SANGCHUL_PASSED_ID) != 1):
             errors.append(
-                f"{label} Sangchul passed variant must be appended to preserve existing indices"
+                f"{label} Sangchul passed variant must remain at index {SANGCHUL_PASSED_INDEX}"
             )
         if order.count(SANGCHUL_LIVE_ID) != 1 \
                 or order.count(SANGCHUL_PASSED_ID) != 1:
@@ -2013,7 +2018,8 @@ func _load_next_event():
             "choices": en_passed_choices,
         },
     }
-    year3_order = [SANGCHUL_LIVE_ID, "preserved_event", SANGCHUL_PASSED_ID]
+    year3_order = [SANGCHUL_LIVE_ID, *(f"old_{i}" for i in range(SANGCHUL_PASSED_INDEX - 1)),
+                   SANGCHUL_PASSED_ID, "new_event"]
     check(
         not validate_late_father_content(
             content_ko, content_en, year3_order, year3_order),
@@ -2040,7 +2046,7 @@ func _load_next_event():
             unsupported_root, content_en, year3_order, year3_order)),
         "unsupported event-root mapping mutation was not detected",
     )
-    inserted_order = [SANGCHUL_LIVE_ID, SANGCHUL_PASSED_ID, "preserved_event"]
+    inserted_order = ["unexpected", *year3_order[:-1]]
     check(
         bool(validate_late_father_content(
             content_ko, content_en, inserted_order, inserted_order)),
