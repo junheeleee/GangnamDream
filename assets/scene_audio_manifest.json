@@ -39,6 +39,8 @@
     "sangchul_cafe_stairs": "intentional_silence",
     "sangchul_old_office_landing_w216": "intentional_silence",
     "finale_cafe_rear_papers": "intentional_silence",
+    "changwon_bath_tiles": "jjimjilbang",
+    "changwon_bath_bench": "street",
     "changwon_family_stairwell": "apartment",
     "changwon_station_arrival_gate": "intentional_silence",
     "changwon_home_medication_table": "intentional_silence",
@@ -681,6 +683,7 @@
     "intentional_silence": []
   },
   "cg": {
+    "y3_slipping_hand": {"ambience": "oneroom"},
     "y3_six_bowls": {"ambience": "oneroom"},
     "y2_door_room": {"ambience": "goshiwon_hallway"},
     "y2_door_home": {"ambience": "current_housing"},
