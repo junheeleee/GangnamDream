@@ -2595,6 +2595,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const ARRIVAL := preload("res://systems/FirstArrival.gd")
+	if event.has("arrival") or ARRIVAL.owns(event.get("id","")):
+		if not ARRIVAL.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 	if event.has("guarantor") or GUARANTOR.owns(event.get("id","")):
 		if not GUARANTOR.can_commit(event,authored_choice,LocaleManager.language):
@@ -2904,6 +2908,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("arrival"):
+		event_entry.arrival = event.arrival.duplicate()
 	if event.has("guarantor"):
 		event_entry.guarantor = event.guarantor.duplicate()
 		if id == GUARANTOR.S.APPROACH and receipt_choice_index in [1,3] and event.guarantor.train:
