@@ -3340,3 +3340,10 @@ func _check_exam_ticket() -> void:
 	f.jiyeon_exam_accepted = true
 	if EventManager.deferred_event_is_eligible(POSTCARD):
 		errors.append("stale queued postcard reached the partner")
+	GameState.turn = 225
+	f.arc_jiyeon_year5_news_seen = true
+	f[SPEECH.TICKET] = true
+	GameState.deferred_events.clear()
+	GameState.add_deferred_event(POSTCARD, 1)
+	if SPEECH.VISITS.exam_couple() or GameState.has_deferred_event(POSTCARD) or EventManager.deferred_event_is_eligible(POSTCARD):
+		errors.append("the W194 separation made the W110 farewell news again")

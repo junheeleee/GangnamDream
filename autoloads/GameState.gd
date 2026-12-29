@@ -2914,6 +2914,8 @@ func apply_choice(event, authored_choice) -> bool:
 			event_entry["room_fee"] = -roundi(cash_paid)
 	if not speech.is_empty():
 		event_entry[speech] = true
+		if speech == JIYEON_SPEECH.TICKET:
+			flags[speech] = true
 	if workday_employed:
 		event_entry["workday_employed"] = true
 	if offer_phone_choice:
@@ -6122,7 +6124,7 @@ func load_from_dict(data):
 
 ## 그림자 이벤트 — N턴 후 자동 발동 예약
 func add_deferred_event(event_id: String, delay: int) -> void:
-	if event_id == JIYEON_SPEECH.VISITS.BUSAN_POSTCARD and JIYEON_SPEECH.VISITS.exam_couple():
+	if event_id == JIYEON_SPEECH.VISITS.BUSAN_POSTCARD and JIYEON_SPEECH.VISITS.already_knows_busan():
 		return
 	if event_id.is_empty():
 		return

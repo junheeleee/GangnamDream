@@ -165,6 +165,12 @@ static func exam_couple() -> bool:
 
 
 const BUSAN_POSTCARD := "callback_jiyeon_busan_postcard"
+const EXAM_TICKET := "jiyeon_exam_ticket"
+
+
+static func already_knows_busan() -> bool:
+	# A later breakup cannot turn a farewell into news again.
+	return is_same(GameState.flags.get(EXAM_TICKET), true) or exam_couple()
 
 
 static func partner() -> String:

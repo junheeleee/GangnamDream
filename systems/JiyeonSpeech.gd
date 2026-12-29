@@ -9,7 +9,7 @@ const POLITE := "jiyeon_polite_speech"
 const ARTICLE := "arc_jiyeon_father_records"
 const CALL := "jiyeon_article_call"
 const CALL_PLAIN := "jiyeon_article_call_plain"
-const TICKET := "jiyeon_exam_ticket"
+const TICKET := VISITS.EXAM_TICKET
 const READINGS := [RECORD, POLITE, CALL, CALL_PLAIN, TICKET]
 
 
