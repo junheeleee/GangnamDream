@@ -121,7 +121,25 @@ func _imga() -> void:
 			_check(touched.has(i) and not I.line(i,language).is_empty(), "Imga %s" % i)
 
 
+func _blocking() -> void:
+	const T := preload("res://systems/GuarantorStage.gd")
+	for pair in [[147,"jaehyuk"],[152,"friend_mother"],[109,"player"],[117,"player"]]:
+		_check(T.passage([pair[0]],"ko",false).pages[0][2] == pair[1], "Shovel speaker %d" % pair[0])
+	_check(T.passage([129],"ko",true).pages[0][2] == "player", "Who turned the notebook")
+	for home in preload("res://systems/FamilyDoorHistory.gd").HOMES:
+		for n in [71,117,183,190]:
+			var shot := T.cut(["imga",n,""],home)
+			var place: String = "street_day" if n == 117 else (ImageRegistry.night_home_background(home) if n == 71 else home)
+			_check(shot.background == place and shot.portrait == "" and not shot.participants.has("sangchul"),
+				"Carried the meeting into a different place at %d" % n)
+		_check(T.cut(["imga",70,""],home).portrait != "" and T.cut(["imga",73,"sangchul"],home).portrait != "",
+			"Lost office before leaving")
+		_check(T.cut(["shovel",52,"hyunsu"],home).portrait == "hyunsu_normal_y3", "Hyunsu at the door")
+		_check(T.cut(["shovel",232,""],home).channel == "narration", "A thought cannot be a received text")
+
+
 func _run() -> void:
+	_blocking()
 	_shovel()
 	_imga()
 	if passed:
