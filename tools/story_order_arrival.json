@@ -1,0 +1,2889 @@
+{
+  "parent": "22266e48e89c2fb15fe13229e26bdc980470c2f29f44810e19f6856161b95e2a",
+  "routes": {
+    "care_s01": {
+      "weeks": {
+        "148": [
+          "arc_daeun_year4_together",
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "hyunsu_year4_echo"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "156": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "158": [],
+        "165": [
+          "callback_called_about_medication_echo"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "173": [
+          "health_sleep_debt"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "178": [
+          "health_checkup_00"
+        ],
+        "182": [
+          "arc_daeun_the_test"
+        ],
+        "183": [
+          "arc_y4_first_list"
+        ],
+        "197": [
+          "callback_rushed_to_father_moment"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "205": [
+          "callback_birthday_rest_echo"
+        ],
+        "207": [],
+        "209": [
+          "callback_daeun_year3_stable_echo"
+        ],
+        "221": [
+          "callback_cut_sns_echo"
+        ],
+        "222": [
+          "arc_37_ending_peace"
+        ],
+        "223": [],
+        "225": [
+          "callback_gangnam_reason_father_echo"
+        ],
+        "226": [
+          "arc_y5_saturday_daeun"
+        ],
+        "227": [],
+        "228": [],
+        "230": [
+          "arc_y5_october_sound"
+        ],
+        "231": [],
+        "233": [
+          "callback_walked_alone_35_echo"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_midpoint_steady_echo"
+        ],
+        "238": [],
+        "239": []
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "155": [
+          0
+        ],
+        "156": [
+          0
+        ],
+        "158": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "167": [
+          1
+        ],
+        "168": [],
+        "173": [
+          0
+        ],
+        "174": [
+          0,
+          2
+        ],
+        "175": [
+          0
+        ],
+        "178": [
+          0
+        ],
+        "182": [
+          1
+        ],
+        "183": [],
+        "185": [
+          0,
+          2
+        ],
+        "190": [
+          1
+        ],
+        "192": [
+          0,
+          1
+        ],
+        "195": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [],
+        "205": [
+          0
+        ],
+        "207": [
+          2
+        ],
+        "209": [
+          1
+        ],
+        "221": [
+          0
+        ],
+        "222": [
+          1,
+          0,
+          0
+        ],
+        "223": [
+          1
+        ],
+        "225": [
+          0
+        ],
+        "226": [
+          0
+        ],
+        "227": [
+          0
+        ],
+        "228": [
+          1
+        ],
+        "230": [
+          0
+        ],
+        "231": [
+          1
+        ],
+        "233": [
+          2
+        ],
+        "235": [
+          2
+        ],
+        "236": [
+          0
+        ],
+        "237": [
+          0
+        ],
+        "238": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "239": [
+          0
+        ]
+      },
+      "decisions": "4aaf9f6717fb72f5207478c8a3e88c060d632d056665edf55e771731c842746b",
+      "stamp": "da5366fa3c1ae902690c5073b62dc529ca029c3b8648f6c220a25a7890b69cb2"
+    },
+    "days_off": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "arc_first_real_win"
+        ],
+        "162": [],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "166": [
+          "drama_burnout_warning"
+        ],
+        "167": [
+          "arc_y4_family_table_missed"
+        ],
+        "170": [
+          "callback_invest_mindset_echo"
+        ],
+        "173": [
+          "callback_gangnam_vow_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx",
+          "health_checkup_00"
+        ],
+        "182": [
+          "arc_y4_first_window"
+        ],
+        "189": [
+          "story_four_year",
+          "health_burnout_signal"
+        ],
+        "197": [
+          "arc_y4_marriage_talk"
+        ],
+        "205": [
+          "arc_jiyeon_wedding_gap",
+          "arc_jiyeon_wedding_guest_list",
+          "arc_jiyeon_wedding_gap_decision"
+        ],
+        "206": [
+          "arc_jiyeon_wedding_night",
+          "arc_jiyeon_wedding_night_window",
+          "arc_jiyeon_wedding_night_choice"
+        ],
+        "207": [
+          "gamble_y5_last_table"
+        ],
+        "211": [
+          "work_burnout_monday"
+        ],
+        "212": [],
+        "214": [],
+        "218": [
+          "arc_y5_first_call"
+        ],
+        "225": [
+          "callback_asked_hyunsu_plan_echo"
+        ],
+        "226": [
+          "drama_burnout_warning"
+        ],
+        "227": [
+          "arc_y5_saturday_jiyeon"
+        ],
+        "228": [
+          "arc_jiyeon_verdict",
+          "arc_jiyeon_verdict_voice",
+          "arc_jiyeon_verdict_decision"
+        ],
+        "229": [
+          "callback_called_about_medication_echo"
+        ],
+        "230": [
+          "arc_y5_october_office"
+        ],
+        "233": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_honest_comparison_echo"
+        ],
+        "240": [
+          "arc_final_countdown",
+          "arc_y5_final_week_jiyeon_outbound"
+        ]
+      },
+      "undo": {
+        "146": [
+          2
+        ],
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          1
+        ],
+        "162": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "166": [],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "171": [
+          1
+        ],
+        "173": [
+          1
+        ],
+        "174": [
+          0,
+          2
+        ],
+        "177": [
+          1
+        ],
+        "180": [
+          1
+        ],
+        "181": [
+          1
+        ],
+        "182": [
+          1
+        ],
+        "188": [
+          1
+        ],
+        "189": [
+          1
+        ],
+        "190": [
+          2
+        ],
+        "192": [
+          2,
+          0
+        ],
+        "194": [
+          1
+        ],
+        "196": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "201": [
+          1
+        ],
+        "204": [
+          2
+        ],
+        "205": [
+          0
+        ],
+        "206": [],
+        "207": [
+          2
+        ],
+        "210": [
+          1
+        ],
+        "211": [],
+        "212": [
+          2
+        ],
+        "214": [
+          1
+        ],
+        "217": [
+          1
+        ],
+        "218": [
+          0
+        ],
+        "221": [
+          0
+        ],
+        "222": [
+          2
+        ],
+        "225": [
+          1
+        ],
+        "226": [
+          1
+        ],
+        "227": [],
+        "228": [],
+        "229": [
+          1
+        ],
+        "230": [
+          1
+        ],
+        "233": [
+          0
+        ],
+        "235": [
+          1
+        ],
+        "237": [
+          0
+        ],
+        "240": [
+          1,
+          2
+        ]
+      },
+      "decisions": "2ae82d0b539ff7d80ac00ced831bd9349ff3b7679ed4c25a192d5832cfcd5a12",
+      "stamp": "7beadfe542c4e8eeb9bf178b6a7cfaf41bb5bfdea82910c521c3c8ad7234e750"
+    },
+    "diligent_s01": {
+      "weeks": {
+        "148": [
+          "hyunsu_year4_echo",
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "arc_36_trust_crack"
+        ],
+        "151": [
+          "health_sleep_debt"
+        ],
+        "156": [],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "167": [
+          "arc_y4_family_commitment_none"
+        ],
+        "237": [
+          "cb_crack_hardened_echo"
+        ]
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "150": [
+          1
+        ],
+        "151": [
+          1
+        ],
+        "153": [
+          1
+        ],
+        "154": [
+          1,
+          1
+        ],
+        "156": [
+          0
+        ],
+        "157": [
+          1
+        ],
+        "161": [
+          0
+        ],
+        "164": [
+          1
+        ],
+        "167": [
+          2
+        ],
+        "174": [
+          0,
+          0
+        ],
+        "177": [
+          1
+        ],
+        "180": [
+          1
+        ],
+        "182": [
+          0
+        ],
+        "185": [
+          0,
+          2
+        ],
+        "192": [
+          0,
+          3
+        ],
+        "213": [
+          1
+        ],
+        "229": [
+          0
+        ],
+        "230": [
+          1
+        ],
+        "237": [
+          0
+        ]
+      },
+      "decisions": "fffdb357699f6eec25519d0864a03e1774b481cec4424b210d1f416d6501ffbd",
+      "stamp": "16a718418ea2342df05fcee0339fd8034e9ce8ef5d347fad043bd5761a05eeed"
+    },
+    "firm_job": {
+      "weeks": {
+        "148": [
+          "arc_daeun_year4_together",
+          "health_insomnia"
+        ],
+        "149": [],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "arc_35_path_cost"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "156": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "158": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "159": [
+          "work_burnout_monday"
+        ],
+        "163": [],
+        "166": [
+          "drama_burnout_warning"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "171": [
+          "arc_y4_first_room"
+        ],
+        "172": [],
+        "173": [
+          "callback_hid_room_parents_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx",
+          "health_checkup_00"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "178": [],
+        "179": [],
+        "180": [
+          "arc_36_night_doubt"
+        ],
+        "181": [
+          "arc_y4_bill_night"
+        ]
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "149": [
+          1
+        ],
+        "150": [
+          1
+        ],
+        "152": [
+          0
+        ],
+        "155": [
+          1,
+          1
+        ],
+        "156": [
+          0
+        ],
+        "157": [
+          1
+        ],
+        "158": [
+          0,
+          0
+        ],
+        "159": [
+          0
+        ],
+        "163": [
+          0
+        ],
+        "166": [],
+        "168": [],
+        "171": [
+          0
+        ],
+        "172": [
+          1
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          0,
+          0
+        ],
+        "175": [
+          0
+        ],
+        "177": [
+          2
+        ],
+        "180": [],
+        "181": []
+      },
+      "decisions": "ba808487cbfb5a9d97bf57c3c75d6eaacfe46b63254f134489fd1ec4ae581a8f",
+      "stamp": "660a6d452b995f703ca65029cfa6360f011da9b896b685fec03eaf80f138a291"
+    },
+    "firm_notes": {
+      "weeks": {
+        "147": [],
+        "148": [
+          "arc_daeun_year4_together"
+        ],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "hyunsu_year4_echo"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "188": [
+          "arc_father_passing",
+          "arc_father_passing_deal_room",
+          "arc_father_passing_deal_morning"
+        ],
+        "192": [
+          "arc_year4_close_father_passed",
+          "arc_year4_scene"
+        ],
+        "200": [
+          "callback_chose_money_father_echo"
+        ],
+        "201": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side_father_passed",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_honest",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "202": [
+          "hyunsu_year5_call_father_passed"
+        ],
+        "203": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "224": [
+          "arc_father_legacy"
+        ],
+        "237": [
+          "callback_sangchul_quietly_distanced_echo"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          0
+        ],
+        "154": [
+          1,
+          0,
+          0
+        ],
+        "155": [
+          0
+        ],
+        "157": [
+          1
+        ],
+        "168": [],
+        "173": [
+          0
+        ],
+        "175": [
+          0
+        ],
+        "177": [
+          1
+        ],
+        "181": [
+          2
+        ],
+        "185": [
+          0,
+          1
+        ],
+        "188": [
+          1
+        ],
+        "190": [
+          0
+        ],
+        "192": [
+          0,
+          2
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          1
+        ],
+        "202": [],
+        "203": [],
+        "213": [
+          0
+        ],
+        "218": [
+          1
+        ],
+        "221": [
+          1
+        ],
+        "224": [],
+        "229": [
+          1
+        ],
+        "233": [
+          0
+        ],
+        "237": [
+          1
+        ]
+      },
+      "decisions": "301f793b33bcb91626c39c489f7bef5d016672ca8b0636dc6f8259a856446ead",
+      "stamp": "660a6d452b995f703ca65029cfa6360f011da9b896b685fec03eaf80f138a291"
+    },
+    "firm_walk": {
+      "weeks": {
+        "147": [],
+        "148": [
+          "arc_daeun_year4_together"
+        ],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "hyunsu_year4_echo"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_honest",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "218": [
+          "arc_y5_first_call"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          0
+        ],
+        "152": [
+          0
+        ],
+        "155": [
+          0
+        ],
+        "168": [],
+        "175": [
+          1
+        ],
+        "177": [
+          2
+        ],
+        "189": [
+          0
+        ],
+        "192": [
+          0,
+          1
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [],
+        "204": [
+          2
+        ],
+        "210": [
+          1
+        ],
+        "218": [
+          1
+        ],
+        "229": [
+          2
+        ],
+        "240": [
+          2,
+          0
+        ]
+      },
+      "decisions": "d604c3cbce32cbc4be7ec342e8c57925e247bc851f729180b121467fc2a2d699",
+      "stamp": "660a6d452b995f703ca65029cfa6360f011da9b896b685fec03eaf80f138a291"
+    },
+    "firm_water": {
+      "weeks": {
+        "148": [
+          "arc_daeun_year4_together",
+          "health_insomnia"
+        ],
+        "149": [],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "arc_35_path_cost"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "156": [
+          "arc_36_reality_check",
+          "arc_year_three_crossroads"
+        ],
+        "158": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "159": [
+          "work_burnout_monday"
+        ],
+        "163": [],
+        "166": [
+          "drama_burnout_warning"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "171": [
+          "arc_y4_first_room"
+        ],
+        "172": [],
+        "173": [
+          "callback_hid_room_parents_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx",
+          "health_checkup_00"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "178": [],
+        "179": [],
+        "180": [
+          "arc_36_night_doubt"
+        ],
+        "181": [
+          "arc_y4_bill_night"
+        ]
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "149": [
+          1
+        ],
+        "150": [
+          1
+        ],
+        "152": [
+          0
+        ],
+        "155": [
+          1,
+          1
+        ],
+        "156": [
+          0
+        ],
+        "157": [
+          1
+        ],
+        "158": [
+          0,
+          0
+        ],
+        "159": [
+          0
+        ],
+        "163": [
+          0
+        ],
+        "166": [],
+        "168": [],
+        "171": [
+          0
+        ],
+        "172": [
+          1
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          0,
+          0
+        ],
+        "175": [
+          0
+        ],
+        "177": [
+          2
+        ],
+        "180": [],
+        "181": []
+      },
+      "decisions": "9789a5c26ef0e80894b4b32beab254dd84441adc0f014756bc7aaea800afd7ec",
+      "stamp": "660a6d452b995f703ca65029cfa6360f011da9b896b685fec03eaf80f138a291"
+    },
+    "founder_s01": {
+      "weeks": {
+        "147": [],
+        "148": [
+          "arc_daeun_year4_together"
+        ],
+        "150": [
+          "arc_daeun_proposal_answer",
+          "hyunsu_year4_echo"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "218": [
+          "arc_y5_first_map"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          0
+        ],
+        "155": [
+          0
+        ],
+        "168": [],
+        "175": [
+          0
+        ],
+        "177": [
+          2
+        ],
+        "192": [
+          0,
+          1
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [],
+        "210": [
+          0
+        ],
+        "218": [
+          0
+        ],
+        "229": [
+          0
+        ],
+        "236": [
+          3
+        ]
+      },
+      "decisions": "fd147f65b068af0aaa1a31c8823738b4d7718eca7fe205108f7649b241ded9ea",
+      "stamp": "660a6d452b995f703ca65029cfa6360f011da9b896b685fec03eaf80f138a291"
+    },
+    "gamble_chase_job": {
+      "weeks": {
+        "147": [
+          "arc_minseo_01_meet"
+        ],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "hyunsu_year4_echo"
+        ],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "170": [
+          "callback_gangnam_vow_echo"
+        ],
+        "173": [
+          "callback_shared_doubt_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_jiyeon_document_gap"
+        ],
+        "182": [
+          "arc_y4_first_window"
+        ],
+        "207": [
+          "gamble_y5_last_table"
+        ],
+        "209": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "218": [
+          "callback_hyunsu_drift_talked_echo"
+        ],
+        "221": [
+          "callback_asked_hyunsu_plan_echo"
+        ],
+        "225": [
+          "callback_called_about_medication_echo"
+        ],
+        "228": [
+          "arc_jiyeon_verdict",
+          "arc_jiyeon_verdict_fear",
+          "arc_jiyeon_verdict_decision"
+        ],
+        "229": [
+          "callback_honest_comparison_echo"
+        ],
+        "230": [
+          "arc_y5_october_commute"
+        ],
+        "233": [
+          "gamble_y5_empty_hands"
+        ],
+        "240": [
+          "arc_final_countdown",
+          "arc_y5_final_week_jiyeon_outbound"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [
+          1
+        ],
+        "149": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "151": [
+          0
+        ],
+        "153": [
+          2
+        ],
+        "157": [
+          0
+        ],
+        "160": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "171": [
+          1
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          1,
+          3
+        ],
+        "177": [
+          2
+        ],
+        "180": [
+          2
+        ],
+        "181": [
+          2
+        ],
+        "182": [
+          0
+        ],
+        "190": [
+          0
+        ],
+        "192": [
+          0,
+          0
+        ],
+        "193": [
+          0,
+          1
+        ],
+        "195": [
+          0
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          1
+        ],
+        "205": [
+          1,
+          0,
+          1
+        ],
+        "207": [],
+        "208": [
+          0
+        ],
+        "209": [
+          1
+        ],
+        "210": [
+          0
+        ],
+        "213": [
+          0
+        ],
+        "217": [
+          2
+        ],
+        "218": [
+          0
+        ],
+        "219": [
+          2
+        ],
+        "221": [
+          0
+        ],
+        "225": [
+          0
+        ],
+        "227": [
+          0
+        ],
+        "228": [
+          0,
+          0,
+          1
+        ],
+        "229": [
+          0
+        ],
+        "230": [
+          0
+        ],
+        "233": [
+          1
+        ],
+        "236": [
+          2
+        ],
+        "240": [
+          1,
+          1
+        ]
+      },
+      "decisions": "90437342b2be508efa7abe76d6bc5292c12682a21704c5d77dcd20736a05f24d",
+      "stamp": "660f1ed0355347331591287d17ce28a0c9ab556caa8f8195a279e2fcb5a1b0c4"
+    },
+    "gamble_small_job": {
+      "weeks": {
+        "148": [
+          "hyunsu_year4_echo",
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "arc_36_trust_crack"
+        ],
+        "151": [],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "167": [
+          "arc_y4_family_commitment_none"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_document_gap"
+        ],
+        "185": [
+          "arc_y4_father_crisis_contact",
+          "arc_y4_father_final_contact_present"
+        ],
+        "207": [],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_minseo_real_talk_echo"
+        ],
+        "238": []
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "151": [
+          1
+        ],
+        "152": [
+          0
+        ],
+        "153": [
+          2
+        ],
+        "154": [
+          1,
+          1
+        ],
+        "157": [
+          1
+        ],
+        "164": [
+          1
+        ],
+        "167": [
+          1
+        ],
+        "177": [
+          1
+        ],
+        "185": [
+          2,
+          3
+        ],
+        "192": [
+          0,
+          3
+        ],
+        "195": [
+          0
+        ],
+        "207": [
+          2
+        ],
+        "229": [
+          2
+        ],
+        "235": [
+          2
+        ],
+        "236": [
+          0
+        ],
+        "237": [
+          0
+        ],
+        "238": [
+          0,
+          0
+        ]
+      },
+      "decisions": "6b6165a9426efac9676596d5c9a4b99699c1077f09c307026f75618d6a30c830",
+      "stamp": "16a718418ea2342df05fcee0339fd8034e9ce8ef5d347fad043bd5761a05eeed"
+    },
+    "loss_s01": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call",
+          "arc_35_path_cost"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "hyunsu_year4_echo"
+        ],
+        "166": [],
+        "188": [
+          "arc_father_passing",
+          "arc_father_passing_platform",
+          "arc_father_passing_hospital_room"
+        ],
+        "200": [
+          "hyunsu_year5_call_father_passed"
+        ],
+        "201": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "202": []
+      },
+      "undo": {
+        "146": [
+          0
+        ],
+        "147": [
+          0
+        ],
+        "148": [
+          1
+        ],
+        "150": [
+          0
+        ],
+        "157": [
+          1
+        ],
+        "166": [
+          1
+        ],
+        "167": [
+          1
+        ],
+        "185": [
+          1,
+          1
+        ],
+        "188": [
+          1,
+          2,
+          0
+        ],
+        "192": [
+          0,
+          1
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [
+          0
+        ],
+        "229": [
+          1
+        ],
+        "236": [
+          1
+        ]
+      },
+      "decisions": "0d43619d4ddda94566a8c87c86285ab3eb1c315e794dbde856da6fe94590fcbf",
+      "stamp": "1ed588efb6fa13d2a115ecbfbaddc7e1d8220f189dd3152ca05298ccad530f9d"
+    },
+    "overtime": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "arc_first_real_win"
+        ],
+        "162": [],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "166": [
+          "drama_burnout_warning"
+        ],
+        "167": [
+          "arc_y4_family_table_missed"
+        ],
+        "168": [
+          "health_checkup_00"
+        ],
+        "170": [
+          "callback_invest_mindset_echo"
+        ],
+        "173": [
+          "callback_gangnam_vow_echo"
+        ],
+        "176": [
+          "health_burnout_signal"
+        ],
+        "182": [
+          "arc_y4_first_window"
+        ],
+        "184": [
+          "work_burnout_monday"
+        ],
+        "194": [
+          "arc_jiyeon_year5_return",
+          "drama_burnout_warning"
+        ],
+        "195": [
+          "health_checkup_00"
+        ],
+        "196": [
+          "gamble_y5_stop_ahead"
+        ],
+        "197": [
+          "callback_shared_doubt_echo"
+        ],
+        "198": [
+          "amb_headhunter_00"
+        ],
+        "203": [
+          "health_burnout_signal"
+        ],
+        "207": [],
+        "209": [
+          "callback_hyunsu_comforted_echo"
+        ]
+      },
+      "undo": {
+        "146": [
+          2
+        ],
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          1
+        ],
+        "162": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "166": [],
+        "167": [
+          2
+        ],
+        "168": [],
+        "170": [
+          0
+        ],
+        "171": [
+          1
+        ],
+        "173": [
+          1
+        ],
+        "174": [
+          0,
+          2
+        ],
+        "176": [],
+        "177": [
+          1
+        ],
+        "180": [
+          1
+        ],
+        "181": [
+          1
+        ],
+        "182": [
+          1
+        ],
+        "184": [],
+        "188": [
+          1
+        ],
+        "189": [
+          1
+        ],
+        "190": [
+          2
+        ],
+        "192": [
+          2,
+          0
+        ],
+        "194": [
+          1
+        ],
+        "195": [
+          1
+        ],
+        "196": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "198": [],
+        "203": [],
+        "204": [
+          2
+        ],
+        "207": [
+          2
+        ],
+        "209": [
+          0
+        ],
+        "212": [
+          1
+        ],
+        "213": [
+          1
+        ],
+        "214": [
+          1
+        ],
+        "216": [
+          0
+        ],
+        "217": [
+          1
+        ]
+      },
+      "decisions": "89d81e061355749e92dfe1bc7c69026f273e5a219099e5b7a921fd10a57ebffe",
+      "stamp": "7beadfe542c4e8eeb9bf178b6a7cfaf41bb5bfdea82910c521c3c8ad7234e750"
+    },
+    "people_s03": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "arc_first_real_win"
+        ],
+        "158": [
+          "health_insomnia"
+        ],
+        "165": [
+          "callback_hid_room_parents_echo"
+        ],
+        "170": [
+          "callback_jiyeon_real_talk_echo"
+        ],
+        "173": [
+          "callback_honest_comparison_echo"
+        ],
+        "197": [
+          "callback_congratulated_friend_echo"
+        ],
+        "209": [
+          "callback_gangnam_reason_father_echo"
+        ],
+        "217": [
+          "callback_reached_out_35_echo"
+        ],
+        "233": [
+          "callback_midpoint_steady_echo"
+        ],
+        "237": [
+          "callback_goal_grounded_echo"
+        ]
+      },
+      "undo": {
+        "146": [
+          0
+        ],
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          1
+        ],
+        "154": [
+          1,
+          1
+        ],
+        "155": [
+          2
+        ],
+        "156": [
+          1
+        ],
+        "158": [],
+        "165": [
+          1
+        ],
+        "170": [
+          1
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          0,
+          1
+        ],
+        "177": [
+          0
+        ],
+        "180": [
+          1
+        ],
+        "185": [
+          1,
+          0
+        ],
+        "189": [
+          1
+        ],
+        "190": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "209": [
+          0
+        ],
+        "217": [
+          0
+        ],
+        "233": [
+          0
+        ],
+        "237": [
+          0
+        ]
+      },
+      "decisions": "f6b474c48313d8ff0b81dd8b42c7764f5ccbae2a2eeedf1c690edcc62f82adab",
+      "stamp": "1ed588efb6fa13d2a115ecbfbaddc7e1d8220f189dd3152ca05298ccad530f9d"
+    },
+    "pressure": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "arc_first_real_win"
+        ],
+        "158": [
+          "health_sleep_debt"
+        ],
+        "159": [
+          "health_exercise_choice"
+        ],
+        "162": [],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "170": [
+          "callback_invest_mindset_echo"
+        ],
+        "173": [
+          "callback_gangnam_vow_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_missed_on_ktx"
+        ],
+        "197": [
+          "arc_y4_marriage_talk"
+        ],
+        "205": [
+          "arc_jiyeon_wedding_gap",
+          "arc_jiyeon_wedding_guest_list",
+          "arc_jiyeon_wedding_gap_decision"
+        ],
+        "206": [
+          "arc_jiyeon_wedding_night",
+          "arc_jiyeon_wedding_night_window",
+          "arc_jiyeon_wedding_night_choice"
+        ],
+        "207": [
+          "gamble_y5_last_table"
+        ],
+        "209": [
+          "callback_shared_doubt_echo",
+          "story_month_cash_note"
+        ],
+        "214": [],
+        "218": [
+          "arc_y5_first_map"
+        ],
+        "226": [
+          "arc_y5_saturday_jiyeon"
+        ],
+        "228": [
+          "arc_jiyeon_verdict",
+          "arc_jiyeon_verdict_fear",
+          "arc_jiyeon_verdict_decision"
+        ],
+        "230": [
+          "arc_y5_october_commute"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_honest_comparison_echo"
+        ],
+        "238": [],
+        "240": [
+          "arc_final_countdown",
+          "arc_y5_final_week_jiyeon_outbound"
+        ]
+      },
+      "undo": {
+        "146": [
+          2
+        ],
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          1
+        ],
+        "158": [
+          0
+        ],
+        "159": [
+          0
+        ],
+        "162": [
+          1
+        ],
+        "165": [
+          0
+        ],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "173": [
+          1
+        ],
+        "174": [
+          0,
+          0
+        ],
+        "177": [
+          0
+        ],
+        "182": [
+          1
+        ],
+        "190": [
+          2
+        ],
+        "192": [
+          0,
+          3
+        ],
+        "194": [
+          1
+        ],
+        "196": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "205": [
+          0
+        ],
+        "206": [],
+        "207": [
+          0
+        ],
+        "209": [
+          0
+        ],
+        "210": [
+          0
+        ],
+        "213": [
+          1
+        ],
+        "214": [
+          0
+        ],
+        "216": [
+          1
+        ],
+        "218": [
+          0
+        ],
+        "225": [
+          1
+        ],
+        "226": [
+          1
+        ],
+        "228": [],
+        "230": [
+          0
+        ],
+        "235": [
+          2
+        ],
+        "236": [
+          1
+        ],
+        "237": [
+          0
+        ],
+        "238": [
+          1,
+          0
+        ],
+        "240": [
+          0,
+          2
+        ]
+      },
+      "decisions": "953d55c3db089ade9c2e8393d09d48f0f82ccb8bbf4899b8bdad309c16ea19c5",
+      "stamp": "7beadfe542c4e8eeb9bf178b6a7cfaf41bb5bfdea82910c521c3c8ad7234e750"
+    },
+    "rest": {
+      "weeks": {
+        "147": [
+          "arc_minseo_01_meet"
+        ],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "hyunsu_year4_echo"
+        ],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "170": [
+          "callback_gangnam_vow_echo"
+        ],
+        "173": [
+          "callback_shared_doubt_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_jiyeon_document_gap"
+        ],
+        "182": [
+          "arc_y4_first_window"
+        ],
+        "207": [
+          "gamble_y5_last_table"
+        ],
+        "209": [
+          "callback_hyunsu_comforted_echo"
+        ],
+        "218": [
+          "callback_hyunsu_drift_talked_echo"
+        ],
+        "221": [
+          "callback_asked_hyunsu_plan_echo"
+        ],
+        "225": [
+          "callback_called_about_medication_echo"
+        ],
+        "228": [
+          "arc_jiyeon_verdict",
+          "arc_jiyeon_verdict_fear",
+          "arc_jiyeon_verdict_decision"
+        ],
+        "229": [
+          "callback_honest_comparison_echo"
+        ],
+        "230": [
+          "arc_y5_october_commute"
+        ],
+        "233": [
+          "gamble_y5_empty_hands"
+        ],
+        "240": [
+          "arc_final_countdown",
+          "arc_y5_final_week_jiyeon_outbound"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [
+          1
+        ],
+        "149": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "151": [
+          0
+        ],
+        "153": [
+          2
+        ],
+        "157": [
+          0
+        ],
+        "160": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "171": [
+          1
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          1,
+          3
+        ],
+        "177": [
+          2
+        ],
+        "180": [
+          2
+        ],
+        "181": [
+          2
+        ],
+        "182": [
+          0
+        ],
+        "190": [
+          0
+        ],
+        "192": [
+          0,
+          0
+        ],
+        "193": [
+          0,
+          1
+        ],
+        "195": [
+          0
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          1
+        ],
+        "205": [
+          1,
+          0,
+          1
+        ],
+        "207": [],
+        "208": [
+          0
+        ],
+        "209": [
+          1
+        ],
+        "210": [
+          0
+        ],
+        "213": [
+          0
+        ],
+        "217": [
+          2
+        ],
+        "218": [
+          0
+        ],
+        "219": [
+          2
+        ],
+        "221": [
+          0
+        ],
+        "225": [
+          0
+        ],
+        "227": [
+          0
+        ],
+        "228": [
+          0,
+          0,
+          1
+        ],
+        "229": [
+          0
+        ],
+        "230": [
+          0
+        ],
+        "233": [
+          1
+        ],
+        "236": [
+          2
+        ],
+        "240": [
+          1,
+          1
+        ]
+      },
+      "decisions": "90437342b2be508efa7abe76d6bc5292c12682a21704c5d77dcd20736a05f24d",
+      "stamp": "660f1ed0355347331591287d17ce28a0c9ab556caa8f8195a279e2fcb5a1b0c4"
+    },
+    "rested": {
+      "weeks": {
+        "146": [
+          "arc_minseo_01_meet"
+        ],
+        "147": [],
+        "148": [
+          "arc_jiyeon_year4_call"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "arc_first_real_win"
+        ],
+        "158": [
+          "health_sleep_debt"
+        ],
+        "159": [
+          "health_exercise_choice"
+        ],
+        "162": [],
+        "165": [
+          "callback_declared_dream_check"
+        ],
+        "170": [
+          "callback_invest_mindset_echo"
+        ],
+        "173": [
+          "callback_gangnam_vow_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_missed_on_ktx"
+        ],
+        "197": [
+          "arc_y4_marriage_talk"
+        ],
+        "205": [
+          "arc_jiyeon_wedding_gap",
+          "arc_jiyeon_wedding_guest_list",
+          "arc_jiyeon_wedding_gap_decision"
+        ],
+        "206": [
+          "arc_jiyeon_wedding_night",
+          "arc_jiyeon_wedding_night_window",
+          "arc_jiyeon_wedding_night_choice"
+        ],
+        "207": [
+          "gamble_y5_last_table"
+        ],
+        "209": [
+          "callback_shared_doubt_echo",
+          "story_month_cash_note"
+        ],
+        "214": [],
+        "218": [
+          "arc_y5_first_map"
+        ],
+        "226": [
+          "arc_y5_saturday_jiyeon"
+        ],
+        "228": [
+          "arc_jiyeon_verdict",
+          "arc_jiyeon_verdict_fear",
+          "arc_jiyeon_verdict_decision"
+        ],
+        "230": [
+          "arc_y5_october_commute"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_honest_comparison_echo"
+        ],
+        "238": [],
+        "240": [
+          "arc_final_countdown",
+          "arc_y5_final_week_jiyeon_outbound"
+        ]
+      },
+      "undo": {
+        "146": [
+          2
+        ],
+        "147": [
+          0
+        ],
+        "148": [],
+        "150": [
+          1
+        ],
+        "158": [
+          0
+        ],
+        "159": [
+          0
+        ],
+        "162": [
+          1
+        ],
+        "165": [
+          0
+        ],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "173": [
+          1
+        ],
+        "174": [
+          0,
+          0
+        ],
+        "177": [
+          0
+        ],
+        "182": [
+          1
+        ],
+        "190": [
+          2
+        ],
+        "192": [
+          0,
+          3
+        ],
+        "194": [
+          1
+        ],
+        "196": [
+          0
+        ],
+        "197": [
+          0
+        ],
+        "205": [
+          0
+        ],
+        "206": [],
+        "207": [
+          0
+        ],
+        "209": [
+          0
+        ],
+        "210": [
+          0
+        ],
+        "213": [
+          1
+        ],
+        "214": [
+          0
+        ],
+        "216": [
+          1
+        ],
+        "218": [
+          0
+        ],
+        "225": [
+          1
+        ],
+        "226": [
+          1
+        ],
+        "228": [],
+        "230": [
+          0
+        ],
+        "235": [
+          2
+        ],
+        "236": [
+          1
+        ],
+        "237": [
+          0
+        ],
+        "238": [
+          1,
+          0
+        ],
+        "240": [
+          0,
+          2
+        ]
+      },
+      "decisions": "953d55c3db089ade9c2e8393d09d48f0f82ccb8bbf4899b8bdad309c16ea19c5",
+      "stamp": "7beadfe542c4e8eeb9bf178b6a7cfaf41bb5bfdea82910c521c3c8ad7234e750"
+    },
+    "romance_daeun_s01": {
+      "weeks": {
+        "150": [
+          "arc_daeun_proposal_answer",
+          "hyunsu_year4_echo"
+        ],
+        "155": [
+          "arc_daeun_our_home"
+        ],
+        "156": [
+          "arc_36_father_comes_to_seoul"
+        ],
+        "168": [
+          "arc_daeun_families_meet"
+        ],
+        "175": [
+          "arc_daeun_wedding_prep"
+        ],
+        "188": [
+          "arc_father_passing",
+          "arc_father_passing_platform",
+          "arc_father_passing_hospital_room"
+        ],
+        "192": [
+          "arc_year4_close_father_passed",
+          "arc_year4_scene"
+        ],
+        "200": [
+          "arc_daeun_wedding_day",
+          "arc_daeun_wedding_groom_side_father_passed",
+          "arc_daeun_wedding_walk",
+          "arc_daeun_wedding_aisle",
+          "arc_daeun_wedding_night",
+          "arc_daeun_wedding_night_tea",
+          "arc_daeun_wedding_night_choice"
+        ],
+        "201": [
+          "hyunsu_year5_call_father_passed"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "224": [
+          "arc_father_legacy"
+        ],
+        "230": [
+          "arc_first_real_win_father_passed"
+        ],
+        "235": []
+      },
+      "undo": {
+        "150": [
+          0
+        ],
+        "152": [
+          0
+        ],
+        "155": [
+          0
+        ],
+        "156": [
+          0
+        ],
+        "157": [
+          0
+        ],
+        "164": [
+          1
+        ],
+        "168": [],
+        "175": [
+          0
+        ],
+        "181": [
+          2
+        ],
+        "188": [
+          1
+        ],
+        "192": [
+          0,
+          0
+        ],
+        "193": [
+          0,
+          2
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [],
+        "205": [
+          0
+        ],
+        "222": [
+          1
+        ],
+        "224": [],
+        "229": [
+          2
+        ],
+        "230": [
+          1
+        ],
+        "234": [
+          0
+        ],
+        "235": [
+          0
+        ],
+        "236": [
+          1
+        ]
+      },
+      "decisions": "0364c0ac371927ad44653b2c333029613fce27c2d8affb119667fec1cf9200fd",
+      "stamp": "b986d7ba556cee0696a1ee1d90bf4cd30209248975f8958b5241855c7803b662"
+    },
+    "romance_jiyeon_s01": {
+      "weeks": {
+        "147": [
+          "arc_minseo_01_meet"
+        ],
+        "148": [
+          "arc_jiyeon_year4_call",
+          "arc_35_path_cost"
+        ],
+        "149": [
+          "callback_hid_room_parents_echo"
+        ],
+        "150": [
+          "arc_jiyeon_year4_seoul",
+          "hyunsu_year4_echo"
+        ],
+        "157": [
+          "arc_36_unexpected_hand"
+        ],
+        "165": [
+          "callback_rushed_to_father_moment"
+        ],
+        "170": [
+          "callback_honest_comparison_echo"
+        ],
+        "173": [
+          "callback_birthday_rest_echo"
+        ],
+        "174": [
+          "arc_father_call_on_ktx",
+          "arc_father_call_on_ktx_number",
+          "arc_y4_father_call_answered_on_ktx"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_jiyeon"
+        ],
+        "188": [
+          "arc_father_passing",
+          "arc_father_passing_deal_room",
+          "arc_father_passing_deal_morning"
+        ],
+        "200": [
+          "callback_chose_money_father_echo"
+        ],
+        "201": [
+          "hyunsu_year5_call_father_passed"
+        ],
+        "202": [
+          "arc_minseo_03b_not_arrived"
+        ],
+        "207": [
+          "arc_y5_contract_cover_career"
+        ],
+        "208": [
+          "gamble_y5_last_table"
+        ],
+        "209": [
+          "callback_congratulated_friend_echo"
+        ],
+        "217": [
+          "callback_gangnam_reason_father_echo"
+        ],
+        "221": [
+          "callback_walked_alone_35_echo"
+        ],
+        "225": [
+          "callback_jaehyuk_reported_witness"
+        ],
+        "229": [
+          "callback_midpoint_bet_echo"
+        ],
+        "233": [
+          "cb_cost_reclaimed_echo"
+        ],
+        "235": [
+          "arc_y5_contract_execution_career"
+        ],
+        "237": [
+          "cb_crack_softened_echo"
+        ]
+      },
+      "undo": {
+        "147": [
+          0
+        ],
+        "148": [
+          1
+        ],
+        "149": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "153": [
+          1
+        ],
+        "157": [
+          1
+        ],
+        "164": [
+          0
+        ],
+        "165": [
+          0
+        ],
+        "170": [
+          0
+        ],
+        "173": [
+          0
+        ],
+        "174": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "177": [
+          0
+        ],
+        "188": [
+          0,
+          2,
+          0
+        ],
+        "193": [
+          2,
+          1
+        ],
+        "195": [
+          1
+        ],
+        "200": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "202": [],
+        "205": [
+          1,
+          1,
+          1
+        ],
+        "207": [
+          1
+        ],
+        "208": [],
+        "209": [
+          0
+        ],
+        "217": [
+          0
+        ],
+        "221": [
+          0
+        ],
+        "222": [
+          1
+        ],
+        "225": [
+          0
+        ],
+        "229": [
+          0
+        ],
+        "230": [
+          1
+        ],
+        "233": [
+          1
+        ],
+        "235": [],
+        "237": [
+          0
+        ],
+        "240": [
+          2,
+          0
+        ]
+      },
+      "decisions": "6886e59bb9b4387589058b4d14a24f7afbab70aa34fb675fafba3202da91a3a7",
+      "stamp": "7beadfe542c4e8eeb9bf178b6a7cfaf41bb5bfdea82910c521c3c8ad7234e750"
+    },
+    "trade_cycle_job": {
+      "weeks": {
+        "148": [
+          "hyunsu_year4_echo",
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "arc_36_trust_crack"
+        ],
+        "151": [],
+        "237": [
+          "arc_quit_job"
+        ],
+        "238": [
+          "arc_pre_ending_father_call",
+          "story_month_cash_note"
+        ]
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "151": [
+          2
+        ],
+        "154": [
+          1,
+          1
+        ],
+        "160": [
+          1
+        ],
+        "167": [
+          2
+        ],
+        "170": [
+          0
+        ],
+        "174": [
+          0,
+          1
+        ],
+        "185": [
+          1,
+          1
+        ],
+        "190": [
+          2
+        ],
+        "192": [
+          0,
+          2
+        ],
+        "207": [
+          0
+        ],
+        "229": [
+          0
+        ],
+        "233": [
+          0
+        ],
+        "235": [
+          1
+        ],
+        "236": [
+          0
+        ],
+        "237": [
+          0
+        ],
+        "238": []
+      },
+      "decisions": "e346c1ae4a0c8e7d898ed55e7297766c4a573b16c27c255de98ef9a836336cd9",
+      "stamp": "16a718418ea2342df05fcee0339fd8034e9ce8ef5d347fad043bd5761a05eeed"
+    },
+    "trade_index_job": {
+      "weeks": {
+        "148": [
+          "hyunsu_year4_echo",
+          "arc_minseo_01_meet"
+        ],
+        "150": [
+          "arc_36_trust_crack"
+        ],
+        "151": [],
+        "157": [
+          "arc_36_unexpected_hand_person_deal"
+        ],
+        "167": [
+          "arc_y4_family_commitment_none"
+        ],
+        "177": [
+          "arc_y4_borrowed_name_document_gap"
+        ],
+        "207": [],
+        "212": [
+          "health_checkup_reminder"
+        ],
+        "217": [
+          "cb_weight_stayed_echo"
+        ],
+        "218": [
+          "arc_y5_first_map"
+        ],
+        "219": [],
+        "221": [
+          "callback_reached_out_35_echo"
+        ],
+        "225": [
+          "callback_midpoint_steady_echo"
+        ],
+        "233": [
+          "callback_goal_grounded_echo"
+        ],
+        "235": [
+          "arc_pre_ending_father_call"
+        ],
+        "237": [
+          "callback_called_father_first_echo",
+          "story_month_cash_note"
+        ],
+        "238": [],
+        "240": [
+          "arc_final_countdown",
+          "arc_final_week"
+        ]
+      },
+      "undo": {
+        "148": [
+          0
+        ],
+        "150": [
+          0
+        ],
+        "151": [
+          2
+        ],
+        "153": [
+          2
+        ],
+        "157": [
+          0
+        ],
+        "159": [
+          0
+        ],
+        "160": [
+          0
+        ],
+        "167": [
+          2
+        ],
+        "174": [
+          0,
+          2
+        ],
+        "177": [
+          0
+        ],
+        "181": [
+          2
+        ],
+        "185": [
+          1,
+          0
+        ],
+        "190": [
+          0
+        ],
+        "192": [
+          0,
+          3
+        ],
+        "193": [
+          2,
+          1
+        ],
+        "195": [
+          0
+        ],
+        "205": [
+          1
+        ],
+        "207": [
+          2
+        ],
+        "212": [],
+        "216": [
+          0
+        ],
+        "217": [
+          0
+        ],
+        "218": [
+          0
+        ],
+        "219": [
+          1
+        ],
+        "221": [
+          0
+        ],
+        "225": [
+          0
+        ],
+        "231": [
+          1
+        ],
+        "233": [
+          0
+        ],
+        "235": [
+          0
+        ],
+        "236": [
+          1
+        ],
+        "237": [
+          0
+        ],
+        "238": [
+          0
+        ],
+        "240": [
+          1,
+          0
+        ]
+      },
+      "decisions": "256fc24384b05f317e9f6b5adb431188408bcc95304f711a91956ae71968fa40",
+      "stamp": "16a718418ea2342df05fcee0339fd8034e9ce8ef5d347fad043bd5761a05eeed"
+    }
+  }
+}

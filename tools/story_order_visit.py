@@ -114,11 +114,11 @@ def recovery_cases(profiles, selections):
     return result
 
 
-def check_recovery(decisions, choices, hp, endings):
+def check_recovery(decisions, choices, hp, endings, *, arrival=False):
     a, b = (choices[k] for k in ALTERNATES)
     # The original pair now finish without seeing the warning. Retain both
     # recorded profiles, including the answers that did not get used.
-    require(len(a) == 229 and a == b and all(k != WARNING for _, k, _ in a),
+    require(len(a) == (235 if arrival else 229) and a == b and all(k != WARNING for _, k, _ in a),
             "different replies in the original control without a warning")
     # The guarantee and the cafe replace several old conversations. The report
     # and the choice to keep the referral desk closed must still happen.
@@ -133,9 +133,19 @@ def check_recovery(decisions, choices, hp, endings):
     for key, records in choices.items():
         selected = [(k, i) for _, k, i in records if k in decisions]
         later = [[233, "work_burnout_monday", 0]] if key == "days_off" else []
+        skipped = absent
+        count = 51 + len(later)
+        if arrival and key not in ALTERNATES:
+            # The warning now comes before the family dinner. Both profiles
+            # still use the same registered answer when that scene returns.
+            missed = "arc_y4_family_table_missed"
+            skipped = absent - {missed}
+            require([167, missed, 1] in records, f"{key}: missing family dinner decision")
+            count = 53
+            later = []
         require([r for r in records if r[0] >= 212 and r[1] in decisions] == later
-                and len(selected) == 51 + len(later)
-                and set(decisions).difference(k for k, _ in selected) == absent
+                and len(selected) == count
+                and set(decisions).difference(k for k, _ in selected) == skipped
                 and all(i == decisions[k][1] for k, i in selected)
                 and [132, "arc_y3_imga_cafe", 0] in records
                 and [133, "arc_y3_cost_after_reported", 0] in records
@@ -143,13 +153,30 @@ def check_recovery(decisions, choices, hp, endings):
                 and [137, "arc_y3_truth_heard_by_father", 1] in records,
                 f"{key}: prior response or cafe report not preserved")
     left, right = (hp[k] for k in ALTERNATES)
-    require(len(left) == 240 and left == right and left[212:214] == [67, 71]
-            and all(endings[key] == "sangchul_reckoning" for key in ALTERNATES),
+    reading = [73, 71] if arrival else [67, 71]
+    ending = "jiyeon_man" if arrival else "sangchul_reckoning"
+    require(len(left) == 240 and left == right and left[212:214] == reading
+            and all(endings[key] == ending for key in ALTERNATES),
             "changed health on the two original controls")
 
     # Both campaigns defer the checkup. Require the first difference at the warning.
     pair = ("overtime", "days_off")
     a, b = (choices[k] for k in pair)
+    if arrival:
+        # The earlier Seoul trip changes which body signal is due at W162.
+        # Keep the historical W212 comparison below for the old recordings.
+        require(a[:176] == b[:176] and a[176:177] == [[166, WARNING, 1]]
+                and b[176:177] == [[166, WARNING, 2]] and [126, "health_checkup_00", 1] in a[:176]
+                and [184, "work_burnout_monday", 0] in a and [194, WARNING, 1] in a
+                and [211, "work_burnout_monday", 0] in b and [226, WARNING, 2] in b,
+                "expected identical choices until W166 and a second warning for overtime")
+        left, right = (hp[k] for k in pair)
+        require(left[:165] == right[:165] and left[164:172] == [21, 15, 15, 10, 8, 6, 4, 3]
+                and right[164:172] == [21, 32, 35, 36, 37, 38, 39, 38], "changed recovery at W166")
+        require(len(left) == 210 and left[-1] == 0 and len(right) == 240
+                and endings["overtime"] == "burnout" and endings["days_off"] == "jiyeon_man",
+                "push through and rest must lead to different outcomes")
+        return
     require(a[:207] == b[:207] and a[207:208] == [[212, WARNING, 1]]
             and b[207:208] == [[212, WARNING, 2]], "expected identical choices until W212")
     left, right = (hp[k] for k in pair)
