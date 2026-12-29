@@ -221,6 +221,33 @@ func _routes(lang: String) -> bool:
 	return true
 
 
+func _price_history() -> bool:
+	const P := G.PRICE
+	const FIFTH := preload("res://systems/FifthPromises.gd")
+	failure = "Old article and Changwon"
+	_at(137,"ko")
+	var article: Dictionary = DataRegistry.find_event(P.Y.NEWS)
+	_prior(I.CAFE,132,4,{"guarantor":{}})
+	if G.owns(P.BATH) or P.Y.scheduled(137,false) != P.Y.TRUTH_NONE: return false
+	if not GameState.choice_available(article,article.choices[1]): return false
+	GameState.flags[P.Y.PRICE_READY] = true
+	GameState.flags.imga_heard = true
+	if not G.owns(P.BATH) or GameState.choice_available(article,article.choices[1]): return false
+	if not GameState.choice_available(article,article.choices[0]) or not GameState.choice_available(article,article.choices[2]): return false
+	GameState.flags.father_passed = true
+	if G.owns(P.BATH) or G.owns(P.CLOSE) or P.Y.scheduled(137,true) != "": return false
+	for i in [-1,0,1,2]:
+		_at(144,"ko")
+		GameState.turn = 240
+		GameState.flags.full_story_ending_id = "gangnam_dream"
+		if i >= 0: _prior(P.BATH,137,i,{"guarantor":{"cafe":4}})
+		var ending := {"id":"gangnam_dream","description_if_known":{"sangchul_truth_buried":"old","other":"keep"}}
+		FIFTH.close(ending,{})
+		var variants: Dictionary = ending.description_if_known
+		if variants.has("sangchul_truth_buried") == (i == 0) or not variants.has("other"): return false
+	return true
+
+
 func _price(lang: String) -> bool:
 	const P := G.PRICE
 	for cafe in range(-1,6):
@@ -253,7 +280,7 @@ func _price(lang: String) -> bool:
 
 
 func _run() -> void:
-	if _prepare() and _legacy() and _memories():
+	if _prepare() and _legacy() and _memories() and _price_history():
 		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
 			if not _routes(lang) or not _price(lang):
 				push_error("GUARANTOR_ROUTE_FAIL "+failure)
