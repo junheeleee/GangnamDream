@@ -508,7 +508,7 @@ static func close_result(
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 	if event_id == PICNIC.ID:
 		var ticket: Variant = applied.get("picnic")
-		if not PICNIC.valid_record(GameState.turn,choice_index,ticket):
+		if not PICNIC.settled(choice_index) or not PICNIC.valid_record(GameState.turn,choice_index,ticket):
 			return false
 		receipt.picnic = ticket.duplicate()
 	if event_id == WEEKEND.SCENE.ID and WEEKEND.active():

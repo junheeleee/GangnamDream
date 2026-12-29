@@ -2704,7 +2704,7 @@ func apply_choice(event, authored_choice) -> bool:
 		choice.result_text = preload("res://systems/YearOneFilm.gd").room_result(receipt_choice_index, choice.result_text, room_offer)
 	# The goodbye choice itself can end the relationship. Bind the spoken
 	# register before applying effects and preserve it only on a valid receipt.
-	var speech := JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 and not event.get("legacy_ticket", false) else ""
+	var speech: String = JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 and not event.get("legacy_ticket", false) else ""
 	if not speech.is_empty():
 		choice = JIYEON_SPEECH.spoken_choice(id, receipt_choice_index, choice, speech)
 	var payment := {}
@@ -2921,7 +2921,7 @@ func apply_choice(event, authored_choice) -> bool:
 	if not speech.is_empty():
 		event_entry[speech] = true
 		if speech == JIYEON_SPEECH.TICKET:
-			flags[speech] = true
+			flags["jiyeon_exam_ticket"] = true
 	if workday_employed:
 		event_entry["workday_employed"] = true
 	if offer_phone_choice:

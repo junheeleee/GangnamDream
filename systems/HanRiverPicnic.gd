@@ -36,6 +36,15 @@ static func _stamp(reply: String) -> Dictionary:
 		"train":preload("res://systems/FamilyDoorMemory.gd").received_scarf(), "sent":sent}
 
 
+# A save on the result page must have the Sunday promise and exactly the
+# location that was chosen. Never accept a half-written photo settlement.
+static func settled(index: int) -> bool:
+	var flags := GameState.flags
+	return flags.get("hyunsu_sunday_call",false) and flags.get("hyunsu_picnic_seen",false) \
+		and flags.get("hyunsu_photo_by_goal",false) == (index == 0) \
+		and flags.get("hyunsu_photo_by_door",false) == (index == 1)
+
+
 static func valid_record(week: int, index: int, stamp: Variant) -> bool:
 	if not stamp is Dictionary or stamp.size() != 6 or stamp.get("reply") not in ["0","1"] \
 			or stamp.get("home") not in HISTORY.HOMES or week < 109 or week > 112 or index not in [0,1]:
@@ -121,7 +130,7 @@ static func resume(source: Dictionary, context: Dictionary, result: bool, lang: 
 	if result:
 		var row := FILM.choice_receipt(ID)
 		var answer: Variant = row.get("choice_index")
-		if row.get("turn") != GameState.turn or not HISTORY._index(answer,2) or row.get("picnic") != saved \
+		if row.get("turn") != GameState.turn or not HISTORY._index(answer,2) or not settled(int(answer)) or row.get("picnic") != saved \
 				or context.get("pending_result_choice_index") != answer or not valid_record(GameState.turn,int(answer),saved):
 			return {}
 		return _menu(saved,lang,int(answer))
