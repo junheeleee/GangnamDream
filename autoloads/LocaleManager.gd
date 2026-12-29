@@ -147,6 +147,11 @@ func story_vocative_suffix(given_name: String) -> String:
 ## hospital result, two narrative tokens and one formal token share one leaf.
 ## Keep raw content/translation receipts intact and project only that occurrence.
 const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
+	"이름 칸에 ‘{name}’",
+	"‘{name}’ under Name",
+	"氏名欄に「{name}」",
+	"姓名栏填着“{name}”",
+	"姓名欄寫著「{name}」",
 	"네, {name}입니다",
 	"제안자 {name}. 단독 명의.",
 	"Submitted by {name}, in his name alone.",

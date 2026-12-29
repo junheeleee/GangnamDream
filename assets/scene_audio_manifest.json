@@ -674,6 +674,9 @@
     "intentional_silence": []
   },
   "cg": {
+    "y2_door_room": {"ambience": "goshiwon_hallway"},
+    "y2_door_home": {"ambience": "current_housing"},
+    "y2_door_ward": {"ambience": "hospital"},
     "autumn_lunch": {"ambience": "street"},
     "autumn_hill": {"ambience": "street"},
     "autumn_noodles": {"ambience": "hoesik"},

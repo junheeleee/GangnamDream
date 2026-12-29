@@ -629,7 +629,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 188 CG / 116 portraits / 188 backgrounds / 492 total.
+Inventory: 191 CG / 116 portraits / 188 backgrounds / 495 total.
 
 2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 
@@ -829,3 +829,13 @@ Inventory: 188 CG / 116 portraits / 188 backgrounds / 492 total.
 | Background | `assets/backgrounds/autumn_stairs_v1.png` | `autumn_stairs` | 1586x992 | yes | `a72c804eb085` | PASS-B | 언덕의 난간과 벽돌담, 그늘에 남은 계단을 확인했다. |
 | Background | `assets/backgrounds/autumn_terminal_v1.png` | `autumn_terminal` | 1586x992 | no | `d93a3870ef4f` | PASS-B | 승강장에 선 버스와 대기석, 점자블록 사이의 거리를 확인했다. |
 | Background | `assets/backgrounds/autumn_vacant_v1.png` | `autumn_vacant` | 1585x992 | no | `3225587e9623` | PASS-B | 같은 승강장에서 버스가 떠난 뒤의 빈자리를 확인했다. |
+
+## 2년 차 문손잡이
+
+세 장 모두 본문에 쓰는 삽화다. 원본을 직접 대조한 에이전트의 판정이며 사람의 감상이나 출시 승인은 별도다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| CG | `assets/cg/story/y2_door_room_v1.png` | `y2_door_room` | 1586x992 | no | `bd14d9c0eced` | PASS-A | 고시원 복도로 이어지는 문틀과 나사 네 개, 손잡이에 걸린 보자기의 매듭을 확인했다. |
+| CG | `assets/cg/story/y2_door_home_v1.png` | `y2_door_home` | 1585x992 | no | `1f14559c9b2b` | PASS-A | 이사한 집 쪽 복도에는 옆방의 호수가 없다. 문과 매듭의 위치는 고시원 장면과 같다. |
+| CG | `assets/cg/story/y2_door_ward_v1.png` | `y2_door_ward` | 1586x992 | no | `b71a6c2e4344` | PASS-A | 닫힌 병실 문 너머 아버지의 시선과 무릎 위 두 손, 손잡이를 감싼 민준의 오른손을 확인했다. |

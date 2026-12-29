@@ -1,0 +1,894 @@
+{
+  "platform": {
+    "voice": [
+      "_",
+      "player",
+      "father",
+      "_",
+      "mother",
+      "player",
+      "_",
+      "father"
+    ],
+    "lines": [
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33
+    ]
+  },
+  "stew": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father",
+      "_",
+      "father",
+      "player",
+      "father",
+      "player",
+      "_",
+      "father",
+      "_",
+      "mother",
+      "player",
+      "mother"
+    ],
+    "lines": [
+      41,
+      43,
+      45,
+      47,
+      49,
+      51,
+      53,
+      55,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69
+    ]
+  },
+  "room_memory": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      71
+    ]
+  },
+  "decide": {
+    "voice": [
+      "_",
+      "father"
+    ],
+    "lines": [
+      73,
+      75
+    ]
+  },
+  "invite": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      77
+    ],
+    "answer": 0
+  },
+  "invite_yes": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      79
+    ]
+  },
+  "hide": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      83
+    ],
+    "answer": 1
+  },
+  "hide_more": {
+    "voice": [
+      "father",
+      "_"
+    ],
+    "lines": [
+      85,
+      87
+    ]
+  },
+  "hide_gate": {
+    "voice": [
+      "_",
+      "father"
+    ],
+    "lines": [
+      89,
+      91
+    ]
+  },
+  "lead": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      99
+    ]
+  },
+  "bundle": {
+    "voice": [
+      "_",
+      "player",
+      "_",
+      "mother",
+      "player",
+      "father"
+    ],
+    "lines": [
+      101,
+      103,
+      105,
+      107,
+      109,
+      111
+    ]
+  },
+  "laundry": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      113
+    ]
+  },
+  "screw": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father",
+      "_",
+      "father",
+      "_"
+    ],
+    "lines": [
+      115,
+      117,
+      119,
+      121,
+      123,
+      125,
+      127
+    ]
+  },
+  "alone": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      129
+    ]
+  },
+  "late": {
+    "voice": [
+      "_",
+      "_"
+    ],
+    "lines": [
+      137,
+      139
+    ]
+  },
+  "ticket": {
+    "voice": [
+      "_",
+      "_",
+      "_",
+      "_",
+      "_",
+      "_",
+      "_"
+    ],
+    "lines": [
+      141,
+      143,
+      145,
+      147,
+      149,
+      151,
+      153
+    ]
+  },
+  "cold": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      155
+    ]
+  },
+  "collapse": {
+    "voice": [
+      "_",
+      "mother",
+      "_",
+      "mother",
+      "_",
+      "player",
+      "_",
+      "mother"
+    ],
+    "lines": [
+      163,
+      165,
+      167,
+      169,
+      171,
+      173,
+      175,
+      177
+    ]
+  },
+  "train": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      179
+    ],
+    "answer": 0
+  },
+  "train_wait": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      181
+    ]
+  },
+  "weekend": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      185
+    ],
+    "answer": 1
+  },
+  "weekend_wait": {
+    "voice": [
+      "mother",
+      "_"
+    ],
+    "lines": [
+      187,
+      189
+    ]
+  },
+  "transfer": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      193
+    ],
+    "answer": 2
+  },
+  "transfer_wait": {
+    "voice": [
+      "_",
+      "mother",
+      "_"
+    ],
+    "lines": [
+      195,
+      197,
+      199
+    ]
+  },
+  "favor": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      203
+    ],
+    "answer": 3
+  },
+  "favor_ask": {
+    "voice": [
+      "sangchul",
+      "_",
+      "sangchul",
+      "player",
+      "sangchul"
+    ],
+    "lines": [
+      205,
+      207,
+      209,
+      211,
+      213
+    ]
+  },
+  "favor_reply": {
+    "voice": [
+      "_",
+      "player",
+      "_",
+      "sangchul"
+    ],
+    "lines": [
+      215,
+      217,
+      219,
+      221
+    ]
+  },
+  "fare": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      223
+    ]
+  },
+  "fruit": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      233
+    ]
+  },
+  "window": {
+    "voice": [
+      "_",
+      "father",
+      "_",
+      "nurse",
+      "father",
+      "_"
+    ],
+    "lines": [
+      235,
+      237,
+      239,
+      241,
+      243,
+      245
+    ]
+  },
+  "lever": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      247
+    ]
+  },
+  "back": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      249
+    ]
+  },
+  "quiet": {
+    "voice": [
+      "_",
+      "_"
+    ],
+    "lines": [
+      251,
+      253
+    ]
+  },
+  "stamp": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      255
+    ],
+    "answer": 0
+  },
+  "promise": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      259
+    ],
+    "answer": 1
+  },
+  "cups": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      263
+    ],
+    "answer": 2
+  },
+  "outside": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      267
+    ],
+    "answer": 3
+  },
+  "stamp_in": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "_",
+      "father",
+      "player",
+      "father",
+      "player",
+      "_",
+      "_",
+      "_",
+      "father",
+      "_"
+    ],
+    "lines": [
+      275,
+      277,
+      279,
+      281,
+      283,
+      285,
+      287,
+      289,
+      291,
+      293,
+      295,
+      297,
+      299
+    ]
+  },
+  "promise_in": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "_",
+      "father",
+      "player",
+      "father",
+      "_"
+    ],
+    "lines": [
+      307,
+      309,
+      311,
+      313,
+      315,
+      317,
+      319,
+      321
+    ]
+  },
+  "shown": {
+    "voice": [
+      "father"
+    ],
+    "lines": [
+      323
+    ]
+  },
+  "hidden": {
+    "voice": [
+      "father"
+    ],
+    "lines": [
+      325
+    ]
+  },
+  "palm": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      327
+    ]
+  },
+  "cups_in": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father",
+      "_",
+      "_",
+      "_",
+      "_",
+      "father"
+    ],
+    "lines": [
+      335,
+      337,
+      339,
+      341,
+      343,
+      345,
+      347,
+      349,
+      351
+    ]
+  },
+  "outside_bag": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      359
+    ]
+  },
+  "outside_stairs": {
+    "voice": [
+      "_",
+      "_"
+    ],
+    "lines": [
+      361,
+      363
+    ]
+  },
+  "outside_ticket": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      365
+    ]
+  },
+  "machine": {
+    "voice": [
+      "_",
+      "mother",
+      "_",
+      "mother"
+    ],
+    "lines": [
+      375,
+      377,
+      379,
+      381
+    ]
+  },
+  "machine_hidden": {
+    "voice": [
+      "mother"
+    ],
+    "lines": [
+      383
+    ]
+  },
+  "knock": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      385
+    ],
+    "answer": 0
+  },
+  "knock_reply": {
+    "voice": [
+      "mother",
+      "_"
+    ],
+    "lines": [
+      387,
+      389
+    ]
+  },
+  "knee": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      391
+    ],
+    "answer": 1
+  },
+  "knee_reply": {
+    "voice": [
+      "_",
+      "mother"
+    ],
+    "lines": [
+      393,
+      395
+    ]
+  },
+  "mother_train": {
+    "voice": [
+      "_",
+      "mother",
+      "_",
+      "mother",
+      "player",
+      "mother"
+    ],
+    "lines": [
+      401,
+      403,
+      405,
+      407,
+      409,
+      411
+    ]
+  },
+  "benefactor": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father",
+      "_",
+      "player"
+    ],
+    "lines": [
+      417,
+      419,
+      421,
+      423,
+      425,
+      427
+    ]
+  },
+  "call": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father",
+      "_",
+      "father",
+      "player"
+    ],
+    "lines": [
+      435,
+      437,
+      439,
+      441,
+      443,
+      445,
+      447
+    ]
+  },
+  "pears": {
+    "voice": [
+      "father",
+      "player",
+      "father"
+    ],
+    "lines": [
+      449,
+      451,
+      453
+    ]
+  },
+  "hand": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      455
+    ],
+    "answer": 0
+  },
+  "peeled": {
+    "voice": [
+      "father",
+      "player",
+      "father",
+      "player"
+    ],
+    "lines": [
+      457,
+      459,
+      461,
+      463
+    ]
+  },
+  "oranges": {
+    "voice": [
+      "father",
+      "player",
+      "father",
+      "player",
+      "father"
+    ],
+    "lines": [
+      465,
+      467,
+      469,
+      471,
+      473
+    ]
+  },
+  "fixed": {
+    "voice": [
+      "player"
+    ],
+    "lines": [
+      475
+    ],
+    "answer": 1
+  },
+  "checked": {
+    "voice": [
+      "father",
+      "player",
+      "_"
+    ],
+    "lines": [
+      477,
+      479,
+      481
+    ]
+  },
+  "tightened": {
+    "voice": [
+      "_",
+      "father",
+      "player",
+      "father"
+    ],
+    "lines": [
+      483,
+      485,
+      487,
+      489
+    ]
+  },
+  "duration": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      493
+    ]
+  },
+  "told": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      495
+    ]
+  },
+  "short": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      497
+    ]
+  },
+  "snow": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      499
+    ]
+  },
+  "thanks": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      507
+    ]
+  },
+  "friend": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      509
+    ]
+  },
+  "greeting": {
+    "voice": [
+      "_",
+      "sangchul"
+    ],
+    "lines": [
+      511,
+      513
+    ]
+  },
+  "stain": {
+    "voice": [
+      "_",
+      "_",
+      "_"
+    ],
+    "lines": [
+      515,
+      517,
+      519
+    ]
+  },
+  "room_moved": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      71
+    ]
+  },
+  "hall_manager": {
+    "voice": [
+      "mother"
+    ],
+    "lines": [
+      107
+    ]
+  },
+  "laundry_moved": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      113
+    ]
+  },
+  "back_later": {
+    "voice": [
+      "_"
+    ],
+    "lines": [
+      249
+    ]
+  },
+  "thanks_no_ward": {
+    "lines": [
+      507
+    ],
+    "voice": [
+      "_"
+    ]
+  },
+  "thanks_no_scarf": {
+    "lines": [
+      507
+    ],
+    "voice": [
+      "_"
+    ]
+  },
+  "thanks_pears": {
+    "lines": [
+      507
+    ],
+    "voice": [
+      "_"
+    ]
+  }
+}

@@ -102,6 +102,16 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 - 갈림길과 손님을 반영한 판과 같은 시드로 16판을 비교했다. 240주를 채운 13판 3,060장면, 조기에 끝난 세 판, 합쳐서 3,759주 마감 기록이 일치했다. 옛 저장 23개와 진행 중 저장 6개의 선택 90건을 확인했다. 영향 검사 121개를 통과했다. 근거는 `build/schedule731/freeze28/knob89/move89b`에 있다.
 - 여기까지는 순서만 옮겼다. 송금만 한 주와 직접 병문안한 주를 갈라서 새 이야기를 잇는 일은 진행 중이다.
 
+### 문손잡이 이야기
+
+[~] 착수. 2년 차 11월에 부모님이 다녀간 뒤 민준이 병실 문을 여는지에 따라 12월의 통화와 이듬해에 알게 되는 사실이 달라진다. 89~96주 본문과 100·112주 회수를 함께 확인한다. 근거는 12월 28일 결정과 2년 차 「문손잡이」 수정본, 845·846의 실제 방문과 회상 조건이다.
+
+- 수요일에 송금만 한 판은 다음 토요일에 병문안을 간다. 92주에는 병실 뒤에 지연의 택배를 이어서 볼 수 있다. 문 앞에서 돌아간 판에는 어머니에게 대답한 기록이나 화해했다는 표시를 남기지 않는다.
+- 88주까지 같은 시드의 매주 기록과 고른 답을 대조한다. 송금, 교통비, 과일값이 한 번씩 나가는지, 96주 통화와 수첩, 100주 서류와 112주 고백, 창업 매각, 휴식에 따른 과로를 검사한다. 옛 저장의 진행 중인 질문과 선택 비용을 유지한다.
+- 검토한 기록만 별도 기준으로 추가한다. 이번 작업에서는 본편 진행과 옛 저장, 문구와 인물 배치에 필요한 자료를 함께 확인한다. 다섯 해 전체 문장 검수는 마지막에 진행한다.
+
+담당 파일은 `.github/workflows/ci.yml`, `assets/cg/story/y2_door_home_v1.png`, `assets/cg/story/y2_door_home_v1.png.import`, `assets/cg/story/y2_door_room_v1.png`, `assets/cg/story/y2_door_room_v1.png.import`, `assets/cg/story/y2_door_ward_v1.png`, `assets/cg/story/y2_door_ward_v1.png.import`, `assets/cg_acting_manifest.json`, `assets/mod_asset_manifest.json`, `assets/scene_audio_manifest.json`, `autoloads/GameState.gd`, `autoloads/ImageRegistry.gd`, `autoloads/LocaleManager.gd`, `content/meta/family_door_lines.json`, `content/meta/release_content_inventory.json`, `content/meta/story_graph_contract.json`, `content/meta/story_schedule.json`, `docs/ART_AI_AUDIT.md`, `docs/CODEX_QUEUE.md`, `docs/CONTENT_RATING_INVENTORY.md`, `docs/MODDING.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `locale/family_door.json`, `scenes/StoryMode.gd`, `systems/AfterChoice.gd`, `systems/FamilyDoor.gd`, `systems/FamilyDoor.gd.uid`, `systems/FamilyDoorEffects.gd`, `systems/FamilyDoorEffects.gd.uid`, `systems/FamilyDoorFrame.gd`, `systems/FamilyDoorFrame.gd.uid`, `systems/FamilyDoorHistory.gd`, `systems/FamilyDoorHistory.gd.uid`, `systems/FamilyDoorMemory.gd`, `systems/FamilyDoorMemory.gd.uid`, `systems/FamilyDoorPassages.gd`, `systems/FamilyDoorPassages.gd.uid`, `systems/FamilyDoorPlayback.gd`, `systems/FamilyDoorPlayback.gd.uid`, `systems/FamilyDoorScene.gd`, `systems/FamilyDoorScene.gd.uid`, `systems/FamilyDoorStage.gd`, `systems/FamilyDoorStage.gd.uid`, `systems/FullStoryFlow.gd`, `systems/YearTwoFilm.gd`, `tools/Chapter5FinaleRouteCheck.gd`, `tools/StoryBackgroundContextCheck.gd`, `tools/FamilyDoorCheck.gd`, `tools/FamilyDoorCheck.gd.uid`, `tools/FamilyDoorCheck.tscn`, `tools/FullGameRuntimeTrace.gd`, `tools/FullStoryPolicyRun.gd`, `tools/StoryOrderRun.gd`, `tools/art_resolution_baseline.json`, `tools/audit.sh`, `tools/audit_scope.json`, `tools/cg_acting_contract_check.py`, `tools/story_graph_contract_audit.py`, `tools/story_order_check.py`, `tools/story_order_door.py`, `tools/story_order_family.json`, `tools/story_order_visit.py`, `tools/story_schedule.py`이다.
+
 ## 완성 뒤
 
 - 첫해 체험판과 첫 여섯 달의 감상(843·829), 연말의 여운(845), 살림과 과로의 체감(835·836), 연애 다섯째 달의 감상(841)을 이때 확인한다.

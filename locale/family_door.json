@@ -1,0 +1,541 @@
+{
+  "platform": {
+    "ko": "토요일 오후, 서울역까지 뛰어왔는데 부모님은 벌써 나와 있었다. 대합실 의자에 나란히, 한 자리를 띄우고 앉아 있었다.\n\n“다섯 시 차 아니었어요?”\n\n“좀 일찍 왔더라.” 아버지가 말했다.\n\n기차가 일찍 오나. 전광판을 봤다. 어머니가 아버지를 한 번 쳐다봤다. 아버지는 표만 들여다보고 있었다. 돌아가는 표였다. 밤 9시 10분.\n\n“니 얼굴이 와 이래 됐노.” 어머니가 {name}의 볼을 만졌다. 손이 차가웠다. 11월인데 대합실에 오래 앉아 있던 손 같았다.\n\n“반찬은요? 가져오신다면서요.”\n\n두 사람이 잠깐 말이 없었다.\n\n“나중에 준다.” 아버지가 일어났다. “밥 묵자.”",
+    "en": "He hurried to Seoul Station on Saturday afternoon, but his parents were already there. They were sitting in the waiting area with one empty seat between them.\n\n“Wasn’t your train due at five?”\n\n“Got in a little early,” his father said.\n\nSince when did trains get in early? He checked the arrivals board. His mother glanced at his father, who kept his eyes on the ticket in his hand. It was for the trip home. 9:10 p.m.\n\n“What happened to those cheeks of yours?” His mother touched {name}’s cheek. Her hand was cold. It was November. She must have been sitting here a long time.\n\n“Where are the side dishes? You said you’d bring some.”\n\nFor a moment neither of them spoke.\n\n“You’ll get them later.” His father stood up. “Let’s eat.”",
+    "ja": "土曜の午後、急いでソウル駅に駆けつけたが、両親はもう着いていた。待合室の椅子に、一つ間を空けて並んで座っていた。\n\n「着くの、五時じゃなかったですか？」\n\n「ちょっと早く着いたんだ」と父が言った。\n\n列車が早く着くことなんてあるのか。電光掲示板を見た。母がちらりと父を見た。父は手にした切符ばかり見ていた。帰りの切符だ。夜9時10分発。\n\n「どうしたの、その顔」母が{name}の頬に触れた。手が冷たかった。十一月の待合室に、ずいぶん長く座っていたらしい。\n\n「おかずは？　持ってきてくれるって言ってたでしょう」\n\n二人ともしばらく黙っていた。\n\n「あとで渡す」父が立ち上がった。「飯にしよう」",
+    "zh-CN": "星期六下午，他匆匆赶到首尔站，父母却早就到了。两人坐在候车厅里，中间空着一个座位。\n\n“你们那趟车不是五点才到吗？”\n\n“早到了一点。”父亲说。\n\n火车还会早到？他看了一眼电子屏。母亲瞥了父亲一眼。父亲一直低头看着手里的票。是回程票，晚上9点10分发车。\n\n“你这脸怎么瘦成这样？”母亲摸了摸{name}的脸颊。手冰凉的。十一月的天，怕是已经在候车厅坐了好久了。\n\n“菜呢？不是说要给我带点菜吗？”\n\n两个人都没出声。\n\n“待会儿给你。”父亲站了起来。“吃饭去。”",
+    "zh-TW": "星期六下午，他匆匆趕到首爾站，父母卻早就到了。兩人坐在候車大廳裡，中間空著一個座位。\n\n「你們搭的那班車不是五點才到嗎？」\n\n「早到了一點。」父親說。\n\n火車還會提早到站？他看了一眼電子看板。母親瞥了父親一眼。父親一直低頭看著手裡的票。是回程票，晚上9點10分發車。\n\n「你這臉怎麼瘦成這樣？」母親摸了摸{name}的臉頰。手冰冰的。十一月的天，八成已經在候車大廳坐了好久。\n\n「菜呢？不是說要帶些小菜來嗎？」\n\n兩個人都沒出聲。\n\n「待會兒給你。」父親站了起來。「吃飯去。」"
+  },
+  "stew": {
+    "ko": "아버지는 메뉴판을 오래 봤다. 멀리 들었다가 가까이 들었다가 했다.\n\n“비싸네.”\n\n“제가 사는 거예요.”\n\n“그러니까 비싸지.”\n\n김치찌개가 나왔다. 어머니가 고기를 건져서 {name}의 그릇에 놓았다. {name}은 그걸 아버지 그릇으로 옮겼다. 아버지는 도로 {name}에게 옮겼다. 고기 한 점이 세 그릇을 돌았다.\n\n“일은 할 만하나.”\n\n“예. 요즘 괜찮아요.”\n\n“밥은.”\n\n“잘 묵어요.”\n\n늘 전화로 하던 말이었다. 얼굴을 보고 하니까 더 할 말이 없었다. 아버지의 젓가락이 바닥에 떨어졌다. 주워서 닦고 다시 쥐었는데 또 떨어졌다.\n\n“손이 미끄럽네.” 아버지가 오른손을 바지에 문질렀다. 그러고는 숟가락으로만 먹었다.\n\n어머니가 물을 따르다가 말했다.\n\n“니 사는 데 여기서 머나.”\n\n“…좀 걸려요.”\n\n“기차 시간까지 두 시간은 있는데. 문만 보고 가도 된다.”",
+    "en": "His father spent a long time looking at the menu. He held it at arm’s length, then brought it up close again.\n\n“Pricey.”\n\n“I’m paying, Dad.”\n\n“That’s why it’s pricey.”\n\nThe kimchi stew arrived. His mother fished out a piece of pork and put it in {name}’s bowl. {name} moved it to his father’s bowl. His father put it right back in {name}’s. One piece of pork had made the rounds of all three bowls.\n\n“How’s work?”\n\n“It’s going okay these days.”\n\n“Eating all right?”\n\n“Eating well.”\n\nIt was the same conversation they always had on the phone. Face to face, they had even less to say. His father dropped his chopsticks. He picked them up, wiped them off and took hold of them again. They fell to the floor a second time.\n\n“Fingers keep slipping.” His father rubbed his right hand on his trousers. He used only his spoon for the rest of the meal.\n\nHis mother spoke as she poured the water.\n\n“Do you live far from here?”\n\n“…It takes a while.”\n\n“We’ve got two hours till the train. We could just take a peek at your door.”",
+    "ja": "父はずいぶん長いことメニューを見ていた。遠ざけては、また顔に近づけた。\n\n「高いな」\n\n「僕がおごりますよ」\n\n「だから高いんだ」\n\nキムチチゲが来た。母が肉をすくって{name}の器に入れた。{name}はそれを父の器に移した。父はまた{name}の器に戻した。肉一切れが三人の器を一巡りした。\n\n「仕事はきつくないか」\n\n「ええ。最近は大丈夫です」\n\n「飯は」\n\n「ちゃんと食べてます」\n\nいつも電話で交わす言葉だった。顔を合わせると、余計に話すことがなかった。父の箸が床に落ちた。拾って拭き、握り直したのに、また落ちた。\n\n「手が滑るな」父は右手をズボンでこすった。それからはスプーンだけで食べた。\n\n母が水を注ぎながら言った。\n\n「あんたのとこ、ここから遠いの？」\n\n「……ちょっとかかります」\n\n「電車までまだ二時間あるよ。玄関を見るだけでいいから」",
+    "zh-CN": "父亲看了半天菜单，一会儿举远了看，一会儿又凑到眼前。\n\n“真贵。”\n\n“爸，我请客。”\n\n“你请才嫌贵。”\n\n泡菜汤端上来了。母亲捞起一块肉，放进{name}碗里。{name}夹到父亲碗里，父亲又夹回了{name}碗里。一块肉在三个人的碗里转了一圈。\n\n“活儿还干得来吗？”\n\n“嗯，最近还行。”\n\n“饭呢？”\n\n“吃得挺好。”\n\n每次通电话说的都是这几句。见了面，反倒更没话说了。父亲的筷子掉在地上。他捡起来擦了擦，刚握好，又掉了。\n\n“手有点滑。”父亲在裤子上蹭了蹭右手。接下来他只用勺子吃饭。\n\n母亲一边倒水一边问。\n\n“你住的地方离这儿远吗？”\n\n“……得走一阵。”\n\n“离发车还有两个钟头呢。到你门口看一眼就行。”",
+    "zh-TW": "父親看了好一會兒菜單，一下子拿遠了看，一下子又湊到眼前。\n\n「真貴。」\n\n「爸，我請客。」\n\n「就是你請才嫌貴啊。」\n\n泡菜鍋端上來了。母親撈起一塊肉，放進{name}碗裡。{name}夾到父親碗裡，父親又夾回了{name}碗裡。一塊肉在三個人的碗裡繞了一圈。\n\n「工作還應付得來嗎？」\n\n「嗯，最近還好。」\n\n「吃飯呢？」\n\n「都有好好吃。」\n\n每次通電話說的都是這幾句。見了面，反倒更沒話說了。父親的筷子掉在地上。他撿起來擦了擦，才剛握好，又掉了。\n\n「手有點滑。」父親在褲子上擦了擦右手。接下來他只用湯匙吃飯。\n\n母親一邊倒水一邊問。\n\n「你住的地方離這裡遠嗎？」\n\n「……要一點時間。」\n\n「離發車還有兩個鐘頭呢。到你門口看一眼就好。」"
+  },
+  "room_memory": {
+    "ko": "숟가락을 놓았다. 방에는 빨래가 널려 있었다. 창문 아래 벽지가 들떠서 달력으로 가려 놓았다. 잘 지낸다고 2년 가까이 말해 온 방이었다.",
+    "en": "He put down his spoon. Laundry was hanging up in his room. Under the window, he’d hung a calendar to hide the peeling wallpaper. For nearly two years he’d been telling them how well he was doing there.",
+    "ja": "スプーンを置いた。部屋には洗濯物が干しっぱなしだった。窓の下の壁紙が浮いて、カレンダーで隠してある。二年近く、あそこで元気にやっていると伝えてきた。",
+    "zh-CN": "他放下勺子。屋里还晾着衣服，窗下翘起来的墙纸拿日历挡着。快两年了，他一直跟父母说自己在那儿过得很好。",
+    "zh-TW": "他放下湯匙。房裡還晾著衣服，窗下翹起來的壁紙拿月曆擋著。快兩年了，他一直跟父母說自己在那裡過得很好。"
+  },
+  "decide": {
+    "ko": "아버지가 물컵을 내려놓았다.\n\n“니가 정해라.”",
+    "en": "His father set down his glass.\n\n“Up to you.”",
+    "ja": "父がコップを置いた。\n\n「お前が決めろ」",
+    "zh-CN": "父亲放下水杯。\n\n“你定吧。”",
+    "zh-TW": "父親放下水杯。\n\n「你決定吧。」"
+  },
+  "invite": {
+    "ko": "“가요. 지금 가면 봐요.”",
+    "en": "“Let’s go. We’ve got time if we leave now.”",
+    "ja": "「行きましょう。今からなら間に合いますよ」",
+    "zh-CN": "“走吧。现在去还来得及。”",
+    "zh-TW": "「走吧。現在去還來得及。」"
+  },
+  "invite_yes": {
+    "ko": "어머니가 벌써 외투를 입고 있었다. 찌개가 반이나 남았는데 아무도 말하지 않았다.",
+    "en": "His mother already had one arm in her coat. Half the stew was still there. No one said a word about it.",
+    "ja": "母はもう上着に袖を通していた。チゲが半分も残っていたのに、誰も何も言わなかった。",
+    "zh-CN": "母亲已经在穿外套了。泡菜汤还剩一半，谁也没提。",
+    "zh-TW": "母親已經在穿外套了。泡菜鍋還剩一半，誰也沒提。"
+  },
+  "hide": {
+    "ko": "“오늘은 좀 지저분해서요. 다음에요.”",
+    "en": "“It’s a bit of a mess today. Next time.”",
+    "ja": "「今日はちょっと散らかってるので。また今度」",
+    "zh-CN": "“今天屋里有点乱。下次吧。”",
+    "zh-TW": "「今天家裡有點亂。下次吧。」"
+  },
+  "hide_more": {
+    "ko": "“그래.” 아버지가 바로 말했다. “찌개나 하나 더 시키라.”\n\n세 사람은 아홉 시까지 앉아 있었다. 어머니는 이모네 이야기를 했고 아버지는 공장에 새로 온 기계 이야기를 했다. 즐거운 저녁이었다. 방 이야기는 다시 나오지 않았다.",
+    "en": "“All right,” his father said at once. “Order us another stew, then.”\n\nThe three of them stayed till nine. His mother talked about his aunt. His father told them about the new machine at the factory. They had a good evening. The subject of his room never came up again.",
+    "ja": "「そうか」父はすぐに答えた。「じゃあ、チゲをもう一つ頼め」\n\n三人は九時まで店にいた。母は叔母の家のことを、父は工場に入った新しい機械のことを話した。楽しい夕食だった。部屋の話はもう出なかった。",
+    "zh-CN": "“行。”父亲马上接了话。“那就再来一份汤吧。”\n\n三个人一直坐到九点。母亲聊起了姨妈家的事，父亲讲了厂里新来的机器。这顿饭吃得很愉快。谁也没再提去他住处的事。",
+    "zh-TW": "「好。」父親馬上接了話。「那就再來一份泡菜鍋吧。」\n\n三個人一直坐到九點。母親聊起阿姨家的事，父親說起工廠新添的機器。這頓飯吃得很開心。誰也沒再提要去他家。"
+  },
+  "hide_gate": {
+    "ko": "개찰구 앞에서 어머니가 뭔가를 말하려고 했다. 아버지가 어머니의 소매를 잡아당겼다.\n\n“들어가라. 춥다.”",
+    "en": "At the ticket gates his mother started to say something. His father tugged on her sleeve.\n\n“Go on home. It’s cold.”",
+    "ja": "改札の前で母が何か言いかけた。父が母の袖を引いた。\n\n「もう帰れ。寒いぞ」",
+    "zh-CN": "到了检票口，母亲刚要开口，父亲拉了拉她的袖子。\n\n“回去吧。冷。”",
+    "zh-TW": "到了驗票口，母親正要開口，父親拉了拉她的袖子。\n\n「回去吧。天冷。」"
+  },
+  "lead": {
+    "ko": "어머니가 앞장섰다. {name}이 길을 알려 주기 전에 모퉁이를 먼저 돌았다. {name}은 이상하다고 생각했다.",
+    "en": "His mother led the way. She turned the corner before {name} could tell her which way to go. {name} thought that was odd.",
+    "ja": "母が先に立って歩いた。{name}が道を教える前に、もう角を曲がっていた。{name}は妙だと思った。",
+    "zh-CN": "母亲走在前头。还没等{name}指路，她就先拐了弯。{name}觉得有点奇怪。",
+    "zh-TW": "母親走在前頭。還沒等{name}指路，她就先轉了彎。{name}覺得有點奇怪。"
+  },
+  "bundle": {
+    "ko": "방문 앞에 서니 손잡이에 뭐가 걸려 있었다. 분홍색 보자기였다.\n\n“이거.”\n\n아버지가 헛기침을 했다.\n\n“아까 왔다가 갔다.” 어머니가 결국 말했다. “두 시 차로 왔거든. 반찬 상할까 봐 먼저 들렀지. 니 아버지가 다섯 시에 온 걸로 하자 캐서.”\n\n“왜요?”\n\n아버지는 복도 형광등을 올려다봤다. “등이 나갔네. 저거.”",
+    "en": "Something was hanging from his doorknob. A bundle wrapped in pink cloth.\n\n“What’s this?”\n\nHis father cleared his throat.\n\n“We stopped by earlier,” his mother finally said. “We got in at two. Didn’t want the food to spoil, so we came here first. Your dad said we should tell you it was five.”\n\n“Why?”\n\nHis father looked up at the fluorescent light in the hall. “That one’s out.”",
+    "ja": "部屋のドアノブに何か掛かっていた。桃色の風呂敷包みだった。\n\n「これ……」\n\n父が咳払いをした。\n\n「さっき寄ったのよ」母がとうとう白状した。「二時に着いたの。おかずが傷むといけないから、先にこっちに来てね。五時に着いたことにしようって、お父さんが」\n\n「どうしてですか？」\n\n父が廊下の蛍光灯を見上げた。「あれ、切れてるぞ」",
+    "zh-CN": "门把手上挂着个东西，是个粉红色的布包。\n\n“这……”\n\n父亲清了清嗓子。\n\n“我们刚才来过了。”母亲终于说了。“两点就到了，怕菜放坏了，先来你这儿一趟。你爸说，就跟你说我们五点才到。”\n\n“为什么？”\n\n父亲抬头看着走廊里的日光灯。“那盏灯坏了。”",
+    "zh-TW": "門把上掛著個東西，是個粉紅色的布包。\n\n「這……」\n\n父親清了清喉嚨。\n\n「我們剛才來過了。」母親終於說了。「兩點就到了，怕菜放壞了，先來你這裡一趟。你爸說，就跟你說我們五點才到。」\n\n「為什麼？」\n\n父親抬頭看著走廊上的日光燈。「那盞燈壞了。」"
+  },
+  "laundry": {
+    "ko": "방은 세 사람이 서면 꽉 찼다. 어머니는 빨래를 걷어서 개기 시작했다. {name}이 하지 말라고 했는데 듣지 않았다. 달력 밑의 벽지도 봤을 텐데 아무 말 하지 않았다.",
+    "en": "There was barely room for the three of them to stand. His mother took down the laundry and started folding it. {name} told her to leave it, but she paid him no mind. She must have seen the wallpaper under the calendar, too. She said nothing.",
+    "ja": "三人が立つと部屋はいっぱいだった。母が洗濯物を取り込んで畳み始めた。{name}がいいからと言っても聞かなかった。カレンダーの下の壁紙も目に入ったはずだが、何も言わなかった。",
+    "zh-CN": "房间里站了三个人，几乎就没地方了。母亲收下晾着的衣服开始叠。{name}叫她别忙了，她也不听。日历底下的墙纸她应该也看见了，什么都没说。",
+    "zh-TW": "房裡站了三個人，幾乎就沒空位了。母親把晾著的衣服收下來摺。{name}叫她別忙了，她也不聽。月曆底下的壁紙她應該也看見了，什麼都沒說。"
+  },
+  "screw": {
+    "ko": "아버지는 들어오지 않고 문가에 서 있었다. 손잡이를 잡고 돌렸다. 한 번 더 돌렸다. 달그락거렸다.\n\n“이거 헐겁다.”\n\n“원래 그래요.”\n\n“원래 그런 기 어데 있노.” 아버지가 주머니에서 십 원짜리를 꺼냈다. 나사 홈에 대고 돌렸다. 왼손이었다. 오른손으로 하다가 자꾸 미끄러져서 바꿔 쥐었다. {name}은 그걸 봤다. 피곤해서 그런 줄 알았다.\n\n종이컵 세 개에 차를 탔다. 아버지 것은 문가 바닥에서 식었다. 여덟 시 반이 될 때까지 아버지는 나사 네 개를 다 조였다.\n\n“인자 됐다.” 문을 닫았다가 열었다. 소리가 안 났다. “니가 여서 사는갑다.”\n\n방이 좋다는 말도, 안됐다는 말도 없었다.",
+    "en": "His father stayed in the doorway. He turned the knob. Turned it again. It rattled.\n\n“This is loose.”\n\n“It’s always been like that.”\n\n“What do you mean, always?” His father took a ten-won coin from his pocket and turned it in the slot of a screw. With his left hand. He’d tried his right first, but the coin kept slipping. {name} noticed. He thought his father was just tired.\n\nHe made tea in three paper cups. His father’s went cold on the floor by the door. By half past eight, his father had tightened all four screws.\n\n“There.” He closed the door and opened it again. Not a sound. “So this is where you live.”\n\nHis father didn’t say what he thought of the place, good or bad.",
+    "ja": "父は部屋に入らず、戸口に立っていた。ノブを握って回した。もう一度回した。カタカタ鳴った。\n\n「これ、ぐらぐらだぞ」\n\n「もともとそうなんです」\n\n「もともとってことがあるか」父はポケットから十ウォン硬貨を出し、ねじの溝に差し込んで回した。左手で。初めは右手でやっていたのに、何度も滑らせて持ち替えた。{name}はそれを見ていた。疲れているんだろうと思った。\n\n紙コップ三つにお茶をいれた。父の分は戸口の床で冷めた。八時半までかかって、父はねじを四本とも締めた。\n\n「よし」父はドアを閉めて、もう一度開けた。音はしなかった。「ここで暮らしてるんだな」\n\nいいとも、ひどいとも、父は部屋のことを何も言わなかった。",
+    "zh-CN": "父亲没进来，站在门口拧了拧把手。又拧了一次。把手咔嗒咔嗒直响。\n\n“这儿松了。”\n\n“一直就这样。”\n\n“什么叫一直就这样？”父亲从兜里摸出一枚十韩元硬币，卡在螺丝槽里拧了起来。用的是左手。一开始用右手，老是打滑，就换了手。{name}看见了，只当父亲累了。\n\n他用三个纸杯泡了茶。父亲那杯放在门口的地上，凉透了。一直忙到八点半，父亲才把四颗螺丝都拧紧了。\n\n“这下好了。”父亲关上门，又打开。一点声响也没有。“原来你就住在这儿啊。”\n\n至于这屋子，父亲没说好，也没说不好。",
+    "zh-TW": "父親沒進來，站在門口轉了轉門把。又轉了一次。門把喀啦喀啦地響。\n\n「這個鬆了。」\n\n「本來就這樣。」\n\n「什麼叫本來就這樣？」父親從口袋摸出一枚十韓元硬幣，卡進螺絲的凹槽裡轉了起來。用的是左手。起初用右手，一直打滑，才換了手。{name}看見了，只當父親累了。\n\n他用三個紙杯泡了茶。父親那杯擱在門邊的地板上，涼了。一直忙到八點半，父親才把四顆螺絲都鎖緊。\n\n「這下好了。」父親把門關上，又打開。一點聲音也沒有。「原來你就住在這裡啊。」\n\n至於這間屋子，父親沒說好，也沒說不好。"
+  },
+  "alone": {
+    "ko": "두 분을 보내고 돌아와서 {name}은 손잡이를 돌려 봤다. 묵직했다. 괜히 한 번 더 열었다 닫았다.",
+    "en": "Back from seeing them off, {name} turned the knob. It felt solid in his hand. He opened and shut the door once more, just because.",
+    "ja": "両親を見送って戻ると、{name}はノブを回してみた。手にずしりときた。なんとなくもう一度、ドアを開けて閉めた。",
+    "zh-CN": "送走父母回来，{name}试着拧了拧门把手。握在手里沉甸甸的。他又把门开了一次，关上。",
+    "zh-TW": "送走父母回來，{name}試著轉了轉門把。握在手裡沉甸甸的。他又把門開了一次，關上。"
+  },
+  "late": {
+    "ko": "손잡이에 뭐가 걸려 있었다. 분홍색 보자기였다.\n\n{name}은 열쇠를 든 채로 서 있었다.",
+    "en": "Something was hanging from the doorknob. A bundle wrapped in pink cloth.\n\n{name} stood there, key in hand.",
+    "ja": "ドアノブに何か掛かっていた。桃色の風呂敷包みだった。\n\n{name}は鍵を持ったまま、立ち尽くした。",
+    "zh-CN": "门把手上挂着个东西，是个粉红色的布包。\n\n{name}攥着钥匙站在原地。",
+    "zh-TW": "門把上掛著個東西，是個粉紅色的布包。\n\n{name}握著鑰匙站在原地。"
+  },
+  "ticket": {
+    "ko": "매듭을 푸니 반찬통이 다섯 개 나왔다. 멸치, 콩자반, 김치, 장조림, 무말랭이. 뚜껑마다 어머니 글씨로 날짜가 적혀 있었다. 맨 위에 종이가 한 장 끼어 있었다. 바람에 날아가지 말라고 고무줄로 눌러 놓은 승차권이었다.\n\n‘창원중앙 → 서울 14:07 도착’\n\n두 시 차였다. 다섯 시가 아니었다.\n\n복도를 돌아봤다. 형광등 하나가 나가서 문 앞이 어두웠다. 두 사람이 여기 서 있었을 것이다. 손잡이를 봤을 것이다. 두드렸는지는 모른다. 두드렸어도 아무도 없었다. 그러고는 역으로 돌아가서 두 시간 가까이 앉아 있다가, 방금 온 사람처럼 일어섰다.\n\n‘니 사는 데 여기서 머나.’\n\n‘좀 걸려요.’\n\n어머니는 그 말을 듣고 고개를 끄덕였다. 아버지는 찌개를 하나 더 시키라고 했다.",
+    "en": "He undid the knot. Five containers of food. Anchovies, soy-braised beans, kimchi, braised beef and dried radish strips. His mother had written the date on every lid. On top, tucked under a rubber band so it wouldn’t blow away, was a train ticket.\n\n‘Changwon Jungang → Seoul, arrival 14:07’\n\nTwo o’clock. Not five.\n\nHe looked down the hall. One of the fluorescent lights was out. It was dark by his door. They’d stood right here, looking at this knob. Had they knocked? There’d been nobody home anyway. Then they’d gone back to the station, sat for nearly two hours and stood up as if they’d just arrived.\n\n‘Do you live far from here?’\n\n‘…It takes a while.’\n\nHis mother had nodded at that. His father had told him to order another stew.",
+    "ja": "結び目をほどくと、容器が五つ出てきた。小魚の炒め物、煮豆、キムチ、牛肉の醤油煮、切り干し大根。どのふたにも母の字で日付があった。一番上に紙が一枚、飛ばないように輪ゴムで留めてあった。列車の切符だった。\n\n『昌原中央 → ソウル　14:07着』\n\n二時だ。五時じゃなかった。\n\n廊下を振り返った。蛍光灯が一本切れて、ドアの前は暗かった。二人はここに立って、このノブを見ていたはずだ。ノックはしたのだろうか。したところで誰もいなかった。それから駅に戻り、二時間近く座って、今着いたような顔で立ち上がったのだ。\n\n『あんたのとこ、ここから遠いの？』\n\n『……ちょっとかかります』\n\nそう答えたら、母はうなずいた。父はチゲをもう一つ頼めと言った。",
+    "zh-CN": "解开布包，里面是五盒菜。小鱼干、酱黄豆、泡菜、酱牛肉、萝卜干。每个盖子上都写着日期，是母亲的字。最上面还夹了张纸，怕被风吹走，拿橡皮筋压着。是张火车票。\n\n‘昌原中央 → 首尔　14:07到达’\n\n两点。不是五点。\n\n他回头望向走廊。一盏日光灯坏了，门前很暗。两个人一定就站在这儿，看着这个门把手。敲没敲门，他不知道。敲了也没人在家。然后他们又回到车站，坐了将近两个钟头，装作刚到的样子站了起来。\n\n‘你住的地方离这儿远吗？’\n\n‘……得走一阵。’\n\n听他这么说，母亲点了点头。父亲叫他再点一份汤。",
+    "zh-TW": "解開布包，裡面是五盒菜。小魚乾、滷豆子、泡菜、醬牛肉、蘿蔔乾。每個蓋子上都寫著日期，是母親的字。最上面夾了張紙，怕被風吹走，還用橡皮筋壓著。是張火車票。\n\n『昌原中央 → 首爾　14:07抵達』\n\n兩點。不是五點。\n\n他回頭望向走廊。一盞日光燈壞了，門前很暗。兩人一定就站在這裡，看著這個門把。敲沒敲門，他不知道。敲了也沒人在家。然後他們又回到車站，坐了將近兩個鐘頭，裝作剛到的樣子站了起來。\n\n『你住的地方離這裡遠嗎？』\n\n『……要一點時間。』\n\n聽他這麼說，母親點了點頭。父親叫他再點一份泡菜鍋。"
+  },
+  "cold": {
+    "ko": "반찬통은 얼음처럼 찼다. 문을 열지도 않고 거기 쪼그려 앉아서 멸치 뚜껑을 열었다. 참기름 냄새가 났다. 문에 등을 기대자 손잡이가 머리 위에서 달그락거렸다.",
+    "en": "The containers were ice cold. He crouched down without even opening the door and took the lid off the anchovies. He could smell sesame oil. When he leaned back against the door, the knob rattled above his head.",
+    "ja": "容器は氷のように冷たかった。ドアも開けずにその場にしゃがみ、小魚の容器のふたを開けた。ごま油の匂いがした。ドアにもたれると、頭の上でノブがカタッと鳴った。",
+    "zh-CN": "饭盒冰凉。他连门都没开，就地蹲下，揭开装小鱼干的那一盒。一股香油味。他往门上一靠，头顶的把手咔嗒响了一声。",
+    "zh-TW": "保鮮盒冰得像冰塊。他連門都沒開，蹲下來打開裝小魚乾的那一盒。麻油的香味飄了出來。他往門上一靠，頭頂的門把喀啦響了一聲。"
+  },
+  "collapse": {
+    "ko": "어머니는 먼저 전화하는 사람이 아니었다. 화면에 뜬 이름을 보고 {name}은 앉아 있다가 일어섰다.\n\n“{name}아. 놀라지 말고 들어라.”\n\n놀랐다.\n\n“니 아버지가 공장에서 주저앉았다. 머리 혈관이 잠깐 막혔다가 풀렸단다. 지금은 괜찮다. 말도 하고 밥도 묵는다. 근데 의사가 그러는데 이게 큰 거 오기 전에 오는 기란다.”\n\n바닥에 떨어진 젓가락을 생각했다. 오른손이었다.\n\n“언제부터요?”\n\n수화기 너머가 조용했다.\n\n“한 달 됐단다. 손에 힘이 없는 걸 내한테도 말 안 했다. 그날 바로 왔어야 했다고 의사한테 혼났다.” 어머니가 숨을 골랐다. “서울 갈 때도 나는 몰랐다. 지는 알았는 기라. 지금 안 가면 못 갈 것 같아서 가자 캤던 기라.”",
+    "en": "His mother hardly ever called first. When {name} saw her name on the screen, he got to his feet.\n\n“{name}, don’t panic, all right?”\n\nHe panicked.\n\n“Your dad collapsed at the factory. They said a blood vessel in his brain got blocked for a little while, then cleared up. He’s all right now. Talking, eating. But the doctor said it could be a warning. Next time it might be something worse.”\n\nHe thought of the chopsticks on the floor. His father’s right hand.\n\n“When did it start?”\n\nThe other end went quiet.\n\n“A month ago, he says. He never even told me his hand was getting weak. The doctor gave him an earful for not coming in the very first day.” She caught her breath. “I still didn’t know when we went to Seoul. But he knew. He said he wanted to go while he still could.”",
+    "ja": "母のほうから電話をかけてくることはめったになかった。画面に母の名前が出たとたん、{name}は思わず立ち上がった。\n\n「{name}、びっくりしないで聞いてね」\n\nどきっとした。\n\n「お父さんが工場で倒れたの。頭の血管が一時詰まって、また通ったんだって。今は大丈夫。しゃべれるし、ご飯も食べてるよ。でも先生がね、もっとひどいのが来る前触れかもしれないって」\n\n床に落ちた箸が頭に浮かんだ。右手だった。\n\n「いつからですか？」\n\n電話の向こうが静かになった。\n\n「ひと月になるんだって。手に力が入らないの、私にも黙ってたのよ。その日のうちに来なきゃだめだって、先生に叱られてね」母が息を整えた。「ソウルに行ったときも、私は知らなかった。お父さんはわかってたのよ。今行かないと、もう行けないかもしれないと思って、行こうって言い出したんだって」",
+    "zh-CN": "母亲很少主动打电话来。看见屏幕上母亲的名字，{name}一下子站了起来。\n\n“{name}，听妈说，别慌。”\n\n他慌了。\n\n“你爸在厂里突然就瘫坐在地上了。说是脑子里的血管堵了一下，又通了。现在没事了，能说话，也能吃饭。可医生说，这可能是个信号，下次就严重了。”\n\n他想起掉在地上的筷子。是右手。\n\n“什么时候开始的？”\n\n电话那头没声了。\n\n“他说有一个月了。手上使不上劲，连我都瞒着。医生说头一天就该来，把他说了一顿。”母亲缓了口气。“去首尔那会儿我还不知道。他自己知道。他怕这回不去，以后就去不成了，才说要去的。”",
+    "zh-TW": "母親很少主動打電話來。看到螢幕上母親的名字，{name}一下子站了起來。\n\n「{name}，聽媽說，別慌。」\n\n他慌了。\n\n「你爸在工廠突然癱坐在地上。說是腦子裡的血管塞了一下，又通了。現在沒事了，能說話，也能吃飯。可是醫生說，這可能是個警訊，下次恐怕會更嚴重。」\n\n他想起掉在地上的筷子。是右手。\n\n「什麼時候開始的？」\n\n電話那頭安靜了下來。\n\n「他說有一個月了。手使不上力，連我都瞞著。醫生說第一天就該來，把他念了一頓。」母親喘了口氣。「去首爾的時候我還不知道。他自己知道。他怕這次不去，以後就去不成了，才說要去的。」"
+  },
+  "train": {
+    "ko": "새벽 첫차를 끊는다. “지금 갈게요.”",
+    "en": "Book the first train. “I’m coming now.”",
+    "ja": "始発の切符を取る。「今すぐ行きます」",
+    "zh-CN": "买最早一班车的票。“我现在就去。”",
+    "zh-TW": "買頭班車的票。「我現在就去。」"
+  },
+  "train_wait": {
+    "ko": "서울역 바닥에 앉아서 첫차를 기다렸다. 다섯 시 오 분. 기차가 터널에 들어갈 때마다 창에 자기 얼굴이 비쳤다. 어금니를 물고 있었다. 언제부터 물고 있었는지 턱이 아팠다.",
+    "en": "He sat on the floor of Seoul Station waiting for the first train. Five past five. Every time the train entered a tunnel he saw himself in the window, teeth clenched. His jaw ached. How long had he been doing that?",
+    "ja": "ソウル駅の床に座って始発を待った。五時五分発。トンネルに入るたびに、窓に自分の顔が映った。奥歯をかみしめていた。いつからだろう。あごが痛かった。",
+    "zh-CN": "他坐在首尔站的地上等头班车。五点零五分。列车每进一个隧道，车窗上就映出他的脸。他一直咬紧了牙，也不知道咬了多久，下巴都疼了。",
+    "zh-TW": "他坐在首爾站的地上等頭班車。五點零五分。列車每進一個隧道，車窗上就映出他的臉。他一直咬緊牙關，也不知道咬了多久，下巴都痛了。"
+  },
+  "weekend": {
+    "ko": "“주말에 갈게요.”",
+    "en": "“I’ll come this weekend.”",
+    "ja": "「週末に行きます」",
+    "zh-CN": "“我周末过去。”",
+    "zh-TW": "「我週末過去。」"
+  },
+  "weekend_wait": {
+    "ko": "어머니가 잠깐 숨을 쉬었다. “그래. 바쁘제.”\n\n끊고 나서 달력을 봤다. 토요일까지 이틀이었다. 이틀이 이렇게 긴 줄 몰랐다. 일하다가 자꾸 오른손을 쥐었다 폈다.",
+    "en": "His mother took a breath. “All right. You’re busy, I know.”\n\nAfter he hung up, he looked at the calendar. Two days till Saturday. He hadn’t known two days could feel so long. At work he kept making a fist with his right hand and opening it again.",
+    "ja": "母が一つ息をついた。「そう。忙しいものね」\n\n電話を切ってカレンダーを見た。土曜まであと二日。二日がこんなに長いとは思わなかった。仕事をしながら、何度も右手を握っては開いた。",
+    "zh-CN": "母亲吸了口气。“好，你也忙。”\n\n挂断电话，他看了看日历。离周六还有两天。他从没觉得两天能这么长。干活时，他总忍不住把右手握紧，又松开。",
+    "zh-TW": "母親吸了口氣。「好，你也忙。」\n\n掛上電話，他看了看月曆。離星期六還有兩天。他從沒覺得兩天這麼長。工作時，他老是忍不住把右手握緊，又鬆開。"
+  },
+  "transfer": {
+    "ko": "돈부터 보낸다",
+    "en": "Send money first",
+    "ja": "先にお金を送る",
+    "zh-CN": "先把钱转过去",
+    "zh-TW": "先把錢匯過去"
+  },
+  "transfer_wait": {
+    "ko": "삼십만 원을 보내고 ‘병원비에 보태세요’라고 썼다. 어머니가 답을 했다. ‘고맙다.’ 그다음 문자는 십 분 뒤에 왔다.\n\n‘니 아버지한테는 말 안 했다. 물어볼까 봐. 니는 언제 오냐고.’\n\n토요일에는 일이 잡혀 있었다. 밤에 문자가 하나 더 왔다. ‘검사가 하나 남아서 다음 주까지 있는단다.’ 그날은 저녁을 안 먹고 잤다.",
+    "en": "He sent three hundred thousand won and wrote, “For the hospital bill.” His mother replied, “Thank you.” The next message came ten minutes later.\n\n“I haven’t told your dad. He might ask when you’re coming.”\n\nHe had work on Saturday. That night another message came. “One more test. They’re keeping him till next week.” He went to bed without dinner.",
+    "ja": "三十万ウォンを振り込んで、「入院費の足しにしてください」と送った。母から「ありがとう」と返ってきた。次のメッセージが来たのは十分後だった。\n\n「お父さんには言ってないよ。あんたはいつ来るんだって聞かれそうで」\n\n土曜は仕事が入っていた。夜、またメッセージが来た。「検査があと一つあるから、来週まで入院だって」その日は夕飯を食べずに寝た。",
+    "zh-CN": "他转了三十万韩元过去，写了句“贴补点医药费”。母亲回了句“谢谢”。十分钟后，又来了一条。\n\n“没跟你爸说。怕他问，你什么时候来。”\n\n周六他有活儿。晚上又来了一条消息。“还有一项检查，说是得住到下周。”那天他没吃晚饭就睡了。",
+    "zh-TW": "他匯了三十萬韓元過去，寫了句「貼補點醫藥費」。母親回了句「謝謝」。十分鐘後，又來了一則訊息。\n\n「沒跟你爸說。怕他問，你什麼時候來。」\n\n星期六他有工作。晚上又收到一則訊息。「還有一項檢查，說是得住到下週。」那天他沒吃晚飯就睡了。"
+  },
+  "favor": {
+    "ko": "상철에게 전화한다. “창원 쪽 병원에 아는 분 있으세요?”",
+    "en": "Call Sangchul. “Do you know anyone at a hospital in Changwon?”",
+    "ja": "サンチョルに電話する。「昌原の病院にお知り合いはいませんか？」",
+    "zh-CN": "给相哲打电话。“您在昌原的医院有熟人吗？”",
+    "zh-TW": "打給相哲。「您在昌原的醫院有熟人嗎？」"
+  },
+  "favor_ask": {
+    "ko": "“창원?”\n\n상철이 되묻고는 조용해졌다. 숨소리도 안 났다. 전화가 끊긴 줄 알았다.\n\n“아버님이 편찮으셔?” 목소리가 평소보다 낮았다.\n\n“네.”\n\n“…알았어. 내가 알아볼게. 자네는 아무 걱정 하지 마.”",
+    "en": "“Changwon?”\n\nSangchul went quiet after repeating the name. He couldn’t even hear him breathing. He thought the call had dropped.\n\n“Is your father ill?” His voice was lower than usual.\n\n“Yes.”\n\n“…All right. I’ll ask around. Don’t you worry.”",
+    "ja": "「昌原？」\n\nそう聞き返したきり、サンチョルは黙った。息づかいさえ聞こえない。電話が切れたかと思った。\n\n「お父さん、具合が悪いのか」いつもより声が低かった。\n\n「はい」\n\n「……わかった。俺が当たってみる。何も心配するな」",
+    "zh-CN": "“昌原？”\n\n相哲反问了一句就不说话了。连呼吸声都听不见，他还以为电话断了。\n\n“你父亲病了？”他的声音比平时低。\n\n“嗯。”\n\n“……好。我去问问。你别担心。”",
+    "zh-TW": "「昌原？」\n\n相哲反問了一句就沒再出聲。連呼吸聲都聽不見，他還以為電話斷了。\n\n「你父親病了？」他的聲音比平常低。\n\n「嗯。」\n\n「……好。我去問問。你別擔心。」"
+  },
+  "favor_reply": {
+    "ko": "삼십 분 만에 어머니에게서 전화가 왔다. 창가 쪽 2인실로 옮겨 줬다고 했다. 어떻게 된 거냐고 물었다.\n\n“아는 사람이 도와줬어요.”\n\n상철에게 고맙다고 문자를 보냈다. ‘병실값은 얼마예요?’\n\n‘그건 내가 내야 되는 거야.’",
+    "en": "Half an hour later his mother called. They’d moved his father to a bed by the window in a two-bed room. She wanted to know how he’d managed it.\n\n“Someone I know helped us out.”\n\nHe texted Sangchul to thank him. “How much do I owe you for the room?”\n\n“That one’s mine to pay.”",
+    "ja": "三十分後、母から電話が来た。二人部屋の窓際に移してもらえたという。いったいどうしたのかと聞かれた。\n\n「知り合いが手を貸してくれたんです」\n\nサンチョルにお礼のメッセージを送った。「病室代はおいくらですか？」\n\n「それは俺が払わなきゃならん金だ」",
+    "zh-CN": "半小时后，母亲打来电话。说是给父亲换到了双人病房靠窗的床位，问他是怎么回事。\n\n“一个认识的人帮了忙。”\n\n他发消息向相哲道谢。“病房费多少钱？”\n\n“这钱该我出。”",
+    "zh-TW": "半小時後，母親打電話來。說父親換到了雙人病房靠窗的床位，問他是怎麼回事。\n\n「有個認識的人幫了忙。」\n\n他傳訊息向相哲道謝。「病房費多少錢？」\n\n「這錢本來就該我出。」"
+  },
+  "fare": {
+    "ko": "전에도 들은 말이었다.",
+    "en": "He’d heard those words before.",
+    "ja": "前にも聞いた言葉だった。",
+    "zh-CN": "这话他以前听过。",
+    "zh-TW": "這句話他以前聽過。"
+  },
+  "fruit": {
+    "ko": "내려오는 길에 귤을 한 봉지 샀다.",
+    "en": "He’d bought a bag of tangerines on the way down.",
+    "ja": "途中でみかんを一袋買った。",
+    "zh-CN": "来时他买了一袋橘子。",
+    "zh-TW": "來的路上他買了一袋橘子。"
+  },
+  "window": {
+    "ko": "301호 문에 좁은 유리창이 있었다. 아버지는 침대 끝에 앉아 있었다. 환자복 소매가 짧아서 손목이 다 나왔다. 간호사가 혈압을 재고 있었다.\n\n“월요일에는 공장 나가도 됩니까.”\n\n간호사가 고개를 저었다. 아버지는 대꾸하지 않고 창밖의 굴뚝을 봤다.\n\n“아드님 있으시다면서요. 연락하셨어요?”\n\n“뭐 하러요.” 아버지가 소매를 내렸다. “지도 사느라 바쁜데.”\n\n간호사가 다른 문으로 나갔다. 아버지는 혼자 남았다. 오른손을 이불 위에 올려놓고 왼손으로 주물렀다. 엄지부터 하나씩. 새끼손가락까지 가면 다시 엄지로 돌아왔다.",
+    "en": "There was a narrow window in the door to room 301. His father sat on the edge of the bed. His hospital gown was short in the sleeves, leaving his wrists bare. A nurse was taking his blood pressure.\n\n“Can I go back to the factory on Monday?”\n\nThe nurse shook her head. His father said nothing. He looked out the window at a smokestack.\n\n“I hear you have a son. Have you called him?”\n\n“What for?” His father pulled down his sleeve. “He’s got enough on his plate.”\n\nThe nurse went out through another door. His father was alone. He rested his right hand on the blanket and rubbed each finger with his left, starting with his thumb. When he got to his little finger he went back to his thumb.",
+    "ja": "301号室のドアには細長い窓があった。父はベッドの端に腰掛けていた。病衣の袖が短く、手首がすっかり出ていた。看護師が血圧を測っていた。\n\n「月曜には工場に出てもいいですか」\n\n看護師は首を横に振った。父は何も言わず、窓の外の煙突を見た。\n\n「息子さんがいらっしゃるんですよね。連絡はされましたか？」\n\n「連絡してどうするんです」父は袖を引き下ろした。「あいつも自分のことで手いっぱいですよ」\n\n看護師が別のドアから出ていき、父は一人になった。右手を布団にのせ、左手で指を一本ずつもんでいた。親指から小指までいくと、また親指に戻った。",
+    "zh-CN": "301病房的门上有扇窄窄的玻璃窗。父亲坐在床沿，病号服的袖子短，两只手腕都露在外面。护士正在给他量血压。\n\n“星期一能回厂里上班吗？”\n\n护士摇了摇头。父亲没接话，望着窗外的烟囱。\n\n“听说您有个儿子，跟他联系了吗？”\n\n“找他干什么？”父亲拉了拉袖子。“他自己过日子都够忙的了。”\n\n护士从另一扇门出去了，病房里只剩父亲一个人。他把右手放在被子上，用左手一根根地揉，从拇指揉到小指，又从拇指开始。",
+    "zh-TW": "301號病房的門上有扇窄窄的玻璃窗。父親坐在床沿，病人服的袖子短，兩隻手腕都露在外面。護理師正在幫他量血壓。\n\n「星期一能回工廠上班嗎？」\n\n護理師搖了搖頭。父親沒接話，望著窗外的煙囪。\n\n「聽說您有個兒子，跟他聯絡了嗎？」\n\n「找他做什麼？」父親拉下袖子。「他光忙自己的事都忙不過來了。」\n\n護理師從另一扇門出去了，病房裡只剩父親一個人。他把右手放在被子上，用左手一根根地揉，從拇指揉到小指，又從拇指開始。"
+  },
+  "lever": {
+    "ko": "{name}은 손잡이를 잡았다. 차가웠다.",
+    "en": "{name} took hold of the handle. It was cold.",
+    "ja": "{name}はドアの取っ手を握った。冷たかった。",
+    "zh-CN": "{name}握住了门把手。冰凉。",
+    "zh-TW": "{name}握住門把。冰冰的。"
+  },
+  "back": {
+    "ko": "며칠 전에 두 사람이 서울에 있는 문 앞에 서 있었다. 그때도 이렇게 손잡이만 보였을 것이다.",
+    "en": "A few days ago his parents had stood outside his door in Seoul. They must have been staring at the handle, too.",
+    "ja": "数日前、二人はソウルの部屋の前に立っていた。あのときも、こんなふうにドアノブしか目に入らなかったのだろう。",
+    "zh-CN": "几天前，父母也站在他首尔的住处门外。那时候，他们眼里大概也只有门把手。",
+    "zh-TW": "幾天前，爸媽也站在他首爾的住處門外。那時候，他們眼裡大概也只看得見門把。"
+  },
+  "quiet": {
+    "ko": "서울에서 여기까지 세 시간이 걸렸다. 문을 여는 데는 일 초면 됐다.\n\n아버지는 아직 모른다.",
+    "en": "It had taken three hours to get here from Seoul. It would take one second to open the door.\n\nHis father still didn’t know he was there.",
+    "ja": "ソウルからここまで三時間かかった。ドアを開けるのは一秒で済む。\n\n父はまだ、息子がここにいることを知らない。",
+    "zh-CN": "从首尔到这里花了三个小时。开门只要一秒。\n\n父亲还不知道他来了。",
+    "zh-TW": "從首爾到這裡花了三個小時。開門只要一秒。\n\n父親還不知道他來了。"
+  },
+  "stamp": {
+    "ko": "문을 연다. “아버지 잘못 아니에요.”",
+    "en": "Open the door. “Dad, it wasn’t your fault.”",
+    "ja": "ドアを開ける。「父さんのせいじゃないです」",
+    "zh-CN": "推门进去。“爸，不是你的错。”",
+    "zh-TW": "推門進去。「爸，不是你的錯。」"
+  },
+  "promise": {
+    "ko": "문을 연다. “강남 가면 제일 먼저 모실게요.”",
+    "en": "Open the door. “When I move to Gangnam, you’ll be my first guest.”",
+    "ja": "ドアを開ける。「江南に引っ越したら、真っ先に父さんを招きます」",
+    "zh-CN": "推门进去。“等我搬到江南，第一个就接您过去。”",
+    "zh-TW": "推門進去。「等我搬到江南，第一個就接您過去。」"
+  },
+  "cups": {
+    "ko": "문을 연다. 아무 말 없이 옆에 앉는다",
+    "en": "Open the door and sit beside him without a word",
+    "ja": "ドアを開け、黙って隣に座る",
+    "zh-CN": "推门进去，默默坐到他身边",
+    "zh-TW": "推門進去，默默坐到他身邊"
+  },
+  "outside": {
+    "ko": "손잡이에 귤 봉지를 건다",
+    "en": "Hang the bag of tangerines on the handle",
+    "ja": "みかんの袋をドアの取っ手に掛ける",
+    "zh-CN": "把那袋橘子挂在门把手上",
+    "zh-TW": "把那袋橘子掛在門把上"
+  },
+  "stamp_in": {
+    "ko": "문은 소리도 없이 열렸다.\n\n“서울 바쁜데 뭐 하러 왔노.”\n\n“아버지 잘못 아니에요.”\n\n오는 내내 다른 말을 준비했는데 그 말이 나왔다. 아버지의 왼손이 멈췄다. 오른손 약지를 잡은 채였다.\n\n“내가 찍었다. 도장.” 아버지가 창밖을 보고 말했다. “내 잘못 맞다.”\n\n“그 빚 제가 갚았어요.”\n\n“안다.”\n\n“그러니까 저도 말할 자격 있잖아요.” 목소리가 자꾸 커졌다. “아버지 혼자 잘못한 걸로 끝내지 마세요. 그러면 저는 6년 동안 뭐 한 거예요.”\n\n옆 침대 커튼이 조금 움직였다. 아버지는 창밖을 봤다. 굴뚝에서 연기가 나오다가 끊겼다.\n\n아버지가 봉지에서 귤을 하나 꺼냈다. 오른손으로 까려고 했다. 껍질이 안 벗겨졌다. 두 번, 세 번 미끄러졌다. {name}은 손을 내밀려다가 참았다. 한참 걸려서 아버지는 귤을 다 깠다. 껍질이 여덟 조각이 났다.\n\n반을 {name}에게 줬다.\n\n“시다.” 아버지가 말했다.\n\n달았다. {name}은 고개를 끄덕였다.",
+    "en": "The door opened without a sound.\n\n“What are you doing here? You’re busy enough in Seoul.”\n\n“Dad, it wasn’t your fault.”\n\nAll the way here he’d been rehearsing something else. That was what came out. His father’s left hand went still, his right ring finger caught between its fingers.\n\n“I put my seal on it.” His father looked out the window. “It was my fault.”\n\n“I paid off that debt.”\n\n“I know.”\n\n“So I get a say in it, too.” His voice kept rising. “You can’t just say it was all your fault and leave it at that. What did I spend those six years doing, then?”\n\nThe curtain by the next bed stirred. His father looked out the window. Smoke came out of the stack, then stopped.\n\nHis father took a tangerine from the bag and tried to peel it with his right hand. His fingers slipped. Twice, three times. {name} almost reached out to help. It took his father a long time to finish. The peel lay in eight pieces.\n\nHe gave half to {name}.\n\n“Sour,” his father said.\n\nIt was sweet. {name} nodded.",
+    "ja": "音もなくドアが開いた。\n\n「ソウルで忙しいのに、何しに来た」\n\n「父さんのせいじゃないです」\n\nここへ来るまでずっと別の言葉を用意していたのに、口から出たのはそれだった。右手の薬指をつかんだまま、父の左手が止まった。\n\n「俺が押したんだ、判を」父は窓の外を見て言った。「俺が悪いんだ」\n\n「その借金を返したのは僕ですよ」\n\n「わかってる」\n\n「だったら僕にだって、口を出す権利くらいあるでしょう」だんだん声が大きくなった。「父さん一人が悪かったってことで終わらせないでください。じゃあ僕は六年間、何をしてきたんですか」\n\n隣のベッドのカーテンが少し揺れた。父は窓の外を見た。煙突から出ていた煙がふっと途切れた。\n\n父が袋からみかんを一つ出し、右手でむこうとした。皮がむけない。二度、三度と指が滑った。{name}は手を出しかけて、こらえた。ずいぶん時間をかけて父はむき終えた。皮は八つにちぎれていた。\n\n半分を{name}に渡した。\n\n「酸っぱいな」と父が言った。\n\n甘かった。{name}はうなずいた。",
+    "zh-CN": "门悄无声息地开了。\n\n“你在首尔那么忙，跑来干什么？”\n\n“爸，不是你的错。”\n\n一路上他想好的是别的话，说出口的却是这一句。父亲的左手停了，手里还捏着右手的无名指。\n\n“章是我盖的。”父亲望着窗外说。“就是我的错。”\n\n“那笔债是我还的。”\n\n“我知道。”\n\n“那我也有资格说两句吧。”他的声音越来越大。“您不能说一句全怪您，这事就算完了。那我这六年都在干什么？”\n\n隔壁床的帘子轻轻动了一下。父亲望着窗外。烟囱里冒出一缕烟，又断了。\n\n父亲从袋里拿出一个橘子，想用右手剥。剥不开。手指打了两次滑，第三次还是一样。{name}差点就伸手过去了，又忍住了。父亲剥了好久才剥完。橘子皮碎成了八片。\n\n他把一半递给{name}。\n\n“酸。”父亲说。\n\n明明是甜的。{name}点了点头。",
+    "zh-TW": "門悄無聲息地開了。\n\n「你在首爾那麼忙，跑來做什麼？」\n\n「爸，不是你的錯。」\n\n一路上他想好的是別的話，說出口的卻是這一句。父親的左手停了，還捏著右手的無名指。\n\n「章是我蓋的。」父親望著窗外說。「就是我的錯。」\n\n「那筆債是我還的。」\n\n「我知道。」\n\n「那我也有資格說幾句吧。」他的聲音越來越大。「您不能一句話把錯都攬下來，這件事就算了。那我這六年都在做什麼？」\n\n隔壁床的簾子輕輕動了一下。父親望著窗外。煙囪冒出一縷煙，又斷了。\n\n父親從袋裡拿出一顆橘子，想用右手剝。剝不開。手指滑了兩次、三次。{name}差點就伸手過去了，又忍住了。父親剝了好久才剝完。橘子皮碎成了八片。\n\n他把一半遞給{name}。\n\n「酸。」父親說。\n\n明明是甜的。{name}點了點頭。"
+  },
+  "promise_in": {
+    "ko": "문을 열자 아버지가 몸부터 일으켰다. 링거 줄이 팽팽해졌다.\n\n“니가 여길 와 왔노.”\n\n“강남 가면 제일 먼저 아버지 모실게요.” 가방도 안 내려놓고 말했다. “집에 엘리베이터도 있고, 병원도 가깝고, 창문도 크고요.”\n\n아버지는 듣고 있었다. {name}은 멈출 수가 없었다. 방이 몇 개고 거실이 어떻고, 있지도 않은 집을 다 지었다.\n\n“니 살 데부터 챙겨라.” 아버지가 말했다.\n\n“저는 괜찮아요.”\n\n“안 괜찮던데.”\n\n{name}은 입을 다물었다.",
+    "en": "As soon as the door opened, his father sat up straight. The IV line pulled taut.\n\n“What are you doing here?”\n\n“When I move to Gangnam, you’ll be my first guest, Dad.” He still had his bag on his shoulder. “There’ll be an elevator, a hospital nearby, big windows.”\n\nHis father listened. {name} couldn’t stop. How many bedrooms, what the living room would look like. He’d described a whole place that didn’t exist.\n\n“Take care of your own place first,” his father said.\n\n“I’m doing fine.”\n\n“Didn’t look that way to me.”\n\n{name} fell silent.",
+    "ja": "ドアが開くなり父が身を起こした。点滴の管がぴんと張った。\n\n「お前、なんでここに」\n\n「江南に引っ越したら、真っ先に父さんを招きます」かばんも下ろさずに言った。「エレベーターもあるし、病院も近いし、窓も大きくて」\n\n父は聞いていた。{name}は止まらなかった。部屋はいくつで、居間はどんなで。ありもしない家が一軒できあがった。\n\n「まず自分の住むとこを何とかしろ」と父が言った。\n\n「僕は大丈夫です」\n\n「そうは見えなかったぞ」\n\n{name}は口をつぐんだ。",
+    "zh-CN": "门一开，父亲就直起了身子，输液管一下子绷紧了。\n\n“你怎么来了？”\n\n“等我搬到江南，第一个就接您过去，爸。”他连包都没放下就说。“有电梯，离医院也近，窗户还特别大。”\n\n父亲听着。{name}停不下来。几间卧室，客厅什么样，一套还不存在的房子就这么让他说全了。\n\n“先顾好你自己住的地方吧。”父亲说。\n\n“我挺好的。”\n\n“我看可不怎么好。”\n\n{name}不说话了。",
+    "zh-TW": "門一開，父親就挺起身子，點滴管一下子繃緊了。\n\n「你怎麼來了？」\n\n「等我搬到江南，第一個就接您過去，爸。」他連包都沒放下就說。「有電梯，離醫院也近，窗戶還很大。」\n\n父親聽著。{name}停不下來。有幾間房，客廳是什麼樣子，一個根本還不存在的家就這樣讓他說出來了。\n\n「先顧好你自己住的地方吧。」父親說。\n\n「我過得很好。」\n\n「我看可沒那麼好。」\n\n{name}不說話了。"
+  },
+  "shown": {
+    "ko": "“나사가 네 개 다 헐겁더라. 니 방.” 아버지가 말했다. “그런 거부터 조이고 살아라. 강남은 그다음에 가고.”",
+    "en": "“All four screws were loose. On your door,” his father said. “Tighten those first. Gangnam can wait.”",
+    "ja": "「ねじが四本とも緩んでたぞ。お前の部屋のだ」父が言った。「まずああいうのを締めろ。江南はそのあとでいい」",
+    "zh-CN": "“你那门上，四颗螺丝全松了。”父亲说。“先把那些拧紧了，再说去江南的事。”",
+    "zh-TW": "「你房門上那四顆螺絲全鬆了。」父親說。「先把那些鎖緊了，再說去江南的事。」"
+  },
+  "hidden": {
+    "ko": "“손잡이가 헐겁더라. 니 방.” 아버지가 말했다. 말해 놓고 창밖을 봤다. 봤다는 걸 말해 버렸다. “그런 거부터 조이고 살아라. 강남은 그다음에 가고.”",
+    "en": "“Your doorknob was loose.” His father turned to the window. He’d just let slip that he’d seen it. “Tighten that first. Gangnam can wait.”",
+    "ja": "「ドアノブがぐらぐらだったぞ。お前の部屋のだ」言ってから父は窓の外を向いた。見たことを自分でばらしてしまった。「まずああいうのを締めろ。江南はそのあとでいい」",
+    "zh-CN": "“你那门把手松了。”父亲说完就望向窗外。他说漏嘴了，原来他去看过。“先把那个拧紧了，再说去江南的事。”",
+    "zh-TW": "「你房間的門把鬆了。」父親說完就轉頭看向窗外。他說溜嘴了，原來他去看過。「先把那個鎖緊了，再說去江南的事。」"
+  },
+  "palm": {
+    "ko": "아버지의 손 위에 손을 올렸다. 두 손 다 거칠었다. 어느 쪽이 떨리는지 알 수 없었다.",
+    "en": "He laid his hand over his father’s. Both hands were rough. He couldn’t tell whose was shaking.",
+    "ja": "父の手に自分の手を重ねた。どちらの手も荒れていた。震えているのがどちらなのか、わからなかった。",
+    "zh-CN": "他把手覆在父亲手上。两只手都很粗糙。分不清在抖的是哪一只。",
+    "zh-TW": "他把手放在父親手上。兩隻手都很粗糙。分不清在抖的是哪一隻。"
+  },
+  "cups_in": {
+    "ko": "아버지가 고개를 돌렸다. 놀란 얼굴이 금방 지나갔다. 턱으로 의자를 가리켰다.\n\n“밥은.”\n\n“묵었어요. 아버지는요.”\n\n“묵었다.”\n\n{name}은 물을 떴다. 종이컵 두 개를 탁자에 놓았다. 아버지가 다시 오른손을 주무르려고 했다. {name}이 그 손을 가져왔다. 엄지부터 하나씩 눌렀다. 새끼손가락까지 갔다가 다시 엄지로 돌아왔다.\n\n아버지는 손을 빼지 않았다. 눈을 감고 있었다.\n\n간호사가 들어왔다가 조용히 도로 나갔다. 두 시간 동안 두 사람이 한 말은 열두 마디도 안 됐다. 창에 해가 넘어갔다.\n\n일어나려는데 아버지가 눈을 감은 채로 말했다.\n\n“손이 와 이래 거치노. 니.”",
+    "en": "His father turned. A flicker of surprise crossed his face. He nodded toward a chair.\n\n“Eaten?”\n\n“I have. You?”\n\n“I have.”\n\n{name} fetched some water and put two paper cups on the table. His father started rubbing his right hand again. {name} took it in his own and pressed each finger in turn. From the thumb to the little finger and back to the thumb.\n\nHis father didn’t pull away. His eyes were closed.\n\nA nurse came in, then quietly slipped back out. In two hours they’d barely exchanged a dozen words. The sun sank outside the window.\n\nJust as he was getting up, his father spoke without opening his eyes.\n\n“How’d your hands get so rough?”",
+    "ja": "父が振り向いた。一瞬、驚いた顔をした。あごで椅子を示した。\n\n「飯は」\n\n「食べました。父さんは？」\n\n「食べた」\n\n{name}は水をくんできて、紙コップを二つテーブルに置いた。父がまた右手を揉もうとした。{name}はその手を取って、親指から一本ずつ押した。小指までいくと、また親指に戻った。\n\n父は手を引かなかった。目を閉じていた。\n\n看護師が入ってきて、そっと引き返した。二時間のうちに二人が交わした言葉は、ほんの十言ほどだった。窓の外で日が沈んだ。\n\n立ち上がろうとしたとき、父が目を閉じたまま言った。\n\n「お前、なんでこんなに手が荒れてるんだ」",
+    "zh-CN": "父亲转过头，脸上闪过一丝惊讶，朝椅子抬了抬下巴。\n\n“吃了没？”\n\n“吃了。您呢？”\n\n“吃了。”\n\n{name}去倒了水，把两个纸杯放在桌上。父亲又想揉右手。{name}接过那只手，从拇指开始，一根根按过去。按到小指，又回到拇指。\n\n父亲没抽回手，闭着眼睛。\n\n护士进来了一趟，又悄悄退了出去。两个小时里，两个人说的话加起来还不到十二句。窗外的太阳落了下去。\n\n他刚要起身，父亲闭着眼睛开了口。\n\n“你这手怎么这么糙了？”",
+    "zh-TW": "父親轉過頭，臉上閃過一絲驚訝，朝椅子抬了抬下巴。\n\n「吃了沒？」\n\n「吃了。您呢？」\n\n「吃了。」\n\n{name}去倒了水，把兩個紙杯放在桌上。父親又要揉右手。{name}接過那隻手，從拇指開始，一根一根按過去。按到小指，又回到拇指。\n\n父親沒抽回手，閉著眼睛。\n\n護理師進來了一趟，又悄悄退了出去。兩個鐘頭裡，兩個人加起來說不到十二句話。窗外的太陽下山了。\n\n他正要起身，父親閉著眼睛開了口。\n\n「你的手怎麼這麼粗了？」"
+  },
+  "outside_bag": {
+    "ko": "봉지 손잡이를 문손잡이에 걸었다. 소리가 안 나게 천천히 놓았다. 귤이 문에 부딪혀서 툭 소리가 났다.",
+    "en": "He hung the bag from the door handle, easing it down as quietly as he could. A tangerine knocked against the door with a soft thud.",
+    "ja": "袋の持ち手をドアの取っ手に掛けた。音を立てないようにそっと手を離した。みかんがドアに当たって、こつんと鳴った。",
+    "zh-CN": "他把袋子挂在门把手上，怕出声，慢慢松开了手。橘子还是撞在门上，轻轻咚了一下。",
+    "zh-TW": "他把袋子掛在門把上，怕出聲，慢慢鬆開手。橘子還是碰到門，輕輕咚了一聲。"
+  },
+  "outside_stairs": {
+    "ko": "{name}은 벌써 계단에 있었다.\n\n뛰어 내려오면서 문이 열리는 소리를 들은 것 같았다. 돌아보지 않았다. 어머니에게서 문자가 왔다. ‘도착했나?’ {name}은 ‘복도까지 왔어요’라고 썼다. 지웠다.",
+    "en": "{name} was already on the stairs.\n\nAs he ran downstairs he thought he heard the door open. He didn’t look back. His mother texted, “Are you here?” {name} typed, “I got as far as the hall.” He erased it.",
+    "ja": "{name}はもう階段にいた。\n\n階段を駆け下りながら、ドアの開く音が聞こえた気がした。振り返らなかった。母から「着いた？」とメッセージが来た。{name}は「廊下までは来ました」と打った。消した。",
+    "zh-CN": "{name}已经跑到了楼梯上。\n\n跑下楼时，他好像听见门开了。没回头。母亲发来消息：“到了吗？”{name}打了几个字：“走到走廊了。”又删了。",
+    "zh-TW": "{name}已經跑到樓梯上了。\n\n跑下樓時，他好像聽見門開了。沒回頭。母親傳來訊息：「到了嗎？」{name}打了幾個字：「走到走廊了。」又刪掉了。"
+  },
+  "outside_ticket": {
+    "ko": "서울 가는 기차에서 주머니에 손을 넣었는데 뭐가 붙었다. 병원 방문객 스티커였다. 이름 칸에 ‘{name}’, 관계 칸에 ‘아들’이라고 써 놓았다. 들어갈 때 자기가 쓴 글씨였다.",
+    "en": "On the train back to Seoul, something stuck to his hand inside his pocket. A hospital visitor sticker. He’d written ‘{name}’ under Name and ‘Son’ under Relationship when he went in.",
+    "ja": "ソウルへ戻る列車でポケットに手を入れると、何かがくっついた。病院の面会者用シールだった。氏名欄に「{name}」、続柄の欄に「息子」。入るときに自分で書いた字だった。",
+    "zh-CN": "在回首尔的火车上，他把手伸进口袋，手上粘了个东西。是医院的访客贴纸。姓名栏填着“{name}”，关系栏填着“儿子”。是他进去时自己写的。",
+    "zh-TW": "在回首爾的火車上，他把手伸進口袋，黏到一樣東西。是醫院的訪客貼紙。姓名欄寫著「{name}」，關係欄寫著「兒子」。是他進去時自己寫的。"
+  },
+  "machine": {
+    "ko": "어머니가 자판기 앞에 서 있었다. 동전을 넣지 않고 불빛만 보고 있었다.\n\n“니 아버지 밉제.” 어머니가 말했다. “나도 밉다. 아직.”\n\n어머니에게서 그런 말을 처음 들었다.\n\n“근데 그날 서울역에서 두 시간을 앉아 있었다. 내가 춥다고, 전화하자고 했거든. {name}이 일하는데 와 전화하노, 그라더라.” 어머니가 커피를 뽑아서 한 모금 마시고 {name}에게 줬다. “니 방문 앞에서도 한참 있었다. 두드리지도 않고 손잡이만 만지더라.”",
+    "en": "His mother stood in front of the vending machine. She hadn’t put a coin in. She was just looking at the lights.\n\n“You’re angry with your dad, aren’t you?” she said. “So am I. Still.”\n\nHe’d never heard her say that before.\n\n“But that day at Seoul Station we sat there for two hours. I said I was cold, let’s call you. He said, ‘{name}’s at work. Why bother him?’” She bought a coffee, took a sip and handed it to {name}. “He stood outside your door for ages, too. Never knocked. Just kept touching the knob.”",
+    "ja": "母は自動販売機の前に立っていた。小銭も入れず、明かりを見つめていた。\n\n「お父さんのこと、憎いでしょ」母が言った。「私もよ。今でも」\n\n母の口からそんな言葉を聞いたのは初めてだった。\n\n「でもね、あの日ソウル駅で二時間も座ってたの。寒いから電話しようって言ったら、『{name}は仕事中だろ、なんで電話するんだ』って」母はコーヒーを買って一口飲み、{name}に渡した。「あんたの部屋の前でも、ずっと立ってた。ノックもしないで、ノブばっかり触ってね」",
+    "zh-CN": "母亲站在自动售货机前，没投硬币，只看着上面的灯。\n\n“你恨你爸吧。”母亲说。“我也恨。现在还恨。”\n\n他头一回听母亲这么说。\n\n“可那天我们在首尔站坐了两个钟头。我说冷，给你打个电话吧。他说，‘{name}在干活呢，打什么电话。’”母亲买了杯咖啡，喝了一口，递给{name}。“他在你家门口也站了半天。门都没敲，光摸着那个门把手。”",
+    "zh-TW": "母親站在自動販賣機前，沒投錢，只看著上面的燈。\n\n「你恨你爸吧。」母親說。「我也恨。到現在還是。」\n\n他頭一回聽母親這麼說。\n\n「可是那天我們在首爾站坐了兩個鐘頭。我說冷，打通電話給你好了。他說，『{name}在工作，打什麼電話。』」母親買了杯咖啡，喝了一口，遞給{name}。「他在你門口也站了好久。連門都沒敲，一直摸著門把。」"
+  },
+  "machine_hidden": {
+    "ko": "“손잡이가 헐겁다고. 그거 하나 말하고 싶어서 저녁 내내 끙끙댔다.”",
+    "en": "“He spent all dinner trying to tell you that doorknob was loose. That’s all he wanted to say.”",
+    "ja": "「ドアノブがぐらぐらだったって、それだけ言いたくて、ご飯の間ずっともじもじしてたのよ」",
+    "zh-CN": "“他就想跟你说一声，门把手松了。憋了整顿饭，硬是没说出口。”",
+    "zh-TW": "「他就想跟你說一聲，門把鬆了。憋了整頓飯，還是沒說出口。」"
+  },
+  "knock": {
+    "ko": "“왜 안 두드리셨대요?”",
+    "en": "“Why didn’t he knock?”",
+    "ja": "「どうしてノックしなかったんですか？」",
+    "zh-CN": "“他怎么没敲门呢？”",
+    "zh-TW": "「他怎麼沒敲門呢？」"
+  },
+  "knock_reply": {
+    "ko": "“아무도 없으면 우짜노 카데.” 어머니가 웃었다. “있으면 또 우짜노 카고.”\n\n{name}은 손을 주머니에 넣었다. 301호 손잡이의 찬 느낌이 아직 남아 있었다.",
+    "en": "“He said, ‘What if he’s not in?’” His mother laughed. “And then, ‘What if he is?’”\n\n{name} slipped his hand into his pocket. He could still feel the cold of the handle on the door to room 301.",
+    "ja": "「留守だったらどうしようって」母は笑った。「いたらいたで、どうしようって」\n\n{name}はポケットに手を入れた。301号室のドアの取っ手の冷たさが、まだ手に残っていた。",
+    "zh-CN": "“他说，万一没人在家怎么办？”母亲笑了。“又说，万一在家呢？”\n\n{name}把手插进口袋。301病房门把手的凉意还留在手上。",
+    "zh-TW": "「他說，萬一沒人在家怎麼辦？」母親笑了。「又說，萬一人在家呢？」\n\n{name}把手伸進口袋。301號病房門把的涼意還留在手上。"
+  },
+  "knee": {
+    "ko": "“엄마는요. 엄마는 괜찮으세요?”",
+    "en": "“And you, Mom? Are you okay?”",
+    "ja": "「母さんは？　母さんは大丈夫ですか？」",
+    "zh-CN": "“那您呢？妈，您还好吗？”",
+    "zh-TW": "「那您呢？媽，您還好嗎？」"
+  },
+  "knee_reply": {
+    "ko": "어머니가 {name}을 올려다봤다. 그런 걸 묻는 사람이 오랜만인 얼굴이었다.\n\n“아이고. 나는 뭐.” 그러고는 커피를 도로 가져가서 마셨다. “…무릎이 좀 아프다.”",
+    "en": "His mother looked up at {name}. She looked as if no one had asked her that in a long time.\n\n“Oh, me?” She took the coffee back and drank some more. “…My knee’s been hurting a bit.”",
+    "ja": "母が{name}を見上げた。そんなことを聞かれたのはずいぶん久しぶりだという顔だった。\n\n「あら、私は別に」そう言ってコーヒーを取り返し、もう一口飲んだ。「……ちょっと膝が痛いかな」",
+    "zh-CN": "母亲抬头看着{name}。看她的神情，好像很久没人这么问过她了。\n\n“哎呀，我能有什么事。”说着，她把咖啡拿回去又喝了一口。“……膝盖有点疼。”",
+    "zh-TW": "母親抬頭看著{name}。看她的表情，好像很久沒人這樣問過她了。\n\n「唉唷，我能有什麼事。」說著，她把咖啡拿回去又喝了一口。「……膝蓋有點痛。」"
+  },
+  "mother_train": {
+    "ko": "기차가 대구를 지날 때 어머니가 전화했다.\n\n“귤 니가 걸었제.”\n\n대답하지 못했다.\n\n“니 아버지가 봉지 들고 복도에 한참 서 있더라. 환자복 바람으로. 누가 두고 갔냐고 간호사한테 묻지도 않고.” 어머니가 숨을 내쉬었다. “그래 닮을 기 없어서 그런 걸 닮나.”\n\n“…죄송해요.”\n\n“됐다. 귤 맛있단다.”",
+    "en": "His mother called as the train passed through Daegu.\n\n“You left those tangerines on the door, didn’t you?”\n\nHe couldn’t answer.\n\n“Your dad stood out in the hall holding that bag for the longest time. Still in his hospital gown. Didn’t even ask the nurse who’d left it.” She sighed. “Of all the ways to take after him.”\n\n“…I’m sorry.”\n\n“It’s all right. He says they’re good.”",
+    "ja": "列車が大邱を通るころ、母から電話が来た。\n\n「みかん、掛けていったの、あんたでしょ」\n\n答えられなかった。\n\n「お父さん、袋を提げて廊下にずいぶん長いこと立ってたよ。病衣のままで。誰が置いていったのか、看護師さんにも聞かないで」母がため息をついた。「何もそんなとこまで似なくたって」\n\n「……すみません」\n\n「もういいよ。みかん、おいしいって」",
+    "zh-CN": "火车经过大邱时，母亲打来了电话。\n\n“门上那袋橘子，是你挂的吧？”\n\n他答不上来。\n\n“你爸提着那袋橘子，在走廊站了好久。就穿着身病号服。也没问护士是谁放的。”母亲叹了口气。“你说你，学他什么不好，偏偏这点最像他。”\n\n“……对不起。”\n\n“行了。他说橘子好吃。”",
+    "zh-TW": "火車經過大邱時，母親打了電話來。\n\n「門上那袋橘子，是你掛的吧？」\n\n他答不上來。\n\n「你爸提著那袋橘子，在走廊站了好久。身上還穿著病人服。也沒問護理師是誰放的。」母親嘆了口氣。「你說你，像他哪裡不好，偏偏這點最像。」\n\n「……對不起。」\n\n「好了。他說橘子很好吃。」"
+  },
+  "benefactor": {
+    "ko": "병실을 나오기 전에 아버지가 물었다.\n\n“이 방, 누가 해 줬노.”\n\n“아는 분이요. 서울에서 도와주시는 분.”\n\n“이름이 뭔데. 인사는 해야지.”\n\n입을 열었다. 임, 까지 나오려는데 어머니가 들어왔다. 밥차가 왔다고 했다.\n\n“다음에요.” {name}이 말했다. “다음에 같이 인사해요.”",
+    "en": "Just before he left the room, his father asked him a question.\n\n“Who got me this room?”\n\n“Someone I know. He helps me out in Seoul.”\n\n“What’s his name? I should thank him.”\n\nHe opened his mouth. He was just about to say “Im” when his mother walked in. The meal cart was here, she said.\n\n“Next time,” {name} said. “We’ll go thank him together.”",
+    "ja": "病室を出る間際、父が尋ねた。\n\n「この部屋、誰が取ってくれたんだ」\n\n「知り合いです。ソウルでお世話になってる人です」\n\n「なんて名前だ。お礼を言わないとな」\n\n口を開いた。イム、と言いかけたところで、母が入ってきた。食事のワゴンが来たという。\n\n「また今度にしましょう」と{name}は言った。「今度、一緒にお礼を言いに行きましょう」",
+    "zh-CN": "临出病房前，父亲问了他一句。\n\n“这间病房，谁帮忙换的？”\n\n“一个熟人。在首尔挺照顾我的。”\n\n“叫什么名字？得跟人家道个谢。”\n\n他张开嘴，一个“林”字刚要出口，母亲进来了，说送饭的推车到了。\n\n“下次吧。”{name}说。“下次咱们一起去道谢。”",
+    "zh-TW": "就在他要走出病房時，父親問了一句。\n\n「這間病房，誰幫忙換的？」\n\n「一個認識的人。在首爾很照顧我。」\n\n「叫什麼名字？得跟人家道個謝。」\n\n他張開嘴，一個「林」字正要說出口，母親走了進來，說送餐車來了。\n\n「下次吧。」{name}說。「下次我們一起去道謝。」"
+  },
+  "call": {
+    "ko": "휴대폰이 울렸다. 아버지였다. 일요일 저녁도 아니고 연말도 아니었다.\n\n“밥 묵었나.”\n\n“예. 아버지는요?”\n\n“묵었다.”\n\n여느 때라면 여기서 끊었다. 기다렸다. 텔레비전 소리가 안 났다.\n\n“서울은 춥나.”\n\n“예. 거기는요?”",
+    "en": "His phone rang. It was his father. It wasn’t Sunday evening, or the end of the year.\n\n“Eaten?”\n\n“Yes. You?”\n\n“I have.”\n\nNormally that was when they hung up. He waited. He couldn’t hear the TV.\n\n“Cold in Seoul?”\n\n“Yes. How about there?”",
+    "ja": "携帯が鳴った。父だった。日曜の夜でも年の瀬でもなかった。\n\n「飯は食ったか」\n\n「はい。父さんは？」\n\n「食べた」\n\nいつもならここで切る。少し待った。テレビの音がしなかった。\n\n「ソウルは寒いか」\n\n「ええ。そっちは？」",
+    "zh-CN": "手机响了。是父亲。既不是星期天晚上，也没到年关。\n\n“吃了没？”\n\n“吃了。您呢？”\n\n“吃了。”\n\n平常说到这儿就挂了。他等了一会儿。没听见电视声。\n\n“首尔冷吗？”\n\n“冷。您那边呢？”",
+    "zh-TW": "手機響了。是父親。既不是星期天晚上，也還沒到年底。\n\n「吃了沒？」\n\n「吃了。您呢？」\n\n「吃了。」\n\n平常說到這裡就掛了。他等了一會兒。沒聽見電視聲。\n\n「首爾冷嗎？」\n\n「冷。您那邊呢？」"
+  },
+  "pears": {
+    "ko": "“여도 춥다.” 아버지가 뭘 넘기는 소리가 났다. “배가 한 상자 왔더라. 니 친구가 보냈다 카던데. 재혁이라고. 카드에 ‘{name} 친구’라고만 써 놨데.”\n\n{name}은 웃었다. “걔가 그래요.”\n\n“좋은 친구네.”",
+    "en": "“Cold here, too.” His father turned something over. “A box of pears came. From a friend of yours. Jaehyuk, he said. All he put on the card was ‘{name}’s friend.’”\n\n{name} laughed. “That’s him all right.”\n\n“Good friend you’ve got.”",
+    "ja": "「こっちも寒いぞ」父が何かをめくる音がした。「梨が一箱届いたんだ。お前の友達からだってな。ジェヒョクっていう。カードには『{name}の友人』としか書いてなかったぞ」\n\n{name}は笑った。「あいつ、そういうやつなんです」\n\n「いい友達だな」",
+    "zh-CN": "“这边也冷。”听见父亲在翻什么东西。“家里收到一箱梨。说是你朋友寄的，叫宰赫。卡片上就写了‘{name}的朋友’。”\n\n{name}笑了。“他就这样。”\n\n“这朋友不错。”",
+    "zh-TW": "「這裡也冷。」聽見父親在翻什麼東西。「家裡收到一箱梨。說是你朋友寄的，叫宰赫。卡片上只寫了『{name}的朋友』。」\n\n{name}笑了。「他就是這樣。」\n\n「這朋友不錯。」"
+  },
+  "hand": {
+    "ko": "“아버지, 손은 좀 어때요?”",
+    "en": "“Dad, how’s your hand?”",
+    "ja": "「父さん、手の具合はどうですか？」",
+    "zh-CN": "“爸，手好点了吗？”",
+    "zh-TW": "「爸，手好一點了嗎？」"
+  },
+  "peeled": {
+    "ko": "“귤은 깐다.” 아버지가 말했다. “배는 아직 안 된다.”\n\n“다음 주에 가서 깎아 드릴게요.”\n\n“…오나?”\n\n“예.”",
+    "en": "“I can peel a tangerine,” his father said. “Can’t manage a pear yet.”\n\n“I’ll come peel them for you next week.”\n\n“…You’re coming?”\n\n“Yes.”",
+    "ja": "「みかんはむける」と父が言った。「梨はまだだめだ」\n\n「来週、むきに行きますよ」\n\n「……来るのか」\n\n「はい」",
+    "zh-CN": "“橘子能剥了。”父亲说。“梨还削不了。”\n\n“下周我去给您削。”\n\n“……你来？”\n\n“嗯。”",
+    "zh-TW": "「橘子能剝了。」父親說。「梨還沒辦法削。」\n\n「下禮拜我去幫您削。」\n\n「……你要來？」\n\n「嗯。」"
+  },
+  "oranges": {
+    "ko": "한참 조용했다. “보고 갔나.”\n\n“예.”\n\n“그라모 들어오지.”\n\n“…예.”\n\n“다음에는 두드리라.” 아버지가 말했다. “내도 두드릴게.”",
+    "en": "There was a long silence. “You saw me before you left?”\n\n“Yes.”\n\n“You could’ve come in.”\n\n“…I know.”\n\n“Next time, knock,” his father said. “I’ll knock, too.”",
+    "ja": "長いこと黙っていた。「見ていったのか」\n\n「はい」\n\n「だったら入ってくればよかったのに」\n\n「……はい」\n\n「今度はノックしろよ」と父が言った。「俺もそうするから」",
+    "zh-CN": "沉默了好一阵。“你那天走之前，看见我了？”\n\n“嗯。”\n\n“那怎么不进来呢？”\n\n“……嗯。”\n\n“下回敲门。”父亲说。“我也敲。”",
+    "zh-TW": "沉默了好一陣子。「你那天走之前，看到我了？」\n\n「嗯。」\n\n「那怎麼不進來呢？」\n\n「……嗯。」\n\n「下次要敲門。」父親說。「我也會敲。」"
+  },
+  "fixed": {
+    "ko": "“아버지. 저 손잡이 조였어요.”",
+    "en": "“Dad. I tightened the doorknob.”",
+    "ja": "「父さん。ドアノブのねじ、締めましたよ」",
+    "zh-CN": "“爸，我把门把手拧紧了。”",
+    "zh-TW": "「爸，我把門把鎖緊了。」"
+  },
+  "checked": {
+    "ko": "“내가 조였는데 니가 와 또 조이노.”\n\n“…확인해 봤다고요.”\n\n아버지가 웃는 소리가 났다. 콧바람 같은 소리였다. 그걸 처음 들어 봤다.",
+    "en": "“I tightened it. What’d you go and do it again for?”\n\n“…I mean I checked it.”\n\nHis father laughed. A little puff of air through his nose. He’d never heard that sound before.",
+    "ja": "「俺が締めたのに、なんでまた締めたんだ」\n\n「……ちゃんと締まってるか、確かめたんです」\n\n父が笑った。ふっと鼻から息が漏れるような音だった。初めて聞いた。",
+    "zh-CN": "“我都拧紧了，你还拧什么？”\n\n“……我是说，我又检查了一下。”\n\n父亲笑了。像是鼻子里轻轻哼出一口气。他头一次听到父亲这么笑。",
+    "zh-TW": "「我都鎖緊了，你怎麼又鎖了一遍？」\n\n「……我是說，我又檢查了一下。」\n\n父親笑了。像是從鼻子裡輕輕哼出一口氣。他頭一次聽到父親這樣笑。"
+  },
+  "tightened": {
+    "ko": "아버지가 말이 없었다. 봤다는 걸, 알게 됐다는 걸 둘 다 알았다.\n\n“십 원짜리로 했나.”\n\n“예.”\n\n“그기 제일 잘 맞는다.”",
+    "en": "His father went quiet. Now his father knew he’d figured out who’d been at his door.\n\n“Used a ten-won coin?”\n\n“Yes.”\n\n“Those fit best.”",
+    "ja": "父は黙った。部屋の前まで来ていたことに息子が気づいたと、父にも伝わった。\n\n「十ウォン玉でやったか」\n\n「はい」\n\n「あれが一番合うんだ」",
+    "zh-CN": "父亲没说话。这下父亲也明白了，儿子知道他去过门口了。\n\n“用的十韩元硬币？”\n\n“嗯。”\n\n“那个最合适。”",
+    "zh-TW": "父親沒說話。這下父親也明白了，兒子知道他去過門口了。\n\n「用十韓元硬幣轉的？」\n\n「嗯。」\n\n「那個最合。」"
+  },
+  "duration": {
+    "ko": "전화를 끊고 통화 시간을 봤다. 4분 11초.",
+    "en": "After he hung up, he checked the call duration. 4 minutes and 11 seconds.",
+    "ja": "電話を切って、通話時間を見た。4分11秒。",
+    "zh-CN": "挂了电话，他看了看通话时长。4分11秒。",
+    "zh-TW": "掛上電話，他看了看通話時間。4分11秒。"
+  },
+  "told": {
+    "ko": "밑으로 내려 봤다. 23초짜리가 없어진 지 꽤 됐다. 작년 12월부터였다.",
+    "en": "He scrolled down. He hadn’t seen a 23-second call in quite a while. Not since last December.",
+    "ja": "履歴をさかのぼった。23秒の通話がなくなって、ずいぶん経つ。去年の12月からだった。",
+    "zh-CN": "他往下翻了翻。已经很久没见过只打了23秒的电话了。从去年12月开始的。",
+    "zh-TW": "他往下滑了滑。已經很久沒看到只講了23秒的電話了。從去年12月開始就沒了。"
+  },
+  "short": {
+    "ko": "3월에 고기 얘기를 한 날 하나를 빼면 23초짜리들이 줄줄이 있었다.",
+    "en": "Apart from the day they’d talked about meat in March, it was one 23-second call after another.",
+    "ja": "3月に肉の話をした日を除くと、23秒の通話ばかりずらりと並んでいた。",
+    "zh-CN": "除了3月聊起吃肉的那一次，往下看，一排全是23秒。",
+    "zh-TW": "除了3月聊到吃肉的那一次，往下看，一整排都是23秒。"
+  },
+  "snow": {
+    "ko": "창밖에 눈이 오기 시작했다. 수첩을 꺼내 12월이라고 썼다. 손잡이가 조용했다.",
+    "en": "It started snowing outside. He took out his notebook and wrote “December.” The doorknob was quiet.",
+    "ja": "窓の外で雪が降り始めた。手帳を出して「12月」と書いた。ドアノブはもう音を立てなかった。",
+    "zh-CN": "窗外开始下雪了。他拿出笔记本，写下“12月”。门把手安安静静的。",
+    "zh-TW": "窗外開始下雪了。他拿出筆記本，寫下「12月」。門把靜悄悄的。"
+  },
+  "thanks": {
+    "ko": "올해 받은 것을 적었다. 맨 뒷장이 반쯤 찼다. 목도리, 배 한 상자, 병실. 언제 다 갚나 싶은데 이상하게 싫지 않았다.",
+    "en": "He wrote down what he’d been given that year. The last page was half full. A scarf, a box of pears, a hospital room. When would he ever pay it all back? Somehow he didn’t mind.",
+    "ja": "今年もらったものを書き出した。手帳の最後のページが半分埋まった。マフラー、梨一箱、病室。いつになったら全部返せるか。そう思っても、不思議と嫌な気はしなかった。",
+    "zh-CN": "他把今年收到的东西一件件写下来。最后一页写了一半。围巾、一箱梨、病房。得什么时候才能还清呢？奇怪的是，心里倒不觉得难受。",
+    "zh-TW": "他把今年收到的東西一樣樣寫下來。最後一頁寫了一半。圍巾、一箱梨、病房。得等到什麼時候才能還清呢？奇怪的是，心裡倒不覺得難受。"
+  },
+  "friend": {
+    "ko": "휴대폰이 울렸다. 재혁이었다. ‘새해 복 많이 받아라, 다섯 그릇’. ‘너나 많이 받아, 이 새끼야’라고 보냈다.",
+    "en": "His phone buzzed. It was Jaehyuk. “Happy New Year, Five Bowls.” He texted back, “You too, asshole.”",
+    "ja": "携帯が震えた。ジェヒョクからだった。『よいお年を、ご飯五杯』『お前もな、バカ野郎』と返した。",
+    "zh-CN": "手机震了。是宰赫发来的消息。“新年快乐啊，五碗饭。”他回了句：“你也新年快乐，混蛋。”",
+    "zh-TW": "手機震了一下。是宰赫傳來的訊息。「新年快樂啊，五碗飯。」他回了一句：「你也是啦，混蛋。」"
+  },
+  "greeting": {
+    "ko": "하나가 더 왔다. 상철이었다.\n\n‘새해 복 많이 받게. 아버님도 건강하시고.’",
+    "en": "Another message came in. Sangchul.\n\n“Happy New Year. My best to your father, too.”",
+    "ja": "もう一通来た。サンチョルだった。\n\n「よいお年を。お父さんもお元気で」",
+    "zh-CN": "又来了一条。是相哲。\n\n“新年快乐。也祝你父亲身体健康。”",
+    "zh-TW": "又來了一則。是相哲。\n\n「新年快樂。也祝你父親身體健康。」"
+  },
+  "stain": {
+    "ko": "수첩을 서랍에 넣는데 뭐가 걸려서 안 닫혔다. 맨 밑의 봉투였다. 상환확인서 뒤에 아버지의 보증서 사본이 붙어 있었다. 귀퉁이가 접혀 있었다.\n\n펴서 도로 넣으려다가 {name}은 위쪽 여백을 봤다. 복사가 번진 자리 같았다. 얼룩이 한 줄 있었다. 손톱으로 밀어 봤다. 안 지워졌다.\n\n서랍이 닫혔다. 밖에서 누가 숫자를 거꾸로 세기 시작했다.",
+    "en": "Something caught when he tried to put his notebook away. The drawer wouldn’t close. It was the envelope at the bottom. Behind the letter confirming the debt had been repaid was a copy of his father’s guarantee. One corner was folded over.\n\nAs he went to smooth it out, {name} noticed the top margin. It looked as if the copier had smudged it. A single streak. He rubbed at it with his thumbnail. It wouldn’t come off.\n\nThe drawer slid shut. Outside, someone started counting down.",
+    "ja": "手帳をしまおうとすると、何かが引っかかって引き出しが閉まらなかった。一番下の封筒だった。完済証明書の裏に、父の保証書のコピーがくっついていた。角が折れていた。\n\n伸ばして戻そうとしたとき、{name}は上の余白に目を留めた。コピーのときににじんだような、細長い染みが一本あった。爪でこすった。消えなかった。\n\n引き出しが閉まった。外で誰かがカウントダウンを始めた。",
+    "zh-CN": "他把笔记本放回抽屉，有东西卡住了，怎么也关不上。是最底下那个信封。还清欠款的证明后面贴着一份父亲签的担保书复印件，有个角折了起来。\n\n正要把折角抚平放回去时，{name}注意到上边的空白处。像是复印时蹭花了，有一道印子。他用指甲蹭了蹭，蹭不掉。\n\n抽屉关上了。外面有人开始倒数。",
+    "zh-TW": "他把筆記本放回抽屜，有東西卡住了，怎麼也關不上。是最底下那個信封。清償證明的背面黏著一張父親的保證書影本，一角折了起來。\n\n正要把折角撫平放回去時，{name}注意到上方的空白處。像是影印時暈開了，有一道痕跡。他用指甲刮了刮，刮不掉。\n\n抽屜關上了。外頭有人開始倒數。"
+  },
+  "room_moved": {
+    "ko": "숟가락을 놓았다. 아침에 널어 둔 빨래가 생각났다. 이사하고도 부모님한테는 잘 지낸다고만 했다.",
+    "en": "He put down his spoon. The laundry he’d hung up that morning was still out. Even after the move, all he’d told his parents was that he was doing fine.",
+    "ja": "スプーンを置いた。朝干した洗濯物を思い出した。引っ越してからも、両親には元気でやっているとしか言っていなかった。",
+    "zh-CN": "他放下勺子，想起早上晾的衣服。搬家以后，他跟父母说的也只有一句，过得挺好。",
+    "zh-TW": "他放下湯匙，想起早上晾的衣服。搬家以後，他跟父母說的也只有一句，過得很好。"
+  },
+  "hall_manager": {
+    "ko": "“고시원 총무한테 물어보니까 니 방이 저 안쪽이라 카더라.”",
+    "en": "“We asked the manager of the goshiwon. Said your room was down at the far end.”",
+    "ja": "「考試院の管理人さんに聞いたら、あんたの部屋は奥だって」",
+    "zh-CN": "“我们问了考试院的管理员，他说你住在走廊最里头。”",
+    "zh-TW": "「我們問了考試院的管理員，他說你住在走廊最裡面。」"
+  },
+  "laundry_moved": {
+    "ko": "어머니는 들어오자마자 빨래를 걷어서 개기 시작했다. {name}이 하지 말라고 했는데 듣지 않았다.",
+    "en": "As soon as she stepped inside, his mother started taking down the laundry and folding it. {name} told her to leave it, but she paid him no mind.",
+    "ja": "母は部屋に入るなり、洗濯物を取り込んで畳み始めた。{name}がいいからと言っても聞かなかった。",
+    "zh-CN": "母亲一进屋就把晾着的衣服收下来叠。{name}叫她别忙了，她也不听。",
+    "zh-TW": "母親一進屋就把晾著的衣服收下來摺。{name}叫她別忙了，她也不聽。"
+  },
+  "back_later": {
+    "ko": "보름 전에 두 사람이 서울에 있는 문 앞에 서 있었다. 그때도 이렇게 손잡이만 보였을 것이다.",
+    "en": "Two weeks ago his parents had stood outside his door in Seoul. They must have been staring at the handle, too.",
+    "ja": "半月前、二人はソウルの部屋の前に立っていた。あのときも、こんなふうにドアノブしか目に入らなかったのだろう。",
+    "zh-CN": "半个月前，父母也站在他首尔的住处门外。那时候，他们眼里大概也只有门把手。",
+    "zh-TW": "半個月前，爸媽也站在他首爾的住處門外。那時候，他們眼裡大概也只看得見門把。"
+  },
+  "thanks_no_ward": {
+    "ko": "올해 받은 것을 적었다. 맨 뒷장이 반쯤 찼다. 목도리, 배 한 상자. 언제 다 갚나 싶은데 이상하게 싫지 않았다.",
+    "en": "He wrote down what he’d been given that year. The last page was half full. A scarf, a box of pears. When would he ever pay it all back? Somehow he didn’t mind.",
+    "ja": "今年もらったものを書き出した。手帳の最後のページが半分埋まった。マフラー、梨一箱。いつになったら全部返せるか。そう思っても、不思議と嫌な気はしなかった。",
+    "zh-CN": "他把今年收到的东西一件件写下来。最后一页写了一半。围巾、一箱梨。得什么时候才能还清呢？奇怪的是，心里倒不觉得难受。",
+    "zh-TW": "他把今年收到的東西一樣樣寫下來。最後一頁寫了一半。圍巾、一箱梨。得等到什麼時候才能還清呢？奇怪的是，心裡倒不覺得難受。"
+  },
+  "thanks_no_scarf": {
+    "ko": "올해 받은 것을 적었다. 맨 뒷장이 반쯤 찼다. 배 한 상자, 병실. 언제 다 갚나 싶은데 이상하게 싫지 않았다.",
+    "en": "He wrote down what he’d been given that year. The last page was half full. A box of pears, a hospital room. When would he ever pay it all back? Somehow he didn’t mind.",
+    "ja": "今年もらったものを書き出した。手帳の最後のページが半分埋まった。梨一箱、病室。いつになったら全部返せるか。そう思っても、不思議と嫌な気はしなかった。",
+    "zh-CN": "他把今年收到的东西一件件写下来。最后一页写了一半。一箱梨、病房。得什么时候才能还清呢？奇怪的是，心里倒不觉得难受。",
+    "zh-TW": "他把今年收到的東西一樣樣寫下來。最後一頁寫了一半。一箱梨、病房。得等到什麼時候才能還清呢？奇怪的是，心裡倒不覺得難受。"
+  },
+  "thanks_pears": {
+    "ko": "올해 받은 것을 적었다. 맨 뒷장이 반쯤 찼다. 배 한 상자. 언제 다 갚나 싶은데 이상하게 싫지 않았다.",
+    "en": "He wrote down what he’d been given that year. The last page was half full. A box of pears. When would he ever pay it all back? Somehow he didn’t mind.",
+    "ja": "今年もらったものを書き出した。手帳の最後のページが半分埋まった。梨一箱。いつになったら全部返せるか。そう思っても、不思議と嫌な気はしなかった。",
+    "zh-CN": "他把今年收到的东西一件件写下来。最后一页写了一半。一箱梨。得什么时候才能还清呢？奇怪的是，心里倒不觉得难受。",
+    "zh-TW": "他把今年收到的東西一樣樣寫下來。最後一頁寫了一半。一箱梨。得等到什麼時候才能還清呢？奇怪的是，心裡倒不覺得難受。"
+  }
+}

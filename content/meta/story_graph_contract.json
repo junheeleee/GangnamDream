@@ -198,6 +198,16 @@
       ],
       "fallback": "skip_office_scene"
     },
+    "family_visit": {
+      "marker": "family_door",
+      "start": [89, "arc_34_parents_visit", "arc_father_03_hospital"],
+      "ward": "arc_father_04_visit",
+      "default_week": 91,
+      "transfer_week": 92,
+      "phone": [96, "arc_father_05_after_visit", "arc_year2_close", "arc_year2_scene"],
+      "entered": [112, "arc_father_06_confession"],
+      "outside": [100, "arc_y3_father_avoidance_document"]
+    },
     "father_decision": {
       "owner_month": 24,
       "weeks": [96, 96],

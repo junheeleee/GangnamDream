@@ -58,7 +58,14 @@ static func scheduled(week: int, father_passed: bool) -> String:
 		var cost: String = door_cost(GameState.flags)
 		if not cost.is_empty() and not FILM.read(cost):
 			return cost
-	# W89 통화에서 첫 차로 달려간 판은 이미 병실에 갔다. 주말 문은 아직 가지 않은 판에만 열린다.
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if week in HOSPITAL_WEEKS and DOOR.active(DOOR.H.WARD):
+		if not father_passed:
+			var visit := DOOR.hospital_week(week)
+			if not visit.is_empty():
+				return visit
+		return preload("res://systems/AutumnMeetings.gd").new().due(week)
+	# Older runs still use the weekend card and a separate December visit.
 	if week in HOSPITAL_WEEKS and not father_passed and FILM.read(FATHER_HOSPITAL) and not FILM.read(HOSPITAL) \
 			and FILM.choice_receipt(FATHER_HOSPITAL).get("choice_index") != 0:
 		return HOSPITAL
