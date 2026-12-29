@@ -32,7 +32,10 @@ static func december() -> int:
 static func memory() -> Dictionary:
 	var close := FILM.choice_receipt(DOOR.CLOSE)
 	var hospital := FILM.choice_receipt(DOOR.TRAVEL)
-	var first := FILM.choice_receipt("arc_invest_guidance")
+	# A save can restore the same week as 14.0, which an integer array
+	# will not match. Use the actual bounds of the first year.
+	var first: Variant = FILM.choice_receipt("arc_invest_guidance").get("turn")
+	var brought_box: bool = (first is int or first is float) and first >= 1 and first <= 48 and first == int(first)
 	var earlier := S.memory()
 	return {"december":december(), "requested":FILM.choice_receipt(S.LETTER).has("guarantor"),
 		"ward":hospital.get("choice_index") == 3 and GameState.flags.get("sangchul_helped_with_father",false),
@@ -42,7 +45,7 @@ static func memory() -> Dictionary:
 		"waived":FILM.choice_receipt("arc_y1_room_viewing").get("choice_index") == 0,
 		"casino":earlier.casino,"shoes":earlier.shoes,
 		"envelope":FILM.choice_receipt(CHAIR).get("choice_index") == 0,
-		"coffee":first.get("turn",0) in range(1,49)}
+		"coffee":brought_box}
 
 
 static func phone(m: Dictionary) -> Dictionary:

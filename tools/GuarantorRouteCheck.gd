@@ -116,6 +116,47 @@ func _legacy() -> bool:
 	return GameState.has_deferred_event("arc_father_06_confession") and not G.prepend([])
 
 
+func _memories() -> bool:
+	# Resolve the evidence itself as well as testing the prose with a matrix
+	# of booleans. The same refusal can follow a trip to the police.
+	failure = "December phone"
+	for route in I.FILM.DECEMBER_CALLBACKS:
+		for told in [false, true]:
+			_at(120, "ko")
+			_prior(I.FILM.DECEMBER_CALLBACKS[route], 47, 0 if told else 1, {"december_call": true})
+			var heard := 25 if route == "refused" else 24
+			if I.december() != (heard if told else 23):
+				return false
+			if route == "refused" and told:
+				var locker := I.LOCKER.receipt(I.LOCKER.OFFER)
+				if locker.is_empty():
+					_prior(I.LOCKER.OFFER, 4, 0, {"locker_step": "station"})
+				else:
+					locker.locker_step = "station"
+					locker.choice_index = 0
+				if I.december() != 24:
+					return false
+	failure = "office, box and envelope"
+	for year in [1, 2]:
+		for took in [false, true]:
+			_at(132, "ko")
+			var book: Dictionary = GameState.flags[F.STATE_KEY].read_receipts
+			var week := 14 + (int(year) - 1) * 48
+			book[str(week)] = [{"event_id":"arc_invest_guidance","turn":week,"choice_index":0}]
+			if year == 2:
+				book["74"] = [{"event_id":"arc_y2_sangchul_first_favor","turn":74,"choice_index":0}]
+			_prior(I.CHAIR, 124, 0 if took else 1, {})
+			var before := I.memory()
+			GameState.load_from_dict(JSON.parse_string(JSON.stringify(GameState.serialize())))
+			var memory := I.memory()
+			failure = "office visit year=%d envelope=%s" % [year,took]
+			if memory != before:
+				return false
+			if memory.favor != (year == 2) or memory.coffee != (year == 1) or memory.envelope != took:
+				return false
+	return true
+
+
 func start_news(train: bool, lang: String) -> bool:
 	_at(116,lang)
 	_prior(S.DEADLINE.WARNING,108,0,{"deadline":{"friend":false}})
@@ -181,7 +222,7 @@ func _routes(lang: String) -> bool:
 
 
 func _run() -> void:
-	if _prepare() and _legacy():
+	if _prepare() and _legacy() and _memories():
 		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
 			if not _routes(lang):
 				push_error("GUARANTOR_ROUTE_FAIL "+failure)
@@ -190,5 +231,5 @@ func _run() -> void:
 		print("GUARANTOR_ROUTE_OK ",settled)
 		get_tree().quit(0)
 		return
-	push_error("GUARANTOR_ROUTE_FAIL legacy")
+	push_error("GUARANTOR_ROUTE_FAIL " + failure)
 	get_tree().quit(1)
