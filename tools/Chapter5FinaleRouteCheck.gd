@@ -89,7 +89,7 @@ const GALLERY_ADDITIONS: Array[String] = [
 ]
 const GALLERY_NONCOLLECTIBLE_CG_IDS: Array[String] = [
 	"autumn_lunch", "autumn_hill", "autumn_noodles",
-	"y3_six_bowls",
+	"y3_six_bowls", "y3_slipping_hand",
 	"y2_door_room", "y2_door_home", "y2_door_ward",
 	"cg_cast_station", "cg_cast_supper", "cg_cast_gate",
 	"cg_cast_room", "cg_cast_flat", "cg_cast_skyline",
