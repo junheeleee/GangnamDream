@@ -191,9 +191,14 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                     if visit is None and name in ACQUISITIONS and week in (178, 226):
                         require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
                     if visit is not None and name == CHASE and health is None and week in (170, 187):
-                        # After the new W108 refusal path, both chase controls postpone the W178 checkup.
-                        target = {170: 89 if friday else 72, 187: 90 if friday else 88}[week]
-                        require(state["health"] == target, f"{name}: changed chase health")
+                        # Both chase controls now defer the W136 checkup after repayment.
+                        # Pin the observed decision as well as the two later health readings.
+                        if friday is not None:
+                            require([136, "health_checkup_00", 1] in choices,
+                                    f"{name}: expected to put off the W136 checkup")
+                        target = 72 if week == 170 else (73 if friday is not None else 88)
+                        require(state["health"] == target,
+                                f"{name}: W{week} health {state['health']}, expected {target}")
                     if visit is None and name == CHASE and week in (170, 187):
                         hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
                         require(state["health"] == hp, f"{name}: changed condition before crisis")
