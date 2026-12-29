@@ -73,7 +73,7 @@ def main() -> int:
                 if asset_id in {"yoon_landing", "cg_notebook_first_line", "autumn_hill", "autumn_noodles",
                                 "y2_door_room", "y2_door_ward"}:
                     allowed_sizes = {(1586, 992)}
-                elif asset_id in {"autumn_lunch", "y2_door_home"}:
+                elif asset_id in {"autumn_lunch", "y2_door_home", "y3_six_bowls"}:
                     allowed_sizes = {(1585, 992)}
                 else:
                     allowed_sizes = ALLOWED_SIZES

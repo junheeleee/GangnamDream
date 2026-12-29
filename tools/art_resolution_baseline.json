@@ -37,12 +37,12 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 461,
+  "inventory_count": 462,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 126,
+        "light": 127,
         "medium": 0,
         "heavy": 20,
         "severe": 11
@@ -67,7 +67,7 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 126,
+        "heavy": 127,
         "severe": 31
       },
       "Portrait": {
@@ -5906,6 +5906,23 @@
       "scale": {
         "1080p": 1.2106,
         "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/story/y3_six_bowls_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "y3_six_bowls"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
       },
       "band": {
         "1080p": "light",

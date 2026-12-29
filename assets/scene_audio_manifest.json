@@ -674,6 +674,7 @@
     "intentional_silence": []
   },
   "cg": {
+    "y3_six_bowls": {"ambience": "oneroom"},
     "y2_door_room": {"ambience": "goshiwon_hallway"},
     "y2_door_home": {"ambience": "current_housing"},
     "y2_door_ward": {"ambience": "hospital"},
