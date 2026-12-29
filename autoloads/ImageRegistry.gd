@@ -9,7 +9,7 @@ const CAST_VISUAL_YEARS_PATH := "res://content/meta/cast_visual_years.json"
 # In-scene inserts and alternate ending frames are excluded from gallery totals.
 const NARRATIVE_ONLY_CG_IDS := [
 	"autumn_lunch", "autumn_hill", "autumn_noodles",
-	"y3_six_bowls",
+	"y3_six_bowls", "y3_slipping_hand",
 	"y2_door_room", "y2_door_home", "y2_door_ward",
 	"cg_cast_station", "cg_cast_supper", "cg_cast_gate",
 	"cg_cast_room", "cg_cast_flat", "cg_cast_skyline",
@@ -307,6 +307,8 @@ const BACKGROUNDS = {
 	"jiyeon_seoul_cafe_two_coffees": "res://assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png",
 	"changwon_holiday_table_three": "res://assets/backgrounds/changwon_holiday_table_three.png",
 	"changwon_holiday_table_two": "res://assets/backgrounds/changwon_holiday_table_two.png",
+	"changwon_bath_bench": "res://assets/backgrounds/changwon_bath_bench.png",
+	"changwon_bath_tiles": "res://assets/backgrounds/changwon_bath_tiles.png",
 	"seoul_express_terminal_holiday": "res://assets/backgrounds/seoul_express_terminal_holiday.png",
 	"gukbap_restaurant_night": "res://assets/backgrounds/gukbap_restaurant_night.png",
 	"family_soup_restaurant_w167": "res://assets/backgrounds/family_soup_restaurant_w167_v1.png",
@@ -556,6 +558,7 @@ const LIFE_PRINTS = {
 
 const CG = {
 	"y3_six_bowls": "res://assets/cg/story/y3_six_bowls_v1.png",
+	"y3_slipping_hand": "res://assets/cg/story/y3_slipping_hand.png",
 	"y2_door_room": "res://assets/cg/story/y2_door_room_v1.png",
 	"y2_door_home": "res://assets/cg/story/y2_door_home_v1.png",
 	"y2_door_ward": "res://assets/cg/story/y2_door_ward_v1.png",

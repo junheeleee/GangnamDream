@@ -3,14 +3,14 @@ extends RefCounted
 const S := preload("res://systems/ShovelScene.gd")
 const I := preload("res://systems/ImgaScene.gd")
 const PLACE := preload("res://systems/FamilyDoorStage.gd")
-const LABELS := [[0,25,56,84,120,143,161,170,181,222],[0,7,37,60,77,92,120,193]]
+const LABELS := [[0,25,56,84,120,143,161,170,181,222],[0,7,37,60,77,92,120,194]]
 
 
 static func _speaker(n: int, imga: bool) -> String:
 	if imga:
-		if n in [10,13,15,17,19,21,23,24,25,27,29,31,33,35,199]: return "father"
-		if n in [64,67,73,95,105,115,122,124,126,135,141,145,148,156,158,167,171,173,182,186]: return "sangchul"
-		if n in [11,20,28,30,36,74,96,99,112,123,125,129,136,137,139,142,164,165,172,174,187,201,202,203]: return "player"
+		if n in [10,13,15,17,19,21,23,24,25,27,29,31,33,35,200,203]: return "father"
+		if n in [64,67,73,95,105,115,122,124,126,135,141,145,148,156,158,167,171,173,182,183,187]: return "sangchul"
+		if n in [11,20,28,30,36,74,96,99,112,123,125,129,136,137,139,142,164,165,172,174,188,202,204,205,206]: return "player"
 	else:
 		if n in [3,5,8,9,11,15,18,20,22,23,24,152,154,157,159]: return "friend_mother"
 		if n in [4,19,46,55,69,74,78,87,90,94,96,104,109,111,117,125,128,130,149,150,153,156,168,220]: return "player"
@@ -38,14 +38,16 @@ static func passage(rows: Array, lang: String, imga: bool) -> Dictionary:
 
 
 static func cut(p: Array, home: String) -> Dictionary:
+	if p[0] == "price":
+		return preload("res://systems/PriceStage.gd").cut(p,home)
 	var n: int = p[1]
 	var s := {"channel":"narration","participants":["player"],"portrait_role":"none",
 		"background":ImageRegistry.night_home_background(home),"portrait":"","speaker":p[2],
 		"insert":"","reveal":false,"detail":"",
 		"ambience":"room" if home == "goshiwon_room" else ("oneroom" if home == "apartment" else "apartment")}
 	if p[0] == "imga":
-		if n >= 5 and n < 37 or n >= 198:
-			PLACE._remote(s,"father","phone",n == 198)
+		if n >= 5 and n < 37 or n >= 199:
+			PLACE._remote(s,"father","phone",n == 199)
 		# The envelope acceptance ends at home. The refusal ends in the office.
 		if n == 71:
 			return s
@@ -54,16 +56,16 @@ static func cut(p: Array, home: String) -> Dictionary:
 			_in_person(s,"sangchul",n >= 64 and n <= 75)
 		elif n == 117 or n in [159,160,161]:
 			PLACE._place(s,"street_day","street")
-		elif n == 183 or n in range(189,193):
+		elif n in range(190,194):
 			PLACE._place(s,home,s.ambience)
-		elif n >= 77 and n < 183:
+		elif n >= 77 and n < 185:
 			PLACE._place(s,"cafe","cafe")
 			if n >= 91:
 				_in_person(s,"sangchul",n != 130 and n != 138)
-		elif n in range(184,189):
+		elif n in range(185,190):
 			PLACE._place(s,"street_day","street")
 			_in_person(s,"sangchul",true)
-		elif n >= 193:
+		elif n >= 194:
 			PLACE._place(s,"sangchul_old_office_landing_w216","street")
 	elif n < 25:
 		PLACE._remote(s,"friend_mother","phone",n == 0)

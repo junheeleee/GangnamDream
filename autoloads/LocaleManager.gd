@@ -199,6 +199,7 @@ const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
 # Match only Han text touching the default token, before inserting any user text.
 var _zh_default_name_space := RegEx.create_from_string(
 	r"(?<=[一-鿿]) +(?=\{name\})|(?<=\{name\}) +(?=[一-鿿])")
+var _story_name_token := RegEx.create_from_string(r"\{(?:full_)?name\}")
 
 # Legacy prose sometimes names the protagonist directly. Only convert the
 # localized source, never the recorded name, registry, or replay snapshot.
@@ -219,13 +220,14 @@ func saved_story_line(text: String) -> String:
 
 func format_story_player_name(text: String, raw_name: String) -> String:
 	text = _story_name_source(text, raw_name)
-	if not text.contains("{name}"):
+	if not text.contains("{name}") and not text.contains("{full_name}"):
 		return text
 	var story_name := localize_story_player_name(raw_name)
 	var full_name := localize_player_name(raw_name)
 	if story_vocative_suffix(story_name) == "야":
-		text = text.replace("{name}이었다", "{name}였다").replace("{name}이랑", "{name}랑")
-		text = text.replace("{name}’이라고", "{name}’라고").replace("{name}이다.", "{name}다.")
+		for marker: String in ["{name}", "{full_name}"]:
+			text = text.replace(marker + "이었다", marker + "였다").replace(marker + "이랑", marker + "랑")
+			text = text.replace(marker + "’이라고", marker + "’라고").replace(marker + "이다.", marker + "다.")
 	var formal_offsets: Dictionary = {}
 	if story_name != full_name:
 		if language in ["zh-CN", "zh-TW"]:
@@ -239,21 +241,20 @@ func format_story_player_name(text: String, raw_name: String) -> String:
 	# become another substitution instruction, even in a mixed formal clause.
 	var parts := PackedStringArray()
 	var cursor := 0
-	var offset := text.find("{name}")
-	while offset >= 0:
+	for token: RegExMatch in _story_name_token.search_all(text):
+		var offset := token.get_start()
+		var name := full_name if token.get_string() == "{full_name}" or formal_offsets.has(offset) else story_name
 		parts.append(text.substr(cursor, offset - cursor))
-		parts.append(full_name if formal_offsets.has(offset) else story_name)
-		cursor = offset + "{name}".length()
+		parts.append(name)
+		cursor = token.get_end()
 		if language == "ko":
 			var particle := text.substr(cursor, 1)
 			# Only standalone particles in the template. Never rescan user
 			# input or rewrite word prefixes such as 아파트 or 이름.
 			if particle in ["아", "야", "은", "는", "이", "가", "을", "를", "과", "와"] \
 					and (cursor + 1 == text.length() or text.substr(cursor + 1, 1) in [" ", "\n", "\t", "!", "?", ",", ".", "…", "”", "’", '"']):
-				var name := full_name if formal_offsets.has(offset) else story_name
 				parts.append(_story_particle(name, particle))
 				cursor += 1
-		offset = text.find("{name}", cursor)
 	parts.append(text.substr(cursor))
 	return "".join(parts)
 

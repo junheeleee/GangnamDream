@@ -2505,6 +2505,9 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	const THIRD := preload("res://systems/YearThreeFilm.gd")
+	if event_id == THIRD.NEWS and flags.get(THIRD.PRICE_READY,false) and "sangchul_news_told_father" in authored.get("flags",[]):
+		return false
 	if event_id.begins_with("arc_y2_twenty_"):
 		return YEAR_TWO.twenty_available(event, authored)
 	if event_id.begins_with("arc_y2_fee_"):

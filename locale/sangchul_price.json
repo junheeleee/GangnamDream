@@ -1,0 +1,1150 @@
+{
+  "y3_4_000": {
+    "ko": "의자 여덟 개",
+    "en": "Eight Chairs",
+    "ja": "椅子が八つ",
+    "zh-CN": "八把椅子",
+    "zh-TW": "八張椅子"
+  },
+  "y3_4_001": {
+    "ko": "10월 말 오후 · 경찰서 복도",
+    "en": "An afternoon in late October · Police station hallway",
+    "ja": "10月末の午後・警察署の廊下",
+    "zh-CN": "十月底的下午 · 警察局走廊",
+    "zh-TW": "十月底的下午 · 警察局走廊"
+  },
+  "y3_4_002": {
+    "ko": "참고인 조사를 받으러 갔다. 복도에 의자가 여덟 개 있었고 사람이 일곱 명 앉아 있었다. 다들 아버지 나이였다. 무릎 위에 서류 봉투를 하나씩 올려놓고 있었다. {name}은 남은 자리에 앉았다.",
+    "en": "He was called in to give a statement. There were eight chairs in the hallway, and seven people were sitting in them. They were all about his father’s age. Each of them had a document envelope on their lap. {name} sat down in the empty one.",
+    "ja": "参考人の聴取を受けに行った。廊下に椅子が八つあり、七人が座っていた。みんな父くらいの年だった。一人ずつ、膝の上に書類の封筒を載せていた。{name}は残った席に座った。",
+    "zh-CN": "他去做证人笔录。走廊里有八把椅子，坐着七个人，都是父亲那个年纪。每个人腿上都放着一个文件袋。{name}在剩下的那把椅子上坐下。",
+    "zh-TW": "他去做證人筆錄。走廊裡有八張椅子，坐著七個人，都是父親那個年紀。每個人腿上都放著一個資料袋。{name}在剩下的那張椅子上坐下。"
+  },
+  "y3_4_003": {
+    "ko": "“젊은 사람은 어떻게 왔어요?” 옆자리 아주머니가 물었다.",
+    "en": "“What brings a young person like you here?” asked the woman in the next chair.",
+    "ja": "「若い人が、どうしてここに？」隣の席のおばさんが聞いた。",
+    "zh-CN": "“年轻人怎么也来了？”旁边的大婶问。",
+    "zh-TW": "「年輕人怎麼也來了？」旁邊的阿姨問。"
+  },
+  "y3_4_004": {
+    "ko": "“아버지 일로요.”",
+    "en": "“It’s about my father.”",
+    "ja": "「父のことで」",
+    "zh-CN": "“是我爸的事。”",
+    "zh-TW": "「是我爸的事。」"
+  },
+  "y3_4_005": {
+    "ko": "“아이고, 착하네.” 아주머니가 사탕을 하나 줬다. “신고한 사람이 누군지 고마워 죽겠어. 우리는 다 늙어서 포기했거든.”",
+    "en": "“Oh, what a good son.” She gave him a piece of candy. “I could kiss whoever reported him. The rest of us are so old, we’d given up.”",
+    "ja": "「まあ、えらいねえ」おばさんが飴を一つくれた。「届け出てくれた人が誰だか、ありがたくて仕方ないよ。私らはもう年だから、あきらめてたの」",
+    "zh-CN": "“哎哟，真孝顺。”大婶给了他一颗糖。“也不知道是谁报的案，真是谢天谢地。我们都老了，早就不指望了。”",
+    "zh-TW": "「哎喲，真孝順。」阿姨給了他一顆糖。「也不知道是誰報的案，真是謝天謝地。我們都老了，早就不指望了。」"
+  },
+  "y3_4_006": {
+    "ko": "{name}은 사탕을 쥐고 있었다. 저라고 말할까 하는데 맞은편 남자가 이쪽을 보고 있었다.",
+    "en": "{name} held the candy in his hand. He was wondering whether to say it was him when he saw a man across from him looking his way.",
+    "ja": "{name}は飴を握っていた。自分ですと言おうか迷っていると、向かいの男がこちらを見ていた。",
+    "zh-CN": "{name}攥着那颗糖。正想着要不要说是自己，对面的男人在看他。",
+    "zh-TW": "{name}握著那顆糖。正想著要不要說是自己，對面的男人在看他。"
+  },
+  "y3_4_007": {
+    "ko": "“그 목소리.” 남자가 말했다. “여름에 나랑 통화했죠. 임 사장님한테 전해 준다고. 두 번.”",
+    "en": "“That voice,” the man said. “We talked on the phone this summer. You said you’d pass it on to Mr. Im. Twice.”",
+    "ja": "「その声」と男が言った。「夏に、私と電話で話しましたよね。イム社長に伝えておくって。二回」",
+    "zh-CN": "“这个声音。”男人说。“夏天跟我通过电话吧。说会转告林老板。两次。”",
+    "zh-TW": "「這個聲音。」男人說。「夏天跟我通過電話吧。說會轉告林老闆。兩次。」"
+  },
+  "y3_4_008": {
+    "ko": "복도가 조용해졌다.",
+    "en": "The hallway went quiet.",
+    "ja": "廊下が静かになった。",
+    "zh-CN": "走廊里安静了下来。",
+    "zh-TW": "走廊裡安靜了下來。"
+  },
+  "y3_4_009": {
+    "ko": "아주머니가 {name}을 봤다. 화난 얼굴은 아니었다. 사탕을 준 손을 천천히 무릎에 도로 올려놓았다.",
+    "en": "The woman looked at {name}. She didn’t look angry. The hand that had given him the candy went slowly back to her lap.",
+    "ja": "おばさんが{name}を見た。怒った顔ではなかった。飴をくれた手を、ゆっくりと膝の上に戻した。",
+    "zh-CN": "大婶看着{name}，脸上没有怒气。给过他糖的那只手，慢慢放回了自己腿上。",
+    "zh-TW": "阿姨看著{name}，臉上沒有怒氣。給過他糖的那隻手，慢慢放回了自己腿上。"
+  },
+  "y3_4_010": {
+    "ko": "번호가 불렸다. {name}은 일어났다. 사탕을 돌려줘야 하는지 먹어야 하는지 알 수 없었다.",
+    "en": "A number was called. {name} stood up. He didn’t know whether he should give the candy back or eat it.",
+    "ja": "番号が呼ばれた。{name}は立ち上がった。飴を返すべきなのか、食べるべきなのか、わからなかった。",
+    "zh-CN": "叫到号了。{name}站了起来。这颗糖该还回去，还是该吃掉，他不知道。",
+    "zh-TW": "叫到號了。{name}站了起來。這顆糖該還回去，還是該吃掉，他不知道。"
+  },
+  "y3_4_011": {
+    "ko": "어머니의 전화",
+    "en": "His Mother’s Call",
+    "ja": "母の電話",
+    "zh-CN": "母亲的电话",
+    "zh-TW": "母親的電話"
+  },
+  "y3_4_012": {
+    "ko": "10월 말 저녁 · 지금 사는 방, 전화",
+    "en": "An evening in late October · At home, on the phone",
+    "ja": "10月末の夜・今住んでいる部屋、電話",
+    "zh-CN": "十月底的晚上 · 现在住的地方，电话",
+    "zh-TW": "十月底的晚上 · 現在住的地方，電話"
+  },
+  "y3_4_013": {
+    "ko": "“니가 뭔데.”",
+    "en": "“And who are you to say that?”",
+    "ja": "「あんたが何様なの」",
+    "zh-CN": "“你算什么？”",
+    "zh-TW": "「你算什麼？」"
+  },
+  "y3_4_014": {
+    "ko": "어머니가 이렇게 말하는 건 처음 들었다.",
+    "en": "He had never heard his mother talk like this.",
+    "ja": "母がこんなふうに言うのを、初めて聞いた。",
+    "zh-CN": "他头一次听母亲这样说话。",
+    "zh-TW": "他第一次聽母親這樣說話。"
+  },
+  "y3_4_015": {
+    "ko": "{name}은 전화로 먼저 어머니에게만 말했다. 아버지한테는 직접 가서 하겠다고, 그 사람을 만났고, 미안하다고 했고, 됐다고 했다고.",
+    "en": "{name} had called to tell his mother first, and only her. He said he would go down and tell his father in person. He said he’d met the man. That the man had said he was sorry. That he’d told him it was enough.",
+    "ja": "{name}は電話で、先に母だけに話した。父には直接行って話すこと、あの人に会ったこと、すまないと言われたこと、もういいと答えたことを。",
+    "zh-CN": "{name}打电话，先只告诉了母亲一个人。说父亲那边他要当面去讲，说他见过那个人了，对方说了对不起，他说够了。",
+    "zh-TW": "{name}打電話，先只告訴了母親一個人。說父親那邊他要當面去講，說他見過那個人了，對方說了對不起，他說夠了。"
+  },
+  "y3_4_016": {
+    "ko": "“니가 뭔데 됐다고 하노.” 어머니의 목소리가 떨렸다. “나는 안 됐다. 9년을 안 됐다. 니 아버지하고 한집에 살면서 밥만 해 주고 말도 안 하고, 그라고 살았다. 누구 때문에.”",
+    "en": "“Who are you to say it’s enough?” Her voice shook. “It’s not enough for me. Nine years, and it’s never been enough. I lived in the same house as your father, cooked his meals and didn’t say a word to him. That’s how I lived. And because of who?”",
+    "ja": "「あんたが何様で、もういいなんて言うの」母の声が震えた。「私はよくない。9年間、ずっとよくない。お父さんと一つ屋根の下にいて、ご飯だけ作って口もきかないで、そうやって暮らしてきたの。誰のせいで」",
+    "zh-CN": "“你算什么，你说够了就够了？”母亲的声音在发抖。“我没够。九年了，都没够。我跟你爸住在一个屋檐下，光做饭，不说话，就那么过来的。是谁害的？”",
+    "zh-TW": "「你算什麼，你說夠了就夠了？」母親的聲音在發抖。「我沒夠。九年了，都沒夠。我跟你爸住在同一個屋簷下，只做飯，不說話，就那樣過來的。是誰害的？」"
+  },
+  "y3_4_017": {
+    "ko": "“엄마.”",
+    "en": "“Mom.”",
+    "ja": "「母さん」",
+    "zh-CN": "“妈。”",
+    "zh-TW": "「媽。」"
+  },
+  "y3_4_018": {
+    "ko": "“그거는 니 꺼 아이다. 니 아버지 꺼고, 내 꺼다.”",
+    "en": "“That’s not yours. It’s your father’s, and it’s mine.”",
+    "ja": "「それはあんたのものじゃない。お父さんのもので、私のものよ」",
+    "zh-CN": "“那不是你的。那是你爸的，是我的。”",
+    "zh-TW": "「那不是你的。那是你爸的，是我的。」"
+  },
+  "y3_4_019": {
+    "ko": "전화가 끊겼다. 끊긴 화면을 보고 서 있었다. 무거워서 내려놓은 줄 알았는데, 내려놓은 자리에 어머니가 있었다.",
+    "en": "She hung up. He stood there looking at the screen. He’d thought he had put it down because it was heavy. Where he’d put it down, his mother had been standing.",
+    "ja": "電話が切れた。切れた画面を見て立っていた。重いから下ろしたつもりだったのに、下ろした所に母がいた。",
+    "zh-CN": "电话断了。他站在那儿看着屏幕。他以为是太重，才放了下来。可放下来的地方，站着母亲。",
+    "zh-TW": "電話斷了。他站在那裡看著螢幕。他以為是太重，才放了下來。可是放下來的地方，站著母親。"
+  },
+  "y3_4_020": {
+    "ko": "십 분 뒤에 문자가 왔다.",
+    "en": "Ten minutes later, he got a text.",
+    "ja": "十分後、メッセージが来た。",
+    "zh-CN": "十分钟后，来了条短信。",
+    "zh-TW": "十分鐘後，來了則簡訊。"
+  },
+  "y3_4_021": {
+    "ko": "‘토요일에 온나. 밥은 해 놓을게’",
+    "en": "‘Come on Saturday. I’ll have food ready’",
+    "ja": "『土曜日においで。ご飯は作っておくから』",
+    "zh-CN": "“周六回来吧。饭我给你做好”",
+    "zh-TW": "「週六回來吧。飯我幫你做好」"
+  },
+  "y3_4_022": {
+    "ko": "담당",
+    "en": "Contact Person",
+    "ja": "担当",
+    "zh-CN": "经办人",
+    "zh-TW": "承辦人"
+  },
+  "y3_4_023": {
+    "ko": "10월 말 저녁 · 지금 사는 방",
+    "en": "An evening in late October · At home",
+    "ja": "10月末の夜・今住んでいる部屋",
+    "zh-CN": "十月底的晚上 · 现在住的地方",
+    "zh-TW": "十月底的晚上 · 現在住的地方"
+  },
+  "y3_4_024": {
+    "ko": "부탁한 대로 됐다. 이름으로 들어갔다.",
+    "en": "He got what he’d asked for. He was in, under his own name.",
+    "ja": "頼んだとおりになった。名前で入った。",
+    "zh-CN": "事情照他说的办了。写上了他的名字。",
+    "zh-TW": "事情照他說的辦了。寫上了他的名字。"
+  },
+  "y3_4_025": {
+    "ko": "서류가 왔다. 시장 골목 하나를 통째로 비우는 일이었다. 가게마다 보낼 안내문이 열네 장이었다. ‘아래 기한까지 자리를 비워 주시기 바랍니다.’ 맨 밑에 인쇄된 글자가 있었다.",
+    "en": "The papers came. The job was to clear out an entire market alley. There were fourteen notices to be sent, one for each shop. ‘Please vacate the premises by the date below.’ At the very bottom was a printed line.",
+    "ja": "書類が届いた。市場の路地を一つ、まるごと空ける仕事だった。店ごとに送る案内文が十四枚あった。『下記の期限までにお立ち退きくださいますようお願いいたします』。いちばん下に印刷された文字があった。",
+    "zh-CN": "文件送来了。是要把市场的一条巷子整个腾空。要发给各家店的通知有十四张。“请于下列期限前搬离。”最底下印着一行字。",
+    "zh-TW": "文件送來了。是要把市場的一條巷子整個清空。要發給各家店的通知有十四張。「請於下列期限前搬離。」最底下印著一行字。"
+  },
+  "y3_4_026": {
+    "ko": "‘담당 {full_name}’",
+    "en": "‘Contact: {full_name}’",
+    "ja": "『担当　{full_name}』",
+    "zh-CN": "“经办人 {full_name}”",
+    "zh-TW": "「承辦人 {full_name}」"
+  },
+  "y3_4_027": {
+    "ko": "처음으로 어딘가에 직함과 함께 찍힌 이름이었다. {name}은 그걸 사진으로 찍었다. 보낼 사람을 고르다가 안내문의 주소를 봤다.",
+    "en": "It was the first time his name had been printed anywhere with a title next to it. {name} took a picture of it. As he was choosing who to send it to, he saw the addresses on the notices.",
+    "ja": "肩書きと一緒に自分の名前が印刷されたのは初めてだった。{name}はそれを写真に撮った。誰に送ろうか選んでいるうちに、案内文の住所が目に入った。",
+    "zh-CN": "他的名字头一次跟头衔印在一起。{name}拍了张照片。正挑着发给谁，他看见了通知上的地址。",
+    "zh-TW": "他的名字第一次跟頭銜印在一起。{name}拍了張照片。正挑著傳給誰，他看見了通知上的地址。"
+  },
+  "y3_4_028": {
+    "ko": "신발 가게가 있었다. 그 옆이 국숫집이었다.",
+    "en": "One was the shoe stall. The one next to it was the noodle shop.",
+    "ja": "靴屋があった。その隣が麺屋だった。",
+    "zh-CN": "有鞋店。旁边就是面馆。",
+    "zh-TW": "有鞋店。旁邊就是麵館。"
+  },
+  "y3_4_029": {
+    "ko": "쫄면 옆에 고추가 세 개 그려져 있던 집이었다.",
+    "en": "The one with three chili peppers drawn next to the spicy noodles on the menu.",
+    "ja": "チョルミョンの横に唐辛子が三つ描いてあった店だった。",
+    "zh-CN": "就是菜单上辣拌筋面旁边画了三根辣椒的那家。",
+    "zh-TW": "就是菜單上辣拌筋麵旁邊畫了三根辣椒的那家。"
+  },
+  "y3_4_030": {
+    "ko": "이틀 뒤에 모르는 번호로 전화가 왔다.",
+    "en": "Two days later, a call came from a number he didn’t know.",
+    "ja": "二日後、知らない番号から電話が来た。",
+    "zh-CN": "两天后，一个陌生号码打了过来。",
+    "zh-TW": "兩天後，一個陌生號碼打了過來。"
+  },
+  "y3_4_031": {
+    "ko": "“총각. 여기 이름 있는 거, 총각 맞지? 금요일마다 국수 먹으러 오던 총각.” 주인아주머니였다. “잘못 온 거지, 이거?”",
+    "en": "“Hello, dear. This name here, that’s you, isn’t it? The young man who came for noodles every Friday.” It was the woman who ran the shop. “This was sent by mistake, wasn’t it?”",
+    "ja": "「ねえ、ここに書いてある名前、あんたよね？　金曜日のたびに麺を食べに来てた」店のおばさんだった。「間違って届いたんでしょ、これ」",
+    "zh-CN": "“小伙子。这上头写的，是你吧？每个礼拜五都来吃面的那个小伙子。”是老板娘。“这个是送错了吧？”",
+    "zh-TW": "「年輕人。這上面寫的，是你吧？每個禮拜五都來吃麵的那個年輕人。」是老闆娘。「這個是送錯了吧？」"
+  },
+  "y3_4_032": {
+    "ko": "“신발은 잘 맞으세요?” 신발 가게 할머니였다. “아버님 거 사 간 총각 이름이 여기 있길래. 잘못 온 거지요, 이거?”",
+    "en": "“Do the shoes fit all right?” It was the woman from the shoe stall. “I saw a name on here, the young man who bought some for his father. This was sent by mistake, wasn’t it?”",
+    "ja": "「靴は合ってる？」靴屋のおばあさんだった。「お父さんに買ってあげた人の名前がここにあったもんだから。間違って届いたのよね、これ」",
+    "zh-CN": "“鞋穿着合脚吗？”是鞋店的老奶奶。“我看这上头有名字，是给父亲买鞋的那个小伙子。这是送错了吧？”",
+    "zh-TW": "「鞋子穿得合腳嗎？」是鞋店的老奶奶。「我看這上面有名字，是幫父親買鞋的那個年輕人。這是送錯了吧？」"
+  },
+  "y3_4_033": {
+    "ko": "“{full_name} 씨 되세요? 여기 시장 국숫집인데요.” 처음 듣는 아주머니 목소리였다. “스무 해를 여기서 했는데요. 잘못 온 거지요, 이거?”",
+    "en": "“Is this {full_name}? I’m calling from the noodle shop at the market.” He had never heard the woman’s voice before. “I’ve been here twenty years. This was sent by mistake, wasn’t it?”",
+    "ja": "「{full_name}さんですか？　市場の麺屋なんですけど」聞いたことのない、おばさんの声だった。「ここで二十年やってるんです。間違って届いたんですよね、これ」",
+    "zh-CN": "“是{full_name}先生吗？我是市场里那家面馆的。”是个没听过的大婶的声音。“我在这儿开了二十年了。这是送错了吧？”",
+    "zh-TW": "「是{full_name}先生嗎？我是市場裡那家麵館的。」是個沒聽過的阿姨的聲音。「我在這裡開了二十年了。這是送錯了吧？」"
+  },
+  "y3_4_034": {
+    "ko": "통장에는 벌써 돈이 들어와 있었다.",
+    "en": "The money was already in his account.",
+    "ja": "口座にはもう金が入っていた。",
+    "zh-CN": "账户里已经有钱了。",
+    "zh-TW": "帳戶裡已經有錢了。"
+  },
+  "y3_4_035": {
+    "ko": "“네, 확인해 볼게요.”",
+    "en": "“Yes, let me look into that for you.”",
+    "ja": "「はい、確認してみますね」",
+    "zh-CN": "“好的，我确认一下。”",
+    "zh-TW": "「好的，我確認一下。」"
+  },
+  "y3_4_036": {
+    "ko": "목소리가 부드럽게 나왔다. 확인할 건 없었다.",
+    "en": "His voice came out gentle. There was nothing to look into.",
+    "ja": "柔らかい声が出た。確認することなどなかった。",
+    "zh-CN": "他的声音很柔和。没有什么可确认的。",
+    "zh-TW": "他的聲音很柔和。沒有什麼好確認的。"
+  },
+  "y3_4_037": {
+    "ko": "입금자",
+    "en": "The Depositor",
+    "ja": "振込人",
+    "zh-CN": "汇款人",
+    "zh-TW": "匯款人"
+  },
+  "y3_4_038": {
+    "ko": "10월 말 낮 · 전화",
+    "en": "Midday in late October · On the phone",
+    "ja": "10月末の昼・電話",
+    "zh-CN": "十月底的中午 · 电话",
+    "zh-TW": "十月底的中午 · 電話"
+  },
+  "y3_4_039": {
+    "ko": "아버지한테서 전화가 왔다. 낮이었다.",
+    "en": "His father called. It was the middle of the day.",
+    "ja": "父から電話が来た。昼間だった。",
+    "zh-CN": "父亲打来了电话。是大白天。",
+    "zh-TW": "父親打了電話來。是大白天。"
+  },
+  "y3_4_040": {
+    "ko": "“{name}아. 통장 정리를 했는데 임상철이라고 찍혀 있다.”",
+    "en": "“{name}. I had my bankbook updated, and it says Im Sangchul on it.”",
+    "ja": "「{name}。通帳記入したら、イム・サンチョルと出てるんだが」",
+    "zh-CN": "“{name}啊。我去打了存折，上头印着林相哲。”",
+    "zh-TW": "「{name}啊。我去刷了存摺，上面印著林相哲。」"
+  },
+  "y3_4_041": {
+    "ko": "{name}은 대답을 찾았다. 입금자 이름까지는 생각하지 못했다.",
+    "en": "{name} looked for an answer. He hadn’t thought about the depositor’s name.",
+    "ja": "{name}は答えを探した。振込人の名前までは考えていなかった。",
+    "zh-CN": "{name}想着怎么回答。他没想到会印出汇款人的名字。",
+    "zh-TW": "{name}想著怎麼回答。他沒想到會印出匯款人的名字。"
+  },
+  "y3_4_042": {
+    "ko": "“원 단위까지 맞네.” 아버지가 말했다. “니가 갚은 거하고.”",
+    "en": "“It’s right to the last won,” his father said. “Same as what you paid.”",
+    "ja": "「端数まで合ってるな」と父が言った。「お前が返した額と」",
+    "zh-CN": "“一分都不差。”父亲说。“跟你还的一样。”",
+    "zh-TW": "「一毛都不差。」父親說。「跟你還的一樣。」"
+  },
+  "y3_4_043": {
+    "ko": "“…예.”",
+    "en": "“…Yes.”",
+    "ja": "「……はい」",
+    "zh-CN": "“……嗯。”",
+    "zh-TW": "「……嗯。」"
+  },
+  "y3_4_044": {
+    "ko": "“만났나.”",
+    "en": "“You saw him?”",
+    "ja": "「会ったのか」",
+    "zh-CN": "“见着他了？”",
+    "zh-TW": "「見到他了？」"
+  },
+  "y3_4_045": {
+    "ko": "“예.”",
+    "en": "“Yes.”",
+    "ja": "「はい」",
+    "zh-CN": "“嗯。”",
+    "zh-TW": "「嗯。」"
+  },
+  "y3_4_046": {
+    "ko": "텔레비전 소리도 숨소리도 안 났다. 전화가 끊어진 줄 알았다.",
+    "en": "He couldn’t hear the TV, and he couldn’t hear breathing. He thought the call had dropped.",
+    "ja": "テレビの音も、息の音もしなかった。電話が切れたのかと思った。",
+    "zh-CN": "听不见电视声，也听不见呼吸声。他还以为电话断了。",
+    "zh-TW": "聽不見電視聲，也聽不見呼吸聲。他還以為電話斷了。"
+  },
+  "y3_4_047": {
+    "ko": "“토요일에 내려온나.” 아버지가 말했다. “통장은 안 건드렸다.”",
+    "en": "“Come down on Saturday,” his father said. “I haven’t touched the money.”",
+    "ja": "「土曜に帰ってこい」と父が言った。「金には手をつけてない」",
+    "zh-CN": "“周六回来一趟。”父亲说。“存折上的钱我没动。”",
+    "zh-TW": "「週六回來一趟。」父親說。「存摺裡的錢我沒動。」"
+  },
+  "y3_4_048": {
+    "ko": "배 한 상자",
+    "en": "A Box of Pears",
+    "ja": "梨一箱",
+    "zh-CN": "一箱梨",
+    "zh-TW": "一箱梨子"
+  },
+  "y3_4_049": {
+    "ko": "10월 말 저녁 · 지금 사는 방",
+    "en": "An evening in late October · At home",
+    "ja": "10月末の夜・今住んでいる部屋",
+    "zh-CN": "十月底的晚上 · 现在住的地方",
+    "zh-TW": "十月底的晚上 · 現在住的地方"
+  },
+  "y3_4_050": {
+    "ko": "집에 배가 한 상자 와 있었다. 창원에서 부친 것이었다. 어머니 글씨로 쪽지가 붙어 있었다.",
+    "en": "A box of pears had come. It was from Changwon. There was a note on it in his mother’s handwriting.",
+    "ja": "家に梨が一箱届いていた。昌原から送ったものだった。母の字のメモが貼ってあった。",
+    "zh-CN": "家里到了一箱梨，是从昌原寄来的。上面贴着张纸条，是母亲的字。",
+    "zh-TW": "家裡到了一箱梨子，是從昌原寄來的。上面貼著張紙條，是母親的字。"
+  },
+  "y3_4_051": {
+    "ko": "‘병실 해 주신 분께 꼭 전해 드려라. 아버지가 제일 큰 거로 골랐다’",
+    "en": "‘Make sure you give these to the man who got us the hospital room. Your father picked out the biggest ones’",
+    "ja": "『病室を世話してくださった方に、必ず渡してね。お父さんがいちばん大きいのを選んだから』",
+    "zh-CN": "“一定要送给帮忙弄病房的那位。你爸挑的都是最大的”",
+    "zh-TW": "「一定要送給幫忙安排病房的那位。你爸挑的都是最大的」"
+  },
+  "y3_4_052": {
+    "ko": "‘서울서 신세 지는 분 있으면 나눠 드려라. 아버지가 제일 큰 거로 골랐다’",
+    "en": "‘If there’s someone in Seoul who’s been good to you, share these with them. Your father picked out the biggest ones’",
+    "ja": "『ソウルでお世話になっている方がいたら、分けてあげてね。お父さんがいちばん大きいのを選んだから』",
+    "zh-CN": "“在首尔要是有照顾你的人，就分给人家一些。你爸挑的都是最大的”",
+    "zh-TW": "「在首爾要是有照顧你的人，就分給人家一些。你爸挑的都是最大的」"
+  },
+  "y3_4_053": {
+    "ko": "신세 진 사람이라면 한 사람밖에 생각나지 않았다.",
+    "en": "Someone who’d been good to him. He could only think of one person.",
+    "ja": "世話になった人といえば、一人しか思い浮かばなかった。",
+    "zh-CN": "说起照顾他的人，他只想得到一个。",
+    "zh-TW": "說起照顧他的人，他只想得到一個。"
+  },
+  "y3_4_054": {
+    "ko": "{name}은 상자를 신발장 옆에 놓았다. 내일 갖다주려고 했다. 모레도 그랬다. 상철은 어제도 만났다. 아무 말도 안 했다.",
+    "en": "{name} put the box down next to the shoe cabinet. He meant to take it over the next day. He meant to the day after, too. He had seen Sangchul just yesterday. He hadn’t said anything.",
+    "ja": "{name}は箱を靴箱の横に置いた。明日持っていこうと思った。あさってもそう思った。サンチョルには昨日も会った。何も言わなかった。",
+    "zh-CN": "{name}把箱子放在鞋柜旁边。打算第二天送去。到了第三天，也还是这么打算。相哲他昨天还见过。什么也没说。",
+    "zh-TW": "{name}把箱子放在鞋櫃旁邊。打算隔天送去。到了第三天，也還是這麼打算。相哲他昨天還見過。什麼也沒說。"
+  },
+  "y3_4_055": {
+    "ko": "열흘째 되는 날 방에서 단내가 났다. 상자를 열어 보니 맨 밑에 있던 두 개가 물러 있었다. 제일 큰 것들이었다. 휴지로 즙을 닦는데 손이 끈적해서 문고리를 못 잡았다.",
+    "en": "On the tenth day, the room smelled sweet. When he opened the box, two at the very bottom had gone soft. They were the biggest ones. He wiped up the juice with tissues. His hands were so sticky that he couldn’t take hold of the doorknob.",
+    "ja": "十日目、部屋に甘い匂いがした。箱を開けると、いちばん下の二つが傷んでいた。いちばん大きいやつだった。ティッシュで汁を拭いた。手がべたべたして、ドアノブを握れなかった。",
+    "zh-CN": "第十天，屋里有股甜腻的味道。打开箱子一看，最底下的两个已经软烂了。是最大的那两个。他拿纸巾擦流出来的汁水，手上黏得连门把手都没法握。",
+    "zh-TW": "第十天，房裡有股甜膩的味道。打開箱子一看，最底下的兩顆已經軟爛了。是最大的那兩顆。他拿面紙擦流出來的汁水，手上黏得連門把都沒辦法握。"
+  },
+  "y3_4_056": {
+    "ko": "아버지가 전화했다. “배는 전해 드렸나.”",
+    "en": "His father called. “Did you give him the pears?”",
+    "ja": "父が電話してきた。「梨は渡したか」",
+    "zh-CN": "父亲打来电话。“梨送过去了吗？”",
+    "zh-TW": "父親打電話來。「梨子送過去了嗎？」"
+  },
+  "y3_4_057": {
+    "ko": "“예. 맛있대요.”",
+    "en": "“Yes. He said they were good.”",
+    "ja": "「はい。おいしいそうです」",
+    "zh-CN": "“嗯。说很好吃。”",
+    "zh-TW": "「嗯。說很好吃。」"
+  },
+  "y3_4_058": {
+    "ko": "보낸 사람 없음",
+    "en": "No Sender",
+    "ja": "差出人なし",
+    "zh-CN": "没有寄件人",
+    "zh-TW": "沒有寄件人"
+  },
+  "y3_4_059": {
+    "ko": "10월 말 저녁 · 집 우편함",
+    "en": "An evening in late October · The mailboxes",
+    "ja": "10月末の夜・家の郵便受け",
+    "zh-CN": "十月底的晚上 · 家里的信箱",
+    "zh-TW": "十月底的晚上 · 家裡的信箱"
+  },
+  "y3_4_060": {
+    "ko": "우편함 위에 누런 봉투가 있었다. 보낸 사람이 없었다. 관리인이 사람이 직접 놓고 갔다고 했다. 흰머리가 많고, 종이컵을 들고 있었다고.",
+    "en": "There was a brown envelope on top of the mailbox. It didn’t say who it was from. The building manager said someone had brought it in person. He had a lot of gray hair, and he was holding a paper cup.",
+    "ja": "郵便受けの上に茶封筒があった。差出人は書いていなかった。管理人が言うには、本人が直接置いていったそうだ。白髪が多くて、紙コップを持っていたと。",
+    "zh-CN": "信箱上面放着一个牛皮纸信封，没写寄件人。管理员说，是本人亲自放下的。白头发很多，手里拿着个纸杯。",
+    "zh-TW": "信箱上面放著一個牛皮紙信封，沒寫寄件人。管理員說，是本人親自放下的。白頭髮很多，手裡拿著個紙杯。"
+  },
+  "y3_4_061": {
+    "ko": "얇았다. 종이 두어 장. 도장 찍힌 자리가 뒷면으로 볼록하게 만져졌다.",
+    "en": "It was thin. Two or three sheets of paper. On the back, he could feel the raised spot where something had been stamped.",
+    "ja": "薄かった。紙が二、三枚。判を押したところが、裏側に盛り上がっているのが指でわかった。",
+    "zh-CN": "很薄。两三张纸。盖过章的地方，从背面摸得出是鼓起来的。",
+    "zh-TW": "很薄。兩三張紙。蓋過章的地方，從背面摸得出是凸起來的。"
+  },
+  "y3_4_062": {
+    "ko": "{name}은 뜯지 않았다. 뜯으면 뭔가 해야 할 것 같았다. 서랍에 넣었다. 상환확인서 위에 놓았다가, 밑으로 옮겼다가, 다시 위에 놓았다.",
+    "en": "{name} didn’t open it. If he opened it, he’d have to do something about it. He put it in the drawer. He put it on top of the repayment letter, moved it underneath, then put it back on top.",
+    "ja": "{name}は開けなかった。開けたら何かしなければならない気がした。引き出しに入れた。完済証明書の上に置いて、下に移して、また上に置いた。",
+    "zh-CN": "{name}没有拆。拆了，好像就得做点什么。他把信封放进抽屉。放在还清证明上面，又挪到下面，又放回了上面。",
+    "zh-TW": "{name}沒有拆。拆了，好像就得做點什麼。他把信封放進抽屜。放在清償證明上面，又挪到下面，又放回了上面。"
+  },
+  "y3_4_063": {
+    "ko": "두드리는 소리",
+    "en": "A Knock",
+    "ja": "ノックの音",
+    "zh-CN": "敲门声",
+    "zh-TW": "敲門聲"
+  },
+  "y3_4_064": {
+    "ko": "11월 토요일 · 창원 집 앞",
+    "en": "A Saturday in November · Outside his parents’ door in Changwon",
+    "ja": "11月の土曜・昌原の家の前",
+    "zh-CN": "十一月的周六 · 昌原家门口",
+    "zh-TW": "十一月的週六 · 昌原家門口"
+  },
+  "y3_4_065": {
+    "ko": "현관 앞에서 {name}은 손을 들고 멈췄다. 비밀번호를 알았다. 그냥 들어가면 됐다.",
+    "en": "At the front door, {name} raised his hand and stopped. He knew the code. He could just go in.",
+    "ja": "玄関の前で、{name}は手を上げて止まった。暗証番号は知っていた。そのまま入ればよかった。",
+    "zh-CN": "在家门口，{name}抬起手，停住了。密码他知道，直接进去就行。",
+    "zh-TW": "在家門口，{name}抬起手，停住了。密碼他知道，直接進去就好。"
+  },
+  "y3_4_066": {
+    "ko": "두드렸다.",
+    "en": "He knocked.",
+    "ja": "ノックした。",
+    "zh-CN": "他敲了门。",
+    "zh-TW": "他敲了門。"
+  },
+  "y3_4_067": {
+    "ko": "안에서 텔레비전 소리가 꺼졌다. 발소리가 났다. 문이 열리고 아버지가 서 있었다. 오른손에 리모컨을 들고 있었는데 두 손으로 받치고 있었다.",
+    "en": "Inside, the TV went off. He heard footsteps. The door opened and his father was standing there. He had the remote in his right hand, and he was holding it up with both.",
+    "ja": "中でテレビの音が消えた。足音がした。ドアが開いて、父が立っていた。右手にリモコンを持っていたが、両手で支えていた。",
+    "zh-CN": "屋里的电视声关掉了。传来脚步声。门开了，父亲站在那儿。右手拿着遥控器，却是用两只手托着的。",
+    "zh-TW": "屋裡的電視聲關掉了。傳來腳步聲。門開了，父親站在那裡。右手拿著遙控器，卻是用兩隻手托著的。"
+  },
+  "y3_4_068": {
+    "ko": "“번호 까묵었나.”",
+    "en": "“Forget the code?”",
+    "ja": "「番号、忘れたのか」",
+    "zh-CN": "“密码忘了？”",
+    "zh-TW": "「密碼忘了？」"
+  },
+  "y3_4_069": {
+    "ko": "“두드리라면서요.”",
+    "en": "“You told me to knock.”",
+    "ja": "「ノックしろって言ったでしょう」",
+    "zh-CN": "“您不是让我敲门嘛。”",
+    "zh-TW": "「您不是叫我敲門嗎。」"
+  },
+  "y3_4_070": {
+    "ko": "“그냥요. 한번 두드려 보고 싶어서요.”",
+    "en": "“I just felt like knocking.”",
+    "ja": "「別に。一度ノックしてみたくて」",
+    "zh-CN": "“没什么，就想敲一回试试。”",
+    "zh-TW": "「沒什麼，就想敲一次看看。」"
+  },
+  "y3_4_071": {
+    "ko": "아버지는 {name}을 한참 봤다. 할 말이 있어서 온 얼굴인 걸 본 것 같았다. 부엌에서 어머니가 고개를 내밀었다가 도로 들어갔다.",
+    "en": "His father looked at {name} for a long time. He seemed to see that he had come with something to say. His mother put her head out of the kitchen, then went back in.",
+    "ja": "父は{name}を長いこと見ていた。話があって来た顔だと、わかったようだった。台所から母が顔を出して、また引っ込んだ。",
+    "zh-CN": "父亲看了{name}好一会儿，像是看出他有话要说才回来的。母亲从厨房探出头，又缩了回去。",
+    "zh-TW": "父親看了{name}好一會兒，像是看出他有話要說才回來的。母親從廚房探出頭，又縮了回去。"
+  },
+  "y3_4_072": {
+    "ko": "“목욕 갈래.” 아버지가 말했다.",
+    "en": "“Want to go to the bathhouse?” his father said.",
+    "ja": "「風呂屋、行くか」と父が言った。",
+    "zh-CN": "“去澡堂不？”父亲说。",
+    "zh-TW": "「要不要去澡堂？」父親說。"
+  },
+  "y3_4_073": {
+    "ko": "“지금요?”",
+    "en": "“Now?”",
+    "ja": "「今からですか？」",
+    "zh-CN": "“现在？”",
+    "zh-TW": "「現在？」"
+  },
+  "y3_4_074": {
+    "ko": "“물 좋을 때다. 토요일 아침이 제일 깨끗하다.” 아버지는 벌써 바구니를 들고 있었다. 수건 두 장, 비누, 이태리타월 두 장. 두 장이었다.",
+    "en": "“This is when the water’s good. Saturday morning is when it’s cleanest.” His father already had the basket in his hand. Two towels, a bar of soap, two scrub mitts. There were two.",
+    "ja": "「湯がいい時間だ。土曜の朝がいちばんきれいなんだ」父はもうかごを持っていた。タオルが二枚、石けん、垢すりが二枚。二枚だった。",
+    "zh-CN": "“这时候水好。礼拜六早上最干净。”父亲手里已经提着篮子了。两条毛巾，一块肥皂，两条搓澡巾。是两条。",
+    "zh-TW": "「這時候水好。禮拜六早上最乾淨。」父親手裡已經提著籃子了。兩條毛巾，一塊肥皂，兩條搓澡巾。是兩條。"
+  },
+  "y3_4_075": {
+    "ko": "바구니를 받아 든다",
+    "en": "Take the basket from him",
+    "ja": "かごを受け取る",
+    "zh-CN": "接过篮子",
+    "zh-TW": "接過籃子"
+  },
+  "y3_4_076": {
+    "ko": "가벼웠다. 안에 수건이 두 장, 이태리타월이 두 장 들어 있었다. 언제 챙겨 놓은 건지 수건이 반듯하게 개어 있었다.",
+    "en": "It was light. There were two towels in it and two scrub mitts. He didn’t know when his father had packed it, but the towels were neatly folded.",
+    "ja": "軽かった。タオルが二枚、垢すりが二枚入っていた。いつ用意しておいたのか、タオルはきちんとたたんであった。",
+    "zh-CN": "很轻。里面有两条毛巾，两条搓澡巾。不知道是什么时候准备好的，毛巾叠得整整齐齐。",
+    "zh-TW": "很輕。裡面有兩條毛巾，兩條搓澡巾。不知道是什麼時候準備好的，毛巾摺得整整齊齊。"
+  },
+  "y3_4_077": {
+    "ko": "등",
+    "en": "His Back",
+    "ja": "背中",
+    "zh-CN": "后背",
+    "zh-TW": "背"
+  },
+  "y3_4_078": {
+    "ko": "같은 날 오전 · 동네 목욕탕",
+    "en": "That same morning · The neighborhood bathhouse",
+    "ja": "同じ日の午前・町の銭湯",
+    "zh-CN": "当天上午 · 街坊的澡堂",
+    "zh-TW": "當天上午 · 附近的澡堂"
+  },
+  "y3_4_079": {
+    "ko": "김이 자욱해서 저쪽 벽이 안 보였다. 바가지 놓는 소리가 천장에 부딪혀서 울렸다. 할아버지 두 명이 탕 끝에서 눈을 감고 있었다.",
+    "en": "The steam was so thick that he couldn’t see the far wall. The sound of basins being set down bounced off the ceiling. At the end of the bath, two old men sat with their eyes closed.",
+    "ja": "湯気が立ちこめて、向こうの壁が見えなかった。洗面器を置く音が天井に響いた。湯船の端で、おじいさんが二人、目を閉じていた。",
+    "zh-CN": "雾气很浓，看不见对面的墙。放水瓢的声音撞到天花板上，嗡嗡地响。池子那头，两位老爷爷闭着眼睛。",
+    "zh-TW": "霧氣很濃，看不見對面的牆。放水瓢的聲音撞到天花板上，嗡嗡地響。池子那頭，兩位老爺爺閉著眼睛。"
+  },
+  "y3_4_080": {
+    "ko": "아버지와 목욕탕에 온 건 군대 가기 전날이 마지막이었다. 그때는 아버지가 등을 밀어 줬다. 아파서 소리를 질렀다.",
+    "en": "The last time he had come to the bathhouse with his father was the day before he went into the army. That time, his father had scrubbed his back. It hurt so much he’d yelled.",
+    "ja": "父と銭湯に来たのは、軍隊に行く前の日が最後だった。あの時は父が背中を流してくれた。痛くて声を上げた。",
+    "zh-CN": "上一次跟父亲来澡堂，还是当兵的前一天。那时候是父亲给他搓的背。疼得他直叫。",
+    "zh-TW": "上一次跟父親來澡堂，還是當兵的前一天。那時候是父親幫他搓的背。痛得他直叫。"
+  },
+  "y3_4_081": {
+    "ko": "“돌아앉으세요.”",
+    "en": "“Turn around.”",
+    "ja": "「向こう向いてください」",
+    "zh-CN": "“您转过去。”",
+    "zh-TW": "「您轉過去。」"
+  },
+  "y3_4_082": {
+    "ko": "아버지의 등은 생각보다 작았다. 어깨뼈 밑에 오래된 덴 자국이 있었다. 공장에서 그런 거라고 했다. {name}은 언제 그랬는지 몰랐다. 물어본 적도 없었다.",
+    "en": "His father’s back was smaller than he’d expected. Below the shoulder blade was an old burn scar. He’d said it was from the factory. {name} didn’t know when it had happened. He had never asked.",
+    "ja": "父の背中は思ったより小さかった。肩甲骨の下に古いやけどの痕があった。工場でやったのだと言っていた。いつのことかは知らなかった。{name}は聞いたこともなかった。",
+    "zh-CN": "父亲的背比想象的小。肩胛骨下面有一块旧烫伤。他说是在厂里弄的。是什么时候的事，{name}不知道，也从来没问过。",
+    "zh-TW": "父親的背比想像的小。肩胛骨下面有一塊舊燙傷。他說是在工廠弄的。是什麼時候的事，{name}不知道，也從來沒問過。"
+  },
+  "y3_4_083": {
+    "ko": "이태리타월에 비누를 묻혔다. 어깨부터 밀었다. 얼굴이 안 보였다. 아버지도 {name}의 얼굴을 볼 수 없었다.",
+    "en": "He worked soap into the mitt and started at the shoulders. He couldn’t see his father’s face. His father couldn’t see {name}’s, either.",
+    "ja": "垢すりに石けんをつけて、肩からこすった。父の顔は見えなかった。父からも{name}の顔は見えなかった。",
+    "zh-CN": "他在搓澡巾上抹了肥皂，从肩膀开始搓。看不见父亲的脸。父亲也看不见{name}的脸。",
+    "zh-TW": "他在搓澡巾上抹了肥皂，從肩膀開始搓。看不見父親的臉。父親也看不見{name}的臉。"
+  },
+  "y3_4_084": {
+    "ko": "“할 말 있제.” 아버지가 벽을 보고 말했다.",
+    "en": "“You’ve got something to say,” his father said to the wall.",
+    "ja": "「話があるんだろう」と父が壁に向かって言った。",
+    "zh-CN": "“有话要说吧。”父亲对着墙说。",
+    "zh-TW": "「有話要說吧。」父親對著牆說。"
+  },
+  "y3_4_085": {
+    "ko": "다 말한다. 자기가 한 일까지",
+    "en": "Tell him everything, including what he did himself",
+    "ja": "全部話す。自分がしたことまで",
+    "zh-CN": "全说出来，包括自己做过的事",
+    "zh-TW": "全說出來，包括自己做過的事"
+  },
+  "y3_4_086": {
+    "ko": "“그 임가요. 제가 아는 사람이에요.”",
+    "en": "“That man named Im. I know him.”",
+    "ja": "「あのイムという人。俺の知ってる人です」",
+    "zh-CN": "“那个姓林的，是我认识的人。”",
+    "zh-TW": "「那個姓林的，是我認識的人。」"
+  },
+  "y3_4_087": {
+    "ko": "등이 멈췄다. 숨을 안 쉬는 것 같았다.",
+    "en": "The back went still. It was as if his father had stopped breathing.",
+    "ja": "背中が止まった。息をしていないようだった。",
+    "zh-CN": "那个后背不动了，像是停住了呼吸。",
+    "zh-TW": "那個背不動了，像是停住了呼吸。"
+  },
+  "y3_4_088": {
+    "ko": "밀면서 말했다. 멈추면 못 할 것 같았다. 방을 구하러 갔다가 만난 것. 커피. 숫자를 가르쳐 준 것. 알고 나서도 석 달을 모르는 척하고 만난 것. 마지막에 카페에서 뭐라고 했는지까지 다 말했다.",
+    "en": "He kept scrubbing as he talked. If he stopped, he didn’t think he could go on. How they’d met when he went looking for a room. The coffee. How the man had taught him about numbers. How, after he found out, he’d kept seeing him for three months and pretended not to know. He told him all of it, right down to what he’d said at the café in the end.",
+    "ja": "こすりながら話した。止まったら言えなくなりそうだった。部屋を探しに行って会ったこと。コーヒー。数字を教えてもらったこと。知ってからも三か月、知らないふりをして会っていたこと。最後にカフェで何と言ったかまで、全部話した。",
+    "zh-CN": "他一边搓一边说。怕停下来就说不下去了。去找房子的时候认识的。咖啡。教他看数字。知道以后，还装作不知道，又来往了三个月。连最后在咖啡馆说了什么，也全都说了。",
+    "zh-TW": "他一邊搓一邊說。怕停下來就說不下去了。去找房子的時候認識的。咖啡。教他看數字。知道以後，還裝作不知道，又來往了三個月。連最後在咖啡館說了什麼，也全都說了。"
+  },
+  "y3_4_089": {
+    "ko": "그 사람한테 돈 봉투를 받은 것도 말했다.",
+    "en": "He told him about taking the envelope of money from him, too.",
+    "ja": "その人から金の入った封筒をもらったことも話した。",
+    "zh-CN": "从那个人手里拿过一信封钱的事，也说了。",
+    "zh-TW": "從那個人手裡拿過一信封錢的事，也說了。"
+  },
+  "y3_4_090": {
+    "ko": "“작년에 병실 해 준 사람도 그 사람이에요.”",
+    "en": "“The man who got you the hospital room last year. That was him, too.”",
+    "ja": "「去年、病室を世話してくれたのも、その人です」",
+    "zh-CN": "“去年帮忙弄病房的，也是他。”",
+    "zh-TW": "「去年幫忙安排病房的，也是他。」"
+  },
+  "y3_4_091": {
+    "ko": "같은 자리를 너무 오래 밀어서 등이 빨개졌다. 손을 옮겼다.",
+    "en": "He had scrubbed the same place for so long that it had turned red. He moved his hand.",
+    "ja": "同じ所を長くこすりすぎて、背中が赤くなった。手をずらした。",
+    "zh-CN": "同一个地方搓得太久，背都红了。他把手挪开了。",
+    "zh-TW": "同一個地方搓得太久，背都紅了。他把手挪開了。"
+  },
+  "y3_4_092": {
+    "ko": "아버지는 끝까지 듣고도 말이 없었다. 바가지에 물 받는 소리가 났다.",
+    "en": "His father heard him out and still said nothing. There was the sound of water filling a basin.",
+    "ja": "父は最後まで聞いても黙っていた。洗面器に湯をためる音がした。",
+    "zh-CN": "父亲听完了，还是没说话。有往瓢里接水的声音。",
+    "zh-TW": "父親聽完了，還是沒說話。有往瓢裡接水的聲音。"
+  },
+  "y3_4_093": {
+    "ko": "“커피는 맛있더나.”",
+    "en": "“Was the coffee good?”",
+    "ja": "「コーヒーは、うまかったか」",
+    "zh-CN": "“咖啡好喝吗？”",
+    "zh-TW": "「咖啡好喝嗎？」"
+  },
+  "y3_4_094": {
+    "ko": "“…예.”",
+    "en": "“…Yes.”",
+    "ja": "「……はい」",
+    "zh-CN": "“……好喝。”",
+    "zh-TW": "「……好喝。」"
+  },
+  "y3_4_095": {
+    "ko": "“그 사람 커피 하나는 잘 탄다.” 아버지가 말했다. 웃는 건지 우는 건지 등만 봐서는 몰랐다. “내도 그거 묵고 도장 찍었다.”",
+    "en": "“He does make a good cup of coffee,” his father said. He might have been laughing or he might have been crying. From his back, there was no telling. “I drank it, too, and then I put my stamp on that paper.”",
+    "ja": "「あの人はコーヒーだけはうまく入れる」と父が言った。笑っているのか泣いているのか、背中だけではわからなかった。「俺もあれを飲んで、判を押した」",
+    "zh-CN": "“那个人，咖啡倒是冲得好。”父亲说。他是在笑还是在哭，光看后背看不出来。“我也是喝了那个，才盖的章。”",
+    "zh-TW": "「那個人，咖啡倒是沖得好。」父親說。他是在笑還是在哭，光看背看不出來。「我也是喝了那個，才蓋的章。」"
+  },
+  "y3_4_096": {
+    "ko": "그 사람 이야기만 한다. 자기가 한 일은 뺀다",
+    "en": "Talk only about the man. Leave out what he did himself",
+    "ja": "あの人のことだけ話す。自分がしたことは省く",
+    "zh-CN": "只说那个人的事，不提自己做过什么",
+    "zh-TW": "只說那個人的事，不提自己做過什麼"
+  },
+  "y3_4_097": {
+    "ko": "“그 임가요. 찾았어요. 서울에서 부동산 해요.”",
+    "en": "“That man named Im. I found him. He has a real estate office in Seoul.”",
+    "ja": "「あのイムという人。見つけました。ソウルで不動産屋をやってます」",
+    "zh-CN": "“那个姓林的，我找到了。在首尔做中介。”",
+    "zh-TW": "「那個姓林的，我找到了。在首爾做房仲。」"
+  },
+  "y3_4_098": {
+    "ko": "“…살아 있나.”",
+    "en": "“…So he’s alive.”",
+    "ja": "「……生きてたか」",
+    "zh-CN": "“……还活着啊。”",
+    "zh-TW": "「……還活著啊。」"
+  },
+  "y3_4_099": {
+    "ko": "“예. 미안하대요.”",
+    "en": "“Yes. He says he’s sorry.”",
+    "ja": "「はい。すまないって言ってました」",
+    "zh-CN": "“嗯。他说对不起。”",
+    "zh-TW": "「嗯。他說對不起。」"
+  },
+  "y3_4_100": {
+    "ko": "“그 돈은 그냥 받으세요. 그 사람이 갚아야 되는 돈이에요.”",
+    "en": "“Just take the money. He owes it to you.”",
+    "ja": "「あの金は、そのまま受け取ってください。あの人が返すべき金です」",
+    "zh-CN": "“那笔钱您就收下吧。那是他该还的。”",
+    "zh-TW": "「那筆錢您就收下吧。那是他該還的。」"
+  },
+  "y3_4_101": {
+    "ko": "“미안하다 카더나.”",
+    "en": "“He said he was sorry?”",
+    "ja": "「すまないと言ったのか」",
+    "zh-CN": "“他说对不起了？”",
+    "zh-TW": "「他說對不起了？」"
+  },
+  "y3_4_102": {
+    "ko": "“예.”",
+    "en": "“Yes.”",
+    "ja": "「はい」",
+    "zh-CN": "“嗯。”",
+    "zh-TW": "「嗯。」"
+  },
+  "y3_4_103": {
+    "ko": "“예.”",
+    "en": "“Yes.”",
+    "ja": "「はい」",
+    "zh-CN": "“嗯。”",
+    "zh-TW": "「嗯。」"
+  },
+  "y3_4_104": {
+    "ko": "“뭐라 카더노.”",
+    "en": "“What did he say?”",
+    "ja": "「何と言ってた」",
+    "zh-CN": "“他说什么了？”",
+    "zh-TW": "「他說什麼了？」"
+  },
+  "y3_4_105": {
+    "ko": "“…안 물어봤어요.”",
+    "en": "“…I didn’t ask.”",
+    "ja": "「……聞きませんでした」",
+    "zh-CN": "“……我没问。”",
+    "zh-TW": "「……我沒問。」"
+  },
+  "y3_4_106": {
+    "ko": "아버지의 어깨가 조금 내려갔다. 등을 밀었다. 여기까지는 쉬웠다.",
+    "en": "His father’s shoulders came down a little. He went on scrubbing. Up to here, it had been easy.",
+    "ja": "父の肩が少し下がった。背中をこすった。ここまでは簡単だった。",
+    "zh-CN": "父亲的肩膀松下去一点。他接着搓背。到这里为止，都还容易。",
+    "zh-TW": "父親的肩膀鬆下去一點。他接著搓背。到這裡為止，都還容易。"
+  },
+  "y3_4_107": {
+    "ko": "“니는 그 사람을 우째 찾았노.”",
+    "en": "“How did you find him?”",
+    "ja": "「お前、その人をどうやって見つけた」",
+    "zh-CN": "“你是怎么找到他的？”",
+    "zh-TW": "「你是怎麼找到他的？」"
+  },
+  "y3_4_108": {
+    "ko": "손이 느려졌다. 방을 구하러 갔다가 만났다는 말, 2년 넘게 커피를 받았다는 말. 목까지 왔는데 물을 끼얹었다.",
+    "en": "His hand slowed. That they’d met when he went looking for a room. That he had been drinking the man’s coffee for more than two years. It got as far as his throat. He poured water over his father’s back.",
+    "ja": "手が遅くなった。部屋を探しに行って会ったこと、2年以上コーヒーをもらっていたこと。喉まで出かかって、湯をかけた。",
+    "zh-CN": "手慢了下来。去找房子时认识的，喝了他两年多的咖啡。话到了嗓子眼，他舀了一瓢水浇上去。",
+    "zh-TW": "手慢了下來。去找房子時認識的，喝了他兩年多的咖啡。話到了喉嚨，他舀了一瓢水澆上去。"
+  },
+  "y3_4_109": {
+    "ko": "“그냥, 어쩌다가요.”",
+    "en": "“It just sort of happened.”",
+    "ja": "「まあ、たまたまです」",
+    "zh-CN": "“就是，碰巧。”",
+    "zh-TW": "「就是，剛好。」"
+  },
+  "y3_4_110": {
+    "ko": "“그래.” 아버지가 말했다. 대답이 너무 빨랐다. “어쩌다가.”",
+    "en": "“I see,” his father said. The answer came too fast. “It just happened.”",
+    "ja": "「そうか」と父が言った。返事が早すぎた。「たまたまか」",
+    "zh-CN": "“这样啊。”父亲说。他答得太快了。“碰巧啊。”",
+    "zh-TW": "「這樣啊。」父親說。他答得太快了。「剛好啊。」"
+  },
+  "y3_4_111": {
+    "ko": "등에는 눈이 없는데 다 본 것 같았다.",
+    "en": "A back has no eyes. It felt as if it had seen everything.",
+    "ja": "背中に目はないのに、全部見られた気がした。",
+    "zh-CN": "后背上没有眼睛，却好像什么都看见了。",
+    "zh-TW": "背上沒有眼睛，卻好像什麼都看見了。"
+  },
+  "y3_4_112": {
+    "ko": "“아니에요. 그냥 밀어 드리려고 왔어요.”",
+    "en": "“No. I just came to scrub your back.”",
+    "ja": "「いえ。背中を流しに来ただけです」",
+    "zh-CN": "“没有。我就是来给您搓背的。”",
+    "zh-TW": "「沒有。我就是來幫您搓背的。」"
+  },
+  "y3_4_113": {
+    "ko": "아버지는 고개를 끄덕였다. 다시 묻지 않았다.",
+    "en": "His father nodded. He didn’t ask again.",
+    "ja": "父はうなずいた。二度は聞かなかった。",
+    "zh-CN": "父亲点了点头，没有再问。",
+    "zh-TW": "父親點了點頭，沒有再問。"
+  },
+  "y3_4_114": {
+    "ko": "어깨부터 허리까지 천천히 밀었다. 한 번 더 밀었다. 덴 자국 있는 데는 살살 했다. 옆자리에서 할아버지가 “효자네” 했다. {name}은 물을 세게 틀었다.",
+    "en": "He scrubbed slowly, from the shoulders down to the waist. Then he did it again. He went easy around the burn scar. “Now that’s a good son,” said an old man beside them. {name} turned the water on hard.",
+    "ja": "肩から腰まで、ゆっくりこすった。もう一度こすった。やけどの痕はそっと避けた。隣でおじいさんが「孝行息子だねえ」と言った。{name}は蛇口を強くひねった。",
+    "zh-CN": "他从肩膀到腰，慢慢地搓。又搓了一遍。有烫伤的地方，轻轻地。旁边的老爷爷说：“真孝顺。”{name}把水拧到了最大。",
+    "zh-TW": "他從肩膀到腰，慢慢地搓。又搓了一次。有燙傷的地方，輕輕地。旁邊的老爺爺說：「真孝順。」{name}把水轉到了最大。"
+  },
+  "y3_4_115": {
+    "ko": "돌아앉아라",
+    "en": "Turn Around",
+    "ja": "向こう向け",
+    "zh-CN": "转过去",
+    "zh-TW": "轉過去"
+  },
+  "y3_4_116": {
+    "ko": "이어서 · 같은 자리",
+    "en": "Moments later · The same spot",
+    "ja": "続けて・同じ場所",
+    "zh-CN": "接着 · 还是那个位置",
+    "zh-TW": "接著 · 還是那個位置"
+  },
+  "y3_4_117": {
+    "ko": "“인자 니 차례다. 돌아앉아라.”",
+    "en": "“Your turn now. Turn around.”",
+    "ja": "「今度はお前の番だ。向こう向け」",
+    "zh-CN": "“轮到你了。转过去。”",
+    "zh-TW": "「換你了。轉過去。」"
+  },
+  "y3_4_118": {
+    "ko": "“괜찮아요. 저는 아까 씻었어요.”",
+    "en": "“I’m okay. I already washed.”",
+    "ja": "「大丈夫です。さっき洗いましたから」",
+    "zh-CN": "“没事。我刚才洗过了。”",
+    "zh-TW": "「沒事。我剛剛洗過了。」"
+  },
+  "y3_4_119": {
+    "ko": "“돌아앉으라니까.”",
+    "en": "“I said turn around.”",
+    "ja": "「いいから、向こう向け」",
+    "zh-CN": "“叫你转过去。”",
+    "zh-TW": "「叫你轉過去。」"
+  },
+  "y3_4_120": {
+    "ko": "{name}은 돌아앉았다. 타일 벽에 물방울이 흘러내렸다. 등에 이태리타월이 닿았다. 아프지 않았다. 힘이 없었다. 오른손이었다. 밀다가 자꾸 미끄러졌다. 타월이 바닥에 떨어졌다. 아버지가 주워서 다시 꼈다.",
+    "en": "{name} turned around. Drops of water ran down the tiled wall. The scrub mitt touched his back. It didn’t hurt. There was no strength in it. It was the right hand. It kept slipping. The mitt fell to the floor. His father picked it up and put it back on.",
+    "ja": "{name}は向きを変えた。タイルの壁を水滴が流れ落ちていた。背中に垢すりが当たった。痛くなかった。力がなかった。右手だった。こするたびに滑った。垢すりが床に落ちた。父が拾って、またはめた。",
+    "zh-CN": "{name}转过身。瓷砖墙上有水珠往下淌。搓澡巾挨到了背上。不疼。没有力气。是右手。搓着搓着就滑开。搓澡巾掉在地上，父亲捡起来，又套上了。",
+    "zh-TW": "{name}轉過身。磁磚牆上有水珠往下流。搓澡巾碰到了背上。不痛。沒有力氣。是右手。搓著搓著就滑開。搓澡巾掉在地上，父親撿起來，又套上了。"
+  },
+  "y3_4_121": {
+    "ko": "왼손으로 하면 될 텐데. {name}은 말하지 않았다.",
+    "en": "He could just use his left hand. {name} didn’t say it.",
+    "ja": "左手でやればいいのに。{name}は言わなかった。",
+    "zh-CN": "用左手不就好了。{name}没有说。",
+    "zh-TW": "用左手不就好了。{name}沒有說。"
+  },
+  "y3_4_122": {
+    "ko": "통장의 숫자는 다 맞았는데 이 손은 그대로였다.",
+    "en": "The numbers in the bankbook had all added up. This hand was the same as before.",
+    "ja": "通帳の数字は全部合っていたのに、この手はそのままだった。",
+    "zh-CN": "存折上的数字全都对，这只手却还是老样子。",
+    "zh-TW": "存摺上的數字全都對，這隻手卻還是老樣子。"
+  },
+  "y3_4_123": {
+    "ko": "“니한테 빚지기 싫어서 내가 그 말을 안 했다.” 아버지가 말했다. {name}의 등에 대고 하는 말이라 울렸다. “9년을 안 하니까 니가 거기까지 갔네. 내가 말을 했으면 안 갔을 낀데.”",
+    "en": "“I didn’t tell you because I didn’t want to be in your debt,” his father said. He was talking to {name}’s back, and it echoed. “Nine years I didn’t say it, and look how far you had to go. If I’d told you, you wouldn’t have gone.”",
+    "ja": "「お前に借りを作るのが嫌で、その話をしなかった」と父が言った。{name}の背中に向かって言うので、声が響いた。「9年黙ってたら、お前がそこまで行ってしまった。俺が話してたら、行かなかっただろうに」",
+    "zh-CN": "“我不想欠你的，才没跟你说。”父亲说。他对着{name}的后背说话，嗡嗡地响。“九年没说，你就走到那一步了。我要是说了，你也不至于去。”",
+    "zh-TW": "「我不想欠你的，才沒跟你說。」父親說。他對著{name}的背說話，嗡嗡地響。「九年沒說，你就走到那一步了。我要是說了，你也不至於去。」"
+  },
+  "y3_4_124": {
+    "ko": "“아버지 때문 아니에요.”",
+    "en": "“It’s not because of you.”",
+    "ja": "「父さんのせいじゃありません」",
+    "zh-CN": "“不是因为您。”",
+    "zh-TW": "「不是因為您。」"
+  },
+  "y3_4_125": {
+    "ko": "“들어라.” 손이 멎었다. “내가 그 사람을 믿은 거는 내 일이다. 니가 뭘 골랐든, 그거까지 내 빚으로 달지 마라. 그거는 니 꺼다.”",
+    "en": "“Listen.” The hand stopped. “I trusted that man. That’s my doing. Whatever you chose, don’t put that down as my debt, too. That one’s yours.”",
+    "ja": "「聞け」手が止まった。「俺があの人を信じたのは、俺のことだ。お前が何を選んだにしろ、そこまで俺の借りにつけるな。それはお前のものだ」",
+    "zh-CN": "“听着。”手停住了。“我信了那个人，是我的事。你选了什么，别连那个也记在我账上。那是你的。”",
+    "zh-TW": "「聽著。」手停住了。「我信了那個人，是我的事。你選了什麼，別連那個也記在我帳上。那是你的。」"
+  },
+  "y3_4_126": {
+    "ko": "“니가 뺀 거 있제.” 아버지가 말했다. {name}의 등에 대고 하는 말이라 울렸다. “말 안 해도 된다. 내도 9년을 뺐다.” 타월이 같은 자리를 세 번 왔다 갔다 했다. “근데 빼 놓으면 그거만 생각난다. 그것만 알아라.”",
+    "en": "“You left something out,” his father said. He was talking to {name}’s back, and it echoed. “You don’t have to say it. I left things out for nine years, too.” The mitt went back and forth over the same place three times. “But whatever you leave out, that’s all you’ll think about. Just know that.”",
+    "ja": "「省いたことがあるだろう」と父が言った。{name}の背中に向かって言うので、声が響いた。「言わんでいい。俺も9年省いてた」垢すりが同じ所を三回行き来した。「だが省くと、そればっかり思い出す。それだけは覚えとけ」",
+    "zh-CN": "“你漏了点什么没说吧。”父亲说。他对着{name}的后背说话，嗡嗡地响。“不说也行。我也漏了九年。”搓澡巾在同一个地方来回了三趟。“可漏掉的东西，你会一直惦记。这个你得知道。”",
+    "zh-TW": "「你漏了點什麼沒說吧。」父親說。他對著{name}的背說話，嗡嗡地響。「不說也行。我也漏了九年。」搓澡巾在同一個地方來回了三趟。「可是漏掉的東西，你會一直惦記。這個你要知道。」"
+  },
+  "y3_4_127": {
+    "ko": "아버지는 아무 말도 하지 않았다. {name}의 등 한가운데를 오래 밀었다. 거기는 혼자서는 손이 안 닿는 데였다.",
+    "en": "His father didn’t say a word. He scrubbed the middle of {name}’s back for a long time. It was the one place you couldn’t reach by yourself.",
+    "ja": "父は何も言わなかった。{name}の背中の真ん中を長いことこすっていた。一人では手の届かない所だった。",
+    "zh-CN": "父亲什么也没说。他在{name}的后背正中间搓了很久。那是自己一个人够不着的地方。",
+    "zh-TW": "父親什麼也沒說。他在{name}的背正中間搓了很久。那是自己一個人搆不到的地方。"
+  },
+  "y3_4_128": {
+    "ko": "바가지로 물을 끼얹어 줬다. 뜨거웠다. {name}은 눈을 감았다. 김 때문에 얼굴이 다 젖어 있어서 뭐가 흘러도 표가 안 났다.",
+    "en": "He poured a basin of water over him. It was hot. {name} closed his eyes. His face was already wet from the steam, so whatever ran down it didn’t show.",
+    "ja": "洗面器で湯をかけてくれた。熱かった。{name}は目を閉じた。湯気で顔がすっかり濡れていて、何が流れてもわからなかった。",
+    "zh-CN": "父亲舀了一瓢水从他背上浇下来。很烫。{name}闭上了眼睛。脸早就被水汽打湿了，流下什么来也看不出。",
+    "zh-TW": "父親舀了一瓢水從他背上澆下來。很燙。{name}閉上了眼睛。臉早就被水氣沾濕了，流下什麼來也看不出。"
+  },
+  "y3_4_129": {
+    "ko": "바나나우유",
+    "en": "Banana Milk",
+    "ja": "バナナ牛乳",
+    "zh-CN": "香蕉牛奶",
+    "zh-TW": "香蕉牛奶"
+  },
+  "y3_4_130": {
+    "ko": "이어서 · 목욕탕 앞 평상",
+    "en": "Moments later · The bench outside the bathhouse",
+    "ja": "続けて・銭湯の前の縁台",
+    "zh-CN": "接着 · 澡堂门口的平板床",
+    "zh-TW": "接著 · 澡堂門口的平台"
+  },
+  "y3_4_131": {
+    "ko": "어머니가 와 있었다. 바나나우유 세 개를 사서 빨대까지 꽂아 놓았다. 세 사람은 평상에 나란히 앉았다. 이번에는 한 자리를 띄우지 않았다. 띄울 자리가 없었다.",
+    "en": "His mother was there. She had bought three banana milks and already put the straws in. The three of them sat down side by side on the bench. This time they didn’t leave a seat empty between them. There wasn’t room to.",
+    "ja": "母が来ていた。バナナ牛乳を三つ買って、ストローまで挿してあった。三人は縁台に並んで座った。今度は一人分空けたりしなかった。空ける場所がなかった。",
+    "zh-CN": "母亲来了。她买了三瓶香蕉牛奶，连吸管都插好了。三个人并排坐下。这一回，中间没有空出一个位子。也没有地方可空。",
+    "zh-TW": "母親來了。她買了三瓶香蕉牛奶，連吸管都插好了。三個人並排坐下。這一次，中間沒有空出一個位子。也沒有地方可空。"
+  },
+  "y3_4_132": {
+    "ko": "아버지의 머리에서 김이 났다.",
+    "en": "Steam rose from his father’s hair.",
+    "ja": "父の頭から湯気が立っていた。",
+    "zh-CN": "父亲头上冒着热气。",
+    "zh-TW": "父親頭上冒著熱氣。"
+  },
+  "y3_4_133": {
+    "ko": "“잘했다.” 어머니가 앞을 보고 말했다. 그러고는 {name}의 젖은 머리를 수건으로 세게 털었다. “혼자 가지 말고 다음에는 불러라. 나도 할 말 많다.”",
+    "en": "“You did right,” his mother said, looking straight ahead. Then she rubbed {name}’s wet hair hard with a towel. “Next time, don’t go by yourself. Call me. I’ve got plenty to say, too.”",
+    "ja": "「よくやった」と母が前を向いたまま言った。それから{name}の濡れた髪をタオルでごしごし拭いた。「今度は一人で行かないで、呼びなさい。私だって言いたいことは山ほどあるんだから」",
+    "zh-CN": "“做得对。”母亲看着前面说。然后拿毛巾使劲擦{name}的湿头发。“下回别一个人去，叫上我。我也有一肚子话要说。”",
+    "zh-TW": "「做得對。」母親看著前面說。然後拿毛巾用力擦{name}的濕頭髮。「下次別一個人去，叫上我。我也有一肚子話要說。」"
+  },
+  "y3_4_134": {
+    "ko": "아버지가 신발을 신는 사이에 어머니가 작게 말했다. “경찰서에서 집으로 전화 왔더라. 내가 받았다.” 그러고는 {name}의 젖은 머리를 수건으로 세게 털었다. “니 아버지한테는 니가 말해라. 기다릴게.”",
+    "en": "While his father was putting on his shoes, his mother spoke in a low voice. “The police called the house. I answered it.” Then she rubbed {name}’s wet hair hard with a towel. “Your father has to hear it from you. I’ll wait.”",
+    "ja": "父が靴を履いている間に、母が小声で言った。「警察からうちに電話が来たよ。私が出た」それから{name}の濡れた髪をタオルでごしごし拭いた。「お父さんには、あんたから話しなさい。待ってるから」",
+    "zh-CN": "趁父亲穿鞋的工夫，母亲小声说：“警察局往家里打电话了，是我接的。”然后拿毛巾使劲擦{name}的湿头发。“你爸那边，你自己跟他说。我等着。”",
+    "zh-TW": "趁父親穿鞋的時候，母親小聲說：「警察局打電話到家裡了，是我接的。」然後拿毛巾用力擦{name}的濕頭髮。「你爸那邊，你自己跟他說。我等著。」"
+  },
+  "y3_4_135": {
+    "ko": "“니 아버지는 뭐라 카더노.” 어머니가 물었다. “커피 맛있더냐고요.” 어머니가 빨대를 물고 있다가 사레가 들렸다. 기침을 하다가 웃었다. “미쳤다, 진짜.” 눈이 빨갰다. “…나는 아직 안 됐다. 그거만 알아 둬라.”",
+    "en": "“What did your father say?” his mother asked. “He asked if the coffee was good.” She had the straw in her mouth, and she choked. She was coughing, and then she was laughing. “He’s out of his mind, that man.” Her eyes were red. “…It’s still not enough for me. I just want you to know that.”",
+    "ja": "「お父さん、何て言った？」と母が聞いた。「コーヒーはうまかったかって」ストローをくわえていた母がむせた。咳き込みながら笑った。「どうかしてるよ、もう」目が赤かった。「……私はまだよくない。それだけは覚えておいて」",
+    "zh-CN": "“你爸怎么说？”母亲问。“问我咖啡好不好喝。”母亲正叼着吸管，一下子呛着了。咳着咳着，笑了起来。“真是疯了。”她的眼睛红红的。“……我这儿还没够。这个你记着。”",
+    "zh-TW": "「你爸怎麼說？」母親問。「問我咖啡好不好喝。」母親正咬著吸管，一下子嗆到了。咳著咳著，笑了起來。「真是瘋了。」她的眼睛紅紅的。「……我這邊還沒夠。這個你記著。」"
+  },
+  "y3_4_136": {
+    "ko": "“니 아버지한테 말은 했나.” {name}이 대답을 못 하자 어머니는 앞을 봤다. “됐다. 내가 기다릴게. 이번에는.”",
+    "en": "“Did you tell your father?” When {name} couldn’t answer, his mother looked straight ahead. “Never mind. I’ll wait. This time.”",
+    "ja": "「お父さんには話したの？」{name}が答えられずにいると、母は前を向いた。「いいよ。私が待つから。今度は」",
+    "zh-CN": "“跟你爸说了吗？”{name}答不上来，母亲就看着前面。“算了。我等着。这一回。”",
+    "zh-TW": "「跟你爸說了嗎？」{name}答不上來，母親就看著前面。「算了。我等著。這一次。」"
+  },
+  "y3_4_137": {
+    "ko": "“서울서 일은 잘되나.” 어머니가 물었다. {name}이 입을 여는데 아버지가 먼저 말했다. “우유나 마저 무라.” 어머니가 두 사람을 번갈아 봤다.",
+    "en": "“Work going well up in Seoul?” his mother asked. {name} opened his mouth, but his father spoke first. “Finish your milk.” His mother looked from one of them to the other.",
+    "ja": "「ソウルの仕事はうまくいってる？」と母が聞いた。{name}が口を開きかけると、父が先に言った。「いいから牛乳を飲め」母は二人を代わる代わる見た。",
+    "zh-CN": "“在首尔工作顺利吗？”母亲问。{name}刚要开口，父亲先说了。“把牛奶喝完。”母亲看看这个，又看看那个。",
+    "zh-TW": "「在首爾工作順利嗎？」母親問。{name}剛要開口，父親先說了。「把牛奶喝完。」母親看看這個，又看看那個。"
+  },
+  "y3_4_138": {
+    "ko": "“서울서 일은 잘되나.” 어머니가 물었다. “예. 이름도 찍혀 나와요.” “아이고, 진짜로?” 어머니가 아버지의 팔을 쳤다. “어데, 보자.” 휴대폰에서 사진을 찾다가 화면을 껐다. “배터리가 없네요.”",
+    "en": "“Work going well up in Seoul?” his mother asked. “Yes. They even print my name on things now.” “Oh my, really?” She tapped his father on the arm. “Where? Let me see.” He looked for the picture on his phone, then turned off the screen. “The battery’s dead.”",
+    "ja": "「ソウルの仕事はうまくいってる？」と母が聞いた。「うん。名前も印刷されて出るよ」「まあ、ほんとに？」母が父の腕をたたいた。「どれ、見せて」携帯で写真を探しかけて、画面を消した。「充電が切れちゃった」",
+    "zh-CN": "“在首尔工作顺利吗？”母亲问。“嗯。名字都印出来了。”“哎哟，真的？”母亲拍了拍父亲的胳膊。“哪儿呢，让我看看。”他在手机里找照片，又把屏幕关了。“没电了。”",
+    "zh-TW": "「在首爾工作順利嗎？」母親問。「嗯。名字都印出來了。」「哎喲，真的？」母親拍了拍父親的手臂。「在哪裡，讓我看看。」他在手機裡找照片，又把螢幕關了。「沒電了。」"
+  },
+  "y3_4_139": {
+    "ko": "아버지가 주머니에서 비닐에 싼 통장을 꺼냈다. 목욕탕까지 들고 온 것이었다. “이거 니 돈이다.” {name}이 밀어내자 아버지가 도로 밀었다. 우유가 엎질러질 뻔했다. “그라모 엄마 줘요.” 어머니가 통장을 집어서 자기 가방에 넣고 지퍼를 닫았다. “됐네. 싸우지 마라.”",
+    "en": "His father took a bankbook wrapped in plastic out of his pocket. He had brought it all the way to the bathhouse. “This is your money.” {name} pushed it away, and his father pushed it back. The milk almost spilled. “Then give it to Mom.” His mother picked up the bankbook, put it in her bag, and zipped it shut. “There. Stop fighting.”",
+    "ja": "父がポケットから、ビニールに包んだ通帳を出した。銭湯まで持ってきていたのだ。「これはお前の金だ」{name}が押し返すと、父がまた押し返した。牛乳がこぼれそうになった。「じゃあ母さんにあげてよ」母が通帳を取って自分のカバンに入れ、ファスナーを閉めた。「はい、おしまい。けんかしないの」",
+    "zh-CN": "父亲从口袋里掏出用塑料袋包着的存折。连来澡堂都带着。“这是你的钱。”{name}推回去，父亲又推过来，牛奶差点洒了。“那就给妈吧。”母亲拿起存折，放进自己包里，拉上了拉链。“行了，别争了。”",
+    "zh-TW": "父親從口袋裡拿出用塑膠袋包著的存摺。連來澡堂都帶著。「這是你的錢。」{name}推回去，父親又推過來，牛奶差點灑了。「那就給媽吧。」母親拿起存摺，放進自己包包裡，拉上了拉鍊。「好了，別吵了。」"
+  },
+  "y3_4_140": {
+    "ko": "“배는 우쨌노.” 아버지가 물었다. “…방에 있어요. 두 개는 물렀어요.” “제일 큰 거였는데.” 아버지가 우유를 한 모금 마셨다. “잘됐다. 남은 거는 니 무라.”",
+    "en": "“What happened to the pears?” his father asked. “…They’re still in my room. Two of them went soft.” “Those were the biggest ones.” His father took a sip of milk. “Just as well. You eat the rest.”",
+    "ja": "「梨はどうした」と父が聞いた。「……部屋にあります。二つは傷みました」「いちばん大きいやつだったのに」父が牛乳を一口飲んだ。「ちょうどいい。残りはお前が食え」",
+    "zh-CN": "“梨呢？”父亲问。“……在我屋里。有两个烂了。”“那两个最大。”父亲喝了一口牛奶。“也好。剩下的你自己吃。”",
+    "zh-TW": "「梨子呢？」父親問。「……在我房裡。有兩顆爛了。」「那兩顆最大。」父親喝了一口牛奶。「也好。剩下的你自己吃。」"
+  },
+  "y3_4_141": {
+    "ko": "“배는 맛있다 카더나, 그분이.” 아버지가 또 물었다. {name}은 우유를 끝까지 빨았다. 빈 통에서 소리가 났다. “예. 마이 맛있대요.”",
+    "en": "“Did he like the pears, that man?” his father asked again. {name} sucked on the straw until the milk was gone. The empty bottle gurgled. “Yes. He said they were very good.”",
+    "ja": "「梨はうまいと言ってたか、あの方は」と父がまた聞いた。{name}は牛乳を最後まで吸った。空の容器が音を立てた。「はい。とてもおいしかったそうです」",
+    "zh-CN": "“那位说梨好吃吗？”父亲又问了一遍。{name}把牛奶吸到底，空瓶子咕噜响了一声。“嗯。说特别好吃。”",
+    "zh-TW": "「那位說梨子好吃嗎？」父親又問了一次。{name}把牛奶吸到底，空瓶子咕嚕響了一聲。「嗯。說特別好吃。」"
+  },
+  "y3_4_142": {
+    "ko": "“서울에 별일 없제.” 어머니가 물었다. “예. 없어요.” 서랍 속 봉투가 생각났다. 아직 안 뜯었다.",
+    "en": "“Everything all right in Seoul?” his mother asked. “Yes. Everything’s fine.” He thought of the envelope in the drawer. He still hadn’t opened it.",
+    "ja": "「ソウルでは変わりない？」と母が聞いた。「うん。何もないよ」引き出しの中の封筒を思い出した。まだ開けていなかった。",
+    "zh-CN": "“在首尔没什么事吧？”母亲问。“嗯，没事。”他想起了抽屉里的信封。还没拆。",
+    "zh-TW": "「在首爾沒什麼事吧？」母親問。「嗯，沒事。」他想起了抽屜裡的信封。還沒拆。"
+  },
+  "y3_4_143": {
+    "ko": "기차 시간이 됐다. 아버지는 역까지 따라오지 않았다. 집 앞에 서서 손을 들었다. 오른손이었다. 들었다가 금방 내렸다.",
+    "en": "It was time for his train. His father didn’t come along to the station. He stood outside the house and raised a hand. It was the right one. It went up, and soon came down again.",
+    "ja": "電車の時間になった。父は駅までついてこなかった。家の前に立って、手を上げた。右手だった。上げて、すぐに下ろした。",
+    "zh-CN": "该去赶火车了。父亲没有送到车站。他站在家门口，抬起手。是右手。抬了一下，很快又放下了。",
+    "zh-TW": "該去趕火車了。父親沒有送到車站。他站在家門口，抬起手。是右手。抬了一下，很快又放下了。"
+  },
+  "y3_4_144": {
+    "ko": "“{name}아.”",
+    "en": "“{name}.”",
+    "ja": "「{name}」",
+    "zh-CN": "“{name}啊。”",
+    "zh-TW": "「{name}啊。」"
+  },
+  "y3_4_145": {
+    "ko": "“예.”",
+    "en": "“Yes?”",
+    "ja": "「はい」",
+    "zh-CN": "“嗯。”",
+    "zh-TW": "「嗯。」"
+  },
+  "y3_4_146": {
+    "ko": "“니는 인자 니 꺼만 갚아라.”",
+    "en": "“From now on, pay only what’s yours.”",
+    "ja": "「お前はもう、自分の分だけ返せ」",
+    "zh-CN": "“往后，你只还你自己的。”",
+    "zh-TW": "「以後，你只還你自己的。」"
+  },
+  "y3_4_147": {
+    "ko": "12월 31일",
+    "en": "December 31",
+    "ja": "12月31日",
+    "zh-CN": "12月31日",
+    "zh-TW": "12月31日"
+  },
+  "y3_4_148": {
+    "ko": "밤 · 지금 사는 방",
+    "en": "Night · At home",
+    "ja": "夜・今住んでいる部屋",
+    "zh-CN": "夜里 · 现在住的地方",
+    "zh-TW": "夜裡 · 現在住的地方"
+  },
+  "y3_4_149": {
+    "ko": "3년째 이날이면 수첩을 폈다. 첫 장, 맨 뒷장. 세어 보니 남은 게 96주였다.",
+    "en": "This was the third year he had opened his notebook on this day. The first page, the last page. He counted. There were 96 weeks left.",
+    "ja": "3年続けて、この日には手帳を開いていた。最初のページ、最後のページ。数えてみると、残りは96週だった。",
+    "zh-CN": "连着三年，到了这一天他都会翻开记事本。第一页，最后一页。数了数，还剩96周。",
+    "zh-TW": "連著三年，到了這一天他都會翻開記事本。第一頁，最後一頁。數了數，還剩96週。"
+  },
+  "y3_4_150": {
+    "ko": "올해 받은 것과 준 것을 적으려고 했는데 자꾸 이름만 써졌다. 재혁. 상철. 아버지.",
+    "en": "He meant to write down what he’d gotten this year and what he’d given. All that came out was names. Jaehyuk. Sangchul. Dad.",
+    "ja": "今年受け取ったものと渡したものを書こうとしたのに、名前ばかり書いてしまった。ジェヒョク。サンチョル。父さん。",
+    "zh-CN": "他本想记下今年收了什么，给了什么，写出来的却全是名字。宰赫。相哲。爸。",
+    "zh-TW": "他本來想記下今年收了什麼，給了什麼，寫出來的卻全是名字。宰赫。相哲。爸。"
+  },
+  "y3_4_151": {
+    "ko": "이름 옆에 있었던 일을 한 줄씩 적는다",
+    "en": "Next to each name, write one line about what happened",
+    "ja": "名前の横に、あったことを一行ずつ書く",
+    "zh-CN": "在每个名字旁边，写一行发生过的事",
+    "zh-TW": "在每個名字旁邊，寫一行發生過的事"
+  },
+  "y3_4_152": {
+    "ko": "다 적으니 한 장이 넘어갔다. 읽지 않고 덮었다. 그래도 적은 건 적은 거였다.",
+    "en": "By the time he was done, he’d gone past the end of the page. He closed it without reading it. Still, it was written down.",
+    "ja": "書き終えると、一ページを超えていた。読み返さずに閉じた。それでも、書いたものは書いたものだった。",
+    "zh-CN": "写完，一页都不够用了。他没有重读，合上了本子。但写下了，就是写下了。",
+    "zh-TW": "寫完，一頁都不夠用了。他沒有重讀，闔上了本子。但寫下了，就是寫下了。"
+  },
+  "y3_4_153": {
+    "ko": "적던 장을 접어서 봉투에 넣는다",
+    "en": "Fold up the page and put it in an envelope",
+    "ja": "書きかけのページを折って封筒に入れる",
+    "zh-CN": "把写到一半的那页折起来，装进信封",
+    "zh-TW": "把寫到一半的那頁摺起來，裝進信封"
+  },
+  "y3_4_154": {
+    "ko": "버리는 건 아니었다. 봉투를 서랍에 넣는데 서랍이 뻑뻑했다. 넣어 둔 게 많았다.",
+    "en": "He wasn’t throwing it away. The drawer stuck when he tried to put the envelope in. There was a lot in there already.",
+    "ja": "捨てるわけではなかった。封筒を引き出しに入れようとすると、引き出しが重かった。入れてあるものが多かった。",
+    "zh-CN": "不是要扔掉。把信封放进去的时候，抽屉很紧。里面放的东西太多了。",
+    "zh-TW": "不是要丟掉。把信封放進去的時候，抽屜很緊。裡面放的東西太多了。"
+  },
+  "y3_4_155": {
+    "ko": "남은 금액만 쓰고 불을 끈다",
+    "en": "Write only the amount left and turn off the light",
+    "ja": "残りの金額だけ書いて、明かりを消す",
+    "zh-CN": "只写下还差的金额，然后关灯",
+    "zh-TW": "只寫下還差的金額，然後關燈"
+  },
+  "y3_4_156": {
+    "ko": "숫자 하나만 쓰니까 깨끗했다. 이름은 하나도 안 보였다.",
+    "en": "With only a number on it, the page looked clean. There wasn’t a single name.",
+    "ja": "数字を一つだけ書くと、きれいだった。名前は一つも見えなかった。",
+    "zh-CN": "只写一个数字，页面干干净净。一个名字也看不见。",
+    "zh-TW": "只寫一個數字，頁面乾乾淨淨。一個名字也看不見。"
+  },
+  "y3_4_157": {
+    "ko": "배가 고파서 라면을 끓였다. 새해까지 20분 남았다. 밖에서 누가 벌써 폭죽을 터뜨렸다.",
+    "en": "He was hungry, so he made some ramyeon. Twenty minutes to the new year. Outside, someone was already setting off firecrackers.",
+    "ja": "腹が減って、ラーメンを作った。新年まであと20分だった。外で誰かがもう爆竹を鳴らしていた。",
+    "zh-CN": "肚子饿了，他煮了泡面。离新年还有20分钟。外面已经有人放起了鞭炮。",
+    "zh-TW": "肚子餓了，他煮了泡麵。離新年還有20分鐘。外面已經有人放起了鞭炮。"
+  },
+  "y3_4_158": {
+    "ko": "젓가락이 바닥에 떨어졌다.",
+    "en": "His chopsticks fell to the floor.",
+    "ja": "箸が床に落ちた。",
+    "zh-CN": "筷子掉在了地上。",
+    "zh-TW": "筷子掉在了地上。"
+  },
+  "y3_4_159": {
+    "ko": "주워서 닦았다. 다시 집었는데 또 떨어졌다.",
+    "en": "He picked them up and wiped them off. He took hold of them again, and they fell again.",
+    "ja": "拾って拭いた。持ち直したのに、また落ちた。",
+    "zh-CN": "他捡起来擦了擦。刚握好，又掉了。",
+    "zh-TW": "他撿起來擦了擦。才剛握好，又掉了。"
+  },
+  "y3_4_160": {
+    "ko": "손이 미끄럽네.",
+    "en": "Fingers keep slipping.",
+    "ja": "手が滑るな。",
+    "zh-CN": "手有点滑。",
+    "zh-TW": "手有點滑。"
+  },
+  "y3_4_161": {
+    "ko": "그렇게 생각하다가 {name}은 자기 손을 봤다. 오른손이었다.",
+    "en": "He was thinking that when {name} looked at his hand. It was the right one.",
+    "ja": "そう思ってから、{name}は自分の手を見た。右手だった。",
+    "zh-CN": "这么想着，{name}看了看自己的手。是右手。",
+    "zh-TW": "這麼想著，{name}看了看自己的手。是右手。"
+  },
+  "y3_4_162": {
+    "ko": "휴대폰이 울렸다. 새해 문자 같았다. 받지 않고 손을 쥐었다 폈다. 다섯 번 했다. 괜찮은 것 같았다. 피곤해서 그럴 것이다.",
+    "en": "His phone buzzed. It was probably a New Year’s text. He didn’t pick it up. He made a fist and opened it. He did that five times. It seemed all right. He was probably just tired.",
+    "ja": "携帯が鳴った。新年のメッセージのようだった。出ないで、手を握ったり開いたりした。五回やった。大丈夫そうだった。疲れているせいだろう。",
+    "zh-CN": "手机响了，像是新年短信。他没去看，把手握紧，又张开。做了五次。好像没事。大概是太累了吧。",
+    "zh-TW": "手機響了，像是新年簡訊。他沒去看，把手握緊，又張開。做了五次。好像沒事。大概是太累了吧。"
+  },
+  "y3_4_163": {
+    "ko": "라면이 불고 있었다.",
+    "en": "The ramyeon was getting soggy.",
+    "ja": "ラーメンが伸びていた。",
+    "zh-CN": "面泡涨了。",
+    "zh-TW": "麵泡爛了。"
+  }
+}

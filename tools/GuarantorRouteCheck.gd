@@ -23,7 +23,7 @@ func _prepare() -> bool:
 	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
 	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
 	var snapshot: Dictionary = GameState.serialize().duplicate(true)
-	for w in [114,116,120,124,132]:
+	for w in [114,116,120,124,132,133,137,144]:
 		fixture._production_prepared_owner(snapshot,w)
 		prefixes[w] = GameState.serialize().duplicate(true)
 	var ok: bool = fixture._failures.is_empty()
@@ -212,19 +212,50 @@ func _routes(lang: String) -> bool:
 		_at(132,lang)
 		GameState.flags.imga_chair_seen = true
 		var path: Array = [[0,0],[1,1,1],[2,1,2],[0,3],[1,0],[2,0]][index]
-		if not _start([I.CAFE]) or not _answer(I.CAFE,path,index,I.line([156,167,177,183,188,192][index],lang)): return false
+		if not _start([I.CAFE]) or not _answer(I.CAFE,path,index,I.line([156,167,177,184,189,193][index],lang)): return false
 		if GameState.money != 1000000: return false
 		const NEXT := preload("res://systems/YearThreeFilm.gd")
 		failure += " next month"
-		if NEXT.scheduled(133,false) != NEXT.ALL_COSTS[index] or NEXT.scheduled(137,false) != NEXT.TRUTH_NONE:
+		if NEXT.scheduled(133,false) != NEXT.ALL_COSTS[index] or NEXT.scheduled(137,false) != NEXT.TRUTH_FATHER:
 			return false
+	return true
+
+
+func _price(lang: String) -> bool:
+	const P := G.PRICE
+	for cafe in range(-1,6):
+		for w in [133,137,144]:
+			if w == 133 and cafe < 0: continue
+			for reply in (1 if w == 133 or (w == 137 and cafe < 0) else 3):
+				_at(w,lang)
+				GameState.flags.imga_heard = true
+				GameState.flags[P.Y.PRICE_READY] = true
+				if cafe >= 0: _prior(I.CAFE,132,cafe,{"guarantor":{}})
+				var id: String = P.CLOSE if w == 144 else P.Y.scheduled(w,false)
+				failure = "price calendar %s %d %s" % [lang,w,id]
+				if id == "" or not G.owns(id) or not F.begin_chain([id]): return false
+				var steps := [reply]
+				var expected := reply
+				var balance := 1000000
+				var last := ""
+				if w == 137:
+					steps.push_front(reply % 2)
+					if cafe < 0: expected = 2
+					balance -= 124000
+					last = P.STAGE.line(146,lang)
+				elif w == 133 and cafe == 2:
+					balance += 2000000
+				elif w == 144:
+					last = P.STAGE.line(163,lang)
+				if not _answer(id,steps,expected,last): return false
+				if GameState.money != balance: return false
 	return true
 
 
 func _run() -> void:
 	if _prepare() and _legacy() and _memories():
 		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
-			if not _routes(lang):
+			if not _routes(lang) or not _price(lang):
 				push_error("GUARANTOR_ROUTE_FAIL "+failure)
 				get_tree().quit(1)
 				return

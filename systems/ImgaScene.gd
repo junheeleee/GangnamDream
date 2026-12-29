@@ -94,10 +94,10 @@ static func _principal(m: Dictionary) -> Array:
 	return rows
 
 
-static func _evening(m: Dictionary, answer: int) -> Array:
-	var rows := [193,194,195]
-	if m.coffee: rows.append_array([196,197])
-	return rows + [198,199,200,answer]
+static func _evening(m: Dictionary, reply: Array) -> Array:
+	var rows := [194,195,196]
+	if m.coffee: rows.append_array([197,198])
+	return rows + [199,200,201] + reply
 
 
 static func cafe(m: Dictionary, path: String) -> Dictionary:
@@ -119,15 +119,17 @@ static func cafe(m: Dictionary, path: String) -> Dictionary:
 			if m.coffee: report.append(160)
 			var answer := [162,163,164]
 			if m.shoes: answer.append(165)
-			var evening := _evening(m,201)
+			# The account number changes hands here. The payment and call
+			# belong to the next episode, after this evening's conversation.
+			var evening := _evening(m,[202,203,204])
 			return S.page([{"0":102,"11":112,"21":119}[path]] + _principal(m),
 				[151,152,153,154],[report + [161] + evening,answer + [166,167,168] + evening,
-				range(169,178) + _evening(m,202),range(178,184) + evening])
+				range(169,178) + _evening(m,[205]),range(178,185) + evening])
 	return {}
 
 
 # Drinking or walking out commits immediately. Neither is a new choice in
 # the principal conversation. The notebook only comes back the next morning.
 static func leave(m: Dictionary, buried: bool) -> Array:
-	if buried: return [110] + range(184,189) + _evening(m,202)
-	return [117] + _evening(m,203) + range(189,193)
+	if buried: return [110] + range(185,190) + _evening(m,[205])
+	return [117] + _evening(m,[206]) + range(190,194)

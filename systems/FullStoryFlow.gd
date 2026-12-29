@@ -478,7 +478,10 @@ static func close_result(
 			or choice_index >= (choices as Array).size():
 		return false
 	var choice: Dictionary = choices[choice_index]
-	if GameState.is_expression_choice(choice) != expression \
+	# Legacy prompts were expressions. The new visit commits once, including
+	# the cost of travelling, and needs the same witness as a normal choice.
+	var price := GUARANTOR.PRICE.owns(event_id) and GUARANTOR.owns(event_id)
+	if (GameState.is_expression_choice(choice) and not price) != expression \
 			or (not expression and not _applied_choice_exists(
 				event_id, choice_index, GameState.turn)):
 		return false
@@ -1554,7 +1557,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 				or GameState.get_year_scene_selection(int(event["year_scene_year"])) \
 					!= str((saved_year_scene as Dictionary)["scene_id"]):
 			return false
-	return GameState.is_expression_choice(choices[choice_index]) == record["expression"] \
+	var price := record.has("guarantor") and GUARANTOR.PRICE.owns(record.event_id)
+	return (GameState.is_expression_choice(choices[choice_index]) and not price) == record["expression"] \
 		and _read_application_valid(record, at_turn)
 
 

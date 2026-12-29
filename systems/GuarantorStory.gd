@@ -1,6 +1,7 @@
 extends RefCounted
 ## A new save opts in before its first week. A save opened halfway through
 ## one of the previous chains must still settle that chain and its callbacks.
+const PRICE := preload("res://systems/PriceScene.gd")
 const S := preload("res://systems/ShovelScene.gd")
 const I := preload("res://systems/ImgaScene.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -31,6 +32,8 @@ static func retired(id: String, flags: Dictionary) -> bool:
 
 
 static func owns(id: String) -> bool:
+	if PRICE.owns(id):
+		return enabled(GameState.flags) and GameState.flags.get(PRICE.Y.PRICE_READY,false) and DOOR.father_here()
 	return id in I.ORDER or id in [S.APPROACH,S.REPORT] or (id in S.ORDER and enabled(GameState.flags))
 
 
@@ -72,7 +75,7 @@ static func _current(id: String) -> bool:
 
 
 static func _stamp(id: String, path: String) -> Dictionary:
-	var m := I.memory() if id in I.ORDER else S.memory()
+	var m := PRICE.memory() if PRICE.owns(id) else (I.memory() if id in I.ORDER else S.memory())
 	m.path = path
 	m.home = ImageRegistry._housing_background_id(GameState.housing)
 	if id in S.ORDER:
@@ -83,6 +86,7 @@ static func _stamp(id: String, path: String) -> Dictionary:
 
 
 static func _page(id: String, m: Dictionary) -> Dictionary:
+	if PRICE.owns(id): return PRICE.page(id,m)
 	var path: String = m.path
 	match id:
 		S.APPROACH: return S.search(m,path)
@@ -130,7 +134,7 @@ static func _shown(id: String, view: Dictionary, answer: int) -> int:
 static func _normalized(raw: Variant) -> Dictionary:
 	if not raw is Dictionary: return {}
 	var stamp: Dictionary = raw.duplicate()
-	for key in ["december","roster","answered","counter"]:
+	for key in ["december","roster","answered","counter","cafe"]:
 		if not stamp.has(key): continue
 		var value: Variant = stamp[key]
 		if typeof(value) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(value) or value < -1 or value > 25 or int(value) != value:
@@ -143,6 +147,8 @@ static func valid_record(id: String, week: int, answer: int, m: Variant) -> bool
 	m = _normalized(m)
 	if not m.get("path") is String or m.get("home") not in I.DOOR.HOMES:
 		return false
+	if PRICE.owns(id):
+		return answer >= 0 and PRICE.valid(id,week,m) and _shown(id,_page(id,m),answer) >= 0
 	var weeks := {S.APPROACH:114,S.COUNTER:114,S.PHOTO:116,S.REPORT:116,S.LETTER:120,
 		I.CALL:120,I.SEVEN:120,I.CHAIR:124,I.CAFE:132}
 	if weeks.get(id) != week or m.path.length() > 3 or answer < 0: return false
@@ -162,6 +168,9 @@ static func _choice(id: String, m: Dictionary, answer: int) -> Dictionary:
 	var ch: Dictionary = DataRegistry.find_event(id).choices[answer].duplicate(true)
 	for field in ["result_background","result_cg","foreshadow"]:
 		ch.erase(field)
+	if id in [I.CALL,I.CAFE]:
+		ch.flags.append(PRICE.Y.PRICE_READY)
+	if PRICE.owns(id): PRICE.settle(id,ch)
 	if id == S.APPROACH and answer in [1,3]:
 		if m.sent: ch.flags.append("jaehyuk_scammed")
 	if id == S.COUNTER:
@@ -181,19 +190,24 @@ static func _menu(id: String, m: Dictionary, lang: String, answer := -1) -> Dict
 	var view := _page(id,m)
 	if view.is_empty(): return {}
 	var imga := id in I.ORDER
-	var body := STAGE.passage(view.rows,lang,imga)
+	var price := PRICE.owns(id)
+	var body := PRICE.STAGE.passage(view.rows,lang,m) if price else STAGE.passage(view.rows,lang,imga)
 	var event := {"id":id,"title":DataRegistry.find_event(id).title,"description":body.text,
 		"family_pages":body.pages,"guarantor":m.duplicate(),"choices":[],
 		"background":STAGE.cut(body.pages.front(),m.home).background}
+	if price:
+		event.title = PRICE.STAGE.line(63 if id == PRICE.BATH else view.rows.front(),lang)
 	for i in view.options.size():
 		var n: int = view.options[i]
 		var target := _target(id,view,i)
 		var option := {"choice_kind":"expression","scene_prompt":true} if target < 0 else _choice(id,m,target)
-		if n >= 0:
+		if price:
+			option.text = PRICE.STAGE.line(n,lang) if n >= 0 else DataRegistry.find_event(S.REPORT).choices[0].text
+		elif n >= 0:
 			option.text = I.line(n,lang) if imga else S.line(n,lang)
 		if target >= 0:
-			var result_rows: Array = I.leave(m,target == 4) if view.has("terminal") else view.endings[i]
-			var end := STAGE.passage(result_rows,lang,imga)
+			var result_rows: Array = I.leave(m,target == 4) if id == I.CAFE and view.has("terminal") else view.endings[i]
+			var end := PRICE.STAGE.passage(result_rows,lang,m) if price else STAGE.passage(result_rows,lang,imga)
 			option.result_text = end.text
 			if target == answer:
 				event.family_result_pages = end.pages

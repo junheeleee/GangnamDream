@@ -19,6 +19,7 @@ const COST_DISTANCED := "arc_y3_cost_after_distanced"
 const RECKONING_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID]
 const ALL_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID, COST_BURIED, COST_DISTANCED]
 
+const PRICE_READY := "imga_price_ready"
 const NEWS := "arc_sangchul_year3"
 const TRUTH_FATHER := "arc_y3_truth_heard_by_father"
 const TRUTH_NONE := "arc_y3_truth_heard_by_none"
@@ -36,7 +37,11 @@ static func scheduled(week: int, father_passed: bool) -> String:
 			if FILM.read(id):
 				return ""
 		return cost_scene()
-	if week in TRUTH_WEEKS and not FILM.read(TRUTH_FATHER) and not FILM.read(TRUTH_NONE) and confronted():
+	if week in TRUTH_WEEKS and not FILM.read(TRUTH_FATHER) and not FILM.read(TRUTH_NONE):
+		if GameState.flags.get(PRICE_READY,false):
+			return "" if father_passed else TRUTH_FATHER
+		if not confronted():
+			return ""
 		# W134 기사 뒤 아버지에게 전화한 판만, 아버지가 그 진실을 직접 듣는다.
 		if not father_passed and FILM.choice_receipt(NEWS).get("choice_index") == 1:
 			return TRUTH_FATHER

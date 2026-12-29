@@ -69,6 +69,21 @@ func _check_narrative_names() -> void:
 			"%s actual phone body retained the default surname" % language)
 		_expect(str(story.call("_story_player_display_name")) == full,
 			"%s full nameplate reader changed" % language)
+		var mixed := "{name} / {full_name} / {name}"
+		_expect(GameState.format_event_text(mixed, false) == mixed \
+			and story.call("_fmt", mixed) == given + " / " + full + " / " + given \
+			and story.call("_fmt", "{full_name}") == full,
+			"%s explicit full name changed adjacent narration" % language)
+		story.set("_read_only_replay", true)
+		story.set("_gallery_replay_snapshot", {"player_name": "A B{name}{full_name}"})
+		_expect(story.call("_fmt", "{full_name}") == "A B{name}{full_name}",
+			"%s replay lost the recorded custom name" % language)
+		story.set("_gallery_replay_snapshot", {})
+		story.set("_read_only_replay", false)
+		if language == "ko":
+			_expect(LocaleManager.format_story_player_name("{full_name}은 {name}이랑", "한지우") == "한지우는 한지우랑" \
+				and LocaleManager.format_story_player_name("{full_name}이었다.", "이서준") == "이서준이었다.",
+				"Korean inflection changed beside an explicit full name")
 		if language in ["zh-CN", "zh-TW"]:
 			var line := "在 {name} 面前。\n  {name} 看了看。ID {name} AB"
 			_expect(GameState.format_event_text(line) == "在敏俊面前。\n  敏俊看了看。ID 敏俊 AB",
@@ -78,9 +93,11 @@ func _check_narrative_names() -> void:
 		_check_formal_name_sources(language, full, given)
 		_expect(GameState.serialize() == before,
 			"%s name readers mutated GameState" % language)
-		for custom in ["김민준 ", "Minjun", "Jiyeon", "敏俊", "小林", "Two Part Name", "  Kim{name}{money}{v2_first_bill_body}  "]:
+		for custom in ["김민준 ", "Minjun", "Jiyeon", "敏俊", "小林", "Two Part Name", "  Kim{name}{full_name}{money}{v2_first_bill_body}  "]:
 			GameState.player_name = custom
 			before = GameState.serialize().duplicate(true)
+			_expect(story.call("_fmt", mixed) == custom + " / " + custom + " / " + custom,
+				"%s explicit full name changed literal player input" % language)
 			_expect(LocaleManager.localize_story_player_name(custom) == custom \
 				and LocaleManager.localize_player_name(custom) == custom \
 				and LocaleManager.format_story_player_name(raw, custom) \

@@ -3460,6 +3460,26 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 	elif has_source_position:
 		var saved_source := int(context.get("source_paragraph_index", 0))
 		var saved_progress := float(context.get("source_text_progress", 0.0))
+		# W132's fourth reply replaced one transfer paragraph with two
+		# account-number lines. Resume the replacement from the start or
+		# stay on the same evening line, with or without the coffee memory.
+		if result_phase and _current.get("id") == GUARANTOR.I.CAFE and _pending_result_choice_index == 3 \
+				and saved_source_count in [12, 14] and current_source_count == saved_source_count + 3:
+			# Align completed lines with the cursor so a page read before
+			# saving cannot appear twice. Do not synthesize unread lines.
+			for i in range(_dialogue_log_entries.size() - 1, -1, -1):
+				var entry: Dictionary = _dialogue_log_entries[i]
+				if entry.event_serial != _dialogue_log_event_serial or entry.kind != "result" or entry.choice_index != 3:
+					continue
+				if entry.source_paragraph_index > 5:
+					entry.source_paragraph_index += 1
+				elif entry.source_paragraph_index == 5 and saved_source == 5:
+					_dialogue_log_entries.remove_at(i)
+			if saved_source == 5:
+				saved_progress = 0.0
+				was_typing = true
+			elif saved_source > 5:
+				saved_source += 1
 		var bounds := _exchange_pages(saved_source, int(context.get("exchange_index", -1)))
 		if bounds.x >= 0:
 			var span := _exchange_progress(bounds)

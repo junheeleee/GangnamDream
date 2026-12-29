@@ -201,6 +201,10 @@ static func close(ending: Dictionary, book: Dictionary) -> void:
 	if GameState.turn < 240 or GameState.flags.get("full_story_ending_id") != id: return
 	var variants: Variant = ending.get("description_if_known")
 	if not variants is Dictionary: return
+	if id == "gangnam_dream":
+		var bath := FILM.choice_receipt("arc_y3_truth_heard_by_father")
+		if bath.has("guarantor") and bath.get("choice_index") == 0:
+			variants.erase("sangchul_truth_buried")
 	if id == "jiyeon_man":
 		const SPEECH := preload("res://systems/JiyeonSpeech.gd")
 		const TOGETHER := "jiyeon_stayed_as_selves"

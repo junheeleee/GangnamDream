@@ -411,6 +411,8 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if reply >= 0 and reply <= 5:
 				return _scene("outside", ["outside", "outside_" + str(reply), "outside_end"], "cafe")
 		140:
+			# The new visit took place in person. Neither phone memory happened.
+			if FILM.choice_receipt("arc_y3_truth_heard_by_father").has("guarantor"): return {}
 			var told := pick("arc_y3_truth_heard_by_father") >= 0
 			if told or pick("arc_y3_truth_heard_by_none") >= 0:
 				return _scene("box", ["box", "box_told" if told else "box_silent",
