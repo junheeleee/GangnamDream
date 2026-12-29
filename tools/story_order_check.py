@@ -26,7 +26,7 @@ from story_order_visit import (ALTERNATES, PARENT, changed_route, check_family_c
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "story_order_reference.json"
-FAMILY_RECORDING = None  # Refuse approval until the clean candidate is measured and reviewed.
+FAMILY_RECORDING = "4dcaed6a93db8f53ac8f28e2adabc643b3efdeb0b1e3887b0a71859d5fafb70d"
 WEEKS = 240
 FPS = 60
 FEE_STEPS = ["arc_y2_fee_" + step for step in ("invoice", "price", "dinner", "taxi", "call")]
