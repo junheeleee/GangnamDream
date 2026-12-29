@@ -1891,7 +1891,32 @@ func _m23_selector() -> bool:
 		_fail("M23 W89-92 route or its actual predecessor/death boundary failed")
 	return eligible
 
+# The original restaurant, ticket and first KTX cuts belong to an 89th week
+# already open in a pre-visit save. Verify the fresh route separately.
+func _current_visit_intro() -> bool:
+	if not await _open_full_fixture_event(M23_PARENTS):
+		return false
+	var event: Dictionary = _story.get("_current")
+	var menu: Array = event.get("choices", [])
+	var pages: Array = event.get("family_pages", [])
+	if not event.has("family_door") or pages.is_empty() or pages[0][0] != "platform" \
+			or menu.size() != 2 or menu[0].get("family_cost") != 48000 or menu[1].get("family_cost") != 60000:
+		_fail("new W89 missing the station or supper choices")
+		return false
+	return _expect_surface(M23_CONCOURSE, "subway", "W89 family arrival")
+
+
 func _play_m23_parents(low: bool, choice: int, housing: String, verify_resume: bool = true) -> bool:
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if not FULL_STORY_FLOW.begin_chain([M23_PARENTS]) or not DOOR.active(M23_PARENTS):
+		_fail("fresh W89 failed to select the family visit")
+		return false
+	var legacy: Dictionary = GameState.serialize().duplicate(true)
+	legacy.flags[FULL_STORY_FLOW.STATE_KEY].chain.erase("family_visit")
+	GameState.load_from_dict(legacy)
+	if not FULL_STORY_FLOW.valid_session() or DOOR.active(M23_PARENTS):
+		_fail("W89 pre-visit save did not preserve its original menu")
+		return false
 	if not await _open_full_fixture_event(M23_PARENTS):
 		return false
 	var event: Dictionary = _story.get("_current")
@@ -19367,6 +19392,12 @@ func _check_first_ktx(smoke: bool = false) -> bool:
 		var housing: String = M23_HOUSING[M23_KTX_ANCHORS.keys().find(language) % M23_HOUSING.size()]
 		GameState.housing = housing
 		_context = "%s/first_ktx/%s" % [language, housing]
+		var fresh: Dictionary = GameState.serialize().duplicate(true)
+		if not await _current_visit_intro():
+			return false
+		await _remove_story()
+		await _stop_audio()
+		GameState.call("_restore_serialized_snapshot_exact", fresh)
 		if not await _play_m23_parents(false, int(language in ["ja", "zh-TW"]), housing, false) \
 				or not await _read_first_ktx(housing, capture, smoke):
 			_fail("first KTX focused chain incomplete")

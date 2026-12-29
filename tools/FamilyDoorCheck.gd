@@ -203,7 +203,14 @@ func _case(way: int, lang: String) -> bool:
 		if item.event_id == "arc_father_06_confession" and item.trigger_turn != 112:
 			return _fail("confession date")
 	var diary := way % 3
-	if not _commit(D.advance(_open(H.CLOSE, lang), diary, lang), H.CLOSE, diary, 0, lang):
+	var notebook := _open(H.CLOSE, lang)
+	const NICKNAME := {"ko":"다섯 그릇", "en":"Five Bowls", "ja":"ご飯五杯", "zh-CN":"五碗饭", "zh-TW":"五碗飯"}
+	var contact: String = preload("res://locale/barracks_reunion.json").data.saved1[lang]
+	var message: String = D.SCENE.WORDS.data.friend[lang]
+	if not contact.contains(NICKNAME[lang]) or not message.contains(NICKNAME[lang]) \
+			or str(notebook.get("description", "")).count(message) != 1:
+		return _fail("year-end text and Jaehyuk's saved nickname")
+	if not _commit(D.advance(notebook, diary, lang), H.CLOSE, diary, 0, lang):
 		return false
 	return _closed(week)
 
