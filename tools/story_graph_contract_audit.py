@@ -778,6 +778,26 @@ def validate(data: Inputs) -> list[str]:
                 "father_passed", "visited_father", "father_visit_deferred"
             }:
         errors.append("father-door executable prerequisites drifted")
+    # A W89 chain opened by an older save still owns the W96 door below.
+    # New chains attach the visit to the actual Saturday, and the call to W96.
+    episode = contract.get("chapter2_boss_chain", {}).get("family_visit", {})
+    if episode != {
+        "marker": "family_door",
+        "start": [89, "arc_34_parents_visit", "arc_father_03_hospital"],
+        "ward": "arc_father_04_visit", "default_week": 91, "transfer_week": 92,
+        "phone": [96, "arc_father_05_after_visit", "arc_year2_close", "arc_year2_scene"],
+        "entered": [112, "arc_father_06_confession"],
+        "outside": [100, "arc_y3_father_avoidance_document"],
+    }:
+        errors.append("family visit changed its sequence or branch")
+    else:
+        index = data.schedule.get("slots", {}).get(episode["marker"], [])
+        if [(item.get("id"), item.get("weeks")) for item in index if isinstance(item, dict)] != [
+            (episode["ward"], [episode["default_week"]] * 2),
+            (episode["ward"], [episode["transfer_week"]] * 2),
+            (episode["phone"][1], [episode["phone"][0]] * 2),
+        ]:
+            errors.append("new Saturday visit and phone disagree with the schedule")
     father_contract = contract.get("chapter2_boss_chain", {}).get("father_decision", {})
     if father_contract.get("owner_month") != 24 \
             or father_contract.get("weeks") != [96, 96] \
@@ -1456,6 +1476,15 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
     @case("father_door_returns_to_m23")
     def _(data: Inputs) -> None:
         data.contract["chapter2_boss_chain"]["father_decision"]["weeks"] = [89, 92]
+
+    @case("father_confession_without_entering")
+    def _(data: Inputs) -> None:
+        visit = data.contract["chapter2_boss_chain"]["family_visit"]
+        visit["outside"] = visit["entered"]
+
+    @case("father_transfer_visit_early")
+    def _(data: Inputs) -> None:
+        data.schedule["slots"]["family_door"][1]["weeks"] = [91, 91]
 
     @case("father_year_close_queue_lost")
     def _(data: Inputs) -> None:

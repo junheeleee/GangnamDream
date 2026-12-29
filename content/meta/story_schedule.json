@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
   "slots": {
+    "family_door": [
+      {"id":"arc_father_04_visit","weeks":[91,91],"priority":10,"when":{"full_run":true,"father_passed":false,"all":["arc_father_03_seen"],"none":["sent_money_instead","visited_father","father_visit_deferred"]}},
+      {"id":"arc_father_04_visit","weeks":[92,92],"priority":20,"when":{"full_run":true,"father_passed":false,"all":["arc_father_03_seen","sent_money_instead"],"none":["visited_father","father_visit_deferred"]}},
+      {"id":"arc_father_05_after_visit","weeks":[96,96],"priority":30,"when":{"full_run":true,"father_passed":false,"all":["arc_father_03_seen"],"any_of":[{"all":["visited_father"]},{"all":["father_visit_deferred"]}],"none":["arc_father_05_seen"]}}
+    ],
     "autumn_meetings": [
       {"id":"arc_y2_autumn_store","weeks":[81,83],"priority":10,"when":{"full_run":true,"none":["arc_daeun_fork_seen","daeun_chose_her","daeun_let_her_go","arc_jiyeon_offer_seen","arc_y2_relationship_fork_unattached_seen"]}},
       {"id":"arc_y2_autumn_hill","weeks":[85,85],"priority":20,"when":{"full_run":true,"all":["jiyeon_kept_cafe_appointment"],"none":["arc_jiyeon_offer_seen","arc_y2_relationship_fork_unattached_seen"]}},

@@ -70,9 +70,10 @@ def main() -> int:
                 failures.append(f"{asset_id}: {exc}")
             else:
                 # Keep the reviewed native frames without cropping the edges.
-                if asset_id in {"yoon_landing", "cg_notebook_first_line", "autumn_hill", "autumn_noodles"}:
+                if asset_id in {"yoon_landing", "cg_notebook_first_line", "autumn_hill", "autumn_noodles",
+                                "y2_door_room", "y2_door_ward"}:
                     allowed_sizes = {(1586, 992)}
-                elif asset_id == "autumn_lunch":
+                elif asset_id in {"autumn_lunch", "y2_door_home"}:
                     allowed_sizes = {(1585, 992)}
                 else:
                     allowed_sizes = ALLOWED_SIZES

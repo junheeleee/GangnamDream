@@ -2,7 +2,7 @@
 
 [12월 28일 사용자 결정](DECISIONS.md) · [오더 상태](CODEX_QUEUE.md) · [원고와 연속성](queue_active/ORDER-833.md)
 
-**다섯 해 전편을 채택한다.** 12월 22일 원고의 수정본을 쓴다. 첫해에 누가 무엇을 보았는지, 다음 해에 누구에게 빚졌는지가 마지막 서명과 사람들의 대답을 바꾸기 때문이다. 이미 같은 일을 겪는 장면은 한 번만 연다. 링크는 채택 시점의 원문이다. 원고에서 삭제한 초안은 되살리지 않는다.
+**다섯 해 전편을 채택한다.** 12월 22일 원고의 수정본을 쓴다. 첫해에 누가 무엇을 보았는지, 다음 해에 누구에게 빚졌는지가 마지막 서명과 사람들의 대답을 바꾸기 때문이다. 이미 같은 일을 겪는 장면은 한 번만 연다. 링크는 12월 29일에 앞 장면의 사실을 반영한 [수정본](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md#5-고쳐-들어간-앞-장면에-뒤-원고를-맞췄다-12-29)을 가리킨다. 원고에서 삭제한 초안은 되살리지 않는다.
 
 표를 위에서 아래로 진행한다. 연도가 겹치는 사건은 시작할 때 뒷부분까지 연결하고, 뒤의 해당 주에는 앞 선택을 읽는지 확인한다. 체크는 실제 본편에서 연결과 분기를 확인한 자리다. 문서를 가져온 것만으로 체크하지 않는다.
 
@@ -15,29 +15,55 @@
 - 다은·지연 중 한 사람과 만나거나 혼자 지낸다. 상대의 동의, 실제 참석, 건넨 돈과 서류, 직업과 가족 상태를 확인한다. 투자와 도박은 선택이다. 이름을 빌리지 않아도 드물게 30억에 닿는 길을 남긴다.
 - 일정표 이관과 새 장면 연결을 분리한다. 이관은 같은 시드의 240주 순서·응답·결말과 옛 저장을 대조한다. 새 원고는 달라질 지점과 그대로일 경로를 나눠 검증한다. 1~24번 교정은 그해 이야기에 맞는 부분만 함께 쓴다. 다섯 언어의 칸과 조건을 함께 연결한다.
 - 끝낸 해로 돌아가는 경우는 진행 불가와 저장 손상뿐이다. 문맥이 맞지 않는 줄은 사건·발생 조건·선행 선택과 함께 모아 마지막에 한 번만 전달한다.
+- 원고를 게임에 맞게 고치면서 물건·별명·장소·약속이 달라지면 [작업 기록](WORK_LOG.md)에 사실 하나당 한 줄씩 남긴다. 주차와 장면 또는 문구 이름, 조건, 원고와 달라진 점을 적는다.
+- 3년 차는 각 편에 착수하기 전에 준희에게 편명과 해당 원고 링크를 알린다. 같은 행에 묶인 편도 각각 알린다.
 
 ## 실행 순서
 
 | 진행 | 주 | 사건과 확인할 결과 | 연관 오더 |
 |---|---|---|---|
-| [x] | 1~14 | 아버지가 무릎을 꿇은 뒤 마지막 상환 → [보관함](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y1-EP2-EP6-EP7-DRAFT-2026-12-22.md)에서 차단·현장 목격·계좌를 구분 → [옆방](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y1-EP3-EP5-HYUNSU-DRAFT-2026-12-22.md)의 컵과 시험 날짜 | 843·829·846 |
-| [x] | 첫해 중반 | [새벽 두 시의 손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y1-EP4-DAEUN-DRAFT-2026-12-22.md)의 첫 만남과 재방문, 500원과 점심 약속의 별도 기록, 「시험」 뒤 현수의 방을 두드린 경우와 73주까지 미룬 경우 | 841·833 |
+| [x] | 1~14 | 아버지가 무릎을 꿇은 뒤 마지막 상환 → [보관함](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y1-EP2-EP6-EP7-DRAFT-2026-12-22.md)에서 차단·현장 목격·계좌를 구분 → [옆방](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y1-EP3-EP5-HYUNSU-DRAFT-2026-12-22.md)의 컵과 시험 날짜 | 843·829·846 |
+| [x] | 첫해 중반 | [새벽 두 시의 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y1-EP4-DAEUN-DRAFT-2026-12-22.md)의 첫 만남과 재방문, 500원과 점심 약속의 별도 기록, 「시험」 뒤 현수의 방을 두드린 경우와 73주까지 미룬 경우 | 841·833 |
 | [x] | 첫해 후반 | 종이컵 → 3층 계약과 이사 → 47주 전화. 처음부터 보지 않은 물건은 증언할 수 없다. 48주 체험판 종료와 49주 본편 재개를 대조한다. | 844·843·731 |
-| [x] | 49~74 | [같은 내무반](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md) → [값을 안 본 날](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md) → [20분](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md). 첫 제안, 수리비, 74주 회신과 옛 사고 저장을 구분한다. | 833·835 |
-| [x] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
-| [x] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
-| [~] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. | 846·845 |
-| [ ] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
-| [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
-| [ ] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md)의 군대 농담과 증거로 불러내는 길, [임가](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)의 기사와 중개업소 기록. 명함이 없어도 확인할 수 있다. | 833·846 |
-| [ ] | 134~144 | [값](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md). 신고·거절과 아버지의 고백이 재혁의 답변과 어떻게 이어지는지 확인한다. | 833·845 |
-| [ ] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md). 이미 받은 제안을 반복하지 않는다. 약속을 지켰는지 177주 서류가 읽는다. | 841·834 |
-| [ ] | 161~177 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md). 부산과 서울에서 도울 수 있는 사람을 구분한다. 174주 휴식, 177주 원본과 빈칸, 상대의 동의를 확인한다. | 836·846 |
-| [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 다녀온 사람과 못 간 사람, 188주 생존과 사별, 190주 약속과 192주 결과를 대조한다. | 833·845 |
-| [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)의 아직 갚지 않은 500원 또는 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
-| [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
-| [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
-| [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/bfc8cbcdf2b03f478891e81a609a6411006ce571/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
+| [x] | 49~74 | [같은 내무반](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md) → [값을 안 본 날](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md) → [20분](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md). 첫 제안, 수리비, 74주 회신과 옛 사고 저장을 구분한다. | 833·835 |
+| [x] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
+| [x] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
+| [x] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. 12월 31일 문자에서 재혁은 민준을 ‘다섯 그릇’이라 부른다. | 846·845 |
+| [ ] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
+| [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
+| [ ] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
+| [ ] | 134~144 | [값](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md). 신고·거절과 아버지의 고백이 재혁의 답변과 어떻게 이어지는지 확인한다. | 833·845 |
+| [ ] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md). 이미 받은 제안을 반복하지 않는다. 약속을 지켰는지 177주 서류가 읽는다. | 841·834 |
+| [ ] | 161~177 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md). 부산과 서울에서 도울 수 있는 사람을 구분한다. 174주 휴식, 177주 원본과 빈칸, 상대의 동의를 확인한다. | 836·846 |
+| [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 다녀온 사람과 못 간 사람, 188주 생존과 사별, 190주 약속과 192주 결과를 대조한다. | 833·845 |
+| [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)의 아직 갚지 않은 500원 또는 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
+| [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
+| [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
+| [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
+
+## 12월 29일 원고별 배치
+
+ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STORY_BIBLE,I18N_GLOSSARY,STEAM_PAGE}.md`, `tools/store_copy_export_self_test.py`와 차례표·큐·작업 기록이다. 현수의 초상과 결혼식 CG는 함께 맞춰야 하며 아직 원화를 교체하지 않았다.
+
+[누락 점검 원문](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)과 준희의 정정에 따라 앞 여섯 행은 유지한다. 대사를 고쳐 쓴 경우도 실제로 누구를 만나 무엇을 했는지로 판단한다. 아래는 작업 순서다. ‘넣는 행’은 해당 행의 완료 조건에 포함한다.
+
+| 항목 | 판단 | 자리와 이유 |
+|---|---|---|
+| 1. 전광판 | 완성 뒤 | 불합격 뒤 29주에 들어갈 선택 외출이다. 지금 과천 첫 방문을 바꾸면 이미 정한 첫해 동선과 체험판 저장이 갈린다. 한강을 택해도 현수와의 관계는 이어지고, 과천에서 본 경주만 실제 결과를 떠올릴 수 있게 한다. |
+| 2. 홀덤펍 | 완성 뒤 | 55주에는 재회 사진에 답하는 길이 있다. 이 자리에 새 약속을 끼워 넣지 않는다. 100~108주에는 재혁이 돈 얘기를 꺼내며 친구를 대하는 말투가 달라지고 예금주가 다른 것을 누구나 확인할 수 있게 한다. 펍에 갔다고 가정하지 않는다. |
+| 3. 집·일·돈·몸에 따라 달라지는 문장 | 넣는 행 | 89~96주 「문손잡이」부터 결말까지. 장면에 들어갈 때 사는 집과 배경, 직업, 실제 낼 돈, 몸 상태를 확인한다. 방을 감추는 이유와 아버지가 보게 되는 방, 병문안 비용부터 대조한다. 집만 보고 빚이나 돈의 출처를 단정하지 않는다. |
+| 4. 문 안에서 두 번 두드려 답하기 | 넣는 행 | 161~177주 「새벽 두 시 십이 분」. 현수가 밖에서 두드린 뒤 민준이 안에서 두 번 답한다. 첫해에 둘이 정한 신호가 있었는지 확인한다. |
+| 5. 말투가 사건인 장면의 번역 | 넣는 행 | 100~108주 「이번 주까지만」부터 다섯 언어로 함께 연결한다. 재혁의 욕이 사라지는 순간과 호칭의 변화를 구별하고, 민준이 표준어를 쓰게 된 사연은 아버지의 말에서 드러낸다. |
+| 6. [수첩의 사람 쪽](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-PEOPLE-PAGES-DRAFT-2026-12-22.md) | 넣는 행 | 다섯 해 연결 뒤 「연말 전환」. 연락처에서 마지막으로 본 얼굴과 그때의 호칭, 실제로 건넨 것과 바뀐 관계를 읽는다. 아직 만나지 않은 얼굴이나 훗날의 모습을 앞당기지 않는다. |
+| 7. 지난 이야기 | 넣는 행 | 같은 「연말 전환」에서 이어하기와 연결한다. 오랜만에 돌아온 판에서 끝낸 일과 미룬 약속을 한 줄씩 보여 준다. 선택 도중 저장했다면 그 선택부터 다시 연다. |
+| 8. 걸어온 길 | 넣는 행 | 「연말 전환」에 포함한다. 이번 판에서 끝낸 장면과 실제로 고른 답을 주차별 기록에서 읽는다. 고르지 않은 말과 옛 저장에 없는 일은 적지 않는다. |
+| 9. 종가·판에서만 30억·떡볶이값 | 넣는 행 | 237~240주와 해당 후일담. 실제 투자 손익이 목표 달성에 기여한 경우만 「종가」를 연다. 판에서 번 돈과 총자산을 구별한다. 과천 소문을 듣고 경마로 이룬 판에만 떡볶이값을 갚고, 홀덤과 정선은 마지막으로 이긴 자리로 돌아간다. |
+| 10. 월말 자동 투자 한도·연습 도전 확대·단골 버릇과 해장국 | 완성 뒤 | 월세·생활비를 남기는 한도, 본편을 겪은 뒤의 별도 연습 기록, 단골과의 보상을 함께 시험한다. 본편 경제와 연습 보상 규칙을 다섯 해 연결 중에 바꾸지 않는다. |
+| 11. 계약·퇴사 41칸 | 넣는 행 | 209~235주 계약과 퇴사에서 24번 원고의 공통 6칸과 조건별 29칸을 대조한다. 마지막 서명 6칸은 237~240주에 확인한다. 실제 잔금 대출, 지연의 부담과 퇴사 여부에 맞는 문장만 쓴다. |
+
+「마음과 출입증」은 `content/events*/arc_events.json`의 `arc_y2_jiyeon_relationship_fork`다. 본편에서 열리지 않는 보관 원고다. 다섯 언어의 회사명과 선택지 세 개를 언어를 바꿔 가며 읽었다. 이 확인을 새 판의 지연 만남으로 세지 않는다.
+
+앞으로 행을 닫을 때는 갈라진 장면도 각각 한 줄로 적는다. 원고 제목과 게임에서 열린 주차·사건 ID 또는 파일 속 문구 이름을 짝짓고, 실제로 본 대사·고른 답·결과·뒤에서 이어진 일을 남긴다. 옛 저장에서만 보인 내용은 따로 표시한다. 뺀 장면은 제목 옆에 이유를 쓴다.
 
 ## 통과한 범위
 
@@ -74,7 +100,34 @@
 
 - 부모님의 서울 방문, 어머니의 입원 연락, 96주 병문안과 연말 수첩, 100주 이후 아버지 전화를 일정표로 옮겼다. 옛 저장에서 방문만 마쳤다면 입원 연락부터 잇는다. 96주에는 병문안 뒤 연말 선택과 올해의 장면이 이어진다.
 - 갈림길과 손님을 반영한 판과 같은 시드로 16판을 비교했다. 240주를 채운 13판 3,060장면, 조기에 끝난 세 판, 합쳐서 3,759주 마감 기록이 일치했다. 옛 저장 23개와 진행 중 저장 6개의 선택 90건을 확인했다. 영향 검사 121개를 통과했다. 근거는 `build/schedule731/freeze28/knob89/move89b`에 있다.
-- 여기까지는 순서만 옮겼다. 송금만 한 주와 직접 병문안한 주를 갈라서 새 이야기를 잇는 일은 진행 중이다.
+- 이 단계에서는 순서만 옮겼다. 송금한 뒤 한 주 늦게 병문안하는 경로는 아래 이야기 작업에서 연결했다.
+
+### 문손잡이 이야기
+
+[x] 89~96주. 부모님이 다녀간 날부터 민준이 병실 문을 여는 날까지 이어진다. 문 앞에서 돌아선 판은 100주에 서류를 확인하고 병실에 들어간 판은 112주에 아버지의 고백을 듣는다. 옛 저장에서 이미 열었던 질문은 예전 선택지와 비용을 유지한다.
+
+| 원고 | 주차와 사건 | 게임 안의 위치와 확인한 결과 |
+|---|---|---|
+| 1. 다섯 시 차 | 89주 `arc_34_parents_visit` | `platform` 서울역에서 어머니의 찬 손과 돌아가는 표를 본다. 아직 도착 시각은 모른다. |
+| 2. 찌개 | 89주 `arc_34_parents_visit` | `stew, invite, hide` 방을 보여 주면 식사비 4만 8천 원, 미루고 찌개를 더 시키면 6만 원이 든다. 이사했으면 벽지를 가린 달력 이야기가 빠진다. |
+| 3-가. 헐거운 것 | 89주 `arc_34_parents_visit` | `lead, hall_manager, screw` 어머니가 먼저 길을 찾고 아버지가 십 원짜리를 왼손에 쥐고 나사를 조인다. 총무 얘기는 고시원에서만 나왔다. |
+| 3-나. 두 시 차 | 89주 `arc_34_parents_visit` | `late, ticket, cold` 배웅하고 혼자 돌아와 반찬 보따리를 풀고서야 14시 7분에 도착한 표를 본다. 방을 숨긴 기억이 뒤에 9판에서 나왔다. |
+| 4. 놀라지 말고 | 89주 `arc_father_03_hospital` | `train, weekend, transfer, favor` 첫차 5만 3천 원과 송금 30만 원은 각각 1원 부족하면 고를 수 없다. 상철에게 병실을 부탁한 뒤 정선에서 차비를 물은 판에만 `fare`가 나왔다. |
+| 5. 301호 | 91·92주 `arc_father_04_visit` | `lever, back, back_later` 송금한 3판은 92주에 표를 사고 나머지 15판은 91주에 문 앞에 섰다. 귤값 8천 원은 한 번만 냈다. |
+| 6-가. 도장 | 91·92주 `arc_father_04_visit` | `stamp_in` 아버지 잘못이 아니라고 했더니 아버지가 직접 도장을 찍었다고 답하고 귤을 반으로 나눠 줬다. |
+| 6-나. 약속 | 91·92주 `arc_father_04_visit` | `promise_in, shown, hidden` 강남에 모시겠다고 하면 방을 보여 준 판은 나사 네 개 얘기가 나오고 숨긴 판은 아버지가 먼저 왔던 사실을 털어놓는다. 197주에 2판에서 약속을 떠올렸다. |
+| 6-다. 종이컵 두 개 | 91·92주 `arc_father_04_visit` | `cups_in` 말없이 곁에 앉는다. 두 시간이 지나 일어나려 할 때 아버지가 아들의 거친 손 얘기를 꺼냈다. |
+| 6-라. 귤 봉지 | 91·92주 `arc_father_04_visit` | `outside_bag, outside_ticket` 귤을 걸고 돌아선 2판에는 병실에 들어갔다거나 화해했다는 기록이 없다. 100주에 서류를 봤다. |
+| 7. 어머니 | 91·92주 `arc_father_04_visit` | `machine, knock_reply, knee_reply, mother_train` 병실에 들어간 판은 자판기 앞에서 묻는 말에 따라 방문과 무릎 얘기로 갈린다. 돌아서면 기차에서 전화가 오고 자판기 앞 대답은 저장되지 않는다. |
+| 8. 먼저 온 전화 | 96주 `arc_father_05_after_visit` | `hand, fixed, duration` 귤만 걸고 온 뒤 손을 물으면 아버지도 다음엔 두드리겠다고 한다. 손잡이 얘기는 누가 조였는지, 통화 기록은 지난해 대답에 따라 달랐다. 문을 연 16판에서만 112주 고백이 이어졌다. |
+| 9. 얼룩 | 96주 `arc_year2_close` | `thanks, friend, stain` 받은 것만 수첩에 적고 12월 31일 재혁의 ‘다섯 그릇’ 문자를 읽은 뒤 보증서 사본의 얼룩을 본다. 다섯 언어에서 문자 한 번씩, 연말의 세 답과 결과를 확인했다. |
+
+- 위치는 `locale/family_door.json`의 문구 이름과 `content/meta/family_door_lines.json`의 원고 줄로 대조했다. 회상과 답을 포함해 원고 13장면의 77칸을 여러 경로의 게임 화면과 입력 기록에서 확인했다. 12월 31일 문자는 다섯 언어에서 큰 글자로 확인했다. 다섯 해 전체 문장 검수는 마지막에 한다.
+- 고시원과 이사한 방, 일자리, 빚, 몸 상태, 대답을 다섯 언어에서 480가지로 조합했다. 집에 따라 보이는 방과 대사가 달라진다. 집만 보고 빚이나 직업을 정하지 않는다. 직업과 몸 상태는 이 장면에서 새 선택을 열지 않는다.
+- 통합 후보 `206a7ce04`에서 영향 검사 159개와 옛 저장 23개를 통과했다. 같은 입력 18판의 주별 상태와 답을 대조했다. 15판은 240주를 마쳤고, 2판은 162주에 회사를 팔았고, 1판은 218주에 과로로 끝났다. 같은 시드에서 214주에 쉬기로 바꾼 판은 240주까지 갔다.
+- 검사 기록은 `build/schedule731/freeze28/omission29`의 `rev14/sms-ui/proof.json`, `state10`, `accept11`, `premerge15`에 있다. 입력을 자동으로 보낸 검사다.
+
+담당 파일은 `.github/workflows/ci.yml`, `assets/cg/story/y2_door_home_v1.png`, `assets/cg/story/y2_door_home_v1.png.import`, `assets/cg/story/y2_door_room_v1.png`, `assets/cg/story/y2_door_room_v1.png.import`, `assets/cg/story/y2_door_ward_v1.png`, `assets/cg/story/y2_door_ward_v1.png.import`, `assets/cg_acting_manifest.json`, `assets/mod_asset_manifest.json`, `assets/scene_audio_manifest.json`, `autoloads/GameState.gd`, `autoloads/ImageRegistry.gd`, `autoloads/LocaleManager.gd`, `content/meta/family_door_lines.json`, `content/meta/release_content_inventory.json`, `content/meta/story_graph_contract.json`, `content/meta/story_schedule.json`, `docs/ART_AI_AUDIT.md`, `docs/CODEX_QUEUE.md`, `docs/CONTENT_RATING_INVENTORY.md`, `docs/MODDING.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `locale/family_door.json`, `scenes/StoryMode.gd`, `systems/AfterChoice.gd`, `systems/FamilyDoor.gd`, `systems/FamilyDoor.gd.uid`, `systems/FamilyDoorEffects.gd`, `systems/FamilyDoorEffects.gd.uid`, `systems/FamilyDoorFrame.gd`, `systems/FamilyDoorFrame.gd.uid`, `systems/FamilyDoorHistory.gd`, `systems/FamilyDoorHistory.gd.uid`, `systems/FamilyDoorMemory.gd`, `systems/FamilyDoorMemory.gd.uid`, `systems/FamilyDoorPassages.gd`, `systems/FamilyDoorPassages.gd.uid`, `systems/FamilyDoorPlayback.gd`, `systems/FamilyDoorPlayback.gd.uid`, `systems/FamilyDoorScene.gd`, `systems/FamilyDoorScene.gd.uid`, `systems/FamilyDoorStage.gd`, `systems/FamilyDoorStage.gd.uid`, `systems/FullStoryFlow.gd`, `systems/YearTwoFilm.gd`, `tools/Chapter5FinaleRouteCheck.gd`, `tools/StoryBackgroundContextCheck.gd`, `tools/FamilyDoorCheck.gd`, `tools/FamilyDoorCheck.gd.uid`, `tools/FamilyDoorCheck.tscn`, `tools/FullGameRuntimeTrace.gd`, `tools/FullStoryPolicyRun.gd`, `tools/StoryOrderRun.gd`, `tools/art_resolution_baseline.json`, `tools/audit.sh`, `tools/audit_scope.json`, `tools/cg_acting_contract_check.py`, `tools/story_graph_contract_audit.py`, `tools/story_order_check.py`, `tools/story_order_door.py`, `tools/story_order_family.json`, `tools/story_order_visit.py`, `tools/story_schedule.py`이다.
 
 ## 완성 뒤
 

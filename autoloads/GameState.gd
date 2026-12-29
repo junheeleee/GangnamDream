@@ -2588,6 +2588,10 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 func apply_choice(event, authored_choice) -> bool:
 	if not choice_available(event, authored_choice):
 		return false
+	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if event.has("family_door") or event.has("family_choice") or event.get("id") in DOOR.H.ORDER:
+		if not DOOR.can_commit(event, authored_choice, LocaleManager.language):
+			return false
 	if str(event.get("id", "")).begins_with("arc_y2_fee_") and not YEAR_TWO.fee_can_commit(event.id):
 		return false
 	const AUTUMN := preload("res://systems/AutumnMeetings.gd")
@@ -2873,6 +2877,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry["result"] = LOCKER.line("lawyer_short")
 	if id == AUTUMN.AGE and AUTUMN.new().on_card(preload("res://systems/FullStoryFlow.gd").snapshot().get("chain", {})):
 		flags[AUTUMN.HANDOFF] = true
+	if event.has("family_door"):
+		event_entry["family_door"] = event.family_door.duplicate()
 	if event.has("autumn_answers"):
 		event_entry["autumn_answers"] = event.autumn_answers
 	if event.has("trip_replies"):

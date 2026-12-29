@@ -476,6 +476,8 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const DOOR := preload("res://systems/FamilyDoor.gd")
+const DOOR_VIEW := preload("res://systems/FamilyDoorPlayback.gd")
 const AUTUMN := preload("res://systems/AutumnMeetings.gd")
 const AUTUMN_STAGE := preload("res://systems/AutumnStage.gd")
 var _autumn_playback := preload("res://systems/AutumnPlayback.gd").new()
@@ -1038,6 +1040,7 @@ func _build_ui():
 	add_child(_w239_empty_chair_backing)
 
 	_bg_img = TextureRect.new()
+	_bg_img.resized.connect(DOOR_VIEW.FRAME.reframe.bind(_bg_img))
 	_bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -3030,6 +3033,10 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("family_door"):
+		resume_context["family_door"] = _current.family_door.duplicate()
+		if _current.has("family_ward") and not _pending_after_result:
+			resume_context["family_ward"] = _current.family_ward
 	if _current.has("autumn_answers"):
 		resume_context["autumn_answers"] = _current.autumn_answers
 	if _current.has("trip_replies"):
@@ -3648,6 +3655,7 @@ func _build_story_ink_transition_layer() -> void:
 
 func _build_story_scene_transition_snapshots() -> void:
 	_story_transition_snapshot = TextureRect.new()
+	_story_transition_snapshot.resized.connect(DOOR_VIEW.FRAME.reframe.bind(_story_transition_snapshot))
 	_story_transition_snapshot.name = "StoryTransitionBackground"
 	_story_transition_snapshot.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_story_transition_snapshot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -3702,6 +3710,7 @@ func _capture_story_transition_snapshot() -> bool:
 		return false
 	var outgoing: TextureRect = _conversation if _conversation.visible else _bg_img
 	_story_transition_snapshot.texture = outgoing.texture
+	DOOR_VIEW.FRAME.snapshot(_story_transition_snapshot,outgoing)
 	_story_transition_snapshot.material = (
 		outgoing.material.duplicate(true) if outgoing.material != null else null)
 	_story_transition_snapshot.position = outgoing.position
@@ -3802,6 +3811,7 @@ func _finish_story_scene_transition(kill_tween: bool = true) -> void:
 	if is_instance_valid(_story_transition_snapshot):
 		_story_transition_snapshot.visible = false
 		_story_transition_snapshot.texture = null
+		DOOR_VIEW.FRAME.show(_story_transition_snapshot,"")
 		_story_transition_snapshot.material = null
 		_story_transition_snapshot.scale = Vector2.ONE
 		_story_transition_snapshot.modulate = Color.WHITE
@@ -3894,7 +3904,7 @@ func _draw_story_ink_transition() -> void:
 	_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, pulse * 0.08))
 
 func _uses_dialogue_band() -> bool:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		return true
 	return _ward_home_first_page or SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
 
@@ -4230,6 +4240,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if id in DOOR.H.ORDER:
+				return DOOR.resume(source, _pending_restore_context, result_page, LocaleManager.language)
 			if id.begins_with("arc_y2_autumn_"):
 				return AUTUMN.new().resume(id, _pending_restore_context, result_page, LocaleManager.language)
 			if id in [TRIP.DECISION, TRIP.ARRIVAL]:
@@ -4263,6 +4275,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("family_door") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved["pending_result_choice_index"] = _pending_result_choice_index
+		return DOOR.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("autumn_answers") and not _read_only_replay:
 		return AUTUMN.new().resume(event_id, _current, _pending_after_result, LocaleManager.language)
 	if event_id in [TRIP.DECISION, TRIP.ARRIVAL] and _current.has("trip_replies") and not _read_only_replay:
@@ -4279,6 +4295,8 @@ func _localized_story_event(event_id: String) -> Dictionary:
 		_chapter5_causal_event_with_reads(localized)), _pending_after_result)
 
 func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
+	if _current.has("family_door"):
+		return false
 	return (event_id == W8_FALLOUT and choice_index in [0, 1]) \
 		or (event_id == M03_JIYEON_CRASH and choice_index in [0, 2]) \
 		or (event_id == W4_TEMPTATION and choice_index == 1) \
@@ -4308,6 +4326,8 @@ const MINJUN_THOUGHTS := preload("res://locale/minjun_thoughts.json")
 # A thought is a final, separately paginated source within the same scene.
 # Keep every existing cue index and the choice transaction on its original side.
 func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
+	if _current.has("family_door"):
+		return data
 	var id := str(_current.get("id", ""))
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
 		return data
@@ -4339,6 +4359,8 @@ func _resolved_story_prose_pages() -> Dictionary:
 
 
 func _story_prose_page_data() -> Dictionary:
+	if _current.has("family_door"):
+		return _story_page_data(_fmt(_current.description))
 	var prose := _resolved_story_description(_current)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		if _current.get("id") == DECISION_PHONE.JOB_APP and _current.choices.size() == 1:
@@ -4427,6 +4449,8 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 		and idx in [0, 1, 2] and not YEAR_ONE_CONTINUITY.has_first_name()
 
 func _decision_result(id: String, idx: int, source: String) -> String:
+	if _current.has("family_door"):
+		return source
 	if id == YEAR_ONE_CONTINUITY.ROOM_VIEWING:
 		var offered := _gallery_selector_matches(id, "arc_sangchul_met_seen") if _read_only_replay else YEAR_ONE_CONTINUITY.room_offer()
 		return YEAR_ONE_CONTINUITY.room_result(idx, source, offered)
@@ -6163,6 +6187,8 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 		else _resolved_event_portrait_id()
 
 func _resolved_story_surface_portrait_id() -> String:
+	if _current.has("family_pages"):
+		return _current_presentation.get("portrait", "")
 	if _current.has("autumn_pages"):
 		return str(_current_presentation.get("autumn_portrait",""))
 	if _current.has("trip_replies"):
@@ -6487,6 +6513,8 @@ func _description_slot(event: Dictionary) -> int:
 
 
 func _resolved_story_description(event: Dictionary) -> String:
+	if event.has("family_door"):
+		return _fmt(event.description)
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
@@ -7199,7 +7227,7 @@ func _dialogue_log_display_entries() -> Array:
 	# prompts were read in full before their choices and are safe to show.
 	var last_reply := 0
 	if (_current.has("locker_step") or _current.has("reunion_replies") or _current.has("trip_replies") \
-			or _current.has("autumn_answers")) and not _pending_after_result:
+			or _current.has("family_door") or _current.has("autumn_answers")) and not _pending_after_result:
 		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
 			var row: Dictionary = _dialogue_log_entries[i]
 			if row.event_serial != _dialogue_log_event_serial:
@@ -7419,6 +7447,7 @@ func _render_current():
 		# 이전 배경을 실제로 붙잡아 둔 뒤에 새 장면을 아래에서 교체한다.
 		# 장면을 먼저 갈고 펄스를 덮는 방식은 하드컷을 숨기지 못한다.
 		_begin_story_scene_transition(_current_transition_mode)
+	DOOR_VIEW.FRAME.show(_bg_img,"")
 	_clear_conversation()
 	if _story_bg_material:
 		_story_bg_material.set_shader_parameter("pane_overlay_enabled", false)
@@ -7522,11 +7551,11 @@ func _render_current():
 		and str(_pending_restore_context.get("event_id", "")) == SINCHON_OFFER \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 1
-	var cold_first_ktx := str(_current.get("id", "")) == M23_MOTHER_CALL \
+	var cold_first_ktx: bool = not _current.has("family_pages") and str(_current.get("id", "")) == M23_MOTHER_CALL \
 		and str(_pending_restore_context.get("event_id", "")) == M23_MOTHER_CALL \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 0
-	var cold_w96_return := str(_current.get("id", "")) == W96_FATHER_VISIT \
+	var cold_w96_return: bool = not _current.has("family_pages") and str(_current.get("id", "")) == W96_FATHER_VISIT \
 		and str(_pending_restore_context.get("event_id", "")) == W96_FATHER_VISIT \
 		and str(_pending_restore_context.get("phase", "")) == "result" \
 		and int(_pending_restore_context.get("pending_result_choice_index", -1)) == 3
@@ -7634,6 +7663,8 @@ func _render_current():
 	_para_index = 0
 	# The beginning of a reply may already be dark, indoors, or a close-up.
 	# Resolve its first cut even when we never left the same background.
+	if _current.has("family_pages") and _pending_restore_context.is_empty():
+		DOOR_VIEW.present(self, 0, true)
 	if _current.has("autumn_pages") and _pending_restore_context.is_empty():
 		_autumn_present(0, true)
 	if w53_network and str(_pending_restore_context.get("event_id", "")) != W53_SANGCHUL_NETWORK:
@@ -7662,7 +7693,7 @@ func _resume_first_year_room_only() -> bool:
 	return _current.get("id") in [DECISION_PHONE.TABLE, _object_insert.BROKER, _object_insert.CLERK, _object_insert.HALLWAY_MEETING, M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL]
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		return
 	var event_id := str(_current.get("id", ""))
 	if event_id == PROLOGUE_DAD and paragraph_index > 0:
@@ -7813,7 +7844,7 @@ func _first_bill_replay_housing_ambience() -> String:
 			return "room"
 
 func _maybe_change_event_background(paragraph_index: int) -> void:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		return
 	if _current_uses_cg or _pending_after_result:
 		return
@@ -7909,6 +7940,8 @@ func _frame_family_table(cuts: Dictionary, live: bool) -> void:
 
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
+	if _current.has("family_door"):
+		return
 	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION or str(_current.get("id")).begins_with("arc_y4_"):
 		_refresh_activities_label()
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
@@ -8657,7 +8690,7 @@ func _apply_w117_counter_surface(live_advance: bool, force_refresh: bool = false
 		BGMPlayer.clear_ambience_immediate()
 
 func _is_first_ktx_choice() -> bool:
-	return str(_current.get("id", "")) == M23_MOTHER_CALL and _pending_result_choice_index == 0
+	return not _current.has("family_pages") and str(_current.get("id", "")) == M23_MOTHER_CALL and _pending_result_choice_index == 0
 
 func _is_m27_pitch_home_result() -> bool:
 	if not _pending_after_result or str(_current.get("id", "")) != M27_JAEHYUK_PITCH:
@@ -8698,7 +8731,7 @@ func _apply_m27_pitch_result_surface(live_advance: bool) -> void:
 	BGMPlayer.set_ambience("apartment", false)
 
 func _is_w96_return_choice() -> bool:
-	return str(_current.get("id", "")) == W96_FATHER_VISIT and _pending_result_choice_index == 3
+	return not _current.has("family_pages") and str(_current.get("id", "")) == W96_FATHER_VISIT and _pending_result_choice_index == 3
 
 func _is_w96_station_result() -> bool:
 	return _pending_after_result and _is_w96_return_choice() \
@@ -8826,7 +8859,7 @@ func _apply_m23_parents_surface() -> void:
 		BGMPlayer.set_ambience("apartment", false)
 
 func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		return
 	# Don't start the store's soundscape in the player's room.
 	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and not _pending_after_result and _event_cg_id.is_empty() \
@@ -8867,7 +8900,7 @@ func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
 		_hud_panel.visible = false
 
 func _maybe_reveal_event_portrait(paragraph_index: int) -> void:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		return
 	if _event_portrait_revealed or _current_uses_cg:
 		return
@@ -8930,6 +8963,8 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
 	if event.get(JIYEON_SPEECH.CALL, false):
 		return JIYEON_SPEECH.article_presentation()
+	if event.has("family_pages"):
+		return DOOR_VIEW.cut(event,false,0)
 	if event.has("autumn_pages"):
 		return AUTUMN_STAGE.cut(event, -1, 0)
 	if event.has("trip_replies"):
@@ -9031,6 +9066,9 @@ func _refresh_story_paragraph_presentation(
 	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
+	if _current.has("family_pages"):
+		DOOR_VIEW.present(self,source_paragraph_index,force_refresh)
+		return
 	if _current.has("autumn_pages"):
 		_autumn_present(source_paragraph_index, force_refresh)
 		return
@@ -9388,6 +9426,8 @@ func _sync_departure_speaker() -> void:
 
 
 func _sync_dialogue_band_speaker() -> bool:
+	if _current.has("family_pages"):
+		return DOOR_VIEW.caption(self)
 	if _current.has("autumn_pages"):
 		return _autumn_caption()
 	if not is_instance_valid(_story_handset):
@@ -10303,7 +10343,7 @@ func _set_wedding_lights_out(enabled: bool, immediate: bool) -> void:
 			_wedding_lights_out, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE)
 
 func _complete_typing() -> void:
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		_autumn_playback._finish_preview(self)
 	_type_pos = _type_full.length()
 	_typing = false
@@ -10980,7 +11020,7 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_sync_w240_final_week_lights()
 	_sync_w239_empty_chair()
 	_sync_wedding_lights_out(true)
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		_autumn_playback.enter(self,live_advance)
 
 func _process(delta):
@@ -11027,7 +11067,7 @@ func _process(delta):
 		if _direction_beat_remaining <= 0.0:
 			_finish_direction_beat()
 		return
-	if _current.has("autumn_pages") and _autumn_playback.tick(self, delta):
+	if (_current.has("autumn_pages") or _current.has("family_pages")) and _autumn_playback.tick(self, delta):
 		return
 	_process_advance_hold(delta)
 	if not _typing:
@@ -11451,8 +11491,8 @@ func _choice_effect_preview(choice: Dictionary) -> String:
 
 func _blocked_choice_text(choice: Dictionary) -> String:
 	var caption := _fmt(str(choice.get("text", "")))
-	if choice.has("autumn_fare"):
-		var fare := int(choice.autumn_fare)
+	if choice.has("autumn_fare") or choice.has("family_fare"):
+		var fare := int(choice.get("autumn_fare",choice.get("family_fare",0)))
 		var missing := maxi(0, fare - floori(GameState.money))
 		return "%s    ·    %s    ·    %s  %s" % [caption, LIVING.won(fare), Readout.word("short"), LIVING.won(missing)]
 	if "arc_y4_bill_chose_payment" in choice.get("flags", []):
@@ -11572,6 +11612,8 @@ func _layout_choice_details(button: Button) -> void:
 func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 	const Career := preload("res://systems/CareerLife.gd")
 	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
+	if choice.has("family_cost") or choice.has("family_fare"):
+		quote = LIVING.choice_note({"effects":{"money":-int(choice.get("family_cost",choice.get("family_fare",0)))}})
 	if choice.has("autumn_fare"):
 		# The preview must never add actual effects. The validated final answer owns the fare.
 		quote = LIVING.choice_note({"effects":{"money":-int(choice.autumn_fare)}})
@@ -11624,7 +11666,7 @@ func _choice_caption(ch: Dictionary, i: int) -> String:
 
 
 func _show_choices():
-	if _current.has("autumn_pages"):
+	if (_current.has("autumn_pages") or _current.has("family_pages")):
 		_autumn_playback.reset(self)
 	if _open_interaction_before_choices():
 		return
@@ -12210,6 +12252,8 @@ func _apply_result_channel(choice: Dictionary) -> bool:
 	return true
 
 func _apply_choice_result_visual(choice: Dictionary) -> void:
+	if _current.has("family_pages"):
+		return
 	# The fifth-year curation can precede W240. Keep its own result surface.
 	if int(_current.get("year_scene_year", 0)) == 5 and FULL_STORY_FLOW.is_full_run():
 		var still := YEAR_MEMORY.selected_path(5)
@@ -12338,6 +12382,20 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("family_door"):
+		if _read_only_replay or not _showing_choices:
+			return
+		var family := DOOR.advance(_current,idx,LocaleManager.language)
+		if family.is_empty():
+			return
+		if not family.has("family_choice"):
+			_advance_prompt(family,idx)
+			return
+		_current = family
+		EventManager.current_event = _current
+		idx = family.family_choice
+		choices = family.choices
+		choice = choices[idx]
 	if _current.has("autumn_answers"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
