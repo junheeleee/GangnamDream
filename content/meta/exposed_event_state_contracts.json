@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 436,
-    "exposed_count": 606,
+    "root_count": 437,
+    "exposed_count": 607,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "f49aedb227dba142cc382d1cba18de8ec06c5743c66a36d8f46f79291cf467d8",
-    "exposed_ids_sha256": "f0b493ddf72551fdf622feb00d8fde11640ac07db572b1452e83f119ebcba9c3"
+    "root_ids_sha256": "bf9fecdaeca7f978abaac917454232941f37485cc1a659383ea504d01e5238b6",
+    "exposed_ids_sha256": "fb9c8a2b1e8759d582100a5589f71dd5924e57229e51fb4732b456d69d99b410"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1517,6 +1517,10 @@
       "father_life",
       "housing",
       "location"
+    ],
+    "arc_y3_hyunsu_picnic": [
+      "location",
+      "relationship"
     ],
     "arc_y3_hyunsu_verdict": [
       "housing",
