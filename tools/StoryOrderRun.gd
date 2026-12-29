@@ -29,6 +29,35 @@ const ORDER_CHOICE_CUES := {
 }
 
 var _last_bill := -1
+var _next_omitted_question := 0
+
+# Preserve the policy RNG cursor from before the noodle shop revision.
+# Original W91 visit preceded the epilogue. A forced answer took no draw.
+# No scene, flag, receipt, player choice or game RNG is synthesized here.
+const OMITTED_QUESTIONS := [
+	[91, "arc_jiyeon_truth_moment", 3],
+	[92, "arc_jiyeon_05_epilogue", 3],
+	[102, "arc_jiyeon_year3", 2],
+]
+
+
+func _align_noodle_shop_policy() -> void:
+	if not GameState.flags.get("autumn_guest_seen", false):
+		return
+	while _next_omitted_question < OMITTED_QUESTIONS.size():
+		var question: Array = OMITTED_QUESTIONS[_next_omitted_question]
+		if GameState.turn < question[0]:
+			return
+		_next_omitted_question += 1
+		if question[1] in _declared_choice_ids:
+			continue
+		_ensure_policy_seed()
+		if _policy_rng.randf() < float(_choice_policy().get("explore_rate", 0.0)):
+			_policy_rng.randi_range(0, int(question[2]) - 1)
+		else:
+			for _index in int(question[2]):
+				_policy_rng.randf()
+
 
 
 func _record_family_prompt(reply: Dictionary) -> void:
@@ -55,6 +84,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 
 
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
+	_align_noodle_shop_policy()
 	var event_id := str(current.get("id", ""))
 	if current.has("deadline") and current.choices[0].has("scene_prompt") and not visible_indices.is_empty():
 		# Chat replies are not additional campaign choices.
