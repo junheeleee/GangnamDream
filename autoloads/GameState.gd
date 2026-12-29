@@ -2590,6 +2590,10 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	if event.has("weekend") or event.get("id") == WEEKEND.SCENE.ID:
+		if not WEEKEND.can_commit(event, authored_choice, LocaleManager.language):
+			return false
 	if event.has("deadline") or event.get("id") in DEADLINE.SCENE.EPISODE:
 		if not DEADLINE.can_commit(event, authored_choice, LocaleManager.language):
 			return false
@@ -2881,6 +2885,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry["result"] = LOCKER.line("lawyer_short")
 	if id == AUTUMN.AGE and AUTUMN.new().on_card(preload("res://systems/FullStoryFlow.gd").snapshot().get("chain", {})):
 		flags[AUTUMN.HANDOFF] = true
+	if event.has("weekend"):
+		event_entry.weekend = event.weekend.duplicate()
 	if event.has("deadline"):
 		event_entry.deadline = event.deadline.duplicate()
 	if event.has("family_door"):

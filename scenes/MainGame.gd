@@ -9029,14 +9029,10 @@ func _next_arc_id(
 	if not daeun_future.is_empty():
 		return daeun_future
 
-	# ── 다은 05 — 함께 가는 경로 (committed 이후 일상) ──
-	if t >= 96 and not VISITS.daeun_ended() and f.get("daeun_close_bond", false) \
-			and not f.get("arc_daeun_05_together_seen", false):
-		return "arc_daeun_05_together"
 	# ── 조기 연인 특별씬 '그 밤' — 사귄 뒤 관계가 무르익은 시점 (성숙 페이드아웃) ──
 	if t >= 116 and VISITS.local_partner(t)=="daeun" \
 			and GameState.get_cast_affinity("daeun") >= 45 \
-			and not f.get("arc_daeun_first_night_seen", false) \
+			and not f.get("daeun_april_weekend", false) and not f.get("arc_daeun_first_night_seen", false) \
 			and LIVING.EVENINGS.ready("feelings", t, father_is_passed):
 		return "arc_daeun_first_night"
 	# ── 프로포즈 — 최고 호감의 연인에게 (결혼 진엔딩 게이트). Y4(t≥150)부터 열어

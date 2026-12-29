@@ -84,6 +84,20 @@ static func _meeting_order(rule: Dictionary, facts: Dictionary) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
+# Earlier visits retain their table conversation and first night. In a new
+# playthrough all four old appointments belong to one trip, even on the
+# route where Minjun keeps the envelope and goes home alone.
+static func _april_trip(flags: Dictionary, week: int) -> bool:
+	if flags.get("daeun_april_weekend",false):
+		return true
+	if week > 109 or not FLOW.is_full_run() or not flags.get("autumn_store_stayed",false) or not flags.get("daeun_romance_started",false):
+		return false
+	for key in ["arc_daeun_05_together_seen","arc_daeun_year3_together_seen","arc_daeun_first_night_seen","arc_daeun_hometown_1_seen","arc_daeun_hometown_2_seen"]:
+		if flags.get(key,false):
+			return false
+	return true
+
+
 static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionary) -> bool:
 	# Replay introductions historically consult the film before the profile.
 	# Ordinary introductions check seen flags first. The cast read can create
@@ -255,6 +269,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	# A preview may fall in the month after a return from Busan.
 	if conditions.get("has_local_partner", false) and VISITS.local_partner(facts.week).is_empty():
+		return false
+	if conditions.has("daeun_weekend") and _april_trip(flags,facts.week) != conditions.daeun_weekend:
 		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
 		return false

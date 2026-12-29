@@ -173,6 +173,10 @@
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
     "daeun_future": [
+      {"id":"arc_daeun_hometown_1","weeks":[109,109],"priority":0,
+       "when":{"full_run":true,"daeun_weekend":true,"unless_daeun_ended":true,"none":["daeun_april_weekend"]}},
+      {"id":"arc_daeun_05_together","weeks":[96,null],"priority":40,
+       "when":{"daeun_weekend":false,"unless_daeun_ended":true,"all":["daeun_close_bond"],"none":["arc_daeun_05_together_seen"]}},
       {"id":"arc_daeun_03b_date","weeks":[68,null],"priority":1,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_03b_seen","arc_daeun_04_seen","autumn_store_seen"]}},
       {"id":"arc_daeun_04_morning","weeks":[76,null],"priority":2,"when":{"all":["daeun_chose_her"],"none":["arc_daeun_04_seen","autumn_store_seen"]}},
       {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen","autumn_store_seen"]}},
@@ -357,7 +361,7 @@
        "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year5_return_seen","arc_jiyeon_year5_news_seen"]},
        "prefer":{"all":["jiyeon_lovers_acknowledged"]},"fallback":"arc_jiyeon_year5_news"},
       {"id":"arc_daeun_year3_together","weeks":[100,null],"priority":100,
-       "when":{"unless_daeun_ended":true,"none":["arc_daeun_year3_together_seen"],
+       "when":{"daeun_weekend":false,"unless_daeun_ended":true,"none":["arc_daeun_year3_together_seen"],
                "any_of":[{"all":["daeun_close_bond"]},{"all":["daeun_together_path"]}]}},
       {"id":"arc_daeun_year3_apart","weeks":[100,null],"priority":110,
        "when":{"daeun_photo_ready":true,"none":["arc_daeun_year3_apart_seen"],

@@ -260,6 +260,11 @@ static func begin_chain(event_ids: Array) -> bool:
 	if deadline != "" and not roots.has(deadline):
 		roots.push_front(deadline)
 		extended = true
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	var weekend := WEEKEND.due()
+	if weekend and not roots.has(WEEKEND.SCENE.ID):
+		roots.push_front(WEEKEND.SCENE.ID)
+		extended = true
 	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
 		return false
 	var chain: Dictionary = state["chain"]
@@ -282,6 +287,8 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if weekend:
+		state.chain.daeun_weekend = true
 	if deadline != "":
 		state.chain.deadline_id = deadline
 	if GameState.turn == 89 and is_full_run() and DOOR.H.VISIT in roots and DOOR.father_here():
@@ -493,6 +500,12 @@ static func close_result(
 			receipt["trip_replies"] = ticket
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	if event_id == WEEKEND.SCENE.ID and WEEKEND.active():
+		var ticket := WEEKEND.proof(choice_index)
+		if ticket.is_empty():
+			return false
+		receipt.weekend = ticket
 	if DEADLINE.active(event_id):
 		var ticket := DEADLINE.proof(event_id,choice_index)
 		if ticket.is_empty():
@@ -1467,6 +1480,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("weekend"):
+		const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
+			return false
 	if record.has("deadline"):
 		const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 		if not DEADLINE.valid_record(record.event_id,at_turn,choice_index,record.deadline):
