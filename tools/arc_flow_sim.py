@@ -807,6 +807,10 @@ def evalconds(conds, S):
         c = re.sub(r'MetaProgression\.meta\.get\([^)]*\)', 'False', c)
         # These legacy traces never started a FullStoryFlow campaign.
         c = c.replace('FULL_STORY_FLOW.is_full_run()', 'False')
+        # FirstArrival.reserved() is false without FullStoryFlow. These two
+        # legacy routes must still reach the old visit and proposal.
+        for key in ("DAEUN", "PROPOSAL"):
+            c = c.replace(f"STORY_SCHEDULER.ARRIVAL.reserved(STORY_SCHEDULER.ARRIVAL.P.{key},t)", "False")
         # Only a fresh FullStoryFlow save receives the guarantor storyline.
         # Keep checking the original confession and its consequences here.
         c = c.replace('STORY_SCHEDULER.uses_guarantor_story(f)', 'False')
