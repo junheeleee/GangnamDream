@@ -9,7 +9,8 @@ const POLITE := "jiyeon_polite_speech"
 const ARTICLE := "arc_jiyeon_father_records"
 const CALL := "jiyeon_article_call"
 const CALL_PLAIN := "jiyeon_article_call_plain"
-const READINGS := [RECORD, POLITE, CALL, CALL_PLAIN]
+const TICKET := "jiyeon_exam_ticket"
+const READINGS := [RECORD, POLITE, CALL, CALL_PLAIN, TICKET]
 
 
 static func close_now() -> bool:
@@ -32,12 +33,14 @@ static func close_now() -> bool:
 
 
 static func owns(id: String) -> bool:
-	return WORDS.data[RECORD].has(id) or WORDS.data[POLITE].has(id)
+	return id == VISITS.DEPART or WORDS.data[RECORD].has(id) or WORDS.data[POLITE].has(id)
 
 
 static func live(id: String) -> String:
 	# Only a live encounter consults the itinerary. A saved choice and a
 	# gallery snapshot carry the exact combination of place and register.
+	if id == VISITS.DEPART:
+		return TICKET if VISITS.exam_couple() else ""
 	if id == ARTICLE and VISITS.busan(GameState.turn):
 		return CALL_PLAIN if close_now() else CALL
 	if not owns(id):
@@ -96,6 +99,9 @@ static func spoken_event(event: Dictionary, reading: String) -> Dictionary:
 		return event
 	# Do not mutate the registry or the choice payload used for effects.
 	var out := event.duplicate()
+	if reading == TICKET:
+		out[TICKET] = true
+		out.title = _line(id, reading, "title", event.title)
 	if reading in [CALL, CALL_PLAIN]:
 		out[CALL] = true
 		out.background = "current_housing"

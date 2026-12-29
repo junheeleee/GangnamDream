@@ -279,8 +279,8 @@
       {"id":"arc_opp_jiyeon_win","weeks":[1,null],"priority":60,"when":{"all":["arc_opp_jiyeon_seen"],"none":["arc_opp_jiyeon_result_seen"],"any_of":[{"all":["jiyeon_deal_won"]},{"all":["jiyeon_deal_lost"]}]},"prefer":{"all":["jiyeon_deal_won"]},"fallback":"arc_opp_jiyeon_lose"}
     ],
     "jiyeon_disclosure": [
-      {"id":"arc_jiyeon_truth_warned","weeks":[56,69],"priority":10,"when":{"all":["arc_jiyeon_offer_seen","arc_sangchul_jiyeon_reveal_seen"],"none":["arc_jiyeon_truth_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
-      {"id":"arc_jiyeon_truth_warned","weeks":[70,null],"priority":20,"when":{"all":["arc_jiyeon_offer_seen"],"none":["arc_jiyeon_truth_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
+      {"id":"arc_jiyeon_truth_warned","weeks":[56,69],"priority":10,"when":{"all":["arc_jiyeon_offer_seen","arc_sangchul_jiyeon_reveal_seen"],"none":["arc_jiyeon_truth_seen","autumn_guest_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
+      {"id":"arc_jiyeon_truth_warned","weeks":[70,null],"priority":20,"when":{"all":["arc_jiyeon_offer_seen"],"none":["arc_jiyeon_truth_seen","autumn_guest_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
       {"id":"arc_jiyeon_05_epilogue","weeks":[64,null],"priority":30,"when":{"all":["arc_jiyeon_truth_seen"],"none":["arc_jiyeon_epilogue_seen"]}}
     ],
     "specialization_outcomes": [
@@ -344,7 +344,7 @@
       {"id":"arc_sangchul_year3","weeks":[100,null],"priority":10,
        "when":{"all":["arc_sangchul_confrontation_seen"],"none":["arc_sangchul_year3_seen"],"unless_deferred_event":"arc_sangchul_year3"},
        "prefer":{"father_passed":false},"fallback":"arc_sangchul_year3_father_passed"},
-      {"id":"arc_jiyeon_year3","weeks":[100,null],"priority":20,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_year3_seen"]}},
+      {"id":"arc_jiyeon_year3","weeks":[100,null],"priority":20,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_year3_seen"],"any_of":[{"none":["autumn_guest_seen"]},{"all":["arc_jiyeon_truth_seen"]}]}},
       {"id":"arc_jiyeon_real_reason","weeks":[75,105],"priority":30,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_real_reason_seen"]}},
       {"id":"arc_y3_jiyeon_departure","weeks":[110,135],"priority":40,"when":{"all":["arc_jiyeon_real_reason_seen"],"none":["arc_y3_jiyeon_departure_seen"],"unless_deferred":true}},
       {"id":"arc_minjun_first_call","weeks":[130,155],"priority":50,"when":{"father_passed":false,"none":["arc_minjun_first_call_seen"]}},

@@ -881,6 +881,9 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 		return false
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
 		return false
+	# Deferred deliveries and the rhythm ledger share this check.
+	if id == VISITS.BUSAN_POSTCARD and VISITS.exam_couple():
+		return false
 	if id in [VISITS.DA_MOVE, VISITS.DA_PHOTO_ECHO] and not VISITS.daeun_recall_ready(id, GameState.turn):
 		return false
 	# A guarded walk can lead to news only while the two are still acquaintances.

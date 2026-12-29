@@ -157,6 +157,16 @@ static func jiyeon_status() -> String:
 	return ""
 
 
+# The exam answer is the invitation. A high affinity or a later reconciliation
+# alone must never turn the earlier farewell into a date.
+static func exam_couple() -> bool:
+	return is_same(GameState.flags.get("jiyeon_exam_accepted"), true) \
+		and not daeun_live() and not any_flag(J_END) and jiyeon_status() not in ["apart", "left"]
+
+
+const BUSAN_POSTCARD := "callback_jiyeon_busan_postcard"
+
+
 static func partner() -> String:
 	if daeun_live(): return "daeun"
 	if GameState.flags.get("jiyeon_romance_started",false) and jiyeon_status()=="together":

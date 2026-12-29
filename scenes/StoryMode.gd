@@ -3037,6 +3037,8 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.get(JIYEON_SPEECH.TICKET, false):
+		resume_context[JIYEON_SPEECH.TICKET] = true
 	if _current.has("weekend"):
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("deadline"):
@@ -4278,6 +4280,12 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 				break
 	elif result_page:
 		reading = JIYEON_SPEECH.at_result(id)
+	elif id == LATER_OUTINGS.JIYEON_DEPARTURE and _pending_restore_context.get("event_id") == id:
+		if not _pending_restore_context.get(JIYEON_SPEECH.TICKET, false):
+			var original := source.duplicate()
+			original.legacy_ticket = true
+			return original
+		reading = JIYEON_SPEECH.live(id)
 	else:
 		reading = JIYEON_SPEECH.live(id)
 	return JIYEON_SPEECH.spoken_event(source, reading)
@@ -4498,7 +4506,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
-		source = LATER_OUTINGS.result(id, idx, source)
+		source = LATER_OUTINGS.result(id, idx, source, _current.get(JIYEON_SPEECH.TICKET, false))
 		if id == YEAR_ONE_CONTINUITY.RACE_WARNING and idx == 1:
 			source = YEAR_ONE_CONTINUITY.line("race_slip_loss")
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
@@ -9441,7 +9449,7 @@ func _sync_departure_speaker() -> void:
 	if message and not _showing_choices and not _story_nameplate_hidden():
 		if _pending_after_result and source == 0:
 			speaker = LocaleManager.localize_player_name(_story_player_display_name())
-		elif not _pending_after_result and source == 1:
+		elif not _pending_after_result and source == (2 if _current.get(JIYEON_SPEECH.TICKET, false) else 1):
 			speaker = str(ImageRegistry.get_person_info("jiyeon_normal").get("name", ""))
 	_place_story_name(false)
 	_name_tag.text = speaker
