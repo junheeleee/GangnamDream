@@ -3,6 +3,16 @@
   "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
+    "y3_six_bowls": {
+      "path": "assets/cg/story/y3_six_bowls_v1.png",
+      "camera_role": "observational_group",
+      "story_action": "Minjun and Jaehyuk laugh as she heaps rice into the sixth bowl. The fourth place stays empty.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "His bowl, eyes squeezed shut", "pose_support": "He rubs the back of his neck, laughing."},
+        {"id": "jaehyuk_mother", "gaze_target": "Minjun at her right", "pose_support": "She cradles a small bowl and lifts a rice paddle."},
+        {"id": "jaehyuk", "gaze_target": "Minjun across the low table", "pose_support": "His cheek rests on his knuckles as he laughs."}
+      ]
+    },
     "y2_door_room": {
       "path": "assets/cg/story/y2_door_room_v1.png",
       "camera_role": "environment",

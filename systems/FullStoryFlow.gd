@@ -255,6 +255,11 @@ static func begin_chain(event_ids: Array) -> bool:
 		roots.append(raw_id)
 	const FAMILY := preload("res://systems/FamilyDoor.gd")
 	var extended := FAMILY.prepend(roots)
+	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	var deadline := DEADLINE.due()
+	if deadline != "" and not roots.has(deadline):
+		roots.push_front(deadline)
+		extended = true
 	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
 		return false
 	var chain: Dictionary = state["chain"]
@@ -277,6 +282,8 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if deadline != "":
+		state.chain.deadline_id = deadline
 	if GameState.turn == 89 and is_full_run() and DOOR.H.VISIT in roots and DOOR.father_here():
 		state.chain["family_visit"] = true
 	_store(state)
@@ -485,6 +492,12 @@ static func close_result(
 		if TRIP.valid_ticket(ticket):
 			receipt["trip_replies"] = ticket
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	if DEADLINE.active(event_id):
+		var ticket := DEADLINE.proof(event_id,choice_index)
+		if ticket.is_empty():
+			return false
+		receipt.deadline = ticket
 	if DOOR.active(event_id):
 		var proof := DOOR.applied(event_id, choice_index)
 		if proof.is_empty():
@@ -1454,6 +1467,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("deadline"):
+		const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+		if not DEADLINE.valid_record(record.event_id,at_turn,choice_index,record.deadline):
+			return false
 	if record.has("family_door"):
 		const FAMILY := preload("res://systems/FamilyDoorHistory.gd")
 		if not FAMILY.valid_record(record.event_id, at_turn, choice_index, record.family_door):

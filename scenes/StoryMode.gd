@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 const DOOR := preload("res://systems/FamilyDoor.gd")
 const DOOR_VIEW := preload("res://systems/FamilyDoorPlayback.gd")
 const AUTUMN := preload("res://systems/AutumnMeetings.gd")
@@ -1525,6 +1526,8 @@ func _appointment_in_progress() -> bool:
 		return not _left_filing_counter()
 	if YEAR_FOUR.held_at_scene(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index)):
 		return true
+	if _current.has("deadline"):
+		return _event_background_id in preload("res://systems/DeadlineStage.gd").APPOINTMENT_BACKGROUNDS
 	if id == M27_JAEHYUK_PITCH:
 		return not _is_m27_pitch_home_result()
 	if id in YEAR_THREE.CAFE_CONVERSATION:
@@ -3033,6 +3036,8 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("deadline"):
+		resume_context.deadline = _current.deadline.duplicate()
 	if _current.has("family_door"):
 		resume_context["family_door"] = _current.family_door.duplicate()
 		if _current.has("family_ward") and not _pending_after_result:
@@ -4240,6 +4245,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if id in DEADLINE.SCENE.EPISODE:
+				return DEADLINE.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id in DOOR.H.ORDER:
 				return DOOR.resume(source, _pending_restore_context, result_page, LocaleManager.language)
 			if id.begins_with("arc_y2_autumn_"):
@@ -4275,6 +4282,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("deadline") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return DEADLINE.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("family_door") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved["pending_result_choice_index"] = _pending_result_choice_index
@@ -4295,7 +4306,7 @@ func _localized_story_event(event_id: String) -> Dictionary:
 		_chapter5_causal_event_with_reads(localized)), _pending_after_result)
 
 func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
-	if _current.has("family_door"):
+	if _current.has("family_pages"):
 		return false
 	return (event_id == W8_FALLOUT and choice_index in [0, 1]) \
 		or (event_id == M03_JIYEON_CRASH and choice_index in [0, 2]) \
@@ -4326,7 +4337,7 @@ const MINJUN_THOUGHTS := preload("res://locale/minjun_thoughts.json")
 # A thought is a final, separately paginated source within the same scene.
 # Keep every existing cue index and the choice transaction on its original side.
 func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
-	if _current.has("family_door"):
+	if _current.has("family_pages"):
 		return data
 	var id := str(_current.get("id", ""))
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
@@ -4359,7 +4370,7 @@ func _resolved_story_prose_pages() -> Dictionary:
 
 
 func _story_prose_page_data() -> Dictionary:
-	if _current.has("family_door"):
+	if _current.has("family_pages"):
 		return _story_page_data(_fmt(_current.description))
 	var prose := _resolved_story_description(_current)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
@@ -4449,7 +4460,7 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 		and idx in [0, 1, 2] and not YEAR_ONE_CONTINUITY.has_first_name()
 
 func _decision_result(id: String, idx: int, source: String) -> String:
-	if _current.has("family_door"):
+	if _current.has("family_pages"):
 		return source
 	if id == YEAR_ONE_CONTINUITY.ROOM_VIEWING:
 		var offered := _gallery_selector_matches(id, "arc_sangchul_met_seen") if _read_only_replay else YEAR_ONE_CONTINUITY.room_offer()
@@ -6513,7 +6524,7 @@ func _description_slot(event: Dictionary) -> int:
 
 
 func _resolved_story_description(event: Dictionary) -> String:
-	if event.has("family_door"):
+	if event.has("family_pages"):
 		return _fmt(event.description)
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
@@ -7227,7 +7238,7 @@ func _dialogue_log_display_entries() -> Array:
 	# prompts were read in full before their choices and are safe to show.
 	var last_reply := 0
 	if (_current.has("locker_step") or _current.has("reunion_replies") or _current.has("trip_replies") \
-			or _current.has("family_door") or _current.has("autumn_answers")) and not _pending_after_result:
+			or _current.has("family_pages") or _current.has("autumn_answers")) and not _pending_after_result:
 		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
 			var row: Dictionary = _dialogue_log_entries[i]
 			if row.event_serial != _dialogue_log_event_serial:
@@ -7566,7 +7577,7 @@ func _render_current():
 	var cold_w240_general_outbound := not _read_only_replay \
 		and str(_current.get("id", "")) == W240_GENERAL_OUTBOUND \
 		and str(_pending_restore_context.get("event_id", "")) == W240_GENERAL_OUTBOUND
-	var cold_pitch_result := str(_current.get("id", "")) == M27_JAEHYUK_PITCH \
+	var cold_pitch_result: bool = not _current.has("deadline") and str(_current.get("id", "")) == M27_JAEHYUK_PITCH \
 		and str(_pending_restore_context.get("event_id", "")) == M27_JAEHYUK_PITCH \
 		and str(_pending_restore_context.get("phase", "")) == "result"
 	var cold_daeun_outside := str(_current.get("id", "")) == "arc_daeun_02_regular" \
@@ -7940,7 +7951,7 @@ func _frame_family_table(cuts: Dictionary, live: bool) -> void:
 
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
-	if _current.has("family_door"):
+	if _current.has("family_pages"):
 		return
 	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION or str(_current.get("id")).begins_with("arc_y4_"):
 		_refresh_activities_label()
@@ -8693,6 +8704,8 @@ func _is_first_ktx_choice() -> bool:
 	return not _current.has("family_pages") and str(_current.get("id", "")) == M23_MOTHER_CALL and _pending_result_choice_index == 0
 
 func _is_m27_pitch_home_result() -> bool:
+	if _current.has("deadline"):
+		return false
 	if not _pending_after_result or str(_current.get("id", "")) != M27_JAEHYUK_PITCH:
 		return false
 	var source_index := _story_source_paragraph_index(_para_index)
@@ -12084,6 +12097,16 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			continue
 		if row.hook != hook or (row.kind == "hold") != hold:
 			continue
+		if _current.has("deadline"):
+			# The friend is sitting across the grill. The old watch feed
+			# and the in-person hotel reminder belong only to legacy saves.
+			if event_id == DEADLINE.SCENE.SUPPER and row.kind == "feed":
+				return {}
+			if event_id == DEADLINE.SCENE.PITCH and row.kind == "pin" and choice_index in [0,1]:
+				var bank := row.duplicate(true)
+				bank.params.backdrop_path = ""
+				bank.params.wrong_reply_key = "hands_on.pin.bank.error"
+				return bank
 		if not row.choices.is_empty() and not row.choices.any(func(index): return int(index) == choice_index):
 			continue
 		var choice_art: Dictionary = row.get("choice_backdrops", {})
@@ -12382,6 +12405,19 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("deadline"):
+		if _read_only_replay or not _showing_choices:
+			return
+		var next := DEADLINE.advance(_current,idx,LocaleManager.language)
+		if next.is_empty():
+			return
+		if not next.has("family_result_pages"):
+			_advance_prompt(next,idx)
+			return
+		_current = next
+		EventManager.current_event = next
+		choices = next.choices
+		choice = choices[idx]
 	if _current.has("family_door"):
 		if _read_only_replay or not _showing_choices:
 			return

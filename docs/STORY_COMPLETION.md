@@ -29,7 +29,7 @@
 | [x] | 74~78 | [정선](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md). 동행 거절, 한도, 5만 원·식사·거절과 귀경 버스 13번. 돈을 걸지 않아도 오 사장을 다시 볼 수 있다. | 840·835 |
 | [x] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
 | [x] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. 12월 31일 문자에서 재혁은 민준을 ‘다섯 그릇’이라 부른다. | 846·845 |
-| [~] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
+| [x] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
 | [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
 | [ ] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
 | [ ] | 134~144 | [값](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md). 신고·거절과 아버지의 고백이 재혁의 답변과 어떻게 이어지는지 확인한다. | 833·845 |
@@ -131,7 +131,25 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 이번 주까지만
 
-[~] 착수 100~108주. 담당 파일은 일정표, 재혁 장면·대사와 연출, StoryMode·FullStoryFlow·GameState의 저장과 선택, 장면 및 순서 검사, 차례표와 작업 기록이다. [세 번째 해의 조건과 말투](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md#6-3년-차-여섯-편-사전-점검-12-29)와 같은 판의 [171칸 원고](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/plain-korean/y3_ep1.json)를 쓴다. 첫해와 두 번째 해의 기록을 읽고, 실제로 한 질문과 송금 여부를 따로 남긴다. 라운지에서부터 재혁의 욕이 사라진다. 현수가 날짜를 짚어 줄 때까지 민준에게 이유를 설명하지 않는다.
+[x] 100~108주. [세 번째 해의 조건과 말투](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md#6-3년-차-여섯-편-사전-점검-12-29)와 같은 판의 [171칸 원고](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/plain-korean/y3_ep1.json)를 쓴다. 첫해와 두 번째 해의 기록을 읽고, 실제로 한 질문과 송금 여부를 따로 남긴다. 라운지에서부터 재혁의 욕이 사라진다. 현수가 날짜를 짚어 줄 때까지 민준에게 이유를 설명하지 않는다.
+
+| 원고 | 게임 안의 자리 | 확인한 내용 |
+|---|---|---|
+| 1. 여섯 그릇 | 100주 `arc_jaehyuk_03_pitch` · `000~023` | 첫차 전 어머니 전화를 대신 받은 판과 귀에 대 준 판을 따로 열었다. 설 밥상에서 여섯 그릇째를 받거나 재혁에게 덜어 준다. |
+| 2. 올라가는 길 | 같은 사건 · `024~035` | 두 대답에서 모두 고속버스로 이어진다. 휴게소에서 아버지에게 검사비를 묻고 수첩에 물음표를 적는다. |
+| 3. 라운지 | 같은 사건 · `036~070` | 수익, 예금주, 재혁 어머니에 관해 각각 묻고 답을 불러왔다. 재혁은 이름을 부르고 욕을 하지 않는다. 이때 돈은 움직이지 않는다. |
+| 4. 받는 사람 | 같은 사건 · `071~093` | 첫차·96주 전화·80주 명함의 여덟 조합을 대조했다. 집에서 300만 원과 100만 원은 각각 잔액이 맞을 때부터 보낼 수 있다. 거절은 비밀번호를 묻지 않는다. |
+| 5. 첫 입금과 고깃집 | 104주 `arc_jaehyuk_wait` · `094~120` | 송금액에 따라 30만 원과 10만 원이 들어온다. 첫해에 봉투를 맡긴 판의 볼펜, 민준의 두 대답, 욕을 받지 않는 재혁을 확인했다. |
+| 6-가. 1 | 108주 `arc_jaehyuk_hyunsu_warning` · `121~128` | 돈을 보낸 판은 읽지 않은 문자에 1이 남는다. 둘이 첫차를 타지 않았으면 역 앞 사진을 떠올리지 않는다. |
+| 6-나. 지워진 글 | 같은 사건 · `129~131` | 거절한 판은 고깃집을 건너뛰고 검색 결과에서 지워진 글을 본다. 이 갈래에 송금 문자나 환급이 없다. |
+| 7. 같은 날 | 같은 사건 · `132~176` | 현수와 입금일을 맞추고 세 가지 답을 골랐다. 송금 여부에 따라 전화에서 자신의 돈이나 할머니의 돈을 묻는다. 현수가 없는 기록에는 이름을 가린 표가 쪽지로 온다. |
+
+- 숫자는 `locale/jaehyuk_deadline.json`의 `y3_1_` 뒤에 붙는 원고 번호다. 171칸을 다섯 언어로 대조했다. 실제 게임에 입력을 보내 본문·제목 150곳, 제목에 붙는 때와 장소 8곳, 선택지 13곳을 확인했다. 언어 전환을 포함한 31회는 화면 배치 검사다. 기기에서 사람이 한 플레이와 구별한다.
+- `DeadlineCheck` 다섯 언어 30경로, 결과 80건. 질문 중간과 결과를 복원하고 송금·입금·환급을 중복 적용할 수 없는지 확인했다. 이미 열려 있던 옛 제안은 원래 선택지로 돌아간다.
+- 「홀덤펍」과 「전광판」은 아직 플레이한 적이 없으므로 두 장소에서 얻는 단서가 없다. 세 배의 근거, 계좌 사본, 어머니 이야기는 금요일 송금 전에 나온다.
+- 후보 `ed87f9b50`에서 기존 18경로와 추가 2경로, 옛 저장 23개, 영향 검사 157종을 확인했다. 17경로는 240주까지 진행했다. 두 판은 162주에 회사를 팔았다. 건강검진을 미룬 두 판에서 184번 같은 답을 한 뒤 167주 경고에 처음 다르게 답했다. 무리한 판은 213주 과로로 끝났고 쉰 판은 240주를 마쳤다. 99주까지 이전 판과 장면 순서와 답이 같다. 재혁의 제안이 104주에서 100주로 옮겨지고 거절한 판에서도 할머니의 입금일을 확인하므로 이후의 차이는 별도 기준표에 남겼다.
+- 뒤이어 `5498eb08f`에서 불리언 자료형을 명시하고 설 밥상의 비수집 원화와 선택에 따른 진행 표시를 검사에 연결했다. 5년 차 결말과 100~108주 30경로, 큰 글자 입력을 재확인했다.
+- 검사 기록은 `build/schedule731/freeze28/y3deadline`의 `ui/proof.json`, `d05/out`, `repeat.log`에 있다. 원고 전편의 최종 언어 검수는 다섯 해가 끝난 뒤에 한다.
 
 - 고백 순서는 「삽」과 「임가」를 연결할 때 함께 바꾼다. 새 판에서는 112주에 아버지가 먼저 말하지 않는다. 보증인 칸을 본 민준이 걸어 온 전화에 「임가」 첫 장면으로 답한다. 120주까지 부탁이 없거나 재혁과 이어지지 않았으면 상환확인서를 꺼내다 보증서 사본을 보고 전화한다. 이미 들은 판은 질문을 반복하지 않고 열려 있는 옛 고백은 그대로 마친다. 새 장면이 준비될 때까지 기존 고백을 끊지 않는다.
 - 3년 차 다른 편은 각각 시작을 알린 뒤 진행한다. 「괜찮아요 열한 번」과 「돗자리」 번역은 Claude가 맡는다.

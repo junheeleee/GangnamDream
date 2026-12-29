@@ -2513,6 +2513,14 @@
     {
       "kind": "cg",
       "ids": [
+        "y3_six_bowls"
+      ],
+      "relative_path": "cg/story/y3_six_bowls_v1.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "yoon_landing"
       ],
       "relative_path": "cg/story/yoon_landing.png",

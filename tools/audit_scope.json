@@ -3503,6 +3503,11 @@
       "why": "A/B/C 렌더 계층",
       "paths": [
         "assets/cast_detail_manifest.json",
+        "assets/cg_acting_manifest.json",
+        "content/meta/cast_stages.json",
+        "assets/CHARACTER_VISUAL_BIBLE.md",
+        "docs/GANGNAM_INK_ART_DIRECTION.md",
+        "tools/cast_detail_contract_check.py",
         "assets/characters/**"
       ]
     },
@@ -5266,6 +5271,33 @@
       ]
     },
     {
+      "tool": "tools/DeadlineCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "quit_after_frames": 1800,
+      "success_marker": "DEADLINE_CHECK_OK",
+      "why": "설날과 라운지 답변, 입금액, 송금하지 않은 판의 조사, 고깃값과 신발값, 저장 복원을 다섯 언어에서 확인한다.",
+      "paths": [
+        "tools/DeadlineCheck.*",
+        "systems/Deadline*.gd",
+        "systems/JaehyukDeadline.gd",
+        "locale/jaehyuk_deadline.json",
+        "assets/cg/story/y3_six_bowls*",
+        "systems/FamilyDoor*.gd",
+        "content/meta/story_schedule.json",
+        "systems/FullStoryFlow.gd",
+        "systems/StoryScheduler.gd",
+        "systems/BarracksReunion.gd",
+        "systems/FirstLocker.gd",
+        "autoloads/GameState.gd",
+        "autoloads/ImageRegistry.gd",
+        "scenes/StoryMode.gd",
+        "tools/ManualSaveCheck.gd",
+        "content/events*/arc_events.json",
+        "content/events*/arc_midgame.json"
+      ]
+    },
+    {
       "tool": "tools/FamilyDoorCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
@@ -5382,8 +5414,14 @@
         "tools/story_order_jeongseon.json",
         "tools/story_order_autumn.json",
         "tools/story_order_door.py",
+        "tools/DeadlineCheck.*",
+        "systems/Deadline*.gd",
+        "systems/JaehyukDeadline.gd",
+        "locale/jaehyuk_deadline.json",
         "tools/story_order_visit.py",
         "tools/story_order_family.json",
+        "tools/story_order_deadline.py",
+        "tools/story_order_deadline.json",
         "systems/FamilyDoor*.gd",
         "tools/FamilyDoorCheck.*",
         "locale/family_door.json",
