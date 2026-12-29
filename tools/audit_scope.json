@@ -5450,6 +5450,8 @@
         "locale/daeun_weekend.json",
         "tools/story_order_deadline.py",
         "tools/story_order_deadline.json",
+        "tools/story_order_weekend.py",
+        "tools/story_order_weekend.json",
         "systems/FamilyDoor*.gd",
         "tools/FamilyDoorCheck.*",
         "locale/family_door.json",
