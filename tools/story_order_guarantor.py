@@ -107,15 +107,20 @@ class GuarantorTrace:
                     f"{self.name}: unearned cafe memory")
 
 
-def carry_report(controls):
+def carry_report(controls, reference, fingerprint):
     # Both versions ask "신고할게요." and then present the closed-referral
     # question. Keep the same choice on both sides of the health comparison.
     for key, case in controls.items():
+        # Validate the previous policy before translating its one authored
+        # answer. The trace is checked against the translated policy below.
+        require(reference[key]["policy"] == fingerprint(case),
+                f"{key}: changed inputs before carrying the report")
         picks = case["choice_overrides"]
         report = picks["arc_sangchul_reckoning"]
         require(report == {"index": 0, "selection_mode": "direct"} and CAFE not in picks,
                 f"{key}: missing the original report decision")
         picks[CAFE] = report.copy()
+        reference[key]["policy"] = fingerprint(case)
 
 
 def apply_guarantor(source, changes, fingerprint):

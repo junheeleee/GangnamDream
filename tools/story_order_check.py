@@ -1385,7 +1385,7 @@ def main():
     guarantor = load(HERE / "story_order_guarantor.json")
     require(fingerprint(guarantor) == "016785c77dc5332c4e303fa6bea1e2c1561a1fb2a8639d08100fa4e69360ea8f", "unreviewed guarantor recording")
     reference = apply_guarantor(before_guarantor, guarantor, fingerprint)
-    carry_report(controls)
+    carry_report(controls, reference, fingerprint)
     if args.self_test:
         check_weekend_controls(before_weekend, weekend, fingerprint)
         check_spring_controls(before_spring, spring, fingerprint)
