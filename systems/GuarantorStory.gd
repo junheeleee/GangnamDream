@@ -16,7 +16,7 @@ const OLD := ["arc_sangchul_deduction","arc_sangchul_known_offer","arc_sangchul_
 	"arc_y3_sangchul_deeper_room","arc_father_06_confession","arc_jaehyuk_sangchul_echo",
 	"arc_after_scam","arc_jaehyuk_04a_ghost","arc_jaehyuk_aftermath","arc_jaehyuk_mirror",
 	"arc_jaehyuk_04c_stand_up","arc_sangchul_card_at_confrontation",
-	"arc_sangchul_confrontation","arc_sangchul_reckoning"]
+	"arc_sangchul_confrontation","arc_sangchul_reckoning","callback_father_confession_echo"]
 
 
 static func enabled(flags: Dictionary) -> bool:

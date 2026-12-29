@@ -155,6 +155,8 @@ func _routes(lang: String) -> bool:
 			if not _answer(I.SEVEN,[0],0,I.line(41,lang)): return false
 		else:
 			if not _start([I.CALL]) or not _answer(I.CALL,[1],1,I.line(2,lang)): return false
+		if GameState.has_deferred_event("callback_father_confession_echo"): return false
+		if GameState.flags.get("sangchul_truth_known",false) != partner: return false
 	for closed in [false,true]:
 		_at(124,lang)
 		GameState.flags.imga_checked = true

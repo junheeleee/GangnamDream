@@ -1826,11 +1826,8 @@
         "flags": [
           "arc_father_06_seen",
           "father_confession_heard",
-          "sangchul_truth_known",
           "imga_heard"
         ],
-        "deferred_follow_up": "callback_father_confession_echo",
-        "deferred_delay": 12,
         "clues": [
           "clue_father_broker"
         ]
@@ -1850,11 +1847,8 @@
         "flags": [
           "arc_father_06_seen",
           "father_confession_heard",
-          "sangchul_truth_known",
           "imga_heard"
         ],
-        "deferred_follow_up": "callback_father_confession_echo",
-        "deferred_delay": 12,
         "clues": [
           "clue_father_broker"
         ]
@@ -1997,6 +1991,7 @@
         "flags": [
           "arc_sangchul_confrontation_seen",
           "sangchul_confronted",
+          "sangchul_truth_known",
           "arc_sangchul_reckoning_seen",
           "sangchul_reported",
           "sangchul_cut_ties",
@@ -2021,6 +2016,7 @@
         "flags": [
           "arc_sangchul_confrontation_seen",
           "sangchul_confronted",
+          "sangchul_truth_known",
           "arc_sangchul_reckoning_seen",
           "sangchul_forgiven",
           "imga_cafe_seen"
@@ -2044,6 +2040,7 @@
         "flags": [
           "arc_sangchul_confrontation_seen",
           "sangchul_confronted",
+          "sangchul_truth_known",
           "arc_sangchul_reckoning_seen",
           "sangchul_leveraged",
           "crossed_line",
@@ -2075,6 +2072,7 @@
         "flags": [
           "arc_sangchul_confrontation_seen",
           "sangchul_confronted",
+          "sangchul_truth_known",
           "arc_sangchul_reckoning_seen",
           "cleared_father_debt_from_sangchul",
           "imga_cafe_seen"
