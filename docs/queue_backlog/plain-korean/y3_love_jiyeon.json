@@ -1,0 +1,138 @@
+{
+ "source": "CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md",
+ "event": "arc_y3_jiyeon_departure",
+ "lines": [
+  {
+   "id": "y3_j_title",
+   "field": "title",
+   "kind": "title",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "편도표",
+   "en": "One Way",
+   "ja": "片道切符",
+   "zh-CN": "单程票",
+   "zh-TW": "單程票"
+  },
+  {
+   "id": "y3_j_description",
+   "field": "description",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "지연에게서 기차표 사진이 왔다. 서울역에서 부산으로 가는 편도표였다.\n\n오늘 떠나는 건 {name}도 알고 있었다. 지연은 부산에 작은 중개사무소를 열기로 했다. 서울에서는 명함을 내밀면 다들 아버지 회사부터 물어본다고 했다. 역에는 나오지 말라고 한 것도 지연이었다. 나오면 못 탈 것 같다고 했다.\n\n“왕복으로 사려다가 편도로 샀어요. 왕복이면 가서도 돌아올 날만 셀 것 같아서요.”\n\n{name}은 출발 시각을 세 번 읽었다. 잘 가라는 말과 가지 말라는 말이 둘 다 떠올랐다.",
+   "en": "Jiyeon sent a photo of a train ticket. Seoul Station to Busan, one way.\n\n{name} already knew she was leaving today. She was going to open a small real estate office in Busan. In Seoul, she’d said, the first thing people asked when she handed them her card was about her father’s company. She was also the one who’d told him not to come to the station. If he came, she said, she might not get on.\n\n“I was going to buy a return, but I got a one-way. With a return, I’d just spend my time there counting the days until I came back.”\n\n{name} read the departure time three times. “Take care” and “don’t go” both came to mind.",
+   "ja": "ジヨンから列車の切符の写真が届いた。ソウル駅から釜山までの片道切符だった。\n\n今日発つことは{name}も知っていた。ジヨンは釜山に小さな仲介事務所を開くことにした。ソウルでは名刺を出すと、みんなまず父親の会社のことを聞いてくるのだという。駅には来ないでと言ったのもジヨンだった。来られたら、乗れなくなりそうだからと。\n\n「往復を買おうとして、片道にしました。往復だと、向こうに行っても帰る日ばかり数えそうなので」\n\n{name}は出発時刻を三度読んだ。気をつけてという言葉と、行かないでという言葉が、両方浮かんだ。",
+   "zh-CN": "智妍发来一张车票的照片。从首尔站到釜山，单程。\n\n{name}知道她今天走。智妍决定去釜山开一家小中介所。她说在首尔，名片一递出去，人家先问的都是她爸的公司。叫他别来车站的也是智妍。她说他要是来了，她怕自己上不了车。\n\n“本来想买往返的，最后买了单程。买了往返，到了那边也会天天数着哪天回来。”\n\n{name}把发车时间看了三遍。“路上小心”和“别走”，两句话都冒了出来。",
+   "zh-TW": "智妍傳來一張車票的照片。從首爾站到釜山，單程。\n\n{name}知道她今天要走。智妍決定去釜山開一間小房仲所。她說在首爾，名片一遞出去，大家先問的都是她爸的公司。叫他別來車站的也是智妍。她說他要是來了，她怕自己上不了車。\n\n「本來想買來回票，後來買了單程。買來回票的話，到了那邊也會一直數哪天回來。」\n\n{name}把發車時間看了三遍。「路上小心」和「別走」，兩句話都冒了出來。"
+  },
+  {
+   "id": "y3_j_choices_0_text",
+   "field": "choices/0/text",
+   "kind": "choice",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“잘 가요. 도착하면 전화해요.”",
+   "en": "“Take care. Call me when you get there.”",
+   "ja": "「気をつけて。着いたら電話ください」",
+   "zh-CN": "“路上小心。到了给我打电话。”",
+   "zh-TW": "「路上小心。到了打電話給我。」"
+  },
+  {
+   "id": "y3_j_choices_0_result_text",
+   "field": "choices/0/result_text",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“잘 가요. 도착하면 전화해요.”\n\n“기차에서도 할 건데요.”\n\n조금 뒤에 창가에서 찍은 사진이 왔다. 무릎 위에 공책이 펴져 있었다. 맨 위에 ‘싼 집’이라고 적혀 있고, 그 밑에 {name}이 작년 가을에 한 말이 그대로 있었다.\n\n아직 그 집을 찾고 있는 모양이었다.",
+   "en": "“Take care. Call me when you get there.”\n\n“I’m going to call you from the train, too.”\n\nA little later a photo came, taken from her window seat. Her notebook lay open on her lap. ‘A cheap place’ was written at the top, and under it was exactly what {name} had told her last fall.\n\nShe was still looking for that place, it seemed.",
+   "ja": "「気をつけて。着いたら電話ください」\n\n「列車の中からもかけますけど」\n\n少しして、窓際の席で撮った写真が届いた。膝の上にノートが開いてあった。いちばん上に『安い家』とあり、その下に{name}が去年の秋に言ったことがそのまま残っていた。\n\nまだその家を探してくれているらしかった。",
+   "zh-CN": "“路上小心。到了给我打电话。”\n\n“我在车上也会打的。”\n\n过了一会儿，她发来一张在靠窗座位上拍的照片。本子摊在膝盖上，最上面写着“便宜的房子”，下面是{name}去年秋天说过的原话。\n\n看样子，那套房子她还在找。",
+   "zh-TW": "「路上小心。到了打電話給我。」\n\n「我在車上也會打。」\n\n過了一會兒，她傳來一張在靠窗座位上拍的照片。筆記本攤在膝上，最上面寫著「便宜的房子」，下面是{name}去年秋天說過的原話。\n\n看樣子，那間房子她還在找。"
+  },
+  {
+   "id": "y3_j_choices_1_text",
+   "field": "choices/1/text",
+   "kind": "choice",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“지연 씨가 고른 거면 됐어요.”",
+   "en": "“If it’s what you chose, that’s enough for me.”",
+   "ja": "「ジヨンさんが選んだことなら、それでいいです」",
+   "zh-CN": "“你自己选的，那就够了。”",
+   "zh-TW": "「妳自己選的，那就夠了。」"
+  },
+  {
+   "id": "y3_j_choices_1_result_text",
+   "field": "choices/1/result_text",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“지연 씨가 고른 거면 됐어요.”\n\n“안 붙잡네요.”\n\n“붙잡으면 안 갈 거예요?”\n\n“갈 거예요.” 곧 하나가 더 왔다. “그래도 한 번은 붙잡을 줄 알았어요.”\n\n{name}은 전화를 걸었다. 신호가 한 번 가고 지연이 받았다.\n\n“가지 마요.” {name}이 말했다.\n\n“싫어요.” 지연이 웃었다. 뒤에서 열차 안내 방송이 나왔다. 방송이 끝날 때까지 둘 다 전화를 안 끊었다.",
+   "en": "“If it’s what you chose, that’s enough for me.”\n\n“You’re not going to stop me?”\n\n“If I did, would you stay?”\n\n“No.” Another one came right after. “But I thought you’d try at least once.”\n\n{name} called her. It rang once and Jiyeon picked up.\n\n“Don’t go,” {name} said.\n\n“No.” Jiyeon laughed. Behind her, they were announcing a train. Neither of them hung up until the announcement was over.",
+   "ja": "「ジヨンさんが選んだことなら、それでいいです」\n\n「引き止めないんですね」\n\n「引き止めたら、行きませんか？」\n\n「行きます」すぐにもう一つ届いた。「でも、一回くらいは引き止めてくれると思ってました」\n\n{name}は電話をかけた。一回鳴って、ジヨンが出た。\n\n「行かないでください」と{name}が言った。\n\n「嫌です」ジヨンが笑った。後ろで列車の案内放送が流れた。放送が終わるまで、二人とも電話を切らなかった。",
+   "zh-CN": "“你自己选的，那就够了。”\n\n“你都不留我。”\n\n“我留你，你就不走了吗？”\n\n“还是走。”紧跟着又来了一条。“可我以为你起码会留我一次。”\n\n{name}拨了电话。响了一声，智妍就接了。\n\n“别走。”{name}说。\n\n“不要。”智妍笑了。她身后响起了列车广播。一直到广播播完，两个人都没挂电话。",
+   "zh-TW": "「妳自己選的，那就夠了。」\n\n「你都不留我。」\n\n「我留妳，妳就不走了嗎？」\n\n「還是會走。」緊接著又來了一則。「可是我以為你至少會留我一次。」\n\n{name}打了電話。響了一聲，智妍就接了。\n\n「別走。」{name}說。\n\n「不要。」智妍笑了。她身後響起了列車廣播。一直到廣播播完，兩個人都沒掛電話。"
+  },
+  {
+   "id": "y3_j_choices_2_text",
+   "field": "choices/2/text",
+   "kind": "choice",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“안 가면 안 돼요?”",
+   "en": "“Can’t you stay?”",
+   "ja": "「ここにいてもらえませんか？」",
+   "zh-CN": "“能不能不走？”",
+   "zh-TW": "「可不可以不走？」"
+  },
+  {
+   "id": "y3_j_choices_2_result_text",
+   "field": "choices/2/result_text",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판",
+   "ko": "“안 가면 안 돼요?”\n\n읽었다는 표시가 뜨고도 한참 답이 없었다. {name}이 한 줄 더 쓰려는데 답이 왔다.\n\n“그 말 들으면 못 갈 줄 알았어요. 그래서 역에 나오지 말라고 한 건데요.”\n\n하나가 더 왔다. “근데 저 지금 타러 가고 있어요.”\n\n{name}은 ‘잘 가요’라고 썼다가 지우고 다시 썼다. 보냈을 때는 기차가 떠나고 4분이 지나 있었다.",
+   "en": "“Can’t you stay?”\n\nIt showed as read, but no answer came for a long time. {name} was about to write another line when she replied.\n\n“I thought if you said that, I wouldn’t be able to leave. That’s why I told you not to come to the station.”\n\nAnother one came. “But I’m on my way to the train right now.”\n\n{name} wrote ‘Take care,’ deleted it, and wrote it again. By the time he sent it, the train had been gone for 4 minutes.",
+   "ja": "「ここにいてもらえませんか？」\n\n既読がついてからも、長いこと返事がなかった。{name}がもう一行書こうとしたとき、返事が来た。\n\n「それを聞いたら行けなくなると思ってました。だから駅に来ないでって言ったんです」\n\nもう一つ届いた。「でも私、今、乗りに向かってます」\n\n{name}は『気をつけて』と書いて、消して、もう一度書いた。送ったときには、列車が出て4分たっていた。",
+   "zh-CN": "“能不能不走？”\n\n显示已读之后，很久都没有回复。{name}正想再写一句，消息来了。\n\n“我以为听到这句话，我就走不了了。所以才叫你别来车站的。”\n\n又来了一条。“可是我现在正往车上走呢。”\n\n{name}写了“路上小心”，删掉，又写了一遍。发出去的时候，火车已经开走4分钟了。",
+   "zh-TW": "「可不可以不走？」\n\n顯示已讀之後，很久都沒有回覆。{name}正想再寫一句，訊息來了。\n\n「我以為聽到這句話，我就走不了了。所以才叫你別來車站。」\n\n又來了一則。「可是我現在正要去上車。」\n\n{name}寫了「路上小心」，刪掉，又寫了一次。傳出去的時候，火車已經開走4分鐘了。"
+  },
+  {
+   "id": "y3_j_ticket_1",
+   "field": "ticket_1",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판. 역에 가는 준비 두 번째 쪽(later_outings.ticket_1 대신)",
+   "ko": "“나오지 말라니까요.” 바로 하나가 더 왔다. “한 시간 남았어요. 저는 개찰구 앞이에요.”",
+   "en": "“I told you not to come.” Another one came right away. “There’s an hour left. I’m by the gate.”",
+   "ja": "「来ないでって言ったのに」すぐにもう一つ届いた。「あと一時間あります。改札の前です」",
+   "zh-CN": "“不是叫你别来嘛。”马上又来了一条。“还有一小时。我在检票口前。”",
+   "zh-TW": "「不是叫你別來嗎。」馬上又來了一則。「還有一小時。我在驗票口前。」"
+  },
+  {
+   "id": "y3_j_gate_text_0",
+   "field": "gate_text_0",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판. 역에 나간 판의 결과(later_outings.gate_text_0 대신)",
+   "ko": "“잘 가요. 도착하면 전화해요.” 지연이 까치발을 들었다. 입술이 닿았다가 떨어졌다. “이건 전화로 못 하니까요.” 개찰구 너머로 손이 한 번 더 올라왔다.",
+   "en": "“Take care. Call me when you get there.” Jiyeon rose onto her toes. Their lips touched and parted. “I can’t do that over the phone.” Beyond the gate, her hand went up once more.",
+   "ja": "「気をつけて。着いたら電話ください」ジヨンがつま先で立った。唇が触れて離れた。「これは電話じゃできないので」改札の向こうで、もう一度手が上がった。",
+   "zh-CN": "“路上小心。到了给我打电话。”智妍踮起脚。两人的嘴唇碰了一下就分开了。“这个电话里做不了嘛。”过了检票口，她又挥了一次手。",
+   "zh-TW": "「路上小心。到了打電話給我。」智妍踮起腳。兩人的嘴唇碰了一下就分開了。「這個電話裡做不到嘛。」過了驗票口，她又揮了一次手。"
+  },
+  {
+   "id": "y3_j_gate_text_1",
+   "field": "gate_text_1",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판. 역에 나간 판의 결과(later_outings.gate_text_1 대신)",
+   "ko": "“지연 씨가 고른 거면 됐어요.” “안 붙잡네요.” “붙잡으면 안 갈 거예요?” “갈 거예요.” 지연은 그렇게 말하면서 {name}의 소매를 잡고 있었다. 탑승 안내가 나오고서야 놓았다.",
+   "en": "“If it’s what you chose, that’s enough for me.” “You’re not going to stop me?” “If I did, would you stay?” “No.” She was holding on to {name}’s sleeve as she said it. She let go only when they called for boarding.",
+   "ja": "「ジヨンさんが選んだことなら、それでいいです」「引き止めないんですね」「引き止めたら、行きませんか？」「行きます」そう言いながら、ジヨンは{name}の袖をつかんでいた。乗車の案内が流れて、やっと放した。",
+   "zh-CN": "“你自己选的，那就够了。”“你都不留我。”“我留你，你就不走了吗？”“还是走。”智妍嘴上这么说，手却拉着{name}的袖子。直到广播通知上车，她才松开。",
+   "zh-TW": "「妳自己選的，那就夠了。」「你都不留我。」「我留妳，妳就不走了嗎？」「還是會走。」智妍嘴上這麼說，手卻拉著{name}的袖子。直到廣播通知上車，她才放開。"
+  },
+  {
+   "id": "y3_j_gate_text_2",
+   "field": "gate_text_2",
+   "kind": "line",
+   "when": "jiyeon_exam_accepted가 있고 지연과 헤어지지 않은 판. 역에 나간 판의 결과(later_outings.gate_text_2 대신)",
+   "ko": "“안 가면 안 돼요?” 지연은 고개를 저었다. 그러고는 {name}을 꼭 안았다. “제 이름으로 해 보고 싶어요.” 개찰구를 지나서도 세 번을 돌아봤다.",
+   "en": "“Can’t you stay?” Jiyeon shook her head. Then she hugged {name} tight. “I want to try it under my own name.” Even past the gate, she looked back three times.",
+   "ja": "「ここにいてもらえませんか？」ジヨンは首を振った。それから{name}をぎゅっと抱きしめた。「自分の名前でやってみたいんです」改札を通ってからも、三度振り返った。",
+   "zh-CN": "“能不能不走？”智妍摇了摇头，然后紧紧抱住{name}。“我想用自己的名字试一试。”过了检票口，她还回头看了三次。",
+   "zh-TW": "「可不可以不走？」智妍搖了搖頭，然後緊緊抱住{name}。「我想用自己的名字試試看。」過了驗票口，她還回頭看了三次。"
+  }
+ ]
+}
