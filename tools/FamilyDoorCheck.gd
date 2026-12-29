@@ -1,6 +1,6 @@
 extends Node
 ## Prepare only the elapsed calendar through W88. Exercise the real family
-## chain, wallet, unanswered prompt, result restoration and W112 reservation.
+## chain, wallet, unanswered prompt, result restoration and the legacy-only W112 reservation.
 const F := preload("res://systems/FullStoryFlow.gd")
 const D := preload("res://systems/FamilyDoor.gd")
 const H := preload("res://systems/FamilyDoorHistory.gd")
@@ -55,11 +55,14 @@ func _run() -> void:
 		LocaleManager.set_language(lang)
 		DataRegistry.reload()
 		for way in 4:
-			path = "%s/%d" % [lang, way]
-			if not _case(way, lang):
-				ok = false
+			for legacy in [false, true]:
+				path = "%s/%d/legacy=%s" % [lang, way, legacy]
+				if not _case(way, lang, legacy):
+					ok = false
+					break
+				runs += 1
+			if not ok:
 				break
-			runs += 1
 		await get_tree().process_frame
 	await AudioManager.drain_pending_timers_for_exit()
 	BGMPlayer.stop()
@@ -72,7 +75,7 @@ func _run() -> void:
 	while Time.get_ticks_msec() < until:
 		OS.delay_msec(5)
 		await get_tree().process_frame
-	if not ok or runs != 20 or receipts != 100:
+	if not ok or runs != 40 or receipts != 200:
 		push_error("FAMILY_DOOR_CHECK_FAIL %s %s W%d receipt=%d" % [path, error, GameState.turn, receipts])
 		get_tree().quit(1)
 		return
@@ -140,8 +143,14 @@ func _commit(event: Dictionary, id: String, answer: int, expense: int, lang: Str
 	return true
 
 
-func _case(way: int, lang: String) -> bool:
-	GameState.load_from_dict(prefix.duplicate(true))
+func _case(way: int, lang: String, legacy: bool) -> bool:
+	# Play the very same visit on both sides of the save boundary.
+	var checkpoint_before := prefix.duplicate(true)
+	if legacy:
+		checkpoint_before.flags.erase(F.GUARANTOR.OPT_IN)
+	GameState.load_from_dict(checkpoint_before)
+	if GameState.flags.has(F.GUARANTOR.OPT_IN) == legacy:
+		return _fail("wrong story generation")
 	var blocked := way == 1
 	GameState.flags.sangchul_reported = blocked
 	# The reunion stores first_train on Jaehyuk, never on the run itself.
@@ -208,7 +217,7 @@ func _case(way: int, lang: String) -> bool:
 	if not _commit(D.advance(_open(H.PHONE, lang), phone, lang), H.PHONE, phone, 0, lang):
 		return false
 	var entered: bool = GameState.flags.get("visited_father", false)
-	if entered != GameState.has_deferred_event("arc_father_06_confession") \
+	if (entered and legacy) != GameState.has_deferred_event("arc_father_06_confession") \
 			or entered != GameState.flags.get("father_reconciled", false):
 		return _fail("future confession")
 	for item in GameState.deferred_events:
