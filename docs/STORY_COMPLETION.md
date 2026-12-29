@@ -156,6 +156,8 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 109~112주와 부산행
 
+[~] 「돗자리」 담당 파일은 현수 사건과 다섯 언어, 일정표와 판정, 장면 진행·저장·다시 보기, 사진과 일요일 약속의 기록, 해당 검사와 원장이다. 원고 48칸을 두 사람과의 이별, 첫차 사진과 송금 여부에 따라 대조한다. 300원과 사진을 두 번 기록하지 않는다.
+
 [~] 「편도표」 담당 파일은 `content/meta/story_schedule.json`, `systems/{StoryVisits,JiyeonSpeech,LaterOutings}.gd`, `autoloads/{GameState,EventManager}.gd`, `scenes/StoryMode.gd`, `locale/{jiyeon_speech,later_outings}.json`, 일정·외출 검사와 장기 대조 자료다. 진행 중인 이전 저장, 다시 보기와 역에 나간 판을 따로 확인한다.
 
 [x] [괜찮아요 열한 번](#괜찮아요-열한-번) 109주. 지연과 사귀는 판과 혼자 지내는 판은 차례로 연결한다.
