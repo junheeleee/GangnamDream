@@ -21,12 +21,14 @@ import zlib
 
 import full_story_policy_run as policy
 from story_order_door import DoorTrace
+from story_order_deadline import STRAIN, DeadlineTrace, apply_deadline, check_controls as check_deadline_controls
 from story_order_visit import (ALTERNATES, PARENT, changed_route, check_family_controls,
                                check_recovery, recovery_cases)
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "story_order_reference.json"
 FAMILY_RECORDING = "4dcaed6a93db8f53ac8f28e2adabc643b3efdeb0b1e3887b0a71859d5fafb70d"
+DEADLINE_RECORDING = "599617ca4a76b99a41782d11cbcbaf79e3bed59372b47af269b0232b2736a03c"
 WEEKS = 240
 FPS = 60
 FEE_STEPS = ["arc_y2_fee_" + step for step in ("invoice", "price", "dinner", "taxi", "call")]
@@ -109,7 +111,7 @@ def open_trace(folder, name):
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
             reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None,
-            autumn=None, family=None, health=None):
+            autumn=None, family=None, health=None, deadline=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -121,6 +123,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
             and report.get("engine_exit_code") == 0, f"{name}: incomplete run or mixed commits")
     digest = hashlib.sha256()
     visit = DoorTrace(name) if family is not None else None
+    friday = DeadlineTrace(name, deadline) if deadline is not None else None
     paid = []
     meetings = []
     terminal = []
@@ -151,6 +154,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                if friday is not None:
+                    friday.observe(week, data["state_after"])
                 if health is not None:
                     health.append(data["state_after"]["health"])
                 if autumn is not None:
@@ -168,11 +173,14 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                                 bool(flags.get("jiyeon_exam_accepted")) == jiyeon,
                                 f"{name}: different partner after the exam")
                     if visit is not None and name in ACQUISITIONS and week in (159, 161):
-                        require(state["health"] == 100, f"{name}: changed condition before the new sale")
+                        target = {159: 98, 161: 100}[week] if friday else 100
+                        require(state["health"] == target, f"{name}: changed condition before the new sale")
                     if visit is None and name in ACQUISITIONS and week in (178, 226):
                         require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
                     if visit is not None and name == CHASE and health is None and week in (170, 187):
-                        require(state["health"] == {170: 72, 187: 88}[week], f"{name}: changed chase health")
+                        # After the new W108 refusal path, both chase controls postpone the W178 checkup.
+                        target = {170: 72, 187: 64 if friday else 88}[week]
+                        require(state["health"] == target, f"{name}: changed chase health")
                     if visit is None and name == CHASE and week in (170, 187):
                         hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
                         require(state["health"] == hp, f"{name}: changed condition before crisis")
@@ -254,6 +262,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     flags = final["flags"]
     if autumn is not None:
         check_autumn_run(name, autumn, meetings, choices, final, sale_week=162 if visit is not None else 227)
+    if friday is not None:
+        friday.verify(final, choices, fingerprint)
     if visit is not None:
         require(fingerprint([row for row in choices if row[0] < 89]) == family["before"],
                 f"{name}: changed answer before the first visit")
@@ -1072,6 +1082,7 @@ def verify(root, reference, profiles, family, controls):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
     commit = policy.git("rev-parse", "HEAD")
+    friday = reference["deadline"]
     actual = {}
     chase, recovered = [], []
     for profile in profiles:
@@ -1083,7 +1094,7 @@ def verify(root, reference, profiles, family, controls):
                                fee=reference["fee"][name], twenty=reference["twenty"][name],
                                jeongseon=reference["jeongseon"]["routes"][name],
                                autumn=reference["autumn"]["routes"][name],
-                               family=family["campaigns"][name],
+                               family=family["campaigns"][name], deadline=friday[name],
                                paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
@@ -1108,7 +1119,7 @@ def verify(root, reference, profiles, family, controls):
                     reunion_picks=reference["reunion"][CHASE]["reunion_picks"],
                     fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
                     jeongseon=reference["jeongseon"]["rest"],
-                    autumn=reference["autumn"]["rest"], family=family["campaigns"]["rest"],
+                    autumn=reference["autumn"]["rest"], family=family["campaigns"]["rest"], deadline=friday["rest"],
                     paired_choices=recovered)
     require(chase == recovered and not any(c[1] == "drama_burnout_warning" for c in chase),
             "different replies where no warning was offered")
@@ -1128,14 +1139,15 @@ def verify(root, reference, profiles, family, controls):
                       fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
                       jeongseon=reference["jeongseon"]["routes"][CHASE],
                       autumn=reference["autumn"]["routes"][CHASE],
-                      family=family["campaigns"][side], health=hp[side], paired_choices=choices[side])
+                      family=family["campaigns"][STRAIN.get(side, side)], deadline=friday[side],
+                      health=hp[side], paired_choices=choices[side])
         compare({side: expected}, {side: run}, duration=length)
         endings[side] = run["ending"]
         if length == WEEKS:
             full[side] = run
     check_recovery(family["selections"], choices, hp, endings)
-    require(len(full) == 15, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK same seed, first differing reply W214, W218 burnout vs W240")
+    require(len(full) == 17, "missing full runs including the recovery case")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W167, W213 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -1176,7 +1188,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 traces=6")
 
 
 def test_trace_formats():
@@ -1327,8 +1339,13 @@ def main():
     autumn = load(HERE / "story_order_autumn.json")
     previous_visits = autumn_campaign(pre_autumn, autumn)
     family = load(HERE / "story_order_family.json")
-    reference, controls = visit_reference(previous_visits, profiles, family)
+    before_friday, controls = visit_reference(previous_visits, profiles, family)
+    friday = load(HERE / "story_order_deadline.json")
+    require(fingerprint(friday) == DEADLINE_RECORDING, "unreviewed Friday recording")
+    reference = apply_deadline(before_friday, friday, fingerprint, controls)
+    reference["deadline"] = friday["campaigns"]
     if args.self_test:
+        check_deadline_controls(before_friday, friday)
         check_family_controls(previous_visits, family)
         check_autumn_controls(pre_autumn, autumn)
         check_pair([AUTUMN_WARNING + [1]], [AUTUMN_WARNING + [2]], AUTUMN_WARNING)

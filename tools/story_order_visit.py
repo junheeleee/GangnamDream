@@ -116,15 +116,31 @@ def recovery_cases(profiles, selections):
 
 def check_recovery(decisions, choices, hp, endings):
     a, b = (choices[k] for k in ALTERNATES)
-    if a[:221] != b[:221] or a[221:222] != [[214, WARNING, 1]] or b[221:222] != [[214, WARNING, 2]]:
-        raise ValueError("expected identical choices up to W214")
-    selected = [(key, index) for _, key, index in a[:221] if key in decisions]
+    # The original pair now finish without seeing the warning. Retain both
+    # recorded profiles, including the answers that did not get used.
+    require(len(a) == 234 and a == b and all(k != WARNING for _, k, _ in a),
+            "different replies in the original control without a warning")
+    selected = [(key, index) for _, key, index in a if key in decisions]
     missed = set(decisions).difference(k for k, _ in selected)
-    if len(selected) != 66 or missed != {"arc_y4_family_table_missed"} or any(
-            i != decisions[k][1] for k, i in selected):
-        raise ValueError("prior response not preserved")
+    require(len(selected) == 66 and missed == {"age_35_checkpoint", "arc_y4_family_table_missed"}
+            and all(i == decisions[k][1] for k, i in selected), "prior response not preserved")
     left, right = (hp[k] for k in ALTERNATES)
-    if (left[:213] != right[:213] or left[212:214] != [28, 19] or right[212:214] != [28, 36]
-            or len(left) != 217 or len(right) != 240 or left[216] != 0 or right[216] != 22
-            or endings != {"pressure": "burnout", "rested": "jiyeon_man"}):
-        raise ValueError("changed health before or after rest")
+    require(len(left) == 240 and left == right and left[212:214] == [44, 56]
+            and all(endings[key] == "sangchul_reckoning" for key in ALTERNATES),
+            "changed health on the two original controls")
+
+    # Defer the same health check on both sides. The first difference must
+    # be the response to the warning, not money or a prior story choice.
+    pair = ("overtime", "days_off")
+    a, b = (choices[k] for k in pair)
+    require(a[:184] == b[:184] and a[184:185] == [[167, WARNING, 1]]
+            and b[184:185] == [[167, WARNING, 2]], "expected identical choices until W167")
+    selected = [(key, index) for _, key, index in a[:184] if key in decisions]
+    require(len(selected) == 63 and all(i == decisions[k][1] for k, i in selected),
+            "wrong responses before the warning")
+    left, right = (hp[k] for k in pair)
+    require(left[:166] == right[:166] and left[165:170] == [21, 15, 10, 8, 6]
+            and right[165:170] == [21, 32, 33, 34, 35], "changed recovery at W167")
+    require(len(left) == 212 and len(right) == 240 and left[-1] == 1 and right[211] == 58
+            and endings["overtime"] == "burnout" and endings["days_off"] == "sangchul_reckoning",
+            "push through and rest must lead to different outcomes")
