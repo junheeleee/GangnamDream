@@ -93,6 +93,7 @@ jobs:
                tools/story_order_spring.json tools/story_order_spring.py \
                tools/story_order_guarantor.json tools/story_order_guarantor.py \
                tools/Guarantor*Check.* systems/Guarantor*.gd systems/ImgaScene.gd systems/ShovelScene.gd \
+               systems/PriceScene.gd systems/PriceStage.gd locale/sangchul_price.json \
                locale/jaehyuk_shovel.json locale/sangchul_imga.json content/events/arc_year3_drama.json \
                tools/HanRiverPicnicCheck.* systems/HanRiverPicnic.gd locale/hyunsu_picnic.json \
                systems/JiyeonSpeech.gd systems/StoryVisits.gd systems/FamilyDoorPlayback.gd \

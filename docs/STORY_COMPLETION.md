@@ -32,7 +32,7 @@
 | [x] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
 | [x] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_daeun.json)의 맡은 돈, [편도표](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_jiyeon.json), [돗자리](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_alone.json). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. [분기와 옛 저장](#109112주와-부산행) | 841·838 |
 | [x] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep2.json) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep3.json)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
-| [~] | 134~144 | [값](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json). 카페에서 한 대답과 목욕탕에서 아버지에게 한 말을 함께 확인한다. | 833·845 |
+| [~] | 133~144 | [값](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json). 카페에서 한 대답과 목욕탕에서 아버지에게 한 말을 함께 확인한다. | 833·845 |
 | [ ] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md). 이미 받은 제안을 반복하지 않는다. 약속을 지켰는지 177주 서류가 읽는다. | 841·834 |
 | [ ] | 161~177 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md). 부산과 서울에서 도울 수 있는 사람을 구분한다. 174주 휴식, 177주 원본과 빈칸, 상대의 동의를 확인한다. | 836·846 |
 | [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 다녀온 사람과 못 간 사람, 188주 생존과 사별, 190주 약속과 192주 결과를 대조한다. | 833·845 |
@@ -216,7 +216,7 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ### 보증인 칸에서 이어지는 전화
 
-[x] 본편에 반영한 장면과 확인 기록. 번호는 `locale/jaehyuk_shovel.json`의 `y3_2_`와 `locale/sangchul_imga.json`의 `y3_3_` 뒤 세 자리다. 대조 기준은 각각 86e0c9208과 8addf7d62다.
+[x] 본편에 반영한 장면과 확인 기록. 번호는 `locale/jaehyuk_shovel.json`의 `y3_2_`와 `locale/sangchul_imga.json`의 `y3_3_` 뒤 세 자리다. 세 편의 대조 기준은 3bbf2787c다. 204칸을 썼던 당시의 검사 기록은 아래에 보존한다.
 
 | 원고 장면 | 게임에서 읽는 자리 | 검사에서 확인한 갈래 |
 |---|---|---|
@@ -237,11 +237,11 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 | 4 뒷장 | 132주 `arc_y3_imga_cafe` 077~090 | 명함, 복비, 정선, 병실과 봉투를 수첩 기록과 대조한다. |
 | 5 막대 | 같은 사건 091~119 | 카페를 나가거나 묻어 두면 원금을 묻는 자리를 건너뛴다. |
 | 6 원금 | 같은 사건 120~150 | 앞서 받은 부탁과 복비, 정선 방문에 맞춰 읽는다. |
-| 7 네 대답 | 같은 사건 151~183 | 신고할 때 첫해에 믹스커피를 받았는지 확인한다. |
-| 7-마, 7-바 | 같은 사건 184~192 | 묻어 둔 날은 집에 가기 전, 자리를 떠난 날은 다음 날 아침에 읽는다. |
-| 8 백 개 | 같은 사건 193~203 | 상자를 받은 판만 196~197을 읽는다. 마지막 대사는 선택에 따라 201~203 중 하나다. |
+| 7 네 대답 | 같은 사건 151~184 | 첫해의 믹스커피를 기억한다. 7-라는 계좌번호를 적어 주는 선에서 끝낸다. |
+| 7-마, 7-바 | 같은 사건 185~193 | 묻어 둔 날은 집에 가기 전, 자리를 떠난 날은 다음 날 아침에 읽는다. |
+| 8 백 개 | 같은 사건 194~206 | 상자를 받은 판만 197~198을 읽는다. 신고·용서·상환 요구는 202~204, 이용은 205, 나머지는 206으로 잇는다. |
 
-- `arc_y3_imga_cafe`의 실제 답을 `YearThreeFilm.cost_scene()`에서 읽는다. 신고·용서·이용·빚 갚기·묻어 두기·자리 뜨기는 각각 `arc_y3_cost_after_` 뒤에 `reported`, `forgiven`, `leveraged`, `repaid`, `buried`, `distanced`가 붙는 장면으로 이어진다. 기사를 보고 아버지에게 전화했는지는 137~140주의 `arc_y3_truth_heard_by_father`와 `arc_y3_truth_heard_by_none`을 가른다. 새 「값」 원고를 넣기 전까지 기존 후속 장면을 유지한다.
+- `arc_y3_imga_cafe`의 실제 답을 `YearThreeFilm.cost_scene()`에서 읽는다. 신고·용서·이용·빚 갚기·묻어 두기·자리 뜨기는 각각 `arc_y3_cost_after_` 뒤에 `reported`, `forgiven`, `leveraged`, `repaid`, `buried`, `distanced`가 붙는 장면으로 이어진다. 「임가」의 새 통화나 카페 결정을 마친 판은 아래의 창원 방문으로 잇는다. 구판에서 이미 대화를 마친 판은 기사 뒤의 전화 여부에 따라 예전 회상을 유지한다.
 - `GuarantorRouteCheck`에서 위 여섯 답을 저장하고 불러온 뒤 133주와 137주의 배치를 확인했다. `YearThreeFilmCheck`는 옛 대면·계단·침묵을 따로 확인했다. `FamilyDoorCheck` 40회와 `DeadlineCheck` 60회에서 같은 방문과 송금이 새 판에 옛 고백이나 고정 대면을 남기지 않는지 대조했다.
 - 화자와 배경을 고친 뒤 5개 언어 25회와 한국어 3회를 다시 진행했다. 1280×800 큰 글자, 모의 입력 1,803회, 878쪽, 저장 복원 51회에서 다시 연 대사와 표시 영역을 확인했다. 기록은 `ui/positions.log`, `ui/pos3-*/stdout`에 있다.
 - 믹스커피 상자를 14주에 가져간 경우와 62주에 방문한 경우로 나눴다. 저장 후 다시 열었을 때 첫해 방문에서만 160·196·197이 나왔다. 다섯 언어에서 10회, 485쪽, 저장 복원 20회를 확인했다. 기록은 `ui/cross-box.log`에 있다.
@@ -256,12 +256,34 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 - 상철을 신고하는 네 판은 예전 신고 선택을 카페 장면에 옮겼다. 옮기기 전의 선택 기록과 옮긴 뒤의 입력을 모두 검사한다. 같은 판에서 212주 경고에 대한 답만 바꿨을 때, 계속 일하면 217주 마감에 체력이 0이 됐고 이틀 쉬면 240주까지 갔다.
 - 기록은 `build/schedule731/freeze28/y3shovel/confirm-final.log`에 있다. [원격 CI 두 건](https://github.com/junheeleee/GangnamDream/actions/runs/52558202355)에서 240주 대조, 전체 감사, 경제 시뮬레이션과 체험판 입력을 확인했다.
 
-## 134~144주 값
+## 133~144주 값
 
-[~] [12절](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)과 [다섯 언어 164칸](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json)을 기준으로 연결한다. 3bbf2787c의 「삽」 233칸을 대조하고 「임가」를 207칸으로 바꾼다. 입금 전화는 「값」에서 한 번만 받는다. 앞의 204칸을 검증한 기록은 당시 기준이다.
+[~] [12절](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)과 [다섯 언어 164칸](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json)을 기준으로 연결한다. 3bbf2787c의 「삽」 233칸을 대조하고 「임가」를 207칸으로 바꿨다. 입금 전화는 「값」에서 한 번만 받는다. 앞의 204칸을 검증한 기록은 당시 기준이다.
 
 - 맡은 파일은 `systems/`의 세 편 진행과 연출, 일정·기록·복원, `autoloads/`의 이름과 결과, `scenes/StoryMode.gd`, 다섯 언어 문구, 사건과 일정표, 관련 검사·원장, 진행표와 작업 기록이다.
 - 목욕탕에서 얼마나 말했는지에 따라 133~142 중 하나를 고른다. 상철과 만나지 않았거나 관계가 이미 끝난 판은 그 자리를 생략한다. 026·033의 이름은 저장한 이름으로 읽는다. 아버지가 돌아가신 판은 이 편을 열지 않는다.
+
+### 값의 장면과 결과
+
+`locale/sangchul_price.json`의 `y3_4_` 뒤 번호를 표에 적었다. 각 장면은 `PriceScene.page`에서 읽고 `PriceStage.cut`에서 연출한다. 132주 대답 다음 달의 첫 빈 주가 133주라서 일정표의 시작도 133주로 맞췄다.
+
+| 원고 | 사건과 번호 | 확인한 내용 |
+|---|---|---|
+| 1-가 의자 여덟 개 | `arc_y3_cost_after_reported` 000~010 | 신고한 판의 대기석과 여름 통화가 이어진다. |
+| 1-나 어머니의 전화 | `arc_y3_cost_after_forgiven` 011~021 | 사과를 받아들인 뒤 어머니의 전화와 문자를 구분한다. |
+| 1-다 담당 | `arc_y3_cost_after_leveraged` 022~036 | 소개료 200만 원은 한 번만 받는다. 쫄면을 본 판만 029, 금요일 국숫집·신발·첫 통화 중 하나만 031~033으로 읽는다. 026과 033은 입력한 이름을 그대로 쓴다. |
+| 1-라 입금자 | `arc_y3_cost_after_repaid` 037~047 | 상철에게 계좌번호를 준 뒤 아버지에게 입금 확인 전화를 한 번 받는다. |
+| 1-마 배 한 상자 | `arc_y3_cost_after_buried` 048~057 | 병실을 부탁한 판은 051, 나머지는 052~053을 읽는다. |
+| 1-바 보낸 사람 없음 | `arc_y3_cost_after_distanced` 058~062 | 카페를 나간 판에서 봉투가 도착한다. |
+| 2 두드리는 소리 | 137~140주 `arc_y3_truth_heard_by_father` 063~076 | 병실 밖에 남아 연말에 아버지에게 두드리라는 말을 들은 판만 069를 읽는다. |
+| 3 등 | 같은 사건 077~114 | 받은 봉투와 병실 부탁을 따로 기억한다. 묻거나 떠난 판은 듣지 못한 사과를 전하지 않는다. |
+| 4 돌아앉아라 | 같은 사건 115~128 | 상환을 요구한 판만 122를 읽는다. 아버지의 답은 다 말함·일부만 말함·침묵으로 나뉜다. |
+| 5 바나나우유 | 같은 사건 129~146 | 카페 여섯 답과 목욕탕 세 답을 짝지어 133~142 중 한 문단만 읽는다. 미대면이면 132에서 143으로 바로 간다. |
+| 6 12월 31일 | 144주 `arc_year3_close` 147~163 | 상철과 만나지 않았다면 150에서 이름을 뺀다. 수첩 세 선택의 기존 결과를 지키고 모두 떨어진 젓가락과 오른손으로 잇는다. |
+
+- `GuarantorStoryCheck`가 여섯 대답과 미대면, 기억 여섯 가지의 조합 448개를 대조한다. `GuarantorRouteCheck`는 5개 언어에서 325회 선택·정산·재개를 확인했다.
+- 아버지에게 말할 내용은 창원에 도착해 고른다. 기사에서 앞질러 전화하거나 140주에 없는 통화를 떠올리지 않는다. 모두 말한 판은 결말에서 아버지가 모른다고 쓰지 않는다.
+- 왕복 106,000원과 목욕비 18,000원은 목욕탕에서 대화를 마칠 때 한 번만 낸다. 방문하지 않거나 읽던 결과로 돌아가면 다시 내지 않는다.
 
 ## 완성 뒤
 
