@@ -389,7 +389,12 @@ def validate(table, main):
     require(isinstance(slots, dict), "slots")
     _autumn_call(block, slots)
     _family_call(slots)
-    calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door")]
+    picnic = (ROOT / "systems/HanRiverPicnic.gd").read_text(encoding="utf-8")
+    flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
+    require('pick("april_sunday", GameState.turn, GameState.flags)' in picnic
+            and 'PICNIC.due()' in flow and 'roots.push_front(PICNIC.ID)' in flow,
+            "April Sunday must use the story schedule")
+    calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door"), (None, "april_sunday")]
     require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,

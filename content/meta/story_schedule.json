@@ -172,6 +172,11 @@
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
+    "april_sunday": [
+      {"id":"arc_y3_hyunsu_picnic","weeks":[109,112],"priority":10,
+       "when":{"full_run":true,"min_money":300,"all":["arc_intro_hyunsu_seen"],"any_of":[{"all":["arc_hyunsu_new_path_seen"]},{"all":["hyunsu_reconnected"]}],
+               "none":["hyunsu_picnic_seen","hyunsu_passed","hyunsu_departure_meal","hyunsu_pass_news_seen","daeun_april_weekend"]}}
+    ],
     "daeun_future": [
       {"id":"arc_daeun_hometown_1","weeks":[109,109],"priority":0,
        "when":{"full_run":true,"daeun_weekend":true,"unless_daeun_ended":true,"none":["daeun_april_weekend"]}},
@@ -356,6 +361,8 @@
       {"id":"arc_jiyeon_year4_seoul","weeks":[165,192],"priority":80,
        "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year4_seoul_seen"],
                "any_of":[{"all":["jiyeon_year4_wants_more"]},
+                         {"all":["jiyeon_exam_accepted","jiyeon_exam_ticket"],
+                          "none":["jiyeon_left","jiyeon_beautifully_apart","jiyeon_respectfully_distanced","jiyeon_hidden_feelings","arc_jiyeon_year5_news_seen"]},
                          {"relationship":{"person":"jiyeon","stages":["honest_together","close","lover","respected","trust"],"read_stage":true}}]}},
       {"id":"arc_jiyeon_year5_return","weeks":[193,null],"priority":90,
        "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year5_return_seen","arc_jiyeon_year5_news_seen"]},

@@ -585,5 +585,49 @@
         "result_text": "“기대할게요, 형!”\n\n전화를 끊자 방이 조용해졌다.\n\n좋은 소식이 있을 거라고 말한 건 자기였다. {name}은 다시 책상 앞에 앉았다. 꺼진 화면에 비친 얼굴이 지쳐 보였다."
       }
     ]
+  },
+  {
+    "id": "arc_y3_hyunsu_picnic",
+    "title": "두 시간 전부터",
+    "description": "“형, 여기요! 여기!”",
+    "choices": [
+      {
+        "text": "목표 금액 옆에 붙인다",
+        "result_text": "자리가 좁아서 종이를 조금 밀었다. 처음으로 밀었다.",
+        "effects": {
+          "money": -300
+        },
+        "flags": [
+          "hyunsu_picnic_seen",
+          "hyunsu_sunday_call",
+          "hyunsu_photo_by_goal"
+        ]
+      },
+      {
+        "text": "문 옆에 붙인다",
+        "result_text": "나갈 때마다 보이는 자리였다. 불을 끄려고 손을 뻗으면 현수의 재채기가 보였다.",
+        "effects": {
+          "money": -300
+        },
+        "flags": [
+          "hyunsu_picnic_seen",
+          "hyunsu_sunday_call",
+          "hyunsu_photo_by_door"
+        ]
+      }
+    ],
+    "background": "cherry_blossom_path",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "hyunsu"
+    ]
   }
 ]

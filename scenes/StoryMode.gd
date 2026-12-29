@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 const DOOR := preload("res://systems/FamilyDoor.gd")
@@ -3041,6 +3042,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context[JIYEON_SPEECH.TICKET] = true
 	if _current.has("weekend"):
 		resume_context.weekend = _current.weekend.duplicate()
+	if _current.has("picnic"):
+		resume_context.picnic = _current.picnic.duplicate()
 	if _current.has("deadline"):
 		resume_context.deadline = _current.deadline.duplicate()
 	if _current.has("family_door"):
@@ -4252,6 +4255,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if id == PICNIC.ID:
+				return PICNIC.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id == WEEKEND.SCENE.ID:
 				return WEEKEND.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id in DEADLINE.SCENE.EPISODE:
@@ -4297,6 +4302,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("picnic") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return PICNIC.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("weekend") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -12424,10 +12433,10 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
+	if _current.has("picnic") or _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
 		if _read_only_replay or not _showing_choices:
 			return
-		var episode := WEEKEND if _current.has("weekend") else DEADLINE
+		var episode := PICNIC if _current.has("picnic") else (WEEKEND if _current.has("weekend") else DEADLINE)
 		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():
 			return

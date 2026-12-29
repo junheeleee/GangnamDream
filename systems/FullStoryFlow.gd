@@ -265,6 +265,10 @@ static func begin_chain(event_ids: Array) -> bool:
 	if weekend and not roots.has(WEEKEND.SCENE.ID):
 		roots.push_front(WEEKEND.SCENE.ID)
 		extended = true
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
+		roots.push_front(PICNIC.ID)
+		extended = true
 	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
 		return false
 	var chain: Dictionary = state["chain"]
@@ -501,6 +505,12 @@ static func close_result(
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if event_id == PICNIC.ID:
+		var ticket: Variant = applied.get("picnic")
+		if not PICNIC.valid_record(GameState.turn,choice_index,ticket):
+			return false
+		receipt.picnic = ticket.duplicate()
 	if event_id == WEEKEND.SCENE.ID and WEEKEND.active():
 		var ticket := WEEKEND.proof(choice_index)
 		if ticket.is_empty():
@@ -957,6 +967,8 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("picnic"):
+			witness.picnic = record.picnic
 	return witness
 
 
@@ -1483,6 +1495,10 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 	if record.has("weekend"):
 		const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
+			return false
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.event_id == PICNIC.ID or record.has("picnic"):
+		if record.event_id != PICNIC.ID or not PICNIC.valid_record(at_turn,choice_index,record.get("picnic")):
 			return false
 	if record.has("deadline"):
 		const DEADLINE := preload("res://systems/JaehyukDeadline.gd")

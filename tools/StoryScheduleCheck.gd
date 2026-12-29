@@ -3104,6 +3104,16 @@ func _check_jiyeon_seoul() -> void:
 	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "neither path is open yet")
 	if not GameState.cast.has("jiyeon"):
 		errors.append("unresolved legacy visit should consult Jiyeon's stage")
+	flags.jiyeon_exam_accepted = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "an old farewell did not give a new ticket")
+	flags.jiyeon_exam_ticket = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), VISIT, "an exam couple can meet without a presale confession")
+	for stop in preload("res://systems/StoryVisits.gd").J_END:
+		flags[stop] = true
+		_expect(SCHEDULE.pick(SLOT, 165, flags), "", "no new invitation after " + stop)
+		flags.erase(stop)
+	flags.erase("jiyeon_exam_ticket")
+	flags.erase("jiyeon_exam_accepted")
 	GameState.cast.daeun.stage = "together"
 	GameState.cast.jiyeon.stage = "trust"
 	_expect(SCHEDULE.pick(SLOT, 165, flags), TWO, "partner from an old save")

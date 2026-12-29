@@ -7,6 +7,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("picnic"):
+		return preload("res://systems/HanRiverPicnic.gd").cut(pages[source],event.picnic.home)
 	if event.has("weekend"):
 		return preload("res://systems/DaeunWeekendStage.gd").cut(pages[source],event.weekend.home)
 	if event.has("deadline"):
@@ -62,6 +64,8 @@ static func caption(frame) -> bool:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 		elif speaker == "doctor":
 			frame._name_tag.text = preload("res://locale/daeun_weekend.json").data.doctor[LocaleManager.language]
+	if frame._current.has("picnic") and speaker == "hyunsu":
+		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("deadline"):
 		if speaker in ["jaehyuk","hyunsu"]:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")

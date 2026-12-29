@@ -5271,6 +5271,27 @@
       ]
     },
     {
+      "tool": "tools/HanRiverPicnicCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "quit_after_frames": 1800,
+      "success_marker": "PICNIC_CHECK_OK",
+      "why": "현수와 보낸 일요일에 두 사람의 답, 송금, 첫차 사진을 구별하고 인화비와 사진 위치를 복원한다.",
+      "paths": [
+        "tools/HanRiverPicnicCheck.*",
+        "systems/HanRiverPicnic.gd",
+        "locale/hyunsu_picnic.json",
+        "content/events*/arc_hyunsu.json",
+        "content/meta/story_schedule.json",
+        "systems/FullStoryFlow.gd",
+        "systems/FamilyDoor*.gd",
+        "systems/StoryVisits.gd",
+        "systems/StoryScheduler.gd",
+        "autoloads/GameState.gd",
+        "scenes/StoryMode.gd"
+      ]
+    },
+    {
       "tool": "tools/DaeunWeekendCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
@@ -5450,6 +5471,9 @@
         "locale/daeun_weekend.json",
         "tools/story_order_deadline.py",
         "tools/story_order_deadline.json",
+        "tools/HanRiverPicnicCheck.*",
+        "systems/HanRiverPicnic.gd",
+        "locale/hyunsu_picnic.json",
         "tools/story_order_weekend.py",
         "tools/story_order_weekend.json",
         "systems/FamilyDoor*.gd",

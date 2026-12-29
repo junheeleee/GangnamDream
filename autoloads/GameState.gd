@@ -2591,6 +2591,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if event.has("picnic") or event.get("id") == PICNIC.ID:
+		if not PICNIC.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	if event.has("weekend") or event.get("id") == WEEKEND.SCENE.ID:
 		if not WEEKEND.can_commit(event, authored_choice, LocaleManager.language):
 			return false
@@ -2891,6 +2895,8 @@ func apply_choice(event, authored_choice) -> bool:
 		flags[AUTUMN.HANDOFF] = true
 	if event.has("weekend"):
 		event_entry.weekend = event.weekend.duplicate()
+	if event.has("picnic"):
+		event_entry.picnic = event.picnic.duplicate()
 	if event.has("deadline"):
 		event_entry.deadline = event.deadline.duplicate()
 	if event.has("family_door"):
