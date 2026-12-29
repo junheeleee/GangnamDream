@@ -66,19 +66,20 @@ func _record_family_prompt(reply: Dictionary) -> void:
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	var id := str(current.get("id", ""))
-	# A fixed transfer index applies to Friday, never to the two earlier
-	# conversations sharing this occurrence. Keep the same seeded replies
-	# as an unrestricted run, then put back the original transfer contract.
-	if id in _declared_choice_ids and current.has("deadline") and current.choices[0].has("scene_prompt"):
+	# A fixed transfer or guarantee belongs to the last question, never
+	# to a preliminary reply sharing its event ID. In particular the two
+	# texts before the three guarantee decisions have no third button.
+	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor")) \
+			and current.choices[0].has("scene_prompt"):
 		var visible: Array[int] = []
 		for button in _visible_choice_buttons(story):
 			visible.append(int(button.get_meta("choice_index", -1)))
 		if not visible.is_empty():
 			var overrides: Dictionary = _profile.choice_overrides
-			var transfer: Dictionary = overrides[id]
+			var commitment: Dictionary = overrides[id]
 			overrides[id] = {"index":_policy_index(current,visible), "selection_mode":"policy"}
 			await super(story,current)
-			overrides[id] = transfer
+			overrides[id] = commitment
 			return
 	await super(story,current)
 
