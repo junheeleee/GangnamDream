@@ -120,6 +120,7 @@ TRANSIT_BACKGROUNDS = {
     "jiyeon_sedan_first_snow",
 }
 INDOOR_BACKGROUNDS = {
+    "changwon_bath_tiles",
     "autumn_jamb",
     "autumn_basement",
     "year4_rooftop_door_inside_w192",
