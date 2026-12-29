@@ -183,9 +183,11 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 - `build/schedule731/freeze28/y3mat/ui/full.log`에서 큰 글자 10회, 360쪽과 복원 20회, `y3ticket/ui/v4.log`에서 다섯 언어의 세 가지 통화와 역 선택을 확인했다. 장치 입력은 모의 입력이다.
 
+- [1ef61bb9f](https://github.com/junheeleee/GangnamDream/commit/1ef61bb9fe837f83e514a31af94a36c101325939)의 장기 검사에서는 20판 중 17판이 240주를 마쳤고 3판은 과로로 끝났다. 조기 결말의 마지막 선택까지 비교했고, 옛 저장 23개를 열었다. 검사 기록은 `build/schedule731/freeze28/y3mat/recheck.log`에 있다.
+
 ## 114~132주 삽과 임가
 
-[~] 「삽」은 114주의 전화, 116주의 검거 소식, 120주의 보증인 칸을 한 회차의 기록으로 잇는다. 담당 범위는 다섯 언어 원고, 주간 일정, 결과와 예약, 저장 복원과 표시 검사다. 「임가」에서 처음 들을 말을 보호하는 조건은 두 편을 같이 연결할 때 적용한다.
+[~] 「삽」은 114주의 전화, 116주의 검거 소식, 120주의 보증인 칸을 한 회차의 기록으로 잇는다. 담당 범위는 다섯 언어 원고, 주간 일정, 결과와 예약, 저장 복원과 표시 검사다. 두 편을 함께 연결해 120주 통화 전에 아버지나 상철이 정체를 밝히던 경로를 새 판에서 닫았다.
 
 [삽 233칸](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_ep2.json)과 [연결 방법 10절](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 따른다. 이 표는 연결할 조건이다. 게임에서 선택과 결과를 확인한 뒤에만 진행표에 완료로 적는다.
 
@@ -239,7 +241,12 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 | 7-마, 7-바 | 같은 사건 184~192 | 묻어 둔 날은 집에 가기 전, 자리를 떠난 날은 다음 날 아침에 읽는다. |
 | 8 백 개 | 같은 사건 193~203 | 상자를 받은 판만 196~197을 읽는다. 마지막 대사는 선택에 따라 201~203 중 하나다. |
 
-- `GuarantorStoryCheck`가 다섯 언어 437칸과 조건 조합 1,024개를 확인했다. `GuarantorRouteCheck`는 첫 전화, 사건번호, 옛 저장과 진행 중인 장면을 따로 확인한다. 조사 자료는 `build/schedule731/freeze28/y3shovel`의 `graph5.log`, `route8.log`, `ui/`와 `observation/`에 있다.
+- `arc_y3_imga_cafe`의 실제 답을 `YearThreeFilm.cost_scene()`에서 읽는다. 신고·용서·이용·빚 갚기·묻어 두기·자리 뜨기는 각각 `arc_y3_cost_after_` 뒤에 `reported`, `forgiven`, `leveraged`, `repaid`, `buried`, `distanced`가 붙는 장면으로 이어진다. 기사를 보고 아버지에게 전화했는지는 137~140주의 `arc_y3_truth_heard_by_father`와 `arc_y3_truth_heard_by_none`을 가른다. 새 「값」 원고를 넣기 전까지 기존 후속 장면을 유지한다.
+- `GuarantorRouteCheck`에서 위 여섯 답을 저장하고 불러온 뒤 133주와 137주의 배치를 확인했다. `YearThreeFilmCheck`는 옛 대면·계단·침묵을 따로 확인했다. `FamilyDoorCheck` 40회와 `DeadlineCheck` 60회에서 같은 방문과 송금이 새 판에 옛 고백이나 고정 대면을 남기지 않는지 대조했다.
+- 화자와 배경을 고친 뒤 5개 언어 25회와 한국어 3회를 다시 진행했다. 1280×800 큰 글자, 모의 입력 1,803회, 878쪽, 저장 복원 51회에서 다시 연 대사와 표시 영역을 확인했다. 기록은 `ui/positions.log`, `ui/pos3-*/stdout`에 있다.
+- 믹스커피 상자를 14주에 가져간 경우와 62주에 방문한 경우로 나눴다. 저장 후 다시 열었을 때 첫해 방문에서만 160·196·197이 나왔다. 다섯 언어에서 10회, 485쪽, 저장 복원 20회를 확인했다. 기록은 `ui/cross-box.log`에 있다.
+- `source-verify.log`에서 「삽」 233칸과 「임가」 204칸, 연애 세 갈래 225칸을 원고 번호와 실제 표시 언어로 대조했다. 문장 대조와 별도로 표시 순서와 선택 결과는 위 검사에서 확인한다.
+- `GuarantorStoryCheck`가 다섯 언어 437칸과 조건 조합 1,024개를 확인했다. `GuarantorRouteCheck`는 첫 전화, 사건번호, 옛 저장과 진행 중인 장면을 따로 확인한다. 조사 자료는 `build/schedule731/freeze28/y3shovel`의 `graph6.log`, `shared-news.log`, `ui/`와 `observation/`에 있다.
 - Godot 4.6.2의 큰 글자 설정으로 1280×800에서 다섯 언어와 아홉 장면을 확인했다. 모의 입력 45회에 860쪽, 저장 복원 65회였다. 첫차 사진이 없는 검거 장면은 별도 선택 없이 이어진다. 집계는 `ui/final-review.json`에 있다.
 - 새 판에선 `guarantor_story_v1`을 기록한다. 이미 초반의 고백과 상철 장면을 본 저장이나 옛 판의 장면은 원래 순서를 따른다. 120주 통화를 마친 판에는 옛 차트 회상을 다시 예약하지 않는다.
 
