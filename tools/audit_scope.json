@@ -5476,6 +5476,8 @@
         "locale/hyunsu_picnic.json",
         "tools/story_order_weekend.py",
         "tools/story_order_weekend.json",
+        "tools/story_order_spring.py",
+        "tools/story_order_spring.json",
         "systems/FamilyDoor*.gd",
         "tools/FamilyDoorCheck.*",
         "locale/family_door.json",

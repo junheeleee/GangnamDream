@@ -118,11 +118,13 @@ def check_recovery(decisions, choices, hp, endings):
     a, b = (choices[k] for k in ALTERNATES)
     # The original pair now finish without seeing the warning. Retain both
     # recorded profiles, including the answers that did not get used.
-    require(len(a) == 234 and a == b and all(k != WARNING for _, k, _ in a),
+    require(len(a) == 230 and a == b and all(k != WARNING for _, k, _ in a),
             "different replies in the original control without a warning")
     selected = [(key, index) for _, key, index in a if key in decisions]
     missed = set(decisions).difference(k for k, _ in selected)
-    require(len(selected) == 66 and missed == {"age_35_checkpoint", "arc_y4_family_table_missed"}
+    require(len(selected) == 64 and missed == {
+                "age_35_checkpoint", "arc_y4_family_table_missed",
+                "arc_jiyeon_05_epilogue", "arc_jiyeon_year3"}
             and all(i == decisions[k][1] for k, i in selected), "prior response not preserved")
     left, right = (hp[k] for k in ALTERNATES)
     require(len(left) == 240 and left == right and left[212:214] == [44, 56]
@@ -133,10 +135,10 @@ def check_recovery(decisions, choices, hp, endings):
     # be the response to the warning, not money or a prior story choice.
     pair = ("overtime", "days_off")
     a, b = (choices[k] for k in pair)
-    require(a[:184] == b[:184] and a[184:185] == [[167, WARNING, 1]]
-            and b[184:185] == [[167, WARNING, 2]], "expected identical choices until W167")
-    selected = [(key, index) for _, key, index in a[:184] if key in decisions]
-    require(len(selected) == 63 and all(i == decisions[k][1] for k, i in selected),
+    require(a[:181] == b[:181] and a[181:182] == [[167, WARNING, 1]]
+            and b[181:182] == [[167, WARNING, 2]], "expected identical choices until W167")
+    selected = [(key, index) for _, key, index in a[:181] if key in decisions]
+    require(len(selected) == 61 and all(i == decisions[k][1] for k, i in selected),
             "wrong responses before the warning")
     left, right = (hp[k] for k in pair)
     require(left[:166] == right[:166] and left[165:170] == [21, 15, 10, 8, 6]

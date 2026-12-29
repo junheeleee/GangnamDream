@@ -22,6 +22,7 @@ import zlib
 import full_story_policy_run as policy
 from story_order_door import DoorTrace
 from story_order_weekend import WeekendTrace, apply_weekend, check_controls as check_weekend_controls
+from story_order_spring import SpringTrace, apply_spring, check_controls as check_spring_controls
 from story_order_deadline import STRAIN, DeadlineTrace, apply_deadline, check_controls as check_deadline_controls
 from story_order_visit import (ALTERNATES, PARENT, changed_route, check_family_controls,
                                check_recovery, recovery_cases)
@@ -127,6 +128,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     visit = DoorTrace(name) if family is not None else None
     friday = DeadlineTrace(name, deadline) if deadline is not None else None
     trip = WeekendTrace(name, weekend) if deadline is not None else None
+    spring = SpringTrace(name)
     paid = []
     meetings = []
     terminal = []
@@ -157,6 +159,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                spring.observe(week, data["state_after"])
                 if friday is not None:
                     friday.observe(week, data["state_after"])
                     trip.observe(week, data["state_after"])
@@ -241,14 +244,15 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     # Compare its ordered scenes separately from the closed weeks.
     completed = list(range(1, duration + 1))
     if duration != WEEKS:
-        # Removing the old appointments also frees W103 for a startup offer.
+        # Removing the disclosure frees W102 for the startup offer.
         sale = autumn is not None and name in ACQUISITIONS
         if weekend is not None and weekend["ending"] == "burnout":
             sale = False
-            require(name in ACQUISITIONS and duration == 173 and not terminal
-                    and [103, "drama_startup_offer", 0] in choices
-                    and [159, "work_burnout_monday", 0] in choices
-                    and [167, "drama_burnout_warning", 0] in choices
+            require(name in ACQUISITIONS and duration == 187
+                    and terminal == ["arc_y4_father_crisis_stabilized"]
+                    and [102, "drama_startup_offer", 0] in choices
+                    and [161, "work_burnout_monday", 0] in choices
+                    and [162, "drama_burnout_warning", 0] in choices
                     and not any(c[1] == "startup_acquisition_offer" for c in choices),
                     f"{name}: wrong startup or burnout history")
         if sale:
@@ -282,6 +286,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     if friday is not None:
         friday.verify(final, choices, fingerprint)
         trip.verify(final, choices, fingerprint)
+        spring.verify(final, choices)
     if visit is not None:
         require(fingerprint([row for row in choices if row[0] < 89]) == family["before"],
                 f"{name}: changed answer before the first visit")
@@ -1207,7 +1212,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 traces=6")
 
 
 def test_trace_formats():
@@ -1367,8 +1372,13 @@ def main():
     require(fingerprint(weekend) == WEEKEND_RECORDING, "unreviewed weekend recording")
     before_weekend = reference
     reference = apply_weekend(before_weekend, weekend, fingerprint)
+    spring = load(HERE / "story_order_spring.json")
+    require(fingerprint(spring) == "404c7056aaeedbf98f95dd0e52ceb11c7e49d06ab6e7d28aeba779b03f74c648", "unreviewed spring recording")
+    before_spring = reference
+    reference = apply_spring(before_spring, spring, fingerprint)
     if args.self_test:
         check_weekend_controls(before_weekend, weekend, fingerprint)
+        check_spring_controls(before_spring, spring, fingerprint)
         check_deadline_controls(before_friday, friday)
         check_family_controls(previous_visits, family)
         check_autumn_controls(pre_autumn, autumn)
