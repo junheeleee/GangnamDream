@@ -30,7 +30,7 @@
 | [x] | 81~88 | [갈림길](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md) 장면 6과 [손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md) 시험 날. 첫해 500원 사연이 있는 판에서만 갚는 장면을 열고, 유보한 대답을 교제로 처리하지 않는다. | 841·838 |
 | [x] | 89~96 | [문손잡이](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md). 직접 방문과 송금만 한 판에서 알게 된 시점을 가른다. 12월 31일 문자에서 재혁은 민준을 ‘다섯 그릇’이라 부른다. | 846·845 |
 | [x] | 100~108 | [이번 주까지만](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md). 재혁의 제안과 다른 예금주, 물어본 사람과 송금한 사람을 가른다. | 834·839 |
-| [ ] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. | 841·838 |
+| [~] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md)의 맡은 돈, [지연의 기사와 부산행](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [돗자리](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. [분기와 옛 저장](#109112주와-부산행) | 841·838 |
 | [ ] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
 | [ ] | 134~144 | [값](https://github.com/junheeleee/GangnamDream/blob/eeb617f91e13751082203d9b71bbf39f1c802755/docs/queue_backlog/CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md). 신고·거절과 아버지의 고백이 재혁의 답변과 어떻게 이어지는지 확인한다. | 833·845 |
 | [ ] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md). 이미 받은 제안을 반복하지 않는다. 약속을 지켰는지 177주 서류가 읽는다. | 841·834 |
@@ -153,6 +153,18 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 - 고백 순서는 「삽」과 「임가」를 연결할 때 함께 바꾼다. 새 판에서는 112주에 아버지가 먼저 말하지 않는다. 보증인 칸을 본 민준이 걸어 온 전화에 「임가」 첫 장면으로 답한다. 120주까지 부탁이 없거나 재혁과 이어지지 않았으면 상환확인서를 꺼내다 보증서 사본을 보고 전화한다. 이미 들은 판은 질문을 반복하지 않고 열려 있는 옛 고백은 그대로 마친다. 새 장면이 준비될 때까지 기존 고백을 끊지 않는다.
 - 3년 차 다른 편은 각각 시작을 알린 뒤 진행한다. 「괜찮아요 열한 번」과 「돗자리」 번역은 Claude가 맡는다.
+
+## 109~112주와 부산행
+
+[~] 「괜찮아요 열한 번」부터 연결한다. 담당 범위는 다은의 주말 일정과 장면 재생, 다섯 언어 문장, 선택 기록과 저장 복원, 연출과 검사다. 앞서 끝낸 편은 유지한다.
+
+[12월 29일 원고 8·9절](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md) 기준으로 이 행에서 86주 국숫집 이후의 지연 분기도 함께 정리한다. 아래는 적용할 조건이다. 본편에서 선택과 결과를 확인할 때까지 행을 열어 둔다.
+
+- **국숫집 이후**. `autumn_guest_seen`이 있는 새 판에서는 `jiyeon_disclosure`의 두 고백과 후일담, `arc_jiyeon_year3`를 열지 않는다. 분양을 권한 적 없는 지연이 90주에 투자자가 필요했다고 하거나 다은의 연인에게 어머니의 반대를 전할 근거가 없다. 90주에 대체 사건을 끼우지 않는다. `arc_jiyeon_real_reason_seen`은 유지해 부산행이 막히지 않게 한다.
+- **옛 저장**. 가을 이야기가 없거나 옛 고백을 이미 들은 판은 기존 경로를 유지한다. 저장 당시 열려 있던 선택, 처리한 결과와 다시 보기의 문장을 새 조건으로 바꾸지 않는다.
+- **[지연 12칸](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/plain-korean/y3_love_jiyeon.json)**. 시험 날 사귀기로 한 기록(`jiyeon_exam_accepted`)이 있고 헤어지지 않은 판의 `arc_y3_jiyeon_departure`만 「편도표」로 읽는다. 역에 갈 준비의 `ticket_1`과 배웅 결과 `gate_text_0~2`에도 같은 조건을 쓴다. 선택 순서·효과·기록은 유지한다. 연인에게는 `callback_jiyeon_busan_postcard`가 예약이나 회상으로 먼저 오지 않게 한다. 사무소 소식은 4년 차 명함으로 처음 듣는다.
+- **[다은 165칸](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/plain-korean/y3_love_daeun.json)**. `y3_d_076`의 방값·약값·왕복 버스비는 이번 판에 `ep4_receipt` 본문을 봤을 때만 쓴다. 영수증을 돌려준 판도 포함한다. 지갑에 넣은 선택의 깃발만으로 판정하지 않는다. 읽은 기록이 없으면 첫 문장까지만 보인다. 6장면은 버스에서 깨웠을 때, 방문 앞에서 말했을 때, 말하지 않았을 때를 구별한다. 두 사람의 존댓말과 ‘괜찮아요’라는 말을 지킨다.
+- **[혼자 지내는 판 48칸](https://github.com/junheeleee/GangnamDream/blob/cb9f8df7ae1f260a3d8b7c285b56f54ff4569c66/docs/queue_backlog/plain-korean/y3_love_alone.json)**. 다은과 지연에게 각각 어떤 답을 했는지, 재혁에게 돈을 보냈는지, 첫차 앞에서 사진을 찍었는지를 따로 읽는다.
 
 ## 완성 뒤
 
