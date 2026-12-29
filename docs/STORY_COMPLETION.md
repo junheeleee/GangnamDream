@@ -296,7 +296,7 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 148~152주 먼저 도착한 사람
 
-[~] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행은 「세 갈래」까지 반영한 뒤 닫는다.
+[x] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행은 「세 갈래」까지 반영한 뒤 닫는다.
 
 원고 번호는 `locale/first_arrival.json`의 `y4_1_` 뒤 세 자리다. 일정표 `first_arrival`에서 148주 첫 만남을 고른다. 150주에는 이 판에서 읽은 첫 만남의 기록과 현재 관계를 함께 확인한다. 옛 사건을 읽던 중이거나 결과를 저장한 판에는 새 장면 표시가 없어 그대로 이어진다.
 
@@ -316,6 +316,8 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 - `build/schedule731/freeze28/y4first/eq.txt`에서 원고 181칸의 다섯 언어 905개 값을 대조했다. `FirstArrivalCheck`에서 70회 선택과 복원을 확인했다. `ui/report-final`은 검사할 주까지 준비한 60판에서 본문 2,310쪽과 선택지 245개, 저장과 복원 260회를 확인한 결과다. 큰 글씨로 960×600, 1280×720, 1280×800에서 키보드와 가상 패드를 썼다.
 - 지연은 122~130에서만 통화 화면을 띄운다. `ui/report-phone`에서 다섯 언어로 새 통화 15판과 기존 통화 5판을 따로 확인했다. 우편물과 전화를 끊은 뒤에는 저장을 다시 열어도 통화 표시가 없다.
 - `LifeReview._opening`은 이 편을 읽은 판에서 옛 축하 문자와 도장 이야기를 꺼내지 않는다. 지연과 기다리기로 한 판은 개찰구에서 명함을 꺼낸 152를 읽는다. 옛 통화와 새 통화의 결말은 `FirstArrivalCheck._memories`에서 따로 확인했다.
+- `df3515357`에서 20경로를 다시 돌리고 옛 저장 23개를 열었다. 17판은 240주를 마쳤고, 두 창업 경로는 181주를 보낸 뒤 과로로 끝났다. 같은 시드의 두 판은 166주에 처음 다른 답을 골랐다. 계속 일한 쪽은 211주에 과로로 끝났고 쉰 쪽은 240주를 마쳤다. `y4first/confirm.log`와 `order/verify-candidate.log`에서 확인했다.
+- `6bb5bab60`에서 옛 진행의 청혼과 결혼식이 이어지는지 다시 확인했다. 따로 열리는 장면은 `arc_daeun_proposal_answer`만 추가됐다. `y4first/check-union`에 본편과 후속 변경의 영향 검사 173개 결과를 모았다.
 
 ## 완성 뒤
 
