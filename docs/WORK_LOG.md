@@ -6,6 +6,7 @@
 - Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
 ## 2026-12-29
 
+- Claude: 3년 차 「값」 164칸을 5개 국어로 써 3년 차 원고를 마침(`plain-korean/y3_ep4.json`). 같은 전화가 두 번 나오던 「임가」 끝을 고치고(207칸), 사과를 들었는지와 아버지에게 어디까지 말했는지에 따라 마지막 대사를 나눔. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
 - Claude: 3년 차 「임가」 원고를 상철과의 1~2년 차 장면에 맞춰 고치고 204칸을 5개 국어로 씀(`plain-korean/y3_ep3.json`). 이 편보다 먼저 정체를 알려 주는 옛 입구를 찾아 닫는 조건을 적음. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
 - Claude: 3년 차 「삽」 원고를 게임에 들어간 「이번 주까지만」에 맞춰 고치고 233칸을 5개 국어로 씀(`plain-korean/y3_ep2.json`). 돈을 보내지 않은 판, 현수를 모르는 판, 같이 하기로 한 판의 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
 - Claude: 지연의 3년 차 점검. 가을 이야기를 본 판에서 90주에 옛 고백 「세 가지 이유」가 이어 열리는 것을 찾아 닫는 조건을 적고, 연인 판의 부산행 12칸을 5개 국어로 씀(`plain-korean/y3_love_jiyeon.json`). [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
