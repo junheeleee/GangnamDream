@@ -91,6 +91,15 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		_ensure_policy_seed()
 		var seed_key := _policy_rng.seed + str(current.deadline.path).length()
 		return visible_indices[posmod(seed_key,visible_indices.size())]
+	if current.has("guarantor") and not visible_indices.is_empty():
+		# Keep retries stable without consuming rolls for later unrelated events.
+		_ensure_policy_seed()
+		var base := _policy_rng
+		_policy_rng = RandomNumberGenerator.new()
+		_policy_rng.seed = base.seed + hash([event_id, str(current.guarantor.path)])
+		var response := super(current, visible_indices)
+		_policy_rng = base
+		return response
 	if current.has("picnic") and not visible_indices.is_empty():
 		# The line and the photo location should not reroll a later investment.
 		_ensure_policy_seed()

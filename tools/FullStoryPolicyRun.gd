@@ -221,6 +221,8 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		reply_id += ":autumn:" + str(current.autumn_answers)
 	if current.has("weekend"):
 		reply_id += ":weekend:" + str(current.weekend.path)
+	if current.has("guarantor"):
+		reply_id += ":guarantor:" + str(current.guarantor.path)
 	if current.has("family_ward"):
 		reply_id += ":mother:" + str(current.family_ward)
 	if _policy_pick_by_occurrence.has(reply_id):
