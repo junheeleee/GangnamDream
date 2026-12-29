@@ -7658,9 +7658,9 @@ func _begin_month_story_and_render():
 		if YEAR_ONE_FILM.photo_due(GameState.turn):
 			_go_story_mode([YEAR_ONE_FILM.PHOTO])
 			return
-		var career_source := GameState.CAREER_CONTRACT.quiet_week_source()
-		if not career_source.is_empty():
-			_go_story_mode([career_source])
+		var quiet_source := STORY_SCHEDULER.quiet_week_source()
+		if not quiet_source.is_empty():
+			_go_story_mode([quiet_source])
 			return
 		# The verdict, petition, health scenes and contracts keep their reserved weeks.
 		var night := YEAR_FIVE_FILM.first_night(GameState.turn)

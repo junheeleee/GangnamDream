@@ -48,10 +48,13 @@ func _prior(id: String, week: int, decision: int, detail: Dictionary) -> void:
 
 func _start(ids: Array) -> bool:
 	failure = "calendar " + str(ids)
-	var roots := ["arc_35_orthodox_weight"]
+	var first := G.SCHEDULE.quiet_week_source()
+	if first != ("" if ids.is_empty() else ids.front()): return false
+	var quiet := not ids.is_empty() and LocaleManager.language in ["ko","zh-TW"]
+	var roots := [first if quiet else "arc_35_orthodox_weight"]
 	if not F.begin_chain(roots): return false
 	failure += " " + str(roots)
-	return roots == ids+["arc_35_orthodox_weight"] and F.valid_session()
+	return roots == (ids if quiet else ids+["arc_35_orthodox_weight"]) and F.valid_session()
 
 
 func _answer(id: String, path: Array, expected: int, includes := "", excludes := "") -> bool:

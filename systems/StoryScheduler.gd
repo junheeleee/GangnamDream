@@ -13,6 +13,15 @@ const SECOND_YEAR := preload("res://systems/YearTwoFilm.gd")
 const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 
 
+# A reserved call must also open in a week with no other story root.
+# FullStoryFlow expands this first ID into the same ordered chain at entry.
+static func quiet_week_source() -> String:
+	var roots := []
+	if preload("res://systems/GuarantorStory.gd").prepend(roots):
+		return roots.front()
+	return GameState.CAREER_CONTRACT.quiet_week_source()
+
+
 static func uses_guarantor_story(flags: Dictionary) -> bool:
 	return preload("res://systems/GuarantorStory.gd").enabled(flags)
 

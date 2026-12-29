@@ -54,13 +54,15 @@ static func prepend(roots: Array) -> bool:
 			ordered.append(dawn)
 	elif imga in [I.CHAIR,I.CAFE] and GameState.cast.get("sangchul",{}).get("stage","") not in ["cut_off","exposed"]:
 		ordered.append(imga)
-	var extended := false
+	# On a quiet week the first due scene is itself the root. Put each
+	# unread scene in its original position before any unrelated event.
+	var before := roots.duplicate()
 	ordered.reverse()
 	for id in ordered:
-		if not roots.has(id) and FILM.choice_receipt(id).is_empty():
+		if FILM.choice_receipt(id).is_empty():
+			roots.erase(id)
 			roots.push_front(id)
-			extended = true
-	return extended
+	return roots != before
 
 
 static func _current(id: String) -> bool:
