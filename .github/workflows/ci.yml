@@ -91,6 +91,8 @@ jobs:
                tools/story_order_reunion.json tools/story_order_fee.json tools/story_order_twenty.json tools/story_order_jeongseon.json \
                tools/story_order_weekend.json tools/story_order_weekend.py \
                tools/story_order_spring.json tools/story_order_spring.py \
+               tools/story_order_arrival.json tools/story_order_arrival.py \
+               tools/FirstArrival*Check.* systems/FirstArrival*.gd locale/first_arrival.json \
                tools/story_order_guarantor.json tools/story_order_guarantor.py \
                tools/Guarantor*Check.* systems/Guarantor*.gd systems/ImgaScene.gd systems/ShovelScene.gd \
                systems/PriceScene.gd systems/PriceStage.gd locale/sangchul_price.json \
