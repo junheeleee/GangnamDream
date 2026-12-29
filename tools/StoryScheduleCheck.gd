@@ -83,6 +83,7 @@ func _ready() -> void:
 	_check_reunion_photo_inventory()
 	_check_first_fee()
 	_check_twenty()
+	_check_exam_ticket()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -3103,6 +3104,16 @@ func _check_jiyeon_seoul() -> void:
 	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "neither path is open yet")
 	if not GameState.cast.has("jiyeon"):
 		errors.append("unresolved legacy visit should consult Jiyeon's stage")
+	flags.jiyeon_exam_accepted = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "an old farewell did not give a new ticket")
+	flags.jiyeon_exam_ticket = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), VISIT, "an exam couple can meet without a presale confession")
+	for stop in preload("res://systems/StoryVisits.gd").J_END:
+		flags[stop] = true
+		_expect(SCHEDULE.pick(SLOT, 165, flags), "", "no new invitation after " + stop)
+		flags.erase(stop)
+	flags.erase("jiyeon_exam_ticket")
+	flags.erase("jiyeon_exam_accepted")
 	GameState.cast.daeun.stage = "together"
 	GameState.cast.jiyeon.stage = "trust"
 	_expect(SCHEDULE.pick(SLOT, 165, flags), TWO, "partner from an old save")
@@ -3267,3 +3278,82 @@ func _check_jaehyuk_consequences() -> void:
 	GameState.player_route = saved_route
 	GameState.flags = saved_flags
 	GameState.deferred_events = saved_queue
+
+
+func _check_exam_ticket() -> void:
+	const SPEECH := preload("res://systems/JiyeonSpeech.gd")
+	const OUT := preload("res://systems/LaterOutings.gd")
+	const ID := OUT.JIYEON_DEPARTURE
+	const POSTCARD := SPEECH.VISITS.BUSAN_POSTCARD
+	const SLOT := "third_year_returns"
+	var original_language := LocaleManager.language
+	GameState.start_new_game()
+	GameState.turn = 110
+	var f := {"arc_jiyeon_offer_seen":true, "jiyeon_had_coffee":true,
+		"autumn_guest_seen":true, "arc_jiyeon_real_reason_seen":true}
+	GameState.flags = f
+	for warned in [true,false]:
+		f.warned_about_jiyeon = warned
+		for week in [86,90,91,94,102,110,240]:
+			_expect(SCHEDULE.pick("jiyeon_disclosure", week, f), "", "no disclosure after noodles")
+	_expect(SCHEDULE.pick(SLOT,102,f),"","no year-three reunion after noodles")
+	_expect(SCHEDULE.pick(SLOT,110,f),ID,"a move without the presale")
+	f.arc_jiyeon_truth_seen = true
+	_expect(SCHEDULE.pick("jiyeon_disclosure",91,f),"arc_jiyeon_05_epilogue","prior disclosure")
+	f.arc_jiyeon_epilogue_seen = true
+	_expect(SCHEDULE.pick(SLOT,102,f),"arc_jiyeon_year3","prior epilogue")
+	f.erase("arc_jiyeon_truth_seen")
+	_expect(SCHEDULE.pick(SLOT,102,f),"","a stale flag cannot start a new reunion")
+	f.jiyeon_romance_started = true
+	_expect(SPEECH.live(ID),"","no exam answer")
+	f.jiyeon_exam_accepted = true
+	for flag in SPEECH.VISITS.J_END + ["daeun_romance_started"]:
+		f[flag] = true
+		_expect(SPEECH.live(ID),"","not dating after " + str(flag))
+		f.erase(flag)
+	_expect(SPEECH.live(ID),SPEECH.TICKET,"dating since the exam")
+	var original: Dictionary = DataRegistry.find_event(ID)
+	var untouched := original.duplicate(true)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		var event := SPEECH.spoken_event(original, SPEECH.live(ID))
+		var words: Dictionary = SPEECH.WORDS.data[SPEECH.TICKET][ID]
+		_expect(event.title,words.title[lang],"ticket title " + lang)
+		_expect(event.description,words.description[lang],"ticket body " + lang)
+		for n in 3:
+			var wanted: Dictionary = original.choices[n].duplicate(true)
+			wanted.text = words["text"+str(n)][lang]
+			wanted.result_text = words["result_text"+str(n)][lang]
+			if event.choices[n] != wanted:
+				errors.append("farewell choice, order or effects changed")
+			f[OUT.STATE] = {"ticket":{"stage":1}}
+			_expect(OUT.page("ticket"),OUT.line("couple_ticket_1"),"station message")
+			GameState.event_log = [{"event_id":ID, "choice_index":n, SPEECH.TICKET:true}]
+			_expect(OUT.result(ID,n,wanted.result_text),wanted.result_text,"farewell by phone")
+			f[OUT.STATE].ticket.stage = 2
+			_expect(OUT.result(ID,n,wanted.result_text,event.get(SPEECH.TICKET,false)),OUT.line("couple_gate_text_"+str(n)),"gate")
+			GameState.event_log.back().erase(SPEECH.TICKET)
+			_expect(SPEECH.at_result(ID),"","old result stays unchanged")
+			_expect(OUT.result(ID,n,""),OUT.line("gate_text_"+str(n)),"old station receipt")
+	if original != untouched:
+		errors.append("ticket leaked into another run")
+	LocaleManager.language = original_language
+	GameState.turn = 150
+	f.jiyeon_sent_off_well = true
+	GameState.add_deferred_event(POSTCARD,16)
+	if GameState.has_deferred_event(POSTCARD) or EventManager.deferred_event_is_eligible(POSTCARD):
+		errors.append("partner learned about the office before the business card")
+	f.erase("jiyeon_exam_accepted")
+	GameState.add_deferred_event(POSTCARD,16)
+	if not GameState.has_deferred_event(POSTCARD) or not EventManager.deferred_event_is_eligible(POSTCARD):
+		errors.append("missing postcard for a legacy acquaintance")
+	f.jiyeon_exam_accepted = true
+	if EventManager.deferred_event_is_eligible(POSTCARD):
+		errors.append("stale queued postcard reached the partner")
+	GameState.turn = 225
+	f.arc_jiyeon_year5_news_seen = true
+	f[SPEECH.TICKET] = true
+	GameState.deferred_events.clear()
+	GameState.add_deferred_event(POSTCARD, 1)
+	if SPEECH.VISITS.exam_couple() or GameState.has_deferred_event(POSTCARD) or EventManager.deferred_event_is_eligible(POSTCARD):
+		errors.append("the W194 separation made the W110 farewell news again")

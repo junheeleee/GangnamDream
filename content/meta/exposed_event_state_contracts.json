@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 435,
-    "exposed_count": 605,
+    "root_count": 444,
+    "exposed_count": 613,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "f5647fd69a6b46f214f6b92594b72e893e2b23e21c8f493e33bdc04f4957437d",
-    "exposed_ids_sha256": "a5a2610dc514b46fb50318bec9f5ebf425e10360991d755e34b28fd9b0ef5b07"
+    "root_ids_sha256": "46e997bfab485f7b9804f99151bfb4a2e7d519847d3a58e716420f06c67b235d",
+    "exposed_ids_sha256": "888c967398783fde5010fdd6ff785caed3876525e54c6c8efc211ec2013529e9"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -370,6 +370,10 @@
       "relationship"
     ],
     "arc_daeun_ghost": [
+      "location",
+      "relationship"
+    ],
+    "arc_daeun_hometown_1": [
       "location",
       "relationship"
     ],
@@ -1514,7 +1518,32 @@
       "housing",
       "location"
     ],
+    "arc_y3_hyunsu_picnic": [
+      "location",
+      "relationship"
+    ],
     "arc_y3_hyunsu_verdict": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y3_imga_cafe": [
+      "father_life",
+      "location",
+      "relationship"
+    ],
+    "arc_y3_imga_call": [
+      "father_life",
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y3_imga_chair": [
+      "location",
+      "relationship"
+    ],
+    "arc_y3_imga_seven": [
+      "father_life",
       "housing",
       "location",
       "relationship"
@@ -1535,6 +1564,16 @@
     "arc_y3_sangchul_deeper_room": [
       "employment",
       "father_life",
+      "location",
+      "relationship"
+    ],
+    "arc_y3_shovel_news": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y3_shovel_search": [
+      "housing",
       "location",
       "relationship"
     ],

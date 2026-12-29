@@ -46,7 +46,7 @@ def check_week_flags(week, flags, picks):
         "year2_confident": diary == 0,
         "year2_conflicted": diary == 1,
         "arc_y3_father_avoidance_document_seen": stayed_out and week >= 100,
-        "father_confession_heard": entered and week == 112,
+        "father_confession_heard": False,
     }
     for key, value in expected.items():
         if flags.get(key, False) is not value:
@@ -170,8 +170,8 @@ class DoorTrace:
         echoes = {"callback_rushed_to_father_echo", "callback_sent_money_instead_echo"}
         self.check([(w, k) for w, k in self.order if k in echoes] == ([expected] if expected else []),
                    "reserved travel callback missing or doubled")
-        self.check(self.answers[PHONE][-1] == ([(112, CONFESSION)] if door < 3 else []),
+        self.check(not self.answers[PHONE][-1],
                    "wrong confession reservation")
         self.check([(w, k) for w, k in self.order if k in (CONFESSION, DOCUMENT)]
-                   == [(112, CONFESSION) if door < 3 else (100, DOCUMENT)], "wrong follow-up")
+                   == ([] if door < 3 else [(100, DOCUMENT)]), "wrong follow-up")
         return [room, way, door, mother, phone, diary]

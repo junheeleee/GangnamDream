@@ -1,5 +1,6 @@
 extends "res://tools/StoryPlaybackCheck.gd"
 
+const NewsFixture := preload("res://tools/GuarantorRouteCheck.gd")
 const Autumn := preload("res://systems/AutumnMeetings.gd")
 const AutumnFixture := preload("res://tools/AutumnMeetingsCheck.gd")
 const CausalFixture := preload("res://tools/Chapter5CausalRouteCheck.gd")
@@ -20,6 +21,16 @@ func _ready() -> void:
 	LocaleManager.set_language("ko")
 	GameState.start_new_game()
 	var initial: Dictionary = GameState.serialize().duplicate(true)
+	# Prepare the real W116 no-photograph branch before any playback
+	# fixture installs a story queue. A catalog stub cannot commit it.
+	var news := NewsFixture.new()
+	var has_news := news._prepare() and news.start_news(false, "ko")
+	news.free()
+	if not has_news:
+		_fail("Missing W116 news")
+		return
+	var news_start: Dictionary = GameState.serialize().duplicate(true)
+	GameState.call("_restore_serialized_snapshot_exact", initial, false)
 	var event_ids := PackedStringArray()
 	for event in DataRegistry.get_all_events():
 		if event.get("choices", []).size() == 1:
@@ -43,7 +54,11 @@ func _ready() -> void:
 	for id in event_ids:
 		var observations: Array[Dictionary] = []
 		GameState.call("_restore_serialized_snapshot_exact", initial, false)
-		var start: Dictionary = starts[id] if starts.has(id) else _prepare_choice_state(id)
+		var start: Dictionary
+		if id == NewsFixture.S.REPORT:
+			start = news_start
+		else:
+			start = starts[id] if starts.has(id) else _prepare_choice_state(id)
 		if starts.has(id) and id != Autumn.SCENES.nov:
 			GameState.call("_restore_serialized_snapshot_exact", start, false)
 			if not await _spawn_story_fixture(id):
@@ -65,7 +80,7 @@ func _ready() -> void:
 			BGMPlayer.enter_ambient_bed(0.0)
 			GameState.call("_restore_serialized_snapshot_exact", start, false)
 			seed(842)
-			var live := id.begins_with("chapter_card_") or id == Autumn.SCENES.nov
+			var live := id.begins_with("chapter_card_") or id in [Autumn.SCENES.nov, NewsFixture.S.REPORT]
 			if not await _spawn_story_fixture(id if live else "story_pressure"):
 				return
 			var event: Dictionary = DataRegistry.find_event(id)
@@ -73,6 +88,12 @@ func _ready() -> void:
 				event = _story.get("_current")
 				if event.get("autumn_answers") != "" or event.get("autumn_question") != "":
 					_fail("Missing live package")
+					return
+				_story.set_meta("_screenshot_qa_static_surface", true)
+			elif id == NewsFixture.S.REPORT:
+				event = _story.get("_current")
+				if event.get("guarantor", {}).get("train") != false or event.choices.size() != 1:
+					_fail("Expected news without the first-train photograph")
 					return
 				_story.set_meta("_screenshot_qa_static_surface", true)
 			elif not live:

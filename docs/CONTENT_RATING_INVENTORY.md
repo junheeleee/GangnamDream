@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 131파일 · 1888건, ID 일치
-- 패키지 사건: 1888건 · 현재 shipping 사건: 1823건 · author-only reference 원고: 65건
+- KO/EN 사건: 각각 131파일 · 1895건, ID 일치
+- 패키지 사건: 1895건 · 현재 shipping 사건: 1830건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 496장 · source raster: 625장
-- 게임 pack 대상 raster: 617장 · ImageRegistry 외부 pack 대상: 121장
+- 활성 스토리 이미지: 499장 · source raster: 628장
+- 게임 pack 대상 raster: 620장 · ImageRegistry 외부 pack 대상: 121장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 172개
-- 사건 ID SHA-256: `032ac94e837693b476f74aab2532174f4a5b77f89958c3ace951bd1eeb69f6e7`
+- 사건 ID SHA-256: `2f2ea620eb1036db0fd7da29932003915971d4be41ea5bd2ed85a63e7db55590`
 - KO/EN 엔딩 본문 SHA-256: `0cdc6b16eae7a40104eb413aedca3418db89974d9210b711656b52100c4e3f0d`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -136,7 +136,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 폭력성 | 14 / 12 | `684ac39d646c69b6d6d0f0bad7405819a45340999ca68a0007e906258c68939c` | `e473e7947e406c75bc971c9fcf1d91a74698ea7e50ee9109bcde350498eeac89` | mild |
 | 공포 | 128 / 47 | `311737ce7cb4fa77c3b97f8bba2a6fbfecd8554f41839f80b814357816b18038` | `98a7613597f5b5179492cbfc7e66b3b0fb9f117faa47e55e91ee27ed1136317a` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe` | mild, moderate |
-| 범죄 | 73 / 44 | `0a07dff13cec17d050076025b629cb172be0cc0bf0a1b1a4350cdd88e7d65e97` | `e72df9776c0dc1fee572060aaad4690779e0f0cfcbf0c2a2cb45b54370bca402` | moderate, strong |
+| 범죄 | 74 / 44 | `aad419c09b196417039ba7a6475eaa68a0c2671e216b357700a0056ef79a4ecc` | `5d5cdd361e956f3a82f52de8f97f513c637edf5a199582e65c75e4b1d3f2d236` | moderate, strong |
 | 음주·흡연·약물 | 75 / 38 | `ea2d928519935c0b372688ed9e71d102da7d5d559b6370f5301640fbda5934f6` | `8bbbcd546e93ecfb692b9a7ceb13e3f1e5f04e1a8c88fc84287aa1578439e588` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |

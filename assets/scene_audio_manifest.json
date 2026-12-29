@@ -39,6 +39,8 @@
     "sangchul_cafe_stairs": "intentional_silence",
     "sangchul_old_office_landing_w216": "intentional_silence",
     "finale_cafe_rear_papers": "intentional_silence",
+    "changwon_bath_tiles": "jjimjilbang",
+    "changwon_bath_bench": "street",
     "changwon_family_stairwell": "apartment",
     "changwon_station_arrival_gate": "intentional_silence",
     "changwon_home_medication_table": "intentional_silence",
@@ -316,6 +318,13 @@
           "arc_season_snow_daeun", "arc_season_snow_jiyeon", "ep4_tuna", "kx_seollal_sebae"
         ],
     "rendered_profile": [
+          "arc_y3_hyunsu_picnic",
+          "arc_y3_imga_cafe",
+          "arc_y3_imga_call",
+          "arc_y3_imga_chair",
+          "arc_y3_imga_seven",
+          "arc_y3_shovel_news",
+          "arc_y3_shovel_search",
           "arc_y2_autumn_store", "arc_y2_autumn_hill", "arc_y2_autumn_guest",
           "arc_y2_autumn_stall", "arc_y2_autumn_exam", "arc_y2_autumn_package",
           "arc_y2_fee_call", "arc_y2_fee_dinner",
@@ -674,6 +683,7 @@
     "intentional_silence": []
   },
   "cg": {
+    "y3_slipping_hand": {"ambience": "oneroom"},
     "y3_six_bowls": {"ambience": "oneroom"},
     "y2_door_room": {"ambience": "goshiwon_hallway"},
     "y2_door_home": {"ambience": "current_housing"},

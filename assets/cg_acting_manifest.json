@@ -3,6 +3,14 @@
   "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
+    "y3_slipping_hand": {
+      "path": "assets/cg/story/y3_slipping_hand.png",
+      "camera_role": "player_pov",
+      "story_action": "On December 31, Minjun looks down at his right hand after his chopsticks slip to the floor.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "His open palm beside the fallen chopsticks", "pose_support": "He sits beside the low table and turns his right wrist palm up, with the thumb on his right."}
+      ]
+    },
     "y3_six_bowls": {
       "path": "assets/cg/story/y3_six_bowls_v1.png",
       "camera_role": "observational_group",

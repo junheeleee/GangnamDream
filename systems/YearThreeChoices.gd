@@ -82,7 +82,9 @@ static func opening(id: String, source: String) -> String:
 	var echo: String = _last_gambling_action(state, GameState.flags.get(FREE_VISIT, {}))
 	if echo.is_empty():
 		for row in reads.get("132", []):
-			if row.event_id == "arc_sangchul_reckoning":
+			if row.event_id == "arc_y3_imga_cafe":
+				echo = ["report","enough","leverage","debt","silence","walk"][int(row.choice_index)]
+			elif row.event_id == "arc_sangchul_reckoning":
 				echo = ["report", "enough", "leverage", "debt"][int(row.choice_index)]
 			elif row.event_id == "arc_sangchul_stairwell" and row.choice_index == 0:
 				echo = "walk"

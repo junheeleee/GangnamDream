@@ -67,7 +67,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         "max_mental", "has_item", "daeun_photo_ready", "daeun_recall_ready",
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -178,6 +178,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
     require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
+    require(type(conditions.get("daeun_weekend", False)) is bool, where + " April visit")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
     if "player_route" in conditions:
         require(conditions["player_route"] in ("none", "직장형", "투자형", "창업형"), where + " player route")
@@ -388,7 +389,17 @@ def validate(table, main):
     require(isinstance(slots, dict), "slots")
     _autumn_call(block, slots)
     _family_call(slots)
-    calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door")]
+    picnic = (ROOT / "systems/HanRiverPicnic.gd").read_text(encoding="utf-8")
+    flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
+    require('pick("april_sunday", GameState.turn, GameState.flags)' in picnic
+            and 'PICNIC.due()' in flow and 'roots.push_front(PICNIC.ID)' in flow,
+            "April Sunday must use the story schedule")
+    guarantor = (ROOT / "systems/GuarantorStory.gd").read_text(encoding="utf-8")
+    family_slots = ["shovel", "imga", "imga_dawn"]
+    require(all(guarantor.count(f'SCHEDULE.pick("{slot}",') == 1 for slot in family_slots)
+            and "GUARANTOR.prepend(roots)" in flow, "unwired guarantor story")
+    calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door"), (None, "april_sunday")]
+    calls += [(None, slot) for slot in family_slots]
     require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
@@ -656,6 +667,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None, local_pa
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
         # The legacy simulation never enters a FullStoryFlow session.
+        if c.get("daeun_weekend", False) != bool(state.flags.get("daeun_april_weekend")):
+            return False
         if c.get("full_run", False):
             return False
         # FullStoryFlow alone checks meeting dates, Hanbit applications and

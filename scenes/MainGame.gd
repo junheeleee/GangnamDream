@@ -7658,9 +7658,9 @@ func _begin_month_story_and_render():
 		if YEAR_ONE_FILM.photo_due(GameState.turn):
 			_go_story_mode([YEAR_ONE_FILM.PHOTO])
 			return
-		var career_source := GameState.CAREER_CONTRACT.quiet_week_source()
-		if not career_source.is_empty():
-			_go_story_mode([career_source])
+		var quiet_source := STORY_SCHEDULER.quiet_week_source()
+		if not quiet_source.is_empty():
+			_go_story_mode([quiet_source])
 			return
 		# The verdict, petition, health scenes and contracts keep their reserved weeks.
 		var night := YEAR_FIVE_FILM.first_night(GameState.turn)
@@ -8578,14 +8578,14 @@ func _story_graph_contract_event_id(
 
 	# M33 is a reserved table-chain. The optional card prelude follows directly
 	# into the confrontation, so it cannot push the truth decision into M34.
-	if t == 132 \
+	if t == 132 and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("arc_sangchul_confrontation_seen", false) \
 			and f.get("sangchul_confronted", false) \
 			and not f.get("arc_sangchul_reckoning_seen", false) \
 			and not f.get("sangchul_truth_buried", false) \
 			and not f.get("sangchul_quietly_distanced", false):
 		return "arc_sangchul_reckoning"
-	if t == 132 \
+	if t == 132 and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("sangchul_truth_known", false) \
 			and not f.get("sangchul_confronted", false) \
 			and not f.get("sangchul_truth_buried", false) \
@@ -8795,7 +8795,7 @@ func _jaehyuk_investment_event_id(week: int, flags: Dictionary) -> String:
 				return "arc_jaehyuk_wait"
 		if week >= 108:
 			return "arc_jaehyuk_hyunsu_warning"
-	if week >= 116 and GameState.cast_has_flag("jaehyuk", "invested"):
+	if week >= 116 and GameState.cast_has_flag("jaehyuk", "invested") and not STORY_SCHEDULER.uses_guarantor_story(flags):
 		return "arc_jaehyuk_04a_ghost"
 	return ""
 
@@ -9029,14 +9029,10 @@ func _next_arc_id(
 	if not daeun_future.is_empty():
 		return daeun_future
 
-	# ── 다은 05 — 함께 가는 경로 (committed 이후 일상) ──
-	if t >= 96 and not VISITS.daeun_ended() and f.get("daeun_close_bond", false) \
-			and not f.get("arc_daeun_05_together_seen", false):
-		return "arc_daeun_05_together"
 	# ── 조기 연인 특별씬 '그 밤' — 사귄 뒤 관계가 무르익은 시점 (성숙 페이드아웃) ──
 	if t >= 116 and VISITS.local_partner(t)=="daeun" \
 			and GameState.get_cast_affinity("daeun") >= 45 \
-			and not f.get("arc_daeun_first_night_seen", false) \
+			and not f.get("daeun_april_weekend", false) and not f.get("arc_daeun_first_night_seen", false) \
 			and LIVING.EVENINGS.ready("feelings", t, father_is_passed):
 		return "arc_daeun_first_night"
 	# ── 프로포즈 — 최고 호감의 연인에게 (결혼 진엔딩 게이트). Y4(t≥150)부터 열어
@@ -9099,7 +9095,7 @@ func _next_arc_id(
 
 	# ── 아버지 고백 — 빚의 소개인 임상철 (방문 + 상철 커피 이후면 충분)
 	# arc_sangchul_02_seen: 커피 1회로 임상철 이름 인식 가능 (03 네트워크 불요)
-	if t >= 102 and not father_is_passed \
+	if t >= 102 and not father_is_passed and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("visited_father", false) \
 			and f.get("arc_father_05_seen", false) \
 			and f.get("arc_sangchul_02_seen", false) \
@@ -9114,7 +9110,7 @@ func _next_arc_id(
 		return "arc_jiyeon_03b_lunch"
 
 	# ── 추론 발견 경로 — 한도원건설 단서로 스스로 진실에 닿는 씬 (지력55+ 또는 비정통 경향) ──
-	if t >= 104 and f.get("arc_sangchul_03_seen", false) \
+	if t >= 104 and f.get("arc_sangchul_03_seen", false) and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and (GameState.intelligence >= 55 or GameState.route_unorthodox > 20) \
 			and not f.get("sangchul_truth_known", false) \
 			and not f.get("arc_sangchul_deduction_seen", false):
@@ -9126,7 +9122,7 @@ func _next_arc_id(
 
 	# ── 알면서도 — 3장에서 진실을 안 채 상철을 계속 이용하는 구간 ──
 	# 사람이 도구가 되는 순간: 알고도 멈추지 않는다.
-	if t >= 112 and t <= 128 and f.get("sangchul_truth_known", false) \
+	if t >= 112 and t <= 128 and f.get("sangchul_truth_known", false) and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("arc_sangchul_human_seen", false) \
 			and not f.get("arc_sangchul_confrontation_seen", false) \
 			and not f.get("arc_sangchul_known_offer_seen", false):
@@ -9138,7 +9134,7 @@ func _next_arc_id(
 	# ── 인물망 크로스빔: 재혁 ↔ 상철 — 두 포식자가 한 종(種)임을 화면에서 ──
 	# 재혁의 '피해자→운영자' 고백(01b)과 상철의 humanizing 씬을 둘 다 본 뒤,
 	# 상철이 재혁에게서 자기 젊은 날을 알아본다. 거울이 플레이어 쪽으로도 돈다.
-	if t >= 124 and f.get("arc_jaehyuk_01b_seen", false) \
+	if t >= 124 and f.get("arc_jaehyuk_01b_seen", false) and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("arc_sangchul_human_seen", false) \
 			and not f.get("arc_sangchul_confrontation_seen", false) \
 			and not f.get("arc_jaehyuk_sangchul_echo_seen", false):
@@ -9216,17 +9212,17 @@ func _next_arc_id(
 	var investment_followup := _jaehyuk_investment_event_id(t, f)
 	if not investment_followup.is_empty():
 		return investment_followup
-	if GameState.cast_has_flag("jaehyuk", "suspected") \
+	if GameState.cast_has_flag("jaehyuk", "suspected") and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and not GameState.has_deferred_event("arc_jaehyuk_04b_counter") \
 			and not f.get("arc_jaehyuk_counter_seen", false) and t >= 116:
 		return "arc_jaehyuk_04b_counter"
 	# ── 사기 당한 후 재기 — ghost 이후, 사후처리 전 ──
 	# [유물 해금] 포장마차 셀카를 가진 채 ghost 발각 직후 — 그날 밤의 진실
-	if t >= 116 and f.get("arc_jaehyuk_ghost_seen", false) \
+	if t >= 116 and f.get("arc_jaehyuk_ghost_seen", false) and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and GameState.has_item("artifact_jaehyuk_photo") \
 			and not f.get("arc_jaehyuk_photo_in_dark_seen", false):
 		return "arc_jaehyuk_photo_in_dark"
-	if t >= 124 and f.get("arc_jaehyuk_ghost_seen", false) \
+	if t >= 124 and f.get("arc_jaehyuk_ghost_seen", false) and not STORY_SCHEDULER.uses_guarantor_story(f) \
 			and f.get("jaehyuk_scammed", false) \
 			and not f.get("arc_jaehyuk_standup_seen", false):
 		return "arc_jaehyuk_04c_stand_up"

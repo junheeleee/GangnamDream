@@ -240,5 +240,20 @@
         "result_text": "\"I'll be waiting, hyung!\"\n\nWhen the call ended, the room went quiet.\n\nHe was the one who had said there would be good news. {name} sat down at his desk again. The face in the dark screen looked tired."
       }
     ]
+  },
+  {
+    "id": "arc_y3_hyunsu_picnic",
+    "title": "Two Hours Early",
+    "description": "“Hyung! Over here!”",
+    "choices": [
+      {
+        "text": "Put it next to the target amount",
+        "result_text": "It was a tight fit, so he moved the paper over a little. He had never moved it before."
+      },
+      {
+        "text": "Put it next to the door",
+        "result_text": "He would see it every time he left. When he reached to turn off the light, there was Hyunsu’s sneeze."
+      }
+    ]
   }
 ]

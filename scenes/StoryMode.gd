@@ -476,6 +476,9 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 const DOOR := preload("res://systems/FamilyDoor.gd")
 const DOOR_VIEW := preload("res://systems/FamilyDoorPlayback.gd")
@@ -646,7 +649,7 @@ func _gallery_replay_event_allowed(event_id: String) -> bool:
 	if not _read_only_replay or event_id.is_empty() \
 			or _gallery_replay_snapshot.is_empty():
 		return false
-	if _gallery_replay_snapshot.has("autumn"):
+	if _gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"):
 		return event_id == _gallery_replay_root_id
 	if _gallery_replay_root_id == DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID:
 		var allowed: Array[String] = [
@@ -3036,6 +3039,14 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.get(JIYEON_SPEECH.TICKET, false):
+		resume_context[JIYEON_SPEECH.TICKET] = true
+	if _current.has("weekend"):
+		resume_context.weekend = _current.weekend.duplicate()
+	if _current.has("picnic"):
+		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("guarantor"):
+		resume_context.guarantor = _current.guarantor.duplicate()
 	if _current.has("deadline"):
 		resume_context.deadline = _current.deadline.duplicate()
 	if _current.has("family_door"):
@@ -3449,6 +3460,26 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 	elif has_source_position:
 		var saved_source := int(context.get("source_paragraph_index", 0))
 		var saved_progress := float(context.get("source_text_progress", 0.0))
+		# W132's fourth reply replaced one transfer paragraph with two
+		# account-number lines. Resume the replacement from the start or
+		# stay on the same evening line, with or without the coffee memory.
+		if result_phase and _current.get("id") == GUARANTOR.I.CAFE and _pending_result_choice_index == 3 \
+				and saved_source_count in [12, 14] and current_source_count == saved_source_count + 3:
+			# Align completed lines with the cursor so a page read before
+			# saving cannot appear twice. Do not synthesize unread lines.
+			for i in range(_dialogue_log_entries.size() - 1, -1, -1):
+				var entry: Dictionary = _dialogue_log_entries[i]
+				if entry.event_serial != _dialogue_log_event_serial or entry.kind != "result" or entry.choice_index != 3:
+					continue
+				if entry.source_paragraph_index > 5:
+					entry.source_paragraph_index += 1
+				elif entry.source_paragraph_index == 5 and saved_source == 5:
+					_dialogue_log_entries.remove_at(i)
+			if saved_source == 5:
+				saved_progress = 0.0
+				was_typing = true
+			elif saved_source > 5:
+				saved_source += 1
 		var bounds := _exchange_pages(saved_source, int(context.get("exchange_index", -1)))
 		if bounds.x >= 0:
 			var span := _exchange_progress(bounds)
@@ -3573,7 +3604,7 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# This notice has no score. Loading its text isn't a fresh paper action;
 		# a still-unread return clause can own the later live one-shot instead.
 		BGMPlayer.enter_ambient_bed(0.0)
-	elif str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	elif not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		# Restore the sustained score only if the authored entrance was passed.
 		# No contact, police, or navigation one-shot belongs to resume.
 		if result_phase or source_paragraph_index >= 2 or phase == "choices":
@@ -4220,6 +4251,8 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
 	const SHOP := preload("res://systems/DaeunStore.gd")
+	if _read_only_replay and _gallery_replay_snapshot.has("weekend") and id == _gallery_replay_root_id:
+		return WEEKEND.replay(_gallery_replay_snapshot,LocaleManager.language)
 	if _read_only_replay and _gallery_replay_snapshot.has("autumn") and id == _gallery_replay_root_id:
 		return AUTUMN.new().replay(_gallery_replay_snapshot, LocaleManager.language)
 	if id.begins_with("callback_"):
@@ -4245,6 +4278,12 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if GUARANTOR.owns(id):
+				return GUARANTOR.resume(source,_pending_restore_context,result_page,LocaleManager.language)
+			if id == PICNIC.ID:
+				return PICNIC.resume(source,_pending_restore_context,result_page,LocaleManager.language)
+			if id == WEEKEND.SCENE.ID:
+				return WEEKEND.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id in DEADLINE.SCENE.EPISODE:
 				return DEADLINE.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id in DOOR.H.ORDER:
@@ -4271,6 +4310,12 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 				break
 	elif result_page:
 		reading = JIYEON_SPEECH.at_result(id)
+	elif id == LATER_OUTINGS.JIYEON_DEPARTURE and _pending_restore_context.get("event_id") == id:
+		if not _pending_restore_context.get(JIYEON_SPEECH.TICKET, false):
+			var original := source.duplicate()
+			original.legacy_ticket = true
+			return original
+		reading = JIYEON_SPEECH.live(id)
 	else:
 		reading = JIYEON_SPEECH.live(id)
 	return JIYEON_SPEECH.spoken_event(source, reading)
@@ -4282,6 +4327,18 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("guarantor") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return GUARANTOR.resume(localized,saved,_pending_after_result,LocaleManager.language)
+	if _current.has("picnic") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return PICNIC.resume(localized,saved,_pending_after_result,LocaleManager.language)
+	if _current.has("weekend") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return WEEKEND.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("deadline") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -4487,7 +4544,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
-		source = LATER_OUTINGS.result(id, idx, source)
+		source = LATER_OUTINGS.result(id, idx, source, _current.get(JIYEON_SPEECH.TICKET, false))
 		if id == YEAR_ONE_CONTINUITY.RACE_WARNING and idx == 1:
 			source = YEAR_ONE_CONTINUITY.line("race_slip_loss")
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
@@ -5148,7 +5205,7 @@ func _w188_direct_choice_is_valid(event: Dictionary = {}) -> bool:
 		and not str(choice.get("result_text")).strip_edges().is_empty()
 
 func _uses_plain_continue(event_id: String) -> bool:
-	if event_id == AUTUMN.SCENES.nov or (_read_only_replay and _gallery_replay_snapshot.has("autumn")):
+	if event_id == AUTUMN.SCENES.nov or (_read_only_replay and (_gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"))):
 		return true
 	return event_id in [
 		PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
@@ -6090,7 +6147,7 @@ func _load_next_event():
 		== DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID
 	if not _read_only_replay and not is_continuous_fragment:
 		if MetaProgression.is_gallery_replay_root(event_id):
-			if not delays_first_bill_unlock:
+			if not delays_first_bill_unlock and not _current.has("weekend"):
 				# Pair creation owns the only meta write. A valid earlier pair is a
 				# write-once no-op; damaged legacy data is repaired only here, at a
 				# trusted live encounter before the first rendered paragraph.
@@ -7611,7 +7668,7 @@ func _render_current():
 			and str(_current.get("background", "")) == "current_housing":
 		BGMPlayer.set_ambience(_first_bill_replay_housing_ambience())
 		BGMPlayer.set_season_ambience("")
-	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	if not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		# A preceding event's score must not make the reported investigation
 		# sound like the later face-to-face encounter has already begun.
 		BGMPlayer.enter_ambient_bed(0.0)
@@ -7680,7 +7737,7 @@ func _render_current():
 		_autumn_present(0, true)
 	if w53_network and str(_pending_restore_context.get("event_id", "")) != W53_SANGCHUL_NETWORK:
 		_apply_w53_network_surface()
-	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	if not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		_apply_w117_counter_surface(false, true)
 	if _pending_restore_context.is_empty() \
 			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion and not _resume_first_year_room_only() \
@@ -9430,7 +9487,7 @@ func _sync_departure_speaker() -> void:
 	if message and not _showing_choices and not _story_nameplate_hidden():
 		if _pending_after_result and source == 0:
 			speaker = LocaleManager.localize_player_name(_story_player_display_name())
-		elif not _pending_after_result and source == 1:
+		elif not _pending_after_result and source == (2 if _current.get(JIYEON_SPEECH.TICKET, false) else 1):
 			speaker = str(ImageRegistry.get_person_info("jiyeon_normal").get("name", ""))
 	_place_story_name(false)
 	_name_tag.text = speaker
@@ -11969,7 +12026,7 @@ func _gallery_choice_was_visible(event_id: String, choice_index: int) -> bool:
 	if _gallery_replay_snapshot.is_empty() \
 			or event_id.is_empty() or choice_index < 0:
 		return false
-	if _gallery_replay_snapshot.has("autumn"):
+	if _gallery_replay_snapshot.has("autumn") or _gallery_replay_snapshot.has("weekend"):
 		return event_id == _gallery_replay_root_id and choice_index == 0
 	var raw_by_event: Variant = _gallery_replay_snapshot.get(
 		"visible_choice_indices", {})
@@ -12405,10 +12462,25 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("deadline"):
+	if _current.has("guarantor"):
+		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
+			return
+		var next := GUARANTOR.advance(_current,idx,LocaleManager.language)
+		if next.is_empty():
+			return
+		if not next.has("guarantor_choice"):
+			_advance_prompt(next,idx)
+			return
+		_current = next
+		EventManager.current_event = next
+		idx = next.guarantor_choice
+		choices = next.choices
+		choice = choices[idx]
+	if _current.has("picnic") or _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
 		if _read_only_replay or not _showing_choices:
 			return
-		var next := DEADLINE.advance(_current,idx,LocaleManager.language)
+		var episode := PICNIC if _current.has("picnic") else (WEEKEND if _current.has("weekend") else DEADLINE)
+		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():
 			return
 		if not next.has("family_result_pages"):

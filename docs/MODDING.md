@@ -342,6 +342,8 @@ python3 tools/generate_mod_manifest.py --check
 | background | `burnout` | `backgrounds/burnout_hospital_room.png` | 1280x800 |
 | background | `cafe` | `backgrounds/cafe_seoul.png` | 1280x800 |
 | background | `casino` | `backgrounds/casino_interior.png` | 1280x800 |
+| background | `changwon_bath_bench` | `backgrounds/changwon_bath_bench.png` | 1586x992 |
+| background | `changwon_bath_tiles` | `backgrounds/changwon_bath_tiles.png` | 1586x992 |
 | background | `changwon_family_stairwell` | `backgrounds/changwon_family_stairwell_v1.png` | 1280x800 |
 | background | `changwon_holiday_table_three` | `backgrounds/changwon_holiday_table_three.png` | 1587x991 |
 | background | `changwon_holiday_table_two` | `backgrounds/changwon_holiday_table_two.png` | 1587x991 |
@@ -631,6 +633,7 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `y2_door_room` | `cg/story/y2_door_room_v1.png` | 1586x992 |
 | cg | `y2_door_ward` | `cg/story/y2_door_ward_v1.png` | 1586x992 |
 | cg | `y3_six_bowls` | `cg/story/y3_six_bowls_v1.png` | 1585x992 |
+| cg | `y3_slipping_hand` | `cg/story/y3_slipping_hand.png` | 1586x992 |
 | cg | `yoon_landing` | `cg/story/yoon_landing.png` | 1586x992 |
 | cg | `cg_y5_three_in_room` | `cg/y5_three_in_room_v2.png` | 1280x800 |
 | portrait | `jiyeon_offer_umbrella` | `characters/jiyeon_offer_umbrella.png` | 768x1024 |

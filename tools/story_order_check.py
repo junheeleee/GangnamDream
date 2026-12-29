@@ -21,6 +21,10 @@ import zlib
 
 import full_story_policy_run as policy
 from story_order_door import DoorTrace
+from story_order_guarantor import (GuarantorTrace, carry_report, apply_guarantor,
+                                    check_controls as check_guarantor_controls)
+from story_order_weekend import WeekendTrace, apply_weekend, check_controls as check_weekend_controls
+from story_order_spring import SpringTrace, apply_spring, check_controls as check_spring_controls
 from story_order_deadline import STRAIN, DeadlineTrace, apply_deadline, check_controls as check_deadline_controls
 from story_order_visit import (ALTERNATES, PARENT, changed_route, check_family_controls,
                                check_recovery, recovery_cases)
@@ -29,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "story_order_reference.json"
 FAMILY_RECORDING = "4dcaed6a93db8f53ac8f28e2adabc643b3efdeb0b1e3887b0a71859d5fafb70d"
 DEADLINE_RECORDING = "599617ca4a76b99a41782d11cbcbaf79e3bed59372b47af269b0232b2736a03c"
+WEEKEND_RECORDING = "9997e00bde4d4a98a0324ae28cd20eecc032a289d420f0926863d193a7e4b72d"
 WEEKS = 240
 FPS = 60
 FEE_STEPS = ["arc_y2_fee_" + step for step in ("invoice", "price", "dinner", "taxi", "call")]
@@ -111,7 +116,7 @@ def open_trace(folder, name):
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
             reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None,
-            autumn=None, family=None, health=None, deadline=None):
+            autumn=None, family=None, health=None, deadline=None, weekend=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -124,6 +129,9 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     digest = hashlib.sha256()
     visit = DoorTrace(name) if family is not None else None
     friday = DeadlineTrace(name, deadline) if deadline is not None else None
+    trip = WeekendTrace(name, weekend) if deadline is not None else None
+    spring = SpringTrace(name)
+    guarantor = GuarantorTrace(name)
     paid = []
     meetings = []
     terminal = []
@@ -147,6 +155,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                     and row["state_injection"] is False and final is None,
                     f"{name}: invalid trace identity at row {index}")
             if visit is not None:
+                guarantor.observe(kind, week, data)
                 visit.observe(kind, week, data)
             if kind == "run_start":
                 start = index == 1 and data.get("fresh_title") and not data.get("save_loaded")
@@ -154,8 +163,10 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                spring.observe(week, data["state_after"])
                 if friday is not None:
                     friday.observe(week, data["state_after"])
+                    trip.observe(week, data["state_after"])
                 if health is not None:
                     health.append(data["state_after"]["health"])
                 if autumn is not None:
@@ -174,13 +185,20 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                                 f"{name}: different partner after the exam")
                     if visit is not None and name in ACQUISITIONS and week in (159, 161):
                         target = {159: 98, 161: 100}[week] if friday else 100
-                        require(state["health"] == target, f"{name}: changed condition before the new sale")
+                        if weekend is not None:
+                            target = weekend["health"][str(week)]
+                        require(state["health"] == target, f"{name}: changed condition before the ending")
                     if visit is None and name in ACQUISITIONS and week in (178, 226):
                         require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
                     if visit is not None and name == CHASE and health is None and week in (170, 187):
-                        # After the new W108 refusal path, both chase controls postpone the W178 checkup.
-                        target = {170: 72, 187: 64 if friday else 88}[week]
-                        require(state["health"] == target, f"{name}: changed chase health")
+                        # Both chase controls now defer the W136 checkup after repayment.
+                        # Pin the observed decision as well as the two later health readings.
+                        if friday is not None:
+                            require([136, "health_checkup_00", 1] in choices,
+                                    f"{name}: expected to put off the W136 checkup")
+                        target = 72 if week == 170 else (73 if friday is not None else 88)
+                        require(state["health"] == target,
+                                f"{name}: W{week} health {state['health']}, expected {target}")
                     if visit is None and name == CHASE and week in (170, 187):
                         hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
                         require(state["health"] == hp, f"{name}: changed condition before crisis")
@@ -235,8 +253,17 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     # Compare its ordered scenes separately from the closed weeks.
     completed = list(range(1, duration + 1))
     if duration != WEEKS:
-        # The same two jobs can sell earlier after the family visit.
+        # Removing the disclosure frees W102 for the startup offer.
         sale = autumn is not None and name in ACQUISITIONS
+        if weekend is not None and weekend["ending"] == "burnout":
+            sale = False
+            require(name in ACQUISITIONS and duration == 177
+                    and not terminal
+                    and [102, "drama_startup_offer", 0] in choices
+                    and [158, "work_burnout_monday", 0] in choices
+                    and [159, "drama_burnout_warning", 0] in choices
+                    and not any(c[1] == "startup_acquisition_offer" for c in choices),
+                    f"{name}: wrong startup or burnout history")
         if sale:
             require(duration == (161 if visit is not None else 226) and terminal == ["startup_acquisition_offer"],
                     f"{name}: missing the acquisition meeting")
@@ -261,9 +288,15 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 f"{name}: changed decisions before the reunion")
     flags = final["flags"]
     if autumn is not None:
-        check_autumn_run(name, autumn, meetings, choices, final, sale_week=162 if visit is not None else 227)
+        sale_week = 162 if visit is not None else 227
+        if weekend is not None and weekend["ending"] != "startup_exit":
+            sale_week = None
+        check_autumn_run(name, autumn, meetings, choices, final, sale_week=sale_week)
     if friday is not None:
         friday.verify(final, choices, fingerprint)
+        trip.verify(final, choices, fingerprint)
+        spring.verify(final, choices)
+        guarantor.verify(final, weeks)
     if visit is not None:
         require(fingerprint([row for row in choices if row[0] < 89]) == family["before"],
                 f"{name}: changed answer before the first visit")
@@ -956,7 +989,7 @@ def check_autumn_run(name, patch, rows, choices, final, *, sale_week=227):
         if len(rows[0][2]) == 4:
             require(rows[0][3] == (0 if goal == [1] else -500),
                     f"{name}: coin returned without a promise or amount missing")
-    if name in ACQUISITIONS:
+    if name in ACQUISITIONS and sale_week is not None:
         require(choices[-1] == [sale_week, "startup_acquisition_offer", 0],
                 f"{name}: left without accepting the offer")
 
@@ -1095,6 +1128,7 @@ def verify(root, reference, profiles, family, controls):
                                jeongseon=reference["jeongseon"]["routes"][name],
                                autumn=reference["autumn"]["routes"][name],
                                family=family["campaigns"][name], deadline=friday[name],
+                               weekend=reference["weekend"].get(name),
                                paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
@@ -1147,7 +1181,7 @@ def verify(root, reference, profiles, family, controls):
             full[side] = run
     check_recovery(family["selections"], choices, hp, endings)
     require(len(full) == 17, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK same seed, first differing reply W167, W213 burnout vs W240")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W212, W218 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -1188,7 +1222,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 traces=6")
 
 
 def test_trace_formats():
@@ -1344,7 +1378,23 @@ def main():
     require(fingerprint(friday) == DEADLINE_RECORDING, "unreviewed Friday recording")
     reference = apply_deadline(before_friday, friday, fingerprint, controls)
     reference["deadline"] = friday["campaigns"]
+    weekend = load(HERE / "story_order_weekend.json")
+    require(fingerprint(weekend) == WEEKEND_RECORDING, "unreviewed weekend recording")
+    before_weekend = reference
+    reference = apply_weekend(before_weekend, weekend, fingerprint)
+    spring = load(HERE / "story_order_spring.json")
+    require(fingerprint(spring) == "404c7056aaeedbf98f95dd0e52ceb11c7e49d06ab6e7d28aeba779b03f74c648", "unreviewed spring recording")
+    before_spring = reference
+    reference = apply_spring(before_spring, spring, fingerprint)
+    before_guarantor = reference
+    guarantor = load(HERE / "story_order_guarantor.json")
+    require(fingerprint(guarantor) == "2c99fd58a7be7b7db5c48cb7af678e522c54a31622bf05e0a04ec41af35fe921", "unreviewed guarantor recording")
+    reference = apply_guarantor(before_guarantor, guarantor, fingerprint)
+    carry_report(controls, reference, fingerprint)
     if args.self_test:
+        check_weekend_controls(before_weekend, weekend, fingerprint)
+        check_spring_controls(before_spring, spring, fingerprint)
+        check_guarantor_controls(before_guarantor, guarantor, fingerprint)
         check_deadline_controls(before_friday, friday)
         check_family_controls(previous_visits, family)
         check_autumn_controls(pre_autumn, autumn)

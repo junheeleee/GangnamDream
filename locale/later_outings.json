@@ -404,5 +404,33 @@
     "ja": "土曜の夜七時、考試院の路地の奥にあるクッパ屋。先に来て壁際の席に座っていたヒョンスが、向かいの椅子から上着を取って膝にのせた。",
     "zh-CN": "周六晚上七点，考试院那条巷子尽头的汤饭店里，贤秀已经在靠墙的桌边坐下了。他拿起对面椅子上的外套，放在自己腿上。",
     "zh-TW": "週六晚上七點，考試院那條巷子盡頭的湯飯店裡，賢秀已經坐在靠牆的位子上了。他拿起對面椅子上的外套，放在自己腿上。"
+  },
+  "couple_ticket_1": {
+    "ko": "“나오지 말라니까요.” 바로 하나가 더 왔다. “한 시간 남았어요. 저는 개찰구 앞이에요.”",
+    "en": "“I told you not to come.” Another one came right away. “There’s an hour left. I’m by the gate.”",
+    "ja": "「来ないでって言ったのに」すぐにもう一つ届いた。「あと一時間あります。改札の前です」",
+    "zh-CN": "“不是叫你别来嘛。”马上又来了一条。“还有一小时。我在检票口前。”",
+    "zh-TW": "「不是叫你別來嗎。」馬上又來了一則。「還有一小時。我在驗票口前。」"
+  },
+  "couple_gate_text_0": {
+    "ko": "“잘 가요. 도착하면 전화해요.” 지연이 까치발을 들었다. 입술이 닿았다가 떨어졌다. “이건 전화로 못 하니까요.” 개찰구 너머로 손이 한 번 더 올라왔다.",
+    "en": "“Take care. Call me when you get there.” Jiyeon rose onto her toes. Their lips touched and parted. “I can’t do that over the phone.” Beyond the gate, her hand went up once more.",
+    "ja": "「気をつけて。着いたら電話ください」ジヨンがつま先で立った。唇が触れて離れた。「これは電話じゃできないので」改札の向こうで、もう一度手が上がった。",
+    "zh-CN": "“路上小心。到了给我打电话。”智妍踮起脚。两人的嘴唇碰了一下就分开了。“这个电话里做不了嘛。”过了检票口，她又挥了一次手。",
+    "zh-TW": "「路上小心。到了打電話給我。」智妍踮起腳。兩人的嘴唇碰了一下就分開了。「這個電話裡做不到嘛。」過了驗票口，她又揮了一次手。"
+  },
+  "couple_gate_text_1": {
+    "ko": "“지연 씨가 고른 거면 됐어요.” “안 붙잡네요.” “붙잡으면 안 갈 거예요?” “갈 거예요.” 지연은 그렇게 말하면서 {name}의 소매를 잡고 있었다. 탑승 안내가 나오고서야 놓았다.",
+    "en": "“If it’s what you chose, that’s enough for me.” “You’re not going to stop me?” “If I did, would you stay?” “No.” She was holding on to {name}’s sleeve as she said it. She let go only when they called for boarding.",
+    "ja": "「ジヨンさんが選んだことなら、それでいいです」「引き止めないんですね」「引き止めたら、行きませんか？」「行きます」そう言いながら、ジヨンは{name}の袖をつかんでいた。乗車の案内が流れて、やっと放した。",
+    "zh-CN": "“你自己选的，那就够了。”“你都不留我。”“我留你，你就不走了吗？”“还是走。”智妍嘴上这么说，手却拉着{name}的袖子。直到广播通知上车，她才松开。",
+    "zh-TW": "「妳自己選的，那就夠了。」「你都不留我。」「我留妳，妳就不走了嗎？」「還是會走。」智妍嘴上這麼說，手卻拉著{name}的袖子。直到廣播通知上車，她才放開。"
+  },
+  "couple_gate_text_2": {
+    "ko": "“안 가면 안 돼요?” 지연은 고개를 저었다. 그러고는 {name}을 꼭 안았다. “제 이름으로 해 보고 싶어요.” 개찰구를 지나서도 세 번을 돌아봤다.",
+    "en": "“Can’t you stay?” Jiyeon shook her head. Then she hugged {name} tight. “I want to try it under my own name.” Even past the gate, she looked back three times.",
+    "ja": "「ここにいてもらえませんか？」ジヨンは首を振った。それから{name}をぎゅっと抱きしめた。「自分の名前でやってみたいんです」改札を通ってからも、三度振り返った。",
+    "zh-CN": "“能不能不走？”智妍摇了摇头，然后紧紧抱住{name}。“我想用自己的名字试一试。”过了检票口，她还回头看了三次。",
+    "zh-TW": "「可不可以不走？」智妍搖了搖頭，然後緊緊抱住{name}。「我想用自己的名字試試看。」過了驗票口，她還回頭看了三次。"
   }
 }

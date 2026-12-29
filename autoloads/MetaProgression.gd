@@ -454,6 +454,16 @@ func validate_scene_replay_snapshot(scene_id: String, snapshot: Variant) -> Dict
 			return {}
 		return DEMO_CORE_LOOP_V2.validated_complete_first_bill_replay_snapshot(
 			decoded as Dictionary)
+	if common.has("weekend"):
+		if not _dictionary_has_exact_string_keys(common, [
+				"schema","scene_id","player_name","turn","moral_tint","housing","weekend","weekend_answer"]):
+			return {}
+		if not preload("res://systems/DaeunWeekend.gd").valid_memory(common):
+			return {}
+		common.turn = int(common.turn)
+		common.weekend_answer = int(common.weekend_answer)
+		common.schema = SCENE_REPLAY_SCHEMA
+		return common
 	if common.has("autumn"):
 		# This format owns one read-only scene, never the old multi-choice
 		# closure. An exam rejection or attending as a friend is not a kiss.

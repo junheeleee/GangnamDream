@@ -78,6 +78,8 @@ static func advance(key: String, step: String) -> bool:
 	return true
 
 static func page(key: String) -> String:
+	if key == "ticket" and stage(key) == 1 and VISITS.exam_couple():
+		return line("couple_ticket_1")
 	return line(key + "_" + str(stage(key)))
 
 static func location(key: String, source: String) -> String:
@@ -96,9 +98,10 @@ static func choice(id: String, idx: int, original: String) -> String:
 		return line("fee_question")
 	return original
 
-static func result(id: String, idx: int, original: String) -> String:
+static func result(id: String, idx: int, original: String, exam_ticket: bool = false) -> String:
 	if id == JIYEON_DEPARTURE and stage("ticket") == 2:
-		return line("gate_text_" + str(idx))
+		var prefix := "couple_" if exam_ticket else ""
+		return line(prefix + "gate_text_" + str(idx))
 	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
 		return line("fee_answer") + "\n\n" + original
 	if id == "arc_jaehyuk_03_pitch" and idx == 2 and stage("pitch") == 2:

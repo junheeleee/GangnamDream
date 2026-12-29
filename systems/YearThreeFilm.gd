@@ -3,6 +3,7 @@ extends RefCounted
 
 const FILM := preload("res://systems/YearOneFilm.gd")
 
+const CAFE := "arc_y3_imga_cafe"
 const RECKONING := "arc_sangchul_reckoning"
 const BURIED_SILENCE := "arc_sangchul_buried_silence"
 const STAIRWELL := "arc_sangchul_stairwell"
@@ -18,6 +19,7 @@ const COST_DISTANCED := "arc_y3_cost_after_distanced"
 const RECKONING_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID]
 const ALL_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID, COST_BURIED, COST_DISTANCED]
 
+const PRICE_READY := "imga_price_ready"
 const NEWS := "arc_sangchul_year3"
 const TRUTH_FATHER := "arc_y3_truth_heard_by_father"
 const TRUTH_NONE := "arc_y3_truth_heard_by_none"
@@ -35,7 +37,11 @@ static func scheduled(week: int, father_passed: bool) -> String:
 			if FILM.read(id):
 				return ""
 		return cost_scene()
-	if week in TRUTH_WEEKS and not FILM.read(TRUTH_FATHER) and not FILM.read(TRUTH_NONE) and confronted():
+	if week in TRUTH_WEEKS and not FILM.read(TRUTH_FATHER) and not FILM.read(TRUTH_NONE):
+		if GameState.flags.get(PRICE_READY,false):
+			return "" if father_passed else TRUTH_FATHER
+		if not confronted():
+			return ""
 		# W134 기사 뒤 아버지에게 전화한 판만, 아버지가 그 진실을 직접 듣는다.
 		if not father_passed and FILM.choice_receipt(NEWS).get("choice_index") == 1:
 			return TRUTH_FATHER
@@ -43,11 +49,29 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	return ""
 
 
+# The cafe combines the four answers and the two ways of leaving. A
+# scheduled or unfinished conversation is not proof of the player's answer.
+static func _cafe_cost() -> String:
+	var row := FILM.choice_receipt(CAFE)
+	if row.get("turn") != 132 or not row.get("guarantor") is Dictionary:
+		return ""
+	var index: Variant = row.get("choice_index")
+	# JSON saves restore whole-number choices as floats.
+	if not (index is int or index is float) or not (index >= 0 and index < ALL_COSTS.size()) or int(index) != index:
+		return ""
+	return ALL_COSTS[int(index)]
+
+
 static func confronted() -> bool:
+	if not _cafe_cost().is_empty():
+		return true
 	return FILM.read(RECKONING) or FILM.read(BURIED_SILENCE) or FILM.read(STAIRWELL)
 
 
 static func cost_scene() -> String:
+	var cafe_cost := _cafe_cost()
+	if not cafe_cost.is_empty():
+		return cafe_cost
 	if FILM.choice_receipt(BURIED_SILENCE).get("choice_index") == 0:
 		return COST_BURIED
 	if FILM.choice_receipt(STAIRWELL).get("choice_index") == 0:

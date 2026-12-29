@@ -3,6 +3,8 @@
   "current_workplace": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "goshiwon": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "goshiwon_room": {"space": "indoor", "window": [], "lights": [{"role": "lamp", "uv": [0.773, 0.628], "radius": 250, "color": "#f0d18a", "alpha": 0.3}, {"role": "pool", "uv": [0.735, 0.835], "radius": 210, "color": "#f0d2a0", "alpha": 0.16}], "dust": {"uv": [0.755, 0.735], "extent": [70, 80]}, "phone": {"uv": [0.79, 0.79], "radius": 190, "color": "#8fc7ff", "alpha": 0.75}, "rain": []},
+  "changwon_bath_bench": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "changwon_bath_tiles": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "hyunsu_exam_room": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "goshiwon_hallway": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "goshiwon_moveout_wet_street": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

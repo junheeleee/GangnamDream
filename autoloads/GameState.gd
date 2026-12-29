@@ -2505,6 +2505,9 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	const THIRD := preload("res://systems/YearThreeFilm.gd")
+	if event_id == THIRD.NEWS and flags.get(THIRD.PRICE_READY,false) and "sangchul_news_told_father" in authored.get("flags",[]):
+		return false
 	if event_id.begins_with("arc_y2_twenty_"):
 		return YEAR_TWO.twenty_available(event, authored)
 	if event_id.begins_with("arc_y2_fee_"):
@@ -2590,6 +2593,18 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+	if event.has("guarantor") or GUARANTOR.owns(event.get("id","")):
+		if not GUARANTOR.can_commit(event,authored_choice,LocaleManager.language):
+			return false
+	if event.has("picnic") or event.get("id") == PICNIC.ID:
+		if not PICNIC.can_commit(event,authored_choice,LocaleManager.language):
+			return false
+	if event.has("weekend") or event.get("id") == WEEKEND.SCENE.ID:
+		if not WEEKEND.can_commit(event, authored_choice, LocaleManager.language):
+			return false
 	if event.has("deadline") or event.get("id") in DEADLINE.SCENE.EPISODE:
 		if not DEADLINE.can_commit(event, authored_choice, LocaleManager.language):
 			return false
@@ -2696,7 +2711,7 @@ func apply_choice(event, authored_choice) -> bool:
 		choice.result_text = preload("res://systems/YearOneFilm.gd").room_result(receipt_choice_index, choice.result_text, room_offer)
 	# The goodbye choice itself can end the relationship. Bind the spoken
 	# register before applying effects and preserve it only on a valid receipt.
-	var speech := JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 else ""
+	var speech: String = JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 and not event.get("legacy_ticket", false) else ""
 	if not speech.is_empty():
 		choice = JIYEON_SPEECH.spoken_choice(id, receipt_choice_index, choice, speech)
 	var payment := {}
@@ -2876,11 +2891,23 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if id == JIYEON_SPEECH.VISITS.DEPART and receipt_choice_index >= 0:
+		const OUT := preload("res://systems/LaterOutings.gd")
+		event_entry.result = format_event_text(OUT.result(id, receipt_choice_index,
+			choice.result_text, speech == JIYEON_SPEECH.TICKET))
 	if id == LOCKER.TRACE and receipt_choice_index == 1 and LOCKER.lawyer_short(cash_before_choice):
 		event_entry["lawyer_short"] = true
 		event_entry["result"] = LOCKER.line("lawyer_short")
 	if id == AUTUMN.AGE and AUTUMN.new().on_card(preload("res://systems/FullStoryFlow.gd").snapshot().get("chain", {})):
 		flags[AUTUMN.HANDOFF] = true
+	if event.has("weekend"):
+		event_entry.weekend = event.weekend.duplicate()
+	if event.has("picnic"):
+		event_entry.picnic = event.picnic.duplicate()
+	if event.has("guarantor"):
+		event_entry.guarantor = event.guarantor.duplicate()
+		if id == GUARANTOR.S.APPROACH and receipt_choice_index in [1,3] and event.guarantor.train:
+			flags["shovel_station_photo"] = true
 	if event.has("deadline"):
 		event_entry.deadline = event.deadline.duplicate()
 	if event.has("family_door"):
@@ -2904,6 +2931,8 @@ func apply_choice(event, authored_choice) -> bool:
 			event_entry["room_fee"] = -roundi(cash_paid)
 	if not speech.is_empty():
 		event_entry[speech] = true
+		if speech == JIYEON_SPEECH.TICKET:
+			flags["jiyeon_exam_ticket"] = true
 	if workday_employed:
 		event_entry["workday_employed"] = true
 	if offer_phone_choice:
@@ -6112,6 +6141,11 @@ func load_from_dict(data):
 
 ## 그림자 이벤트 — N턴 후 자동 발동 예약
 func add_deferred_event(event_id: String, delay: int) -> void:
+	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+	if GUARANTOR.retired(event_id,flags) or (event_id in GUARANTOR.S.ORDER and GUARANTOR.enabled(flags)):
+		return
+	if event_id == JIYEON_SPEECH.VISITS.BUSAN_POSTCARD and JIYEON_SPEECH.VISITS.already_knows_busan():
+		return
 	if event_id.is_empty():
 		return
 	var trigger_turn: int = turn + maxi(delay, 0)

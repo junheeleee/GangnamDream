@@ -7,6 +7,12 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("guarantor"):
+		return preload("res://systems/GuarantorStage.gd").cut(pages[source],event.guarantor.home)
+	if event.has("picnic"):
+		return preload("res://systems/HanRiverPicnic.gd").cut(pages[source],event.picnic.home)
+	if event.has("weekend"):
+		return preload("res://systems/DaeunWeekendStage.gd").cut(pages[source],event.weekend.home)
 	if event.has("deadline"):
 		var next := preload("res://systems/DeadlineStage.gd").cut(pages[source],event.deadline.home)
 		if not event.deadline.get("friend",true) and next.participants.has("hyunsu"):
@@ -29,6 +35,8 @@ static func present(frame, source: int, force: bool) -> void:
 		push_error("Missing family visit paragraph %s/%s/%s" % [event.id,result,source])
 		return
 	var pages: Array = event.family_result_pages if result else event.family_pages
+	if event.has("weekend") and result and not frame._read_only_replay:
+		preload("res://systems/DaeunWeekend.gd").remember(event,frame._pending_result_choice_index,source)
 	frame._autumn_playback.prepare(frame,pages[source],shot)
 	var art: String = shot.insert if shot.insert != "" else shot.background
 	var changed: bool = frame._event_background_id != art
@@ -53,6 +61,18 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if frame._current.has("weekend"):
+		if speaker in ["daeun","eun_mom"]:
+			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
+		elif speaker == "doctor":
+			frame._name_tag.text = preload("res://locale/daeun_weekend.json").data.doctor[LocaleManager.language]
+	if frame._current.has("guarantor"):
+		if speaker in ["jaehyuk","hyunsu"]:
+			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
+		elif speaker == "friend_mother":
+			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word("mother",LocaleManager.language)
+	if frame._current.has("picnic") and speaker == "hyunsu":
+		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("deadline"):
 		if speaker in ["jaehyuk","hyunsu"]:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")

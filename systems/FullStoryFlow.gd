@@ -18,6 +18,7 @@ const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
 const CASINO_CLOCKS := "casino_no_clocks"
+const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 const PROPERTY_OFFER := "arc_sangchul_known_offer"
 const PROPERTY_TERM := 24
 const PROPERTY_SHARE := 1800000
@@ -64,6 +65,8 @@ static func initialize_fresh_run() -> bool:
 			or OS.get_cmdline_user_args().has(THIRD_MONTH_ARG) \
 			or not _environment_allowed(PROFILE_FULL) or not _pristine_start(PROFILE_FULL):
 		return false
+	# Never retrofit this marker while loading or resuming an old chain.
+	GameState.flags[GUARANTOR.OPT_IN] = true
 	# Decided before the first possible save, including the public year-one demo.
 	const MARKET := preload("res://systems/MarketTape.gd")
 	if not GameState.market_context.has(MARKET.RUN_SEED):
@@ -260,6 +263,17 @@ static func begin_chain(event_ids: Array) -> bool:
 	if deadline != "" and not roots.has(deadline):
 		roots.push_front(deadline)
 		extended = true
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	var weekend := WEEKEND.due()
+	if weekend and not roots.has(WEEKEND.SCENE.ID):
+		roots.push_front(WEEKEND.SCENE.ID)
+		extended = true
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
+		roots.push_front(PICNIC.ID)
+		extended = true
+	if GUARANTOR.prepend(roots):
+		extended = true
 	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
 		return false
 	var chain: Dictionary = state["chain"]
@@ -282,6 +296,8 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if weekend:
+		state.chain.daeun_weekend = true
 	if deadline != "":
 		state.chain.deadline_id = deadline
 	if GameState.turn == 89 and is_full_run() and DOOR.H.VISIT in roots and DOOR.father_here():
@@ -462,7 +478,10 @@ static func close_result(
 			or choice_index >= (choices as Array).size():
 		return false
 	var choice: Dictionary = choices[choice_index]
-	if GameState.is_expression_choice(choice) != expression \
+	# Legacy prompts were expressions. The new visit commits once, including
+	# the cost of travelling, and needs the same witness as a normal choice.
+	var price := GUARANTOR.PRICE.owns(event_id) and GUARANTOR.owns(event_id)
+	if (GameState.is_expression_choice(choice) and not price) != expression \
 			or (not expression and not _applied_choice_exists(
 				event_id, choice_index, GameState.turn)):
 		return false
@@ -493,6 +512,25 @@ static func close_result(
 			receipt["trip_replies"] = ticket
 	const DOOR := preload("res://systems/FamilyDoor.gd")
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
+	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if applied.get("december_call",false):
+		receipt.december_call = true
+	if GUARANTOR.owns(event_id):
+		var branch: Variant = applied.get("guarantor")
+		if not GUARANTOR.valid_record(event_id,GameState.turn,choice_index,branch):
+			return false
+		receipt.guarantor = branch.duplicate()
+	if event_id == PICNIC.ID:
+		var ticket: Variant = applied.get("picnic")
+		if not PICNIC.settled(choice_index) or not PICNIC.valid_record(GameState.turn,choice_index,ticket):
+			return false
+		receipt.picnic = ticket.duplicate()
+	if event_id == WEEKEND.SCENE.ID and WEEKEND.active():
+		var ticket := WEEKEND.proof(choice_index)
+		if ticket.is_empty():
+			return false
+		receipt.weekend = ticket
 	if DEADLINE.active(event_id):
 		var ticket := DEADLINE.proof(event_id,choice_index)
 		if ticket.is_empty():
@@ -944,6 +982,12 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("guarantor"):
+			witness.guarantor = record.guarantor
+		if record.get("december_call",false):
+			witness.december_call = true
+		if record.has("picnic"):
+			witness.picnic = record.picnic
 	return witness
 
 
@@ -1467,6 +1511,17 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("weekend"):
+		const WEEKEND := preload("res://systems/DaeunWeekend.gd")
+		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
+			return false
+	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.has("guarantor") or record.event_id in GUARANTOR.I.ORDER or record.event_id in [GUARANTOR.S.REPORT,GUARANTOR.S.APPROACH]:
+		if not GUARANTOR.valid_record(record.event_id,at_turn,choice_index,record.get("guarantor")):
+			return false
+	if record.event_id == PICNIC.ID or record.has("picnic"):
+		if record.event_id != PICNIC.ID or not PICNIC.valid_record(at_turn,choice_index,record.get("picnic")):
+			return false
 	if record.has("deadline"):
 		const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 		if not DEADLINE.valid_record(record.event_id,at_turn,choice_index,record.deadline):
@@ -1502,7 +1557,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 				or GameState.get_year_scene_selection(int(event["year_scene_year"])) \
 					!= str((saved_year_scene as Dictionary)["scene_id"]):
 			return false
-	return GameState.is_expression_choice(choices[choice_index]) == record["expression"] \
+	var price := record.has("guarantor") and GUARANTOR.PRICE.owns(record.event_id)
+	return (GameState.is_expression_choice(choices[choice_index]) and not price) == record["expression"] \
 		and _read_application_valid(record, at_turn)
 
 

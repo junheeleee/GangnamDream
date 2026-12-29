@@ -198,6 +198,22 @@
     {
       "kind": "background",
       "ids": [
+        "changwon_bath_bench"
+      ],
+      "relative_path": "backgrounds/changwon_bath_bench.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "changwon_bath_tiles"
+      ],
+      "relative_path": "backgrounds/changwon_bath_tiles.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "changwon_family_stairwell"
       ],
       "relative_path": "backgrounds/changwon_family_stairwell_v1.png",
@@ -2517,6 +2533,14 @@
       ],
       "relative_path": "cg/story/y3_six_bowls_v1.png",
       "resolution": "1585x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "y3_slipping_hand"
+      ],
+      "relative_path": "cg/story/y3_slipping_hand.png",
+      "resolution": "1586x992"
     },
     {
       "kind": "cg",

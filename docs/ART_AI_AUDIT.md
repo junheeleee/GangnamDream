@@ -629,7 +629,17 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 192 CG / 116 portraits / 188 backgrounds / 496 total.
+Inventory: 193 CG / 116 portraits / 190 backgrounds / 499 total.
+
+## 3년 차 창원 방문과 연말
+
+두 에이전트가 원화를 확인하고 본편 1280×800 화면과 대조했다. 아래 세 판정은 에이전트의 화면 검수 결과다. 사람의 감상과 출시 승인은 별도다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| Background | `assets/backgrounds/changwon_bath_tiles.png` | `changwon_bath_tiles` | 1586x992 | no | `d447f433a274` | PASS-B | 나란히 놓인 낮은 의자 두 개와 바가지가 대화창 위에 보인다. 김이 낀 동안에는 이름표와 목소리만 쓴다. |
+| Background | `assets/backgrounds/changwon_bath_bench.png` | `changwon_bath_bench` | 1586x992 | no | `e8ed07d08c34` | PASS-B | 실내와 이어지는 타일 가로띠, 은행잎과 바나나우유 세 병, 빨대 세 개가 보인다. 긴 대사도 병을 가리지 않는다. |
+| CG | `assets/cg/story/y3_slipping_hand.png` | `y3_slipping_hand` | 1586x992 | no | `e40f3f441d91` | PASS-B | 민준이 내려다보는 오른손의 손가락 다섯 개와 바닥에 엇갈려 떨어진 쇠젓가락 두 짝을 확인했다. 대화창은 손목 아래에서 시작한다. |
 
 2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 

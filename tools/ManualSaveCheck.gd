@@ -1896,6 +1896,8 @@ func _check_full_story_ngplus() -> void:
 		GameState.returning_from_story = false
 		await _production_fresh_start()
 		var expected_flags: Dictionary = _ngplus_expected_flags(total)
+		if not excluded:
+			expected_flags[FULL_STORY_FLOW.GUARANTOR.OPT_IN] = true
 		_expect(_ngplus_exact_flags(expected_flags), "StartMenu changed exact NG+ bool flags at %d" % total)
 		if excluded:
 			var preview_expected: bool = args.has(FULL_STORY_FLOW.PREVIEW_ARG) \
@@ -1926,9 +1928,11 @@ func _check_full_story_ngplus() -> void:
 		var issued: Dictionary = GameState.serialize().duplicate(true)
 		var owner: Dictionary = FULL_STORY_FLOW.snapshot()
 		GameState.flags.erase(FULL_STORY_FLOW.STATE_KEY)
+		GameState.flags.erase(FULL_STORY_FLOW.GUARANTOR.OPT_IN)
 		var producer: Dictionary = GameState.serialize().duplicate(true)
 		var expected: Dictionary = producer.duplicate(true)
 		expected["flags"][FULL_STORY_FLOW.STATE_KEY] = owner.duplicate(true)
+		expected["flags"][FULL_STORY_FLOW.GUARANTOR.OPT_IN] = true
 		var producer_events: Dictionary = _full_story_event_snapshot()
 		var producer_meta: Dictionary = MetaProgression.data.duplicate(true)
 		var producer_new: Dictionary = (MetaProgression.get("_new_this_run") as Dictionary).duplicate(true)
@@ -4245,6 +4249,9 @@ func _check_production_event_log_tail(checkpoint: Dictionary) -> void:
 	# Repeat a real catalog choice through the actual apply/close APIs on
 	# explicitly prepared weeks. This is cap/receipt evidence, not story pacing.
 	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
+	# Use a pre-guarantor checkpoint for this single-event archive. A
+	# fresh campaign must insert the drawer call ahead of this choice at W120.
+	GameState.flags.erase(FULL_STORY_FLOW.GUARANTOR.OPT_IN)
 	var event: Dictionary = DataRegistry.find_event("arc_paycheck_reality")
 	var choice: Dictionary = (event.get("choices", []) as Array)[0]
 	for iteration in range(105):
@@ -4269,6 +4276,7 @@ func _check_production_event_log_tail(checkpoint: Dictionary) -> void:
 	GameState.start_new_game()
 	_expect(SaveManager.load_game(TEST_SLOT) and GameState.event_log.size() == 100 \
 			and GameState.events_seen == seen_before and FULL_STORY_FLOW.valid_session() \
+			and not GameState.flags.has(FULL_STORY_FLOW.GUARANTOR.OPT_IN) \
 			and _json_round_trip_dictionary(FULL_STORY_FLOW.snapshot()) \
 				== _json_round_trip_dictionary(owner_before),
 		"cold tail100 rejected an actually completed historical choice prefix")

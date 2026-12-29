@@ -118,29 +118,43 @@ def check_recovery(decisions, choices, hp, endings):
     a, b = (choices[k] for k in ALTERNATES)
     # The original pair now finish without seeing the warning. Retain both
     # recorded profiles, including the answers that did not get used.
-    require(len(a) == 234 and a == b and all(k != WARNING for _, k, _ in a),
+    require(len(a) == 229 and a == b and all(k != WARNING for _, k, _ in a),
             "different replies in the original control without a warning")
-    selected = [(key, index) for _, key, index in a if key in decisions]
-    missed = set(decisions).difference(k for k, _ in selected)
-    require(len(selected) == 66 and missed == {"age_35_checkpoint", "arc_y4_family_table_missed"}
-            and all(i == decisions[k][1] for k, i in selected), "prior response not preserved")
+    # The guarantee and the cafe replace several old conversations. The report
+    # and the choice to keep the referral desk closed must still happen.
+    absent = {
+        "arc_father_06_confession", "arc_jaehyuk_04b_counter", "arc_jaehyuk_aftermath",
+        "arc_jaehyuk_mirror", "arc_jaehyuk_mirror_reply", "arc_jiyeon_05_epilogue",
+        "arc_jiyeon_year3", "arc_sangchul_buried_silence", "arc_sangchul_card_at_confrontation",
+        "arc_sangchul_confrontation", "arc_sangchul_reckoning", "arc_y3_sangchul_deeper_room",
+        "arc_y4_family_table_missed", "callback_father_confession_echo",
+        "callback_jaehyuk_exploited_retaliate", "arc_y3_truth_heard_by_none",
+    }
+    for key, records in choices.items():
+        selected = [(k, i) for _, k, i in records if k in decisions]
+        later = [[233, "work_burnout_monday", 0]] if key == "days_off" else []
+        require([r for r in records if r[0] >= 212 and r[1] in decisions] == later
+                and len(selected) == 51 + len(later)
+                and set(decisions).difference(k for k, _ in selected) == absent
+                and all(i == decisions[k][1] for k, i in selected)
+                and [132, "arc_y3_imga_cafe", 0] in records
+                and [133, "arc_y3_cost_after_reported", 0] in records
+                and [134, "arc_y3_cost_of_knowing", 3] in records
+                and [137, "arc_y3_truth_heard_by_father", 1] in records,
+                f"{key}: prior response or cafe report not preserved")
     left, right = (hp[k] for k in ALTERNATES)
-    require(len(left) == 240 and left == right and left[212:214] == [44, 56]
+    require(len(left) == 240 and left == right and left[212:214] == [67, 71]
             and all(endings[key] == "sangchul_reckoning" for key in ALTERNATES),
             "changed health on the two original controls")
 
-    # Defer the same health check on both sides. The first difference must
-    # be the response to the warning, not money or a prior story choice.
+    # Both campaigns defer the checkup. Require the first difference at the warning.
     pair = ("overtime", "days_off")
     a, b = (choices[k] for k in pair)
-    require(a[:184] == b[:184] and a[184:185] == [[167, WARNING, 1]]
-            and b[184:185] == [[167, WARNING, 2]], "expected identical choices until W167")
-    selected = [(key, index) for _, key, index in a[:184] if key in decisions]
-    require(len(selected) == 63 and all(i == decisions[k][1] for k, i in selected),
-            "wrong responses before the warning")
+    require(a[:207] == b[:207] and a[207:208] == [[212, WARNING, 1]]
+            and b[207:208] == [[212, WARNING, 2]], "expected identical choices until W212")
     left, right = (hp[k] for k in pair)
-    require(left[:166] == right[:166] and left[165:170] == [21, 15, 10, 8, 6]
-            and right[165:170] == [21, 32, 33, 34, 35], "changed recovery at W167")
-    require(len(left) == 212 and len(right) == 240 and left[-1] == 1 and right[211] == 58
+    require(left[:211] == right[:211] and left[210:217] == [39, 28, 23, 20, 14, 6, 0]
+            and right[210:217] == [39, 45, 43, 43, 40, 35, 32], "changed recovery at W212")
+    require(len(left) == 217 and len(right) == 240
             and endings["overtime"] == "burnout" and endings["days_off"] == "sangchul_reckoning",
             "push through and rest must lead to different outcomes")
