@@ -1,5 +1,6 @@
 extends RefCounted
 # Never infer the speaker from quotation marks or a translated name.
+const APPOINTMENT_BACKGROUNDS := ["y3_six_bowls","intercity_coach_window","hotel_lounge_night","company_dinner_restaurant"]
 const OTHER := {"small":89,"pin":74,"scarf":68,"pears":68,"no_photo":122,
 	"full_reply":150,"part_reply":150,"refused_reply":150,"table_only":167,
 	"notice":130,"group":137,"dates":139,"same_day":145,"print":164,"list":168,"largest":169}

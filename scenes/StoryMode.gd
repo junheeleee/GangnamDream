@@ -1527,7 +1527,7 @@ func _appointment_in_progress() -> bool:
 	if YEAR_FOUR.held_at_scene(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index)):
 		return true
 	if _current.has("deadline"):
-		return _event_background_id in ["y3_six_bowls","intercity_coach_window","hotel_lounge_night","company_dinner_restaurant"]
+		return _event_background_id in preload("res://systems/DeadlineStage.gd").APPOINTMENT_BACKGROUNDS
 	if id == M27_JAEHYUK_PITCH:
 		return not _is_m27_pitch_home_result()
 	if id in YEAR_THREE.CAFE_CONVERSATION:
