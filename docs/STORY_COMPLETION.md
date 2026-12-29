@@ -170,6 +170,19 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 - **[다은 165칸](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_daeun.json)**. `y3_d_076`의 방값·약값·왕복 버스비는 이번 판에 `ep4_receipt` 본문을 봤을 때만 쓴다. 영수증을 돌려준 판도 포함한다. 지갑에 넣은 선택의 깃발만으로 판정하지 않는다. 읽은 기록이 없으면 첫 문장까지만 보인다. 6장면은 버스에서 깨웠을 때, 방문 앞에서 말했을 때, 말하지 않았을 때를 구별한다. 두 사람의 존댓말과 ‘괜찮아요’라는 말을 지킨다.
 - **[혼자 지내는 판 48칸](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_alone.json)**. 다은과 지연에게 각각 어떤 답을 했는지, 재혁에게 돈을 보냈는지, 첫차 앞에서 사진을 찍었는지를 따로 읽는다.
 
+### 돗자리와 편도표의 연결 기록
+
+| 장면 | 게임에서 읽는 자리 | 확인한 내용 |
+|---|---|---|
+| 돗자리 · 두 시간 전부터 | `arc_y3_hyunsu_picnic` · `HanRiverPicnic._menu` 000~018 | 연인이 없는 판만 한강으로 간다. 가게와 소포 장면을 거친 뒤의 선택에 따라 다은이 올린 사진과 신발장에 둔 슬리퍼를 떠올린다. |
+| 돗자리 위 | 같은 사건 019~034 | “가끔.”과 “너는?”에 이어지는 대답이 다르다. 이때는 인화비를 내지 않는다. |
+| 그날 밤 | 같은 사건 036 또는 036b~046 | 첫차 앞 사진이 없는 판도 확인했다. 사진을 목표 금액 옆이나 문 옆에 붙이면 300원이 한 번만 빠지고 일요일 여섯 시 약속이 남는다. 재혁에게 송금한 판에만 읽지 않은 문자가 나온다. |
+| 편도표 | `arc_y3_jiyeon_departure` · `JiyeonSpeech` | 시험 날 사귀기로 했고 헤어지지 않은 판과 기존 통화판에서 같은 세 선택과 결과를 대조했다. 옛 저장은 원래 통화로 이어진다. |
+| 역에서 한 말 | 같은 사건 · `LaterOutings.result` | 역에 간 연인 판에만 역 문장을 보인다. 헤어진 뒤에도 역에서 부산행을 들은 사실은 지우지 않는다. |
+| 부산 소식 | `StoryVisits.already_knows_busan` | 연인에게 부산 엽서를 다시 보내지 않는다. 국숫집을 지난 판은 90주 옛 분양 고백과 후속 이야기, 102주 옛 연락을 건너뛴다. |
+
+- `build/schedule731/freeze28/y3mat/ui/full.log`에서 큰 글자 10회, 360쪽과 복원 20회, `y3ticket/ui/v4.log`에서 다섯 언어의 세 가지 통화와 역 선택을 확인했다. 장치 입력은 모의 입력이다.
+
 ## 114~132주 삽과 임가
 
 [삽 233칸](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_ep2.json)과 [연결 방법 10절](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 따른다. 이 표는 연결할 조건이다. 게임에서 선택과 결과를 확인한 뒤에만 진행표에 완료로 적는다.
