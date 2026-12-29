@@ -169,6 +169,10 @@ func _routes(lang: String) -> bool:
 		var path: Array = [[0,0],[1,1,1],[2,1,2],[0,3],[1,0],[2,0]][index]
 		if not _start([I.CAFE]) or not _answer(I.CAFE,path,index,I.line([156,167,177,183,188,192][index],lang)): return false
 		if GameState.money != 1000000: return false
+		const NEXT := preload("res://systems/YearThreeFilm.gd")
+		failure += " next month"
+		if NEXT.scheduled(133,false) != NEXT.ALL_COSTS[index] or NEXT.scheduled(137,false) != NEXT.TRUTH_NONE:
+			return false
 	return true
 
 

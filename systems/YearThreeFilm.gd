@@ -3,6 +3,7 @@ extends RefCounted
 
 const FILM := preload("res://systems/YearOneFilm.gd")
 
+const CAFE := "arc_y3_imga_cafe"
 const RECKONING := "arc_sangchul_reckoning"
 const BURIED_SILENCE := "arc_sangchul_buried_silence"
 const STAIRWELL := "arc_sangchul_stairwell"
@@ -43,11 +44,29 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	return ""
 
 
+# The cafe combines the four answers and the two ways of leaving. A
+# scheduled or unfinished conversation is not proof of the player's answer.
+static func _cafe_cost() -> String:
+	var row := FILM.choice_receipt(CAFE)
+	if row.get("turn") != 132 or not row.get("guarantor") is Dictionary:
+		return ""
+	var index: Variant = row.get("choice_index")
+	# JSON saves restore whole-number choices as floats.
+	if not (index is int or index is float) or not (index >= 0 and index < ALL_COSTS.size()) or int(index) != index:
+		return ""
+	return ALL_COSTS[int(index)]
+
+
 static func confronted() -> bool:
+	if not _cafe_cost().is_empty():
+		return true
 	return FILM.read(RECKONING) or FILM.read(BURIED_SILENCE) or FILM.read(STAIRWELL)
 
 
 static func cost_scene() -> String:
+	var cafe_cost := _cafe_cost()
+	if not cafe_cost.is_empty():
+		return cafe_cost
 	if FILM.choice_receipt(BURIED_SILENCE).get("choice_index") == 0:
 		return COST_BURIED
 	if FILM.choice_receipt(STAIRWELL).get("choice_index") == 0:
