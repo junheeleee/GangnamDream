@@ -18,6 +18,8 @@ CAFE = "arc_y3_imga_cafe"
 COSTS = tuple("arc_y3_cost_after_" + suffix for suffix in
               ("reported", "forgiven", "leveraged", "repaid", "buried", "distanced"))
 LISTENERS = ("arc_y3_truth_heard_by_father", "arc_y3_truth_heard_by_none")
+BATH = LISTENERS[0]
+CLOSE = "arc_year3_close"
 ORDER = {SEARCH: 114, HILL: 114, PHOTO: 116, NEWS: 116, LETTER: 120, CALL: 120,
          SEVEN: 120, CHAIR: 124, CAFE: 132}
 OLD = {"arc_father_06_confession", "arc_sangchul_deduction", "arc_sangchul_known_offer",
@@ -35,6 +37,9 @@ def check_order(name, weeks):
             and weeks[119][:2] == [LETTER, CALL]
             and sum(ids.count(k) for k in (HILL, PHOTO, NEWS)) == 1,
             f"{name}: duplicate or displaced shovel, guarantee or first call")
+    require(ids.count(BATH) == ids.count(CLOSE) == 1 and LISTENERS[1] not in ids
+            and CLOSE in weeks[143] and any(BATH in w for w in weeks[136:140]),
+            f"{name}: missing Changwon or duplicate end of year")
     require((CHAIR in ids) == (CAFE in ids) and (CHAIR not in ids or SEVEN in ids),
             f"{name}: cafe without the notebook and envelope decision")
 
@@ -44,6 +49,7 @@ class GuarantorTrace:
         self.name = name
         self.answers = {}
         self.flags = {}
+        self.visits = {}
 
     def observe(self, kind, week, data):
         if kind == "story_choice" and data["event_id"] in ORDER:
@@ -52,6 +58,11 @@ class GuarantorTrace:
             require(key not in self.answers and isinstance(data.get("guarantor"), dict)
                     and type(answer) is int and week == ORDER[key], f"{self.name}: invalid receipt for {key}")
             self.answers[key] = (week, answer, data["guarantor"])
+        if kind == "story_choice" and data["event_id"] in (*COSTS, BATH, CLOSE):
+            key = data["event_id"]
+            # A single continue goes straight to the result. It has no menu.
+            require(key not in self.visits, f"{self.name}: duplicate {key}")
+            self.visits[key] = (week, data.get("guarantor_choice", data["authored_index"]))
         if kind == "week_close" and week in (96, 104, 108, 112, 114, 119, 120, 124, 132):
             flags = data["state_after"]["flags"]
             self.flags[week] = flags
@@ -87,17 +98,28 @@ class GuarantorTrace:
         # when the week shifts, its subject must be the saved cafe decision.
         costs = [(w, k) for w, page in enumerate(weeks, 1) for k in page if k in COSTS]
         listeners = [(w, k) for w, page in enumerate(weeks, 1) for k in page if k in LISTENERS]
+        require(pick("arc_sangchul_year3") != 1 and len(listeners) == 1 and listeners[0][1] == BATH,
+                f"{self.name}: father was told before the bath")
+        price = [r for r in log if r["event_id"] in (*COSTS, BATH, CLOSE)]
+        require(len(price) == len(self.visits) == 2 + int(CAFE in live)
+                and all(not r["expression"] and r.get("guarantor", {}).get("cafe") == pick(CAFE)
+                        and self.visits.get(r["event_id"]) == (r["turn"], r["choice_index"])
+                        for r in price), f"{self.name}: cafe answer lost at the bath or year end")
+        bath = next(r["guarantor"] for r in price if r["event_id"] == BATH)
+        require(bath["knock"] == (pick("arc_father_04_visit") == 3 and pick("arc_father_05_after_visit") == 0)
+                and bath["pepper"] == (pick("arc_y2_twenty_menu") >= 0),
+                f"{self.name}: unearned door or noodle shop memory")
         if CAFE not in live:
-            require(not costs and not listeners, f"{self.name}: later meeting without the cafe")
+            require(not costs and pick(BATH) == 2, f"{self.name}: later meeting without the cafe")
         else:
             _, answer, notebook = live[CAFE]
             require(0 <= answer < len(COSTS) and len(costs) == 1
                     and 133 <= costs[0][0] <= 136 and costs[0][1] == COSTS[answer],
                     f"{self.name}: wrong consequence of cafe decision {answer}")
-            father_called = pick("arc_sangchul_year3") == 1
-            require(len(listeners) == 1 and 137 <= listeners[0][0] <= 140
-                    and listeners[0][1] == LISTENERS[0 if father_called else 1],
-                    f"{self.name}: wrong listener after the news")
+            require(all(bath[key] == notebook[key] for key in ("ward", "shoes", "envelope"))
+                    and (answer != 2 or (pick("arc_y3_cost_of_knowing") < 0
+                                        and final["flags"].get("used_sangchul_network_after"))),
+                    f"{self.name}: wrong cafe memories or duplicated referral")
             require(notebook["envelope"] == (pick(CHAIR) == 0)
                     and notebook["favor"] == (pick("arc_y2_sangchul_first_favor") >= 0)
                     and notebook["coffee"] == any(r["event_id"] == "arc_invest_guidance"
@@ -131,7 +153,7 @@ def apply_guarantor(source, changes, fingerprint):
     for name, patch in changes["routes"].items():
         original = prior[name]
         end = patch["closed"]
-        require(type(end) is int and 132 <= end <= 240, f"{name}: invalid campaign length")
+        require(type(end) is int and 144 <= end <= 240, f"{name}: invalid campaign length")
         weeks = (original["weeks"] + [None] * 240)[:end]
         for number, page in patch["weeks"].items():
             week = int(number)
@@ -161,7 +183,8 @@ def check_controls(source, changes, fingerprint):
     key = next(iter(source["routes"]))
     for week, scene in ((103, SEARCH), (104, "arc_sangchul_deduction"),
                         (112, "arc_father_06_confession"), (114, "arc_after_scam"),
-                        (120, CALL), (128, "arc_y3_sangchul_deeper_room"), (132, CAFE)):
+                        (120, CALL), (128, "arc_y3_sangchul_deeper_room"), (132, CAFE),
+                        (137, LISTENERS[1]), (144, CLOSE)):
         broken = deepcopy(changes)
         broken["routes"][key]["weeks"][str(week)] = [scene, scene]
         try:

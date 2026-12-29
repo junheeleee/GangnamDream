@@ -128,18 +128,19 @@ def check_recovery(decisions, choices, hp, endings):
         "arc_jiyeon_year3", "arc_sangchul_buried_silence", "arc_sangchul_card_at_confrontation",
         "arc_sangchul_confrontation", "arc_sangchul_reckoning", "arc_y3_sangchul_deeper_room",
         "arc_y4_family_table_missed", "callback_father_confession_echo",
-        "callback_jaehyuk_exploited_retaliate",
+        "callback_jaehyuk_exploited_retaliate", "arc_y3_truth_heard_by_none",
     }
     for key, records in choices.items():
         selected = [(k, i) for _, k, i in records if k in decisions]
         later = [[233, "work_burnout_monday", 0]] if key == "days_off" else []
         require([r for r in records if r[0] >= 212 and r[1] in decisions] == later
-                and len(selected) == 52 + len(later)
+                and len(selected) == 51 + len(later)
                 and set(decisions).difference(k for k, _ in selected) == absent
                 and all(i == decisions[k][1] for k, i in selected)
                 and [132, "arc_y3_imga_cafe", 0] in records
                 and [133, "arc_y3_cost_after_reported", 0] in records
-                and [134, "arc_y3_cost_of_knowing", 3] in records,
+                and [134, "arc_y3_cost_of_knowing", 3] in records
+                and [137, "arc_y3_truth_heard_by_father", 1] in records,
                 f"{key}: prior response or cafe report not preserved")
     left, right = (hp[k] for k in ALTERNATES)
     require(len(left) == 240 and left == right and left[212:214] == [67, 71]

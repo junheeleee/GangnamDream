@@ -1217,7 +1217,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=7 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 traces=6")
 
 
 def test_trace_formats():
@@ -1383,7 +1383,7 @@ def main():
     reference = apply_spring(before_spring, spring, fingerprint)
     before_guarantor = reference
     guarantor = load(HERE / "story_order_guarantor.json")
-    require(fingerprint(guarantor) == "016785c77dc5332c4e303fa6bea1e2c1561a1fb2a8639d08100fa4e69360ea8f", "unreviewed guarantor recording")
+    require(fingerprint(guarantor) == "2c99fd58a7be7b7db5c48cb7af678e522c54a31622bf05e0a04ec41af35fe921", "unreviewed guarantor recording")
     reference = apply_guarantor(before_guarantor, guarantor, fingerprint)
     carry_report(controls, reference, fingerprint)
     if args.self_test:
