@@ -296,11 +296,26 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 148~152주 먼저 도착한 사람
 
-[~] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행 가운데 이 편을 먼저 연결한다.
+[~] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행은 「세 갈래」까지 반영한 뒤 닫는다.
 
-- 다은과 지연의 연인 장면과 현수를 아는 혼자 판은 한 회차에 한 갈래만 연다. 먼저 강남에 산 판은 다은의 새 직장 앞을 다시 찾지 않는다. 옛 약혼은 유지한다.
-- 오백 원 약속이 없던 판은 세 번째 약속에서 청혼을 시작한다. 어머니 통장에 관한 대답은 다음 편으로 남긴다. 지연의 국숫집에서만 상철을 이용한 선택을 다시 읽는다.
-- 이번 범위는 일정표와 저장, 장면·연출·결과, 인물별 말투와 기존 회수, 5개 언어 원고, 관련 검사와 기준표, 진행표와 작업 기록이다.
+원고 번호는 `locale/first_arrival.json`의 `y4_1_` 뒤 세 자리다. 일정표 `first_arrival`에서 148주 첫 만남을 고른다. 150주에는 이 판에서 읽은 첫 만남의 기록과 현재 관계를 함께 확인한다. 옛 사건을 읽던 중이거나 결과를 저장한 판에는 새 장면 표시가 없어 그대로 이어진다.
+
+| 원고 | 게임에서 읽는 자리 | 화면과 선택 기록에서 확인한 내용 |
+|---|---|---|
+| 0-가 네 정거장 000~021 | 148주 `arc_daeun_year4_together` | 먼저 강남에 사는 민준은 두 답 중 하나를 고르고 1~3-가를 건너뛴다. |
+| 1-가 열두 시 일 분 022~035 | 같은 사건의 목요일 문자 | 다른 집에서 시작하면 일과 집에 맞춰 문자를 읽는다. |
+| 2-가 건너편 036~051 | 같은 사건의 광장 | 손을 들거나 물러선 뒤 식탁으로 간다. 손을 든 판만 `daeun_gangnam_first`를 남긴다. |
+| 3-가 1번 052~070 | 같은 사건의 저녁 | 솔직히 얘기하거나 피곤하다고 한다. 두 대답을 합쳐 한 번만 정산한다. 이미 약혼한 판은 여기까지다. |
+| 4-가 맨 나중에 071~114 | 150주 `arc_daeun_proposal_answer` | 첫해 버스와 수첩에서 약속한 판만 동전을 꺼낸다. 나머지는 3번으로 시작한다. 그사이 이사해도 누가 먼저 강남에 왔는지는 148주 기록을 따른다. 상자를 꺼낸 결과 091에서 청혼 그림을 열고 반지 값은 따로 빼지 않는다. |
+| 1-나 우편물 115~131 | 148주 `arc_jiyeon_year4_call` | 시험 날 수락하고 헤어지지 않은 판에서만 명함과 슬리퍼가 나온다. 그 밖의 판에서 기존 통화와 서울 방문 조건, 선택은 유지한다. |
+| 2-나 이틀 132~159 | 150주 `arc_jiyeon_year4_seoul` | 상철을 이용한 판에서만 136이 보인다. 기다리겠다고 하면 말을 놓는다. 돌아가라고 하거나 침묵하면 헤어진다. |
+| 1-다 2층 160~168 | 148주 `hyunsu_year4_echo` | 연인 없이 현수를 아는 판에서만 새집을 찾아간다. 시험에 합격한 옛 판은 기존 발령 소식을 유지한다. |
+| 2-다 한 칸 169~180 | 같은 사건의 집들이 | 초조하다고 털어놓는 답과 축하만 하는 답의 결과를 나눴다. 포장마차에서 다은과 친구로 남은 판은 두 결과 뒤에 180이 붙는다. |
+
+- 새 광장과 카페에서 이미 나눈 얘기는 옛 카페 회상과 청혼 도입부로 반복하지 않는다. 기존 현수 사진은 집들이와 별개다. 어머니 통장을 숨겼어도 이 편에서는 묻지 않는다. 「세 갈래」가 이어받는다.
+- `build/schedule731/freeze28/y4first/eq.txt`에서 원고 181칸의 다섯 언어 905개 값을 대조했다. `FirstArrivalCheck`에서 70회 선택과 복원을 확인했다. `ui/report-final`은 검사할 주까지 준비한 60판에서 본문 2,310쪽과 선택지 245개, 저장과 복원 260회를 확인한 결과다. 큰 글씨로 960×600, 1280×720, 1280×800에서 키보드와 가상 패드를 썼다.
+- 지연은 122~130에서만 통화 화면을 띄운다. `ui/report-phone`에서 다섯 언어로 새 통화 15판과 기존 통화 5판을 따로 확인했다. 우편물과 전화를 끊은 뒤에는 저장을 다시 열어도 통화 표시가 없다.
+- `LifeReview._opening`은 이 편을 읽은 판에서 옛 축하 문자와 도장 이야기를 꺼내지 않는다. 지연과 기다리기로 한 판은 개찰구에서 명함을 꺼낸 152를 읽는다. 옛 통화와 새 통화의 결말은 `FirstArrivalCheck._memories`에서 따로 확인했다.
 
 ## 완성 뒤
 
