@@ -3503,6 +3503,11 @@
       "why": "A/B/C 렌더 계층",
       "paths": [
         "assets/cast_detail_manifest.json",
+        "assets/cg_acting_manifest.json",
+        "content/meta/cast_stages.json",
+        "assets/CHARACTER_VISUAL_BIBLE.md",
+        "docs/GANGNAM_INK_ART_DIRECTION.md",
+        "tools/cast_detail_contract_check.py",
         "assets/characters/**"
       ]
     },
