@@ -4,12 +4,9 @@
 - Claude: 5년 차 원고 요청 일곱 건 처리. 현금으로 산 집, 계약 날짜, 답을 미룬 뒤의 다은, 두 번 나오던 퇴사, 마지막 서명(`plain-korean/event_texts24.json`·`scene_variants24.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28B.md)
 - Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
 - Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
-- Claude: 3년 차 「값」 164칸을 5개 국어로 써 3년 차 원고를 마침(`plain-korean/y3_ep4.json`). 같은 전화가 두 번 나오던 「임가」 끝을 고치고(207칸), 사과를 들었는지와 아버지에게 어디까지 말했는지에 따라 마지막 대사를 나눔. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
-- Claude: 3년 차 「임가」 원고를 상철과의 1~2년 차 장면에 맞춰 고치고 204칸을 5개 국어로 씀(`plain-korean/y3_ep3.json`). 이 편보다 먼저 정체를 알려 주는 옛 입구를 찾아 닫는 조건을 적음. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
-- Claude: 3년 차 「삽」 원고를 게임에 들어간 「이번 주까지만」에 맞춰 고치고 233칸을 5개 국어로 씀(`plain-korean/y3_ep2.json`). 돈을 보내지 않은 판, 현수를 모르는 판, 같이 하기로 한 판의 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
-- Claude: 지연의 3년 차 점검. 가을 이야기를 본 판에서 90주에 옛 고백 「세 가지 이유」가 이어 열리는 것을 찾아 닫는 조건을 적고, 연인 판의 부산행 12칸을 5개 국어로 씀(`plain-korean/y3_love_jiyeon.json`). [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
-- Claude: [원고·지시와 진행 표 대조](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md). 완료된 여섯 행에는 빠진 사건이 없다. Codex가 쓰기로 했으나 표에 없는 열한 항목과, 본편에 전해지지 않은 사용자 결정 네 가지(현수 얼굴 포함)를 적었다. 게임에 고쳐 들어간 1~2년 차와 어긋난 뒤 원고(삽의 단서, 콩떡, 별명, 사진, 커피 상자)를 게임 사실에 맞췄다. 3년 차 여섯 편을 끝까지 대조하고 「이번 주까지만」 171칸을 다섯 언어로 옮겼다(`plain-korean/y3_ep1.json`). 이어서 「괜찮아요 열한 번」 165칸과 「돗자리」 48칸도 옮겼다.
 ## 2026-12-30
+
+- Claude: 4년 차 「먼저 도착한 사람」 181칸을 5개 국어로 씀(`plain-korean/y4_ep1.json`). 오백 원 약속이 없는 판의 프로포즈, 먼저 강남에 사는 판, 상철을 이용한 판의 국숫집 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
 
 - 132주 `arc_y3_imga_cafe`. 상환을 요구하면 상철은 아버지의 계좌번호만 받는다. 입금 확인 전화는 다음 달 `arc_y3_cost_after_repaid`에서 한 번 받는다.
 - 132주 `arc_y3_imga_cafe`. 신고하거나 사과를 받아들이거나 상환을 요구한 민준은 아버지에게 창원에 내려가서 이야기하겠다고 한다.
@@ -18,6 +15,12 @@
 - 144주 `arc_year3_close`. 민준이 떨어뜨린 쇠젓가락을 보며 2년 차 식당에서 아버지가 했던 말을 그대로 한다.
 
 ## 2026-12-29
+
+- Claude: 3년 차 「값」 164칸을 5개 국어로 써 3년 차 원고를 마침(`plain-korean/y3_ep4.json`). 같은 전화가 두 번 나오던 「임가」 끝을 고치고(207칸), 사과를 들었는지와 아버지에게 어디까지 말했는지에 따라 마지막 대사를 나눔. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 3년 차 「임가」 원고를 상철과의 1~2년 차 장면에 맞춰 고치고 204칸을 5개 국어로 씀(`plain-korean/y3_ep3.json`). 이 편보다 먼저 정체를 알려 주는 옛 입구를 찾아 닫는 조건을 적음. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 3년 차 「삽」 원고를 게임에 들어간 「이번 주까지만」에 맞춰 고치고 233칸을 5개 국어로 씀(`plain-korean/y3_ep2.json`). 돈을 보내지 않은 판, 현수를 모르는 판, 같이 하기로 한 판의 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 지연의 3년 차 점검. 가을 이야기를 본 판에서 90주에 옛 고백 「세 가지 이유」가 이어 열리는 것을 찾아 닫는 조건을 적고, 연인 판의 부산행 12칸을 5개 국어로 씀(`plain-korean/y3_love_jiyeon.json`). [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: [원고·지시와 진행 표 대조](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md). 완료된 여섯 행에는 빠진 사건이 없다. Codex가 쓰기로 했으나 표에 없는 열한 항목과, 본편에 전해지지 않은 사용자 결정 네 가지(현수 얼굴 포함)를 적었다. 게임에 고쳐 들어간 1~2년 차와 어긋난 뒤 원고(삽의 단서, 콩떡, 별명, 사진, 커피 상자)를 게임 사실에 맞췄다. 3년 차 여섯 편을 끝까지 대조하고 「이번 주까지만」 171칸을 다섯 언어로 옮겼다(`plain-korean/y3_ep1.json`). 이어서 「괜찮아요 열한 번」 165칸과 「돗자리」 48칸도 옮겼다.
 
 - 114주 `arc_y3_shovel_search`. 눈이 녹아 삽이 드러났을 때 두 친구는 낙엽송 세 그루 밑에 다시 묻었다. 민준이 이 장소를 떠올리고 나서 선택한다.
 - 114주 `arc_jaehyuk_04b_counter`. 증거로 부르면 어묵집에서 만나고 토요일에 귀가한다. 직접 산으로 찾아간 판은 금요일에 귀가한다.
