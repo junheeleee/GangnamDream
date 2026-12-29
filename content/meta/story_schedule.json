@@ -172,6 +172,20 @@
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
+    "shovel": [
+      {"id":"arc_y3_shovel_search","weeks":[114,114],"priority":10,"when":{"full_run":true,"all":["jaehyuk_deadline_started","arc_jaehyuk_hyunsu_warning_seen"],"none":["shovel_search_done"]}},
+      {"id":"arc_jaehyuk_photo_in_dark","weeks":[116,116],"priority":20,"when":{"full_run":true,"all":["shovel_missing","shovel_station_photo"],"none":["arc_jaehyuk_photo_in_dark_seen"]}},
+      {"id":"arc_y3_shovel_news","weeks":[116,116],"priority":30,"when":{"full_run":true,"all":["shovel_missing"],"none":["shovel_station_photo","shovel_news_seen"]}},
+      {"id":"arc_jaehyuk_mirror_decision","weeks":[120,120],"priority":40,"when":{"full_run":true,"all":["shovel_search_done"],"none":["arc_jaehyuk_mirror_seen"]}}
+    ],
+    "imga": [
+      {"id":"arc_y3_imga_call","weeks":[120,120],"priority":10,"when":{"full_run":true,"none":["imga_heard","father_confession_heard","arc_father_06_seen"]}},
+      {"id":"arc_y3_imga_chair","weeks":[124,124],"priority":20,"when":{"full_run":true,"all":["imga_checked"],"unless_sangchul_closed":true,"none":["imga_chair_seen"]}},
+      {"id":"arc_y3_imga_cafe","weeks":[132,132],"priority":30,"when":{"full_run":true,"all":["imga_chair_seen"],"unless_sangchul_closed":true,"none":["imga_cafe_seen"]}}
+    ],
+    "imga_dawn": [
+      {"id":"arc_y3_imga_seven","weeks":[120,120],"priority":10,"when":{"full_run":true,"none":["imga_checked"]}}
+    ],
     "april_sunday": [
       {"id":"arc_y3_hyunsu_picnic","weeks":[109,112],"priority":10,
        "when":{"full_run":true,"min_money":300,"all":["arc_intro_hyunsu_seen"],"any_of":[{"all":["arc_hyunsu_new_path_seen"]},{"all":["hyunsu_reconnected"]}],

@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
@@ -3044,6 +3045,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("guarantor"):
+		resume_context.guarantor = _current.guarantor.duplicate()
 	if _current.has("deadline"):
 		resume_context.deadline = _current.deadline.duplicate()
 	if _current.has("family_door"):
@@ -3581,7 +3584,7 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# This notice has no score. Loading its text isn't a fresh paper action;
 		# a still-unread return clause can own the later live one-shot instead.
 		BGMPlayer.enter_ambient_bed(0.0)
-	elif str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	elif not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		# Restore the sustained score only if the authored entrance was passed.
 		# No contact, police, or navigation one-shot belongs to resume.
 		if result_phase or source_paragraph_index >= 2 or phase == "choices":
@@ -4255,6 +4258,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		if FULL_STORY_FLOW.is_full_run():
+			if GUARANTOR.owns(id):
+				return GUARANTOR.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id == PICNIC.ID:
 				return PICNIC.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 			if id == WEEKEND.SCENE.ID:
@@ -4302,6 +4307,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("guarantor") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return GUARANTOR.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("picnic") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -7639,7 +7648,7 @@ func _render_current():
 			and str(_current.get("background", "")) == "current_housing":
 		BGMPlayer.set_ambience(_first_bill_replay_housing_ambience())
 		BGMPlayer.set_season_ambience("")
-	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	if not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		# A preceding event's score must not make the reported investigation
 		# sound like the later face-to-face encounter has already begun.
 		BGMPlayer.enter_ambient_bed(0.0)
@@ -7708,7 +7717,7 @@ func _render_current():
 		_autumn_present(0, true)
 	if w53_network and str(_pending_restore_context.get("event_id", "")) != W53_SANGCHUL_NETWORK:
 		_apply_w53_network_surface()
-	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
+	if not _current.has("family_pages") and str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		_apply_w117_counter_surface(false, true)
 	if _pending_restore_context.is_empty() \
 			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion and not _resume_first_year_room_only() \
@@ -12433,6 +12442,20 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("guarantor"):
+		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
+			return
+		var next := GUARANTOR.advance(_current,idx,LocaleManager.language)
+		if next.is_empty():
+			return
+		if not next.has("guarantor_choice"):
+			_advance_prompt(next,idx)
+			return
+		_current = next
+		EventManager.current_event = next
+		idx = next.guarantor_choice
+		choices = next.choices
+		choice = choices[idx]
 	if _current.has("picnic") or _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
 		if _read_only_replay or not _showing_choices:
 			return

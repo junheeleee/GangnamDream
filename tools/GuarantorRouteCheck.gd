@@ -1,0 +1,181 @@
+extends Node
+## Start each fixture with a real full-game owner, then settle every answer
+## through EventManager, including the story's on-disk receipt round trip.
+const F := preload("res://systems/FullStoryFlow.gd")
+const G := preload("res://systems/GuarantorStory.gd")
+const S := G.S
+const I := G.I
+var prefixes := {}
+var failure := ""
+var settled := 0
+
+
+func _ready() -> void:
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		get_tree().quit(1)
+		return
+	call_deferred("_run")
+
+
+func _prepare() -> bool:
+	GameState.start_new_game()
+	if not F.initialize_fresh_run() or not G.enabled(GameState.flags): return false
+	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
+	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
+	var snapshot: Dictionary = GameState.serialize().duplicate(true)
+	for w in [114,116,120,124,132]:
+		fixture._production_prepared_owner(snapshot,w)
+		prefixes[w] = GameState.serialize().duplicate(true)
+	var ok: bool = fixture._failures.is_empty()
+	fixture.free()
+	return ok
+
+
+func _at(w: int, lang: String) -> void:
+	GameState.load_from_dict(prefixes[w].duplicate(true))
+	LocaleManager.language = lang
+	GameState.money = 1000000
+	GameState.flags[G.OPT_IN] = true
+	GameState.cast["jaehyuk"] = {"flags":{"first_train":true,"answered_mother":true}}
+
+
+func _prior(id: String, week: int, decision: int, detail: Dictionary) -> void:
+	var row := {"event_id":id,"turn":week,"choice_index":decision}
+	row.merge(detail)
+	GameState.event_log.append(row)
+	GameState.events_seen += 1
+
+
+func _start(ids: Array) -> bool:
+	failure = "calendar " + str(ids)
+	var roots := ["arc_35_orthodox_weight"]
+	if not F.begin_chain(roots): return false
+	failure += " " + str(roots)
+	return roots == ids+["arc_35_orthodox_weight"] and F.valid_session()
+
+
+func _answer(id: String, path: Array, expected: int, includes := "", excludes := "") -> bool:
+	var lang := LocaleManager.language
+	failure = "%s %s %s opening" % [lang,id,path]
+	var raw: Dictionary = DataRegistry.find_event(id)
+	var current := G.resume(raw,{},false,lang)
+	var script := PackedStringArray()
+	for step in path:
+		failure += " step%d" % step
+		if current.is_empty() or step >= current.choices.size(): return false
+		script.append(current.description)
+		var saved := {"event_id":id,"guarantor":current.guarantor}
+		var reloaded := G.resume(raw,JSON.parse_string(JSON.stringify(saved)),false,lang)
+		if reloaded != current:
+			failure += " reload %s %s" % [current.guarantor,reloaded.get("guarantor","absent")]
+			return false
+		current = G.advance(current,step,lang)
+	failure += " answer"
+	if current.get("guarantor_choice") != expected: return false
+	var choice: Dictionary = current.choices[expected]
+	script.append(choice.result_text)
+	var text := "\n".join(script)
+	if includes != "" and not text.contains(includes): return false
+	if excludes != "" and text.contains(excludes): return false
+	var altered := current.duplicate(true)
+	altered.choices[expected].effects.money = 999
+	if GameState.apply_choice(altered,altered.choices[expected]): return false
+	failure += " apply"
+	EventManager.current_event = current
+	if not EventManager.resolve_current_event(expected): return false
+	failure += " close"
+	if not F.close_result(id,expected) or not F.close_result(id,expected) or not F.valid_session(): return false
+	if GameState.apply_choice(current,choice): return false
+	var ctx := {"event_id":id,"guarantor":current.guarantor,"pending_result_choice_index":expected}
+	failure += " restore"
+	GameState.load_from_dict(JSON.parse_string(JSON.stringify(GameState.serialize())))
+	if not F.valid_session() or G.resume(raw,ctx,true,lang) != current: return false
+	ctx.guarantor = ctx.guarantor.duplicate()
+	ctx.guarantor.path = "zzz"
+	if not G.resume(raw,ctx,true,lang).is_empty(): return false
+	settled += 1
+	return true
+
+
+func _legacy() -> bool:
+	_at(120,"ko")
+	for id in ["arc_father_06_confession","arc_sangchul_deduction","arc_sangchul_known_offer",
+			"arc_sangchul_known_reflex","arc_y3_sangchul_deeper_room","arc_after_scam"]:
+		if not G.retired(id,GameState.flags): return false
+		GameState.add_deferred_event(id,2)
+		if GameState.has_deferred_event(id): return false
+	for key in G.EARLY:
+		GameState.flags[key] = true
+		if G.enabled(GameState.flags) or G.prepend([]): return false
+		GameState.flags.erase(key)
+	GameState.flags.erase(G.OPT_IN)
+	GameState.add_deferred_event("arc_father_06_confession",2)
+	return GameState.has_deferred_event("arc_father_06_confession") and not G.prepend([])
+
+
+func _routes(lang: String) -> bool:
+	for index in 4:
+		_at(114,lang)
+		var paid := index != 1
+		var f := GameState.flags
+		f.jaehyuk_deadline_started = true
+		f.arc_jaehyuk_hyunsu_warning_seen = true
+		_prior(S.DEADLINE.PITCH,100,0 if paid else 2,{"deadline":{"path":"01"}})
+		_prior(S.DEADLINE.WARNING,108,2 if index == 2 else 1,{"deadline":{"friend":true}})
+		if not _start([S.APPROACH]): return false
+		if not _answer(S.APPROACH,[1,mini(index,2)],index,S.line(32,lang)): return false
+		if GameState.flags.get("jaehyuk_scammed",false) != (index == 3): return false
+		if index in [0,2]:
+			var path := [2,2] if index == 0 else [1]
+			if not _answer(S.COUNTER,path,path.back(),S.line(98 if index == 0 else 139,lang)): return false
+			if GameState.money != (6000000 if index == 0 else 9000000): return false
+		elif not GameState.flags.get("shovel_station_photo",false): return false
+	for train in [false,true]:
+		_at(116,lang)
+		_prior(S.DEADLINE.WARNING,108,0,{"deadline":{"friend":false}})
+		GameState.flags.shovel_missing = true
+		GameState.flags.joined_victims = true
+		GameState.flags.shovel_station_photo = train
+		GameState.cast.jaehyuk.flags.first_train = train
+		var id := S.PHOTO if train else S.REPORT
+		if not _start([id]) or not _answer(id,[0],0,S.line(174,lang)): return false
+	for partner in [false,true]:
+		_at(120,lang)
+		if partner:
+			_prior(S.DEADLINE.WARNING,108,2,{"deadline":{"friend":true}})
+			GameState.flags.shovel_search_done = true
+			GameState.flags.arc_sangchul_met_seen = true
+			_prior(S.COUNTER,114,2,{})
+			if not _start([S.LETTER,I.CALL,I.SEVEN]): return false
+			if not _answer(S.LETTER,[1,0],0,S.line(232,lang),S.line(198,lang)): return false
+			if not _answer(I.CALL,[0],0,I.line(21,lang),I.line(2,lang)): return false
+			if not _answer(I.SEVEN,[0],0,I.line(41,lang)): return false
+		else:
+			if not _start([I.CALL]) or not _answer(I.CALL,[1],1,I.line(2,lang)): return false
+	for closed in [false,true]:
+		_at(124,lang)
+		GameState.flags.imga_checked = true
+		GameState.flags.sangchul_reported = closed
+		if not _start([] if closed else [I.CHAIR]): return false
+		if not closed and (not _answer(I.CHAIR,[0],0) or GameState.money != 3500000): return false
+	for index in 6:
+		_at(132,lang)
+		GameState.flags.imga_chair_seen = true
+		var path: Array = [[0,0],[1,1,1],[2,1,2],[0,3],[1,0],[2,0]][index]
+		if not _start([I.CAFE]) or not _answer(I.CAFE,path,index,I.line([156,167,177,183,188,192][index],lang)): return false
+		if GameState.money != 1000000: return false
+	return true
+
+
+func _run() -> void:
+	if _prepare() and _legacy():
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			if not _routes(lang):
+				push_error("GUARANTOR_ROUTE_FAIL "+failure)
+				get_tree().quit(1)
+				return
+		print("GUARANTOR_ROUTE_OK ",settled)
+		get_tree().quit(0)
+		return
+	push_error("GUARANTOR_ROUTE_FAIL legacy")
+	get_tree().quit(1)

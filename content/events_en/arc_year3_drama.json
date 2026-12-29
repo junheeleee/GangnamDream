@@ -662,5 +662,115 @@
         "result_text": "Without Sangchul, {name} might not be where he was now. But it was also Sangchul who had ruined his father.\n\n{name} looked at the photo in the article again. It was the same face that had offered him coffee the day they first met."
       }
     ]
+  },
+  {
+    "id": "arc_y3_shovel_search",
+    "title": "His Mother",
+    "description": "The number was unfamiliar. He picked up and knew at once who it was.",
+    "choices": [
+      {
+        "text": "Book the first bus",
+        "result_text": "It was the bus they used to take when they got out on leave. The route number hadn’t changed."
+      },
+      {
+        "text": "Post in the victims’ group",
+        "result_text": "He deleted it three times. He kept getting stuck on ‘were friends.’ Not long after he posted it, the comments started coming. ‘Mine was my sister-in-law.’ ‘For me it was a deacon at my church.’ ‘The guy I sat next to in high school.’ He read them all night. Everyone wrote more about the person than about the money."
+      },
+      {
+        "text": "Put all the evidence together and call Jaehyuk out",
+        "result_text": "‘I went through all forty-two. I know who you used to fill the list, too. Friday, eight o’clock. The food tent’"
+      },
+      {
+        "text": "Turn off the light and lie down",
+        "result_text": "Once he lay down, he couldn’t get up again. He didn’t know if two days had passed, or three."
+      }
+    ]
+  },
+  {
+    "id": "arc_y3_shovel_news",
+    "title": "The Arrest",
+    "description": "It was on the news. A man named Choi, they said. He’d been caught near an old army base in Gangwon Province, digging on a hillside. The reporter said he appeared to have been looking for hidden money.",
+    "choices": [
+      {
+        "text": "Continue",
+        "result_text": "So he’d found it. By himself."
+      }
+    ]
+  },
+  {
+    "id": "arc_y3_imga_call",
+    "title": "A Good Man",
+    "description": "After the TV went off, his father didn’t speak for a long time.",
+    "choices": [
+      {
+        "text": "“…Nothing. Just asking.”",
+        "result_text": "“You’re a funny one,” his father said. Then, as if it were nothing, he added, “Don’t go looking for him now. He might have been fooled, too.”"
+      },
+      {
+        "text": "He can’t say anything",
+        "result_text": "“{name}.”\n\n“Yes.”\n\n“You there?”\n\n“Yes. I’m here.”\n\n“All right, then.”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y3_imga_seven",
+    "title": "7",
+    "description": "There had to be more than one Im Sangchul in the world. {name} held on to that thought and sat there for two hours.",
+    "choices": [
+      {
+        "text": "Match the case numbers first, then look for the old Mapo office",
+        "result_text": "The year was the same. The court was the same. The first digits were the same."
+      },
+      {
+        "text": "Close the laptop",
+        "result_text": "One article wasn’t enough to decide who a man was. He told himself that and lay down. He hadn’t checked the case numbers. He kept thinking about the fact that he hadn’t checked."
+      }
+    ]
+  },
+  {
+    "id": "arc_y3_imga_chair",
+    "title": "The Chair",
+    "description": "One day Sangchul took him somewhere he hadn’t been before. It was a room at the end of a hallway. The blinds were down and the chairs looked soft. The figures on the papers on the table had two more digits than any he’d seen.",
+    "choices": [
+      {
+        "text": "Sit down",
+        "result_text": "It was soft. He sank back into it."
+      },
+      {
+        "text": "“I’ll stand today.”",
+        "result_text": "“Don’t your legs hurt?”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y3_imga_cafe",
+    "title": "The Last Page",
+    "description": "Sangchul wasn’t there yet. {name} sat down in the corner by the window.",
+    "choices": [
+      {
+        "text": "“I’m going to report you.”",
+        "result_text": "“All right.” Sangchul nodded. He wasn’t surprised, and he didn’t try to stop him. “That’s the right thing to do.”"
+      },
+      {
+        "text": "“You said it. That’s enough.”",
+        "result_text": "Sangchul looked at {name}. He looked as if he hadn’t understood."
+      },
+      {
+        "text": "“So from now on, all I have to do is ask.”",
+        "result_text": "Sangchul went still. He took a long look at {name}’s face. Then he smiled. It could have been a sad smile. It could have been relief."
+      },
+      {
+        "text": "“Pay my father back. Not me.”",
+        "result_text": "Sangchul didn’t answer. He took a notebook out of his inside pocket. It was far more worn than {name}’s. He opened it to the last page."
+      },
+      {
+        "text": "Drink it",
+        "result_text": "It was cold and tasted of nothing. Sangchul started talking about the building again. {name} nodded. This time he didn’t stop halfway."
+      },
+      {
+        "text": "Leave",
+        "result_text": "The bell rang. It was still light outside. He had gone about five steps when he realized he’d left his notebook behind. He didn’t go back. Through the glass, he could see Sangchul looking at the last page. The page where everything he’d given was written down."
+      }
+    ]
   }
 ]

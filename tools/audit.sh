@@ -308,6 +308,8 @@ if [ -x "$GODOT" ]; then
   run_schedule_check res://tools/StoryScheduleCheck.tscn STORY_SCHEDULE_CHECK_OK || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/JeongseonVisitCheck.tscn JEONGSEON_VISIT_OK 7200 || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/AutumnMeetingsCheck.tscn AUTUMN_MEETINGS_OK 1200 || STORY_SCHEDULE_EXIT=1
+  run_schedule_check res://tools/GuarantorStoryCheck.tscn GUARANTOR_GRAPH_OK 3600 || STORY_SCHEDULE_EXIT=1
+  run_schedule_check res://tools/GuarantorRouteCheck.tscn GUARANTOR_ROUTE_OK 3600 || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/HanRiverPicnicCheck.tscn PICNIC_CHECK_OK 1800 || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/DaeunWeekendCheck.tscn DAEUN_WEEKEND_OK 1800 || STORY_SCHEDULE_EXIT=1
   run_schedule_check res://tools/DeadlineCheck.tscn DEADLINE_CHECK_OK 1800 || STORY_SCHEDULE_EXIT=1

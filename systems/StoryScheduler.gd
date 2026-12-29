@@ -13,6 +13,10 @@ const SECOND_YEAR := preload("res://systems/YearTwoFilm.gd")
 const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 
 
+static func uses_guarantor_story(flags: Dictionary) -> bool:
+	return preload("res://systems/GuarantorStory.gd").enabled(flags)
+
+
 static func pick(slot: String, week: int, flags: Dictionary, context: Dictionary = {}) -> String:
 	return select(TABLE.data.slots[slot], week, flags, context)
 
@@ -48,6 +52,8 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 			if order.x < 0:
 				continue
 		if not selected.is_empty() and (order > best_order or (order == best_order and row.priority >= best)):
+			continue
+		if preload("res://systems/GuarantorStory.gd").retired(row.id,flags):
 			continue
 		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):

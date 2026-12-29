@@ -478,9 +478,9 @@ static func jaehyuk_afterword(stage: String) -> String:
 	const STAGES := ["reported", "blackmailed", "partner_in_crime"]
 	if stage == "betrayed": return _jaehyuk_loss()
 	if stage not in STAGES: return ""
-	var counter := _friend_answer(JH_COUNTER, 116)
+	var counter := _friend_answer(JH_COUNTER, 114)
 	if counter != NO_RECORD and counter != STAGES.find(stage): return line("jhTable")
-	var week := maxi(116, _friend_week(JH_COUNTER))
+	var week := maxi(114, _friend_week(JH_COUNTER))
 	if stage == "partner_in_crime":
 		var share := _friend_answer(JH_PARTNER, week + 14)
 		if share in [0, 1]: return line("jhRecording" if share == 0 else "jhShort")

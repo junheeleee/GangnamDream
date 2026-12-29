@@ -394,7 +394,12 @@ def validate(table, main):
     require('pick("april_sunday", GameState.turn, GameState.flags)' in picnic
             and 'PICNIC.due()' in flow and 'roots.push_front(PICNIC.ID)' in flow,
             "April Sunday must use the story schedule")
+    guarantor = (ROOT / "systems/GuarantorStory.gd").read_text(encoding="utf-8")
+    family_slots = ["shovel", "imga", "imga_dawn"]
+    require(all(guarantor.count(f'SCHEDULE.pick("{slot}",') == 1 for slot in family_slots)
+            and "GUARANTOR.prepend(roots)" in flow, "unwired guarantor story")
     calls = CALL.findall(block) + [(None, "autumn_meetings"), (None, "family_door"), (None, "april_sunday")]
+    calls += [(None, slot) for slot in family_slots]
     require(slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,

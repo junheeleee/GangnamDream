@@ -2592,6 +2592,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+	if event.has("guarantor") or GUARANTOR.owns(event.get("id","")):
+		if not GUARANTOR.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	if event.has("picnic") or event.get("id") == PICNIC.ID:
 		if not PICNIC.can_commit(event,authored_choice,LocaleManager.language):
 			return false
@@ -2897,6 +2901,10 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("guarantor"):
+		event_entry.guarantor = event.guarantor.duplicate()
+		if id == GUARANTOR.S.APPROACH and receipt_choice_index in [1,3] and event.guarantor.train:
+			flags["shovel_station_photo"] = true
 	if event.has("deadline"):
 		event_entry.deadline = event.deadline.duplicate()
 	if event.has("family_door"):
@@ -6130,6 +6138,9 @@ func load_from_dict(data):
 
 ## 그림자 이벤트 — N턴 후 자동 발동 예약
 func add_deferred_event(event_id: String, delay: int) -> void:
+	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+	if GUARANTOR.retired(event_id,flags) or (event_id in GUARANTOR.S.ORDER and GUARANTOR.enabled(flags)):
+		return
 	if event_id == JIYEON_SPEECH.VISITS.BUSAN_POSTCARD and JIYEON_SPEECH.VISITS.already_knows_busan():
 		return
 	if event_id.is_empty():
