@@ -9821,6 +9821,10 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 	if _current.get("locker_step") == "station":
 		return
 	var id := str(_current.get("id", ""))
+	# The envelope comes before the call. Older readings are calls throughout.
+	if id == DECISION_PHONE.CALL and _current.has("arrival") and _current_presentation.get("channel") != "phone":
+		_clear_decision_phone()
+		return
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
 		wallet = preload("res://scenes/TradingFloor.gd").october_wallet()
