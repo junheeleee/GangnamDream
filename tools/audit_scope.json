@@ -5280,6 +5280,7 @@
       "paths": [
         "tools/FirstArrival*Check.*",
         "systems/FirstArrival*.gd",
+        "systems/LifeReview.gd",
         "locale/first_arrival.json",
         "content/events*/arc_year3_drama.json",
         "content/events*/arc_hyunsu.json",

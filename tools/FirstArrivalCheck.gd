@@ -22,7 +22,7 @@ func _prepare() -> bool:
 	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
 	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
 	var snapshot: Dictionary = GameState.serialize().duplicate(true)
-	for w in [145,148,150]:
+	for w in [145,148,150,240]:
 		fixture._production_prepared_owner(snapshot,w)
 		prefixes[w] = GameState.serialize().duplicate(true)
 	var ok: bool = fixture._failures.is_empty()
@@ -172,6 +172,26 @@ func _couples(lang: String) -> bool:
 	return true
 
 
+func _memories(lang: String) -> bool:
+	const REVIEW := preload("res://systems/LifeReview.gd")
+	failure = "arrival memories " + lang
+	_at(240,lang)
+	_prior(P.DAEUN,148,1,{"arrival":{"gangnam":false,"path":"1"}})
+	_prior("arc_daeun_wedding_night",216,0,{})
+	if REVIEW._opening("daeunEnd0","with_daeun").get("place") != "daeun_newlywed_home": return false
+	_at(240,lang)
+	_prior(P.CALL,148,0,{"arrival":{}})
+	_prior(P.SEOUL,150,0,{"arrival":{"leveraged":false}})
+	_prior("arc_jiyeon_wedding_gap_decision",204,0,{})
+	var first := REVIEW._opening("jiyeonEnd0","jiyeon_man")
+	if first.get("line") != P.line(152,lang) or first.get("place") != "seoul_station_parents_ticket_gate": return false
+	_at(240,lang)
+	_prior(P.CALL,145,0,{})
+	_prior(P.SEOUL,165,0,{})
+	_prior("arc_jiyeon_wedding_gap_decision",204,0,{})
+	return REVIEW._opening("jiyeonEnd0","jiyeon_man").get("place") == "office"
+
+
 func _run() -> void:
 	var faults := preload("res://tools/FirstArrivalPagesCheck.gd").run()
 	if not faults.is_empty() or not _prepare() or not _legacy():
@@ -179,7 +199,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
-		if not _couples(lang):
+		if not _couples(lang) or not _memories(lang):
 			push_error(failure)
 			get_tree().quit(1)
 			return
