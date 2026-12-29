@@ -5540,6 +5540,8 @@
         "tools/story_order_weekend.json",
         "tools/story_order_spring.py",
         "tools/story_order_spring.json",
+        "tools/story_order_guarantor.py",
+        "tools/story_order_guarantor.json",
         "systems/FamilyDoor*.gd",
         "tools/FamilyDoorCheck.*",
         "locale/family_door.json",

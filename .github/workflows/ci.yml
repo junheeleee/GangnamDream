@@ -91,6 +91,11 @@ jobs:
                tools/story_order_reunion.json tools/story_order_fee.json tools/story_order_twenty.json tools/story_order_jeongseon.json \
                tools/story_order_weekend.json tools/story_order_weekend.py \
                tools/story_order_spring.json tools/story_order_spring.py \
+               tools/story_order_guarantor.json tools/story_order_guarantor.py \
+               tools/Guarantor*Check.* systems/Guarantor*.gd systems/ImgaScene.gd systems/ShovelScene.gd \
+               locale/jaehyuk_shovel.json locale/sangchul_imga.json content/events/arc_year3_drama.json \
+               tools/HanRiverPicnicCheck.* systems/HanRiverPicnic.gd locale/hyunsu_picnic.json \
+               systems/JiyeonSpeech.gd systems/StoryVisits.gd systems/FamilyDoorPlayback.gd \
                tools/story_order_deadline.json tools/story_order_deadline.py \
                tools/story_order_family.json tools/story_order_visit.py tools/story_order_door.py \
                tools/FullGameRuntimeTrace.gd tools/FullStoryPolicyRun.gd tools/FamilyDoorCheck.* \

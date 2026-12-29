@@ -21,6 +21,8 @@ import zlib
 
 import full_story_policy_run as policy
 from story_order_door import DoorTrace
+from story_order_guarantor import (GuarantorTrace, carry_report, apply_guarantor,
+                                    check_controls as check_guarantor_controls)
 from story_order_weekend import WeekendTrace, apply_weekend, check_controls as check_weekend_controls
 from story_order_spring import SpringTrace, apply_spring, check_controls as check_spring_controls
 from story_order_deadline import STRAIN, DeadlineTrace, apply_deadline, check_controls as check_deadline_controls
@@ -129,6 +131,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     friday = DeadlineTrace(name, deadline) if deadline is not None else None
     trip = WeekendTrace(name, weekend) if deadline is not None else None
     spring = SpringTrace(name)
+    guarantor = GuarantorTrace(name)
     paid = []
     meetings = []
     terminal = []
@@ -152,6 +155,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                     and row["state_injection"] is False and final is None,
                     f"{name}: invalid trace identity at row {index}")
             if visit is not None:
+                guarantor.observe(kind, week, data)
                 visit.observe(kind, week, data)
             if kind == "run_start":
                 start = index == 1 and data.get("fresh_title") and not data.get("save_loaded")
@@ -188,7 +192,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                         require(state["health"] == {178: 98, 226: 96}[week], f"{name}: changed condition before sale")
                     if visit is not None and name == CHASE and health is None and week in (170, 187):
                         # After the new W108 refusal path, both chase controls postpone the W178 checkup.
-                        target = {170: 72, 187: 64 if friday else 88}[week]
+                        target = {170: 89 if friday else 72, 187: 90 if friday else 88}[week]
                         require(state["health"] == target, f"{name}: changed chase health")
                     if visit is None and name == CHASE and week in (170, 187):
                         hp = 19 if week == 170 else (1 if duration < WEEKS else 40)
@@ -248,11 +252,11 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
         sale = autumn is not None and name in ACQUISITIONS
         if weekend is not None and weekend["ending"] == "burnout":
             sale = False
-            require(name in ACQUISITIONS and duration == 187
-                    and terminal == ["arc_y4_father_crisis_stabilized"]
+            require(name in ACQUISITIONS and duration == 177
+                    and not terminal
                     and [102, "drama_startup_offer", 0] in choices
-                    and [161, "work_burnout_monday", 0] in choices
-                    and [162, "drama_burnout_warning", 0] in choices
+                    and [158, "work_burnout_monday", 0] in choices
+                    and [159, "drama_burnout_warning", 0] in choices
                     and not any(c[1] == "startup_acquisition_offer" for c in choices),
                     f"{name}: wrong startup or burnout history")
         if sale:
@@ -287,6 +291,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
         friday.verify(final, choices, fingerprint)
         trip.verify(final, choices, fingerprint)
         spring.verify(final, choices)
+        guarantor.verify(final, weeks)
     if visit is not None:
         require(fingerprint([row for row in choices if row[0] < 89]) == family["before"],
                 f"{name}: changed answer before the first visit")
@@ -1171,7 +1176,7 @@ def verify(root, reference, profiles, family, controls):
             full[side] = run
     check_recovery(family["selections"], choices, hp, endings)
     require(len(full) == 17, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK same seed, first differing reply W167, W213 burnout vs W240")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W212, W218 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -1212,7 +1217,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=7 traces=6")
 
 
 def test_trace_formats():
@@ -1376,9 +1381,15 @@ def main():
     require(fingerprint(spring) == "404c7056aaeedbf98f95dd0e52ceb11c7e49d06ab6e7d28aeba779b03f74c648", "unreviewed spring recording")
     before_spring = reference
     reference = apply_spring(before_spring, spring, fingerprint)
+    before_guarantor = reference
+    guarantor = load(HERE / "story_order_guarantor.json")
+    require(fingerprint(guarantor) == "016785c77dc5332c4e303fa6bea1e2c1561a1fb2a8639d08100fa4e69360ea8f", "unreviewed guarantor recording")
+    reference = apply_guarantor(before_guarantor, guarantor, fingerprint)
+    carry_report(controls)
     if args.self_test:
         check_weekend_controls(before_weekend, weekend, fingerprint)
         check_spring_controls(before_spring, spring, fingerprint)
+        check_guarantor_controls(before_guarantor, guarantor, fingerprint)
         check_deadline_controls(before_friday, friday)
         check_family_controls(previous_visits, family)
         check_autumn_controls(pre_autumn, autumn)
