@@ -1,0 +1,1667 @@
+{
+ "source": "CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md",
+ "lines": [
+  {
+   "id": "y3_d_000",
+   "scene": "1",
+   "kind": "title",
+   "ko": "창가",
+   "en": "The Window Seat",
+   "ja": "窓側",
+   "zh-CN": "靠窗的位子",
+   "zh-TW": "靠窗的位子"
+  },
+  {
+   "id": "y3_d_001",
+   "scene": "1",
+   "kind": "place",
+   "ko": "금요일 밤 · 시외버스 안",
+   "en": "Friday night · Intercity bus",
+   "ja": "金曜の夜・長距離バス",
+   "zh-CN": "周五晚上 · 长途大巴",
+   "zh-TW": "週五晚上 · 長途巴士"
+  },
+  {
+   "id": "y3_d_002",
+   "scene": "1",
+   "kind": "line",
+   "ko": "다은은 창가에 앉았다. 정해진 자리였다. 무릎 위에 달력을 접어서 올려놓고 있었다. 이번 달 토요일 하나에 동그라미가 쳐져 있었다. ‘엄마 / 병원’.",
+   "en": "Daeun sat by the window. That was settled. She had a calendar folded up on her lap. One Saturday this month was circled. ‘Mom / Hospital.’",
+   "ja": "ダウンは窓側に座った。決まりの席だった。膝の上に、たたんだカレンダーを載せていた。今月の土曜日の一つに丸がついていた。『お母さん／病院』",
+   "zh-CN": "多恩坐在靠窗的位子。早就说好的。她把日历折起来放在腿上，这个月有个星期六画了圈。“妈妈／医院。”",
+   "zh-TW": "多恩坐在靠窗的位子。早就說好的。她把月曆摺起來放在腿上，這個月有個星期六畫了圈。「媽媽／醫院。」"
+  },
+  {
+   "id": "y3_d_003",
+   "scene": "1",
+   "kind": "line",
+   "when": "가을에 다은과 함께 내려갔던 판",
+   "ko": "“저 엄마한테 다시 말했어요. {name}씨 얘기.”",
+   "en": "“I told Mom about you again, {name}.”",
+   "ja": "「母にもう一回話しました。{name}さんのこと」",
+   "zh-CN": "“{name}，我又跟我妈说了你的事。”",
+   "zh-TW": "「{name}，我又跟我媽說了你的事。」"
+  },
+  {
+   "id": "y3_d_004",
+   "scene": "1",
+   "kind": "line",
+   "when": "가을에 다은과 함께 내려갔던 판",
+   "ko": "“뭐라고요?”",
+   "en": "“What did you say?”",
+   "ja": "「なんて言ったんですか？」",
+   "zh-CN": "“怎么说的？”",
+   "zh-TW": "「怎麼說的？」"
+  },
+  {
+   "id": "y3_d_005",
+   "scene": "1",
+   "kind": "line",
+   "when": "가을에 다은과 함께 내려갔던 판",
+   "ko": "“짐꾼 아니라고요.”",
+   "en": "“That you’re not there to carry my bags.”",
+   "ja": "「荷物持ちじゃないって」",
+   "zh-CN": "“我说你不是拎行李的。”",
+   "zh-TW": "「我說你不是來提行李的。」"
+  },
+  {
+   "id": "y3_d_006",
+   "scene": "1",
+   "kind": "line",
+   "when": "가을에 함께 내려가지 않은 판",
+   "ko": "“저 엄마한테 말했어요. {name}씨 얘기.”\n“뭐라고요?”\n“편의점 단골이라고요.”\n“그게 다예요?”\n“…그다음은 와서 보시라고 했어요.”",
+   "en": "“I told Mom about you, {name}.”\n“What did you say?”\n“That you’re a regular at the store.”\n“That’s all?”\n“…I said she could see the rest for herself.”",
+   "ja": "「母に話しました。{name}さんのこと」\n「なんて言ったんですか？」\n「コンビニの常連さんだって」\n「それだけですか？」\n「……続きは会ってからのお楽しみって」",
+   "zh-CN": "“{name}，我跟我妈说了你的事。”\n“怎么说的？”\n“说你是便利店的常客。”\n“就这样？”\n“……我说剩下的等见了面她自己看。”",
+   "zh-TW": "「{name}，我跟我媽說了你的事。」\n「怎麼說的？」\n「說你是超商的常客。」\n「就這樣？」\n「……我說剩下的等見了面她自己看。」"
+  },
+  {
+   "id": "y3_d_007",
+   "scene": "1",
+   "kind": "line",
+   "ko": "버스가 고속도로에 올랐다. 불이 꺼졌다. 다은이 창에 이마를 댔다. 유리에 대고 말했다.",
+   "en": "The bus got onto the expressway. The lights went off. Daeun rested her forehead on the window and talked to the glass.",
+   "ja": "バスが高速に乗った。明かりが消えた。ダウンは窓に額をつけて、ガラスに向かって話した。",
+   "zh-CN": "大巴上了高速，车里的灯灭了。多恩把额头抵在车窗上，对着玻璃说话。",
+   "zh-TW": "巴士上了高速公路，車裡的燈暗了。多恩把額頭抵在車窗上，對著玻璃說話。"
+  },
+  {
+   "id": "y3_d_008",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“검사 결과 내일 나와요. 엄마는 별거 아니래요.”",
+   "en": "“Her results come out tomorrow. Mom says it’s nothing.”",
+   "ja": "「検査の結果、明日出るんです。母はたいしたことないって」",
+   "zh-CN": "“检查结果明天出来。我妈说没什么大事。”",
+   "zh-TW": "「檢查結果明天出來。我媽說沒什麼大不了的。」"
+  },
+  {
+   "id": "y3_d_009",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“네.”",
+   "en": "“Okay.”",
+   "ja": "「はい」",
+   "zh-CN": "“嗯。”",
+   "zh-TW": "「嗯。」"
+  },
+  {
+   "id": "y3_d_010",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“저 무서워요.”",
+   "en": "“I’m scared.”",
+   "ja": "「私、怖いです」",
+   "zh-CN": "“我害怕。”",
+   "zh-TW": "「我好怕。」"
+  },
+  {
+   "id": "y3_d_011",
+   "scene": "1",
+   "kind": "line",
+   "ko": "유리에 김이 서렸다가 없어졌다. 세 번째 약속이었다. 안 괜찮으면 안 괜찮다고 하기.",
+   "en": "The glass fogged up and cleared. That was promise number three. If you’re not okay, say so.",
+   "ja": "ガラスが曇って、また消えた。三つ目の約束だった。大丈夫じゃないときは、大丈夫じゃないって言う。",
+   "zh-CN": "玻璃上起了一层雾，又散了。这是第三条约定。有事就直说，别说没事。",
+   "zh-TW": "玻璃上起了一層霧，又散了。這是第三條約定。有事就說，別說沒事。"
+  },
+  {
+   "id": "y3_d_012",
+   "scene": "1",
+   "kind": "choice",
+   "ko": "손을 잡는다",
+   "en": "Take her hand",
+   "ja": "手を握る",
+   "zh-CN": "握住她的手",
+   "zh-TW": "握住她的手"
+  },
+  {
+   "id": "y3_d_013",
+   "scene": "1",
+   "kind": "line",
+   "ko": "다은의 손은 차가웠다. {name}은 잡고 나서 한마디도 안 했다. 두 시간 동안 놓지도 않았다. 휴게소에서 화장실에 갈 때만 빼고.",
+   "en": "Daeun’s hand was cold. Once {name} had hold of it, he didn’t say a word. For two hours he didn’t let go, either, except to use the restroom at the rest stop.",
+   "ja": "ダウンの手は冷たかった。{name}は握ったあと、一言もしゃべらなかった。二時間、離しもしなかった。サービスエリアでトイレに行ったとき以外は。",
+   "zh-CN": "多恩的手很凉。{name}握住之后，一句话也没说。两个小时里也没松开，除了在服务区上厕所那一会儿。",
+   "zh-TW": "多恩的手很冰。{name}握住之後，一句話也沒說。兩個小時裡也沒鬆開，除了在休息站上廁所那一下。"
+  },
+  {
+   "id": "y3_d_014",
+   "scene": "1",
+   "kind": "choice",
+   "ko": "“저도요. 아버지 병원 갈 때마다요.”",
+   "en": "“Me too. Every time I go with my dad to the hospital.”",
+   "ja": "「僕もです。父の病院に行くたびに」",
+   "zh-CN": "“我也是。每次去我爸的医院都怕。”",
+   "zh-TW": "「我也是。每次去我爸的醫院都會怕。」"
+  },
+  {
+   "id": "y3_d_015",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“{name}씨도요?”",
+   "en": "“You do, {name}?”",
+   "ja": "「{name}さんもですか？」",
+   "zh-CN": "“{name}，你也会？”",
+   "zh-TW": "「{name}，你也會喔？」"
+  },
+  {
+   "id": "y3_d_016",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“번호표 뽑으면 배가 아파요.”",
+   "en": "“I pull a number and my stomach starts to hurt.”",
+   "ja": "「番号札を取ると、おなかが痛くなるんです」",
+   "zh-CN": "“一拿号我就肚子疼。”",
+   "zh-TW": "「一抽號碼牌，我就肚子痛。」"
+  },
+  {
+   "id": "y3_d_017",
+   "scene": "1",
+   "kind": "line",
+   "ko": "다은이 웃었다. 웃고 나서 이마를 유리에서 뗐다. “뭐야. 그럼 내일 둘이 화장실 줄 서겠네.”",
+   "en": "Daeun laughed. Then she lifted her forehead off the window. “Great. So we’ll both be lined up for the bathroom tomorrow.”",
+   "ja": "ダウンが笑った。笑ってから、額をガラスから離した。「なにそれ。じゃあ明日は二人でトイレに並ぶんだ」",
+   "zh-CN": "多恩笑了，笑完把额头从玻璃上移开。“什么嘛。那明天咱俩得一起排厕所了。”",
+   "zh-TW": "多恩笑了，笑完把額頭從玻璃上移開。「什麼啦。那明天我們要一起排廁所了。」"
+  },
+  {
+   "id": "y3_d_018",
+   "scene": "2",
+   "kind": "title",
+   "ko": "열한 번",
+   "en": "Eleven Times",
+   "ja": "十一回",
+   "zh-CN": "十一次",
+   "zh-TW": "十一次"
+  },
+  {
+   "id": "y3_d_019",
+   "scene": "2",
+   "kind": "place",
+   "ko": "토요일 오전 · 읍내 병원 진료실",
+   "en": "Saturday morning · Exam room, small-town hospital",
+   "ja": "土曜の午前・町の病院の診察室",
+   "zh-CN": "周六上午 · 镇上医院诊室",
+   "zh-TW": "週六上午 · 鎮上醫院診間"
+  },
+  {
+   "id": "y3_d_020",
+   "scene": "2",
+   "kind": "line",
+   "ko": "의자는 두 개였다. 어머니와 다은이 앉고 {name}은 문 옆에 섰다.",
+   "en": "There were two chairs. Daeun and her mother sat, and {name} stood by the door.",
+   "ja": "椅子は二つだった。母とダウンが座り、{name}はドアの横に立った。",
+   "zh-CN": "椅子只有两把。多恩和她妈妈坐着，{name}站在门边。",
+   "zh-TW": "椅子只有兩張。多恩和她媽媽坐著，{name}站在門邊。"
+  },
+  {
+   "id": "y3_d_021",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“허리는 좀 어떠세요?”",
+   "en": "“How’s your back these days?”",
+   "ja": "「腰の具合はいかがですか？」",
+   "zh-CN": "“腰最近怎么样？”",
+   "zh-TW": "「腰最近怎麼樣？」"
+  },
+  {
+   "id": "y3_d_022",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“괜찮아요.” 어머니가 말했다.",
+   "en": "“I’m okay,” her mother said.",
+   "ja": "「大丈夫です」母が言った。",
+   "zh-CN": "“没事。”妈妈说。",
+   "zh-TW": "「沒事。」媽媽說。"
+  },
+  {
+   "id": "y3_d_023",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“밤에 주무실 때 다리 안 저리세요?”",
+   "en": "“Any numbness in your legs at night?”",
+   "ja": "「夜、寝ているときに足がしびれませんか？」",
+   "zh-CN": "“晚上睡觉腿麻不麻？”",
+   "zh-TW": "「晚上睡覺腳會不會麻？」"
+  },
+  {
+   "id": "y3_d_024",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“괜찮아요.”",
+   "en": "“I’m okay.”",
+   "ja": "「大丈夫です」",
+   "zh-CN": "“没事。”",
+   "zh-TW": "「沒事。」"
+  },
+  {
+   "id": "y3_d_025",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“계단은요?”",
+   "en": "“What about stairs?”",
+   "ja": "「階段は？」",
+   "zh-CN": "“上下楼梯呢？”",
+   "zh-TW": "「上下樓梯呢？」"
+  },
+  {
+   "id": "y3_d_026",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“괜찮아요. 우리 집에 계단이 두 개밖에 없어.”",
+   "en": "“I’m okay. We’ve only got two steps at our place.”",
+   "ja": "「大丈夫です。うち、階段が二段しかないから」",
+   "zh-CN": "“没事。我们家就两级台阶。”",
+   "zh-TW": "「沒事。我們家就兩階。」"
+  },
+  {
+   "id": "y3_d_027",
+   "scene": "2",
+   "kind": "line",
+   "ko": "{name}은 속으로 세고 있었다. 버릇이었다. 세는 게 돈이 아닐 때도 있었다. 다섯 번, 여섯 번. 의사가 다은을 봤다.",
+   "en": "{name} was counting in his head. It was a habit. It wasn’t always money. Five times. Six times. The doctor looked at Daeun.",
+   "ja": "{name}は頭の中で数えていた。癖だった。数えるのが金でないときもある。五回、六回。医師がダウンを見た。",
+   "zh-CN": "{name}在心里数着。这是他的习惯，数的不一定是钱。五次，六次。医生看向多恩。",
+   "zh-TW": "{name}在心裡數著。這是他的習慣，數的不一定是錢。五次，六次。醫生看向多恩。"
+  },
+  {
+   "id": "y3_d_028",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“따님이 옆에서 보시기에는 어떠세요?”",
+   "en": "“You’re with her. How does she seem to you?”",
+   "ja": "「娘さんから見て、いかがですか？」",
+   "zh-CN": "“女儿在旁边看着，觉得怎么样？”",
+   "zh-TW": "「女兒在旁邊看，覺得怎麼樣？」"
+  },
+  {
+   "id": "y3_d_029",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“괜찮…” 다은이 말하다가 멈췄다. 어머니와 다은이 똑같은 얼굴로 의사를 보고 있었다.",
+   "en": "“She’s ok—” Daeun stopped. She and her mother were looking at the doctor with exactly the same expression.",
+   "ja": "「だいじょ……」言いかけてダウンは止まった。母とダウンが、そっくり同じ顔で医師を見ていた。",
+   "zh-CN": "“没……”多恩说到一半停住了。母女俩正用一模一样的表情看着医生。",
+   "zh-TW": "「沒……」多恩說到一半停住了。母女倆正用一模一樣的表情看著醫生。"
+  },
+  {
+   "id": "y3_d_030",
+   "scene": "2",
+   "kind": "choice",
+   "ko": "“열한 번이요.”",
+   "en": "“Eleven times.”",
+   "ja": "「十一回です」",
+   "zh-CN": "“十一次。”",
+   "zh-TW": "「十一次。」"
+  },
+  {
+   "id": "y3_d_031",
+   "scene": "2",
+   "kind": "line",
+   "ko": "셋이 다 문 쪽을 봤다. 얼굴이 뜨거워졌다.",
+   "en": "All three of them looked toward the door. His face went hot.",
+   "ja": "三人ともドアのほうを見た。顔が熱くなった。",
+   "zh-CN": "三个人都朝门口看过来。他脸上发烫。",
+   "zh-TW": "三個人都朝門口看過來。他臉上發燙。"
+  },
+  {
+   "id": "y3_d_032",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“괜찮다고 하신 거요. 지금까지 열한 번이에요. 따님까지 치면 열한 번 반이고요.”",
+   "en": "“That’s how many times you’ve said you’re okay. Eleven so far. Eleven and a half, counting your daughter.”",
+   "ja": "「大丈夫っておっしゃったの。今ので十一回です。娘さんの分を入れたら十一回半です」",
+   "zh-CN": "“您说‘没事’，到现在十一次了。算上女儿的，十一次半。”",
+   "zh-TW": "「您說『沒事』，到現在十一次了。加上女兒的，十一次半。」"
+  },
+  {
+   "id": "y3_d_033",
+   "scene": "2",
+   "kind": "line",
+   "ko": "의사가 볼펜을 내려놓고 웃었다. 어머니가 {name}을 처음으로 자세히 봤다.",
+   "en": "The doctor put down his pen and laughed. For the first time, Daeun’s mother took a good look at {name}.",
+   "ja": "医師がペンを置いて笑った。母が初めて{name}をじっくり見た。",
+   "zh-CN": "医生放下笔，笑了。妈妈头一回仔细打量起{name}来。",
+   "zh-TW": "醫生放下筆，笑了。媽媽第一次仔細打量起{name}來。"
+  },
+  {
+   "id": "y3_d_034",
+   "scene": "2",
+   "kind": "choice",
+   "ko": "문 옆에 있던 의자를 하나 더 끌어다 놓는다",
+   "en": "Pull up another chair from beside the door",
+   "ja": "ドアの横にあった椅子をもう一つ引いてくる",
+   "zh-CN": "把门边的椅子也搬过来",
+   "zh-TW": "把門邊的椅子也搬過來"
+  },
+  {
+   "id": "y3_d_035",
+   "scene": "2",
+   "kind": "line",
+   "ko": "의자 다리가 바닥을 긁었다. 어머니 옆에 앉아서 수첩을 폈다. 받아 적을 준비를 했다. 의사는 어머니 대신 {name}을 보고 다시 물었다. “어머님이 밤에 몇 번 깨시는지 아세요?”",
+   "en": "The legs scraped across the floor. He sat down next to her mother and opened his notebook, ready to write. The doctor turned from her mother to {name} and tried again. “Do you know how often she wakes up at night?”",
+   "ja": "椅子の脚が床をこすった。母の隣に座って手帳を開いた。書き取る準備をした。医師は母ではなく{name}を見て、もう一度聞いた。「お母さんが夜中に何回起きるか、ご存じですか？」",
+   "zh-CN": "椅子腿在地上刮出声响。他在妈妈旁边坐下，翻开本子，准备记下来。医生不看妈妈了，转而看着{name}又问了一遍：“您知道她夜里醒几回吗？”",
+   "zh-TW": "椅腳在地上刮出聲響。他在媽媽旁邊坐下，翻開筆記本，準備記下來。醫生不看媽媽了，轉而看著{name}又問了一次：「您知道她半夜會醒幾次嗎？」"
+  },
+  {
+   "id": "y3_d_036",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“네 번이요.” 다은이 말했다. “벽 너머로 들려요.”",
+   "en": "“Four times,” Daeun said. “I can hear her through the wall.”",
+   "ja": "「四回です」ダウンが言った。「壁越しに聞こえます」",
+   "zh-CN": "“四回。”多恩说，“隔着墙能听见。”",
+   "zh-TW": "「四次。」多恩說，「隔著牆聽得到。」"
+  },
+  {
+   "id": "y3_d_037",
+   "scene": "2",
+   "kind": "line",
+   "ko": "어머니가 다은을 봤다. “…들렸어?”",
+   "en": "Her mother looked at her. “…You could hear that?”",
+   "ja": "母がダウンを見た。「……聞こえてたの？」",
+   "zh-CN": "妈妈看着多恩。“……你听见了？”",
+   "zh-TW": "媽媽看著多恩。「……妳聽到了？」"
+  },
+  {
+   "id": "y3_d_038",
+   "scene": "2",
+   "kind": "line",
+   "ko": "수술을 해야 한다고 했다. 큰 수술은 아니라고 했다. 두 주 입원하고 석 달은 무거운 걸 들면 안 된다고 했다. 금액이 적힌 종이를 받았다. 세 사람이 동시에 그 종이의 맨 밑을 봤다.",
+   "en": "She needed surgery. Not a major one, they were told. Two weeks in the hospital, and nothing heavy for three months after that. They were handed a sheet with the cost on it. All three looked straight to the bottom line.",
+   "ja": "手術が必要だと言われた。大きな手術ではないという。二週間入院して、三か月は重いものを持ってはいけない。金額の書かれた紙をもらった。三人が同時に、紙のいちばん下を見た。",
+   "zh-CN": "医生说得做手术。不是大手术。要住院两周，三个月内不能提重东西。他们拿到一张写着费用的单子。三个人同时看向最底下那一行。",
+   "zh-TW": "醫生說要開刀。不是大手術。要住院兩週，三個月內不能提重物。他們拿到一張寫著費用的單子。三個人同時看向最底下那一行。"
+  },
+  {
+   "id": "y3_d_039",
+   "scene": "2",
+   "kind": "line",
+   "ko": "복도로 나와서 어머니가 말했다.",
+   "en": "Out in the hallway, her mother said,",
+   "ja": "廊下に出て、母が言った。",
+   "zh-CN": "到了走廊上，妈妈说：",
+   "zh-TW": "到了走廊上，媽媽說："
+  },
+  {
+   "id": "y3_d_040",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“배고프다. 집에 가서 밥 먹자.”",
+   "en": "“I’m hungry. Let’s go home and eat.”",
+   "ja": "「おなかすいた。帰ってごはん食べよう」",
+   "zh-CN": "“饿了。回家吃饭去。”",
+   "zh-TW": "「餓了。回家吃飯去。」"
+  },
+  {
+   "id": "y3_d_041",
+   "scene": "2",
+   "kind": "line",
+   "ko": "그러고는 의자에 도로 앉았다. 허리를 짚고, 한참 있다가 말했다.",
+   "en": "Then she sat back down. She put a hand to her back. It was a while before she spoke again.",
+   "ja": "そう言って、また椅子に座った。腰に手を当てて、しばらくしてから言った。",
+   "zh-CN": "说完又坐回了椅子上。她扶着腰，过了好一会儿才开口。",
+   "zh-TW": "說完又坐回了椅子上。她扶著腰，過了好一會兒才開口。"
+  },
+  {
+   "id": "y3_d_042",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“…조금만 있다가 가자. 아파서 그래.”",
+   "en": "“…Give me a minute. It hurts.”",
+   "ja": "「……ちょっとだけ待って。痛いから」",
+   "zh-CN": "“……等我一会儿再走。疼。”",
+   "zh-TW": "「……等我一下再走。會痛。」"
+  },
+  {
+   "id": "y3_d_043",
+   "scene": "2",
+   "kind": "line",
+   "ko": "다은은 돌아서서 자판기를 봤다. 뭘 뽑지는 않았다. 어깨가 올라갔다 내려왔다.",
+   "en": "Daeun turned away and faced the vending machine. She didn’t buy anything. Her shoulders rose and fell.",
+   "ja": "ダウンは背を向けて自販機を見た。何も買わなかった。肩が上がって、下がった。",
+   "zh-CN": "多恩转过身，看着自动售货机。她什么也没买。肩膀抬起来，又落了下去。",
+   "zh-TW": "多恩轉過身，看著自動販賣機。她什麼也沒買。肩膀抬起來，又落了下去。"
+  },
+  {
+   "id": "y3_d_044",
+   "scene": "3",
+   "kind": "title",
+   "ko": "스크램블",
+   "en": "Scrambled",
+   "ja": "スクランブル",
+   "zh-CN": "炒蛋",
+   "zh-TW": "炒蛋"
+  },
+  {
+   "id": "y3_d_045",
+   "scene": "3",
+   "kind": "place",
+   "ko": "토요일 저녁 · 다은의 집 부엌",
+   "en": "Saturday evening · Kitchen, Daeun’s family home",
+   "ja": "土曜の夕方・ダウンの実家の台所",
+   "zh-CN": "周六傍晚 · 多恩老家的厨房",
+   "zh-TW": "週六傍晚 · 多恩老家的廚房"
+  },
+  {
+   "id": "y3_d_046",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“나는 앉아 있으라며.” 어머니가 말했다. “그럼 네가 해.”",
+   "en": "“You told me to stay in my chair,” her mother said. “So you do it.”",
+   "ja": "「私は座ってろって言うんでしょう」母が言った。「じゃあ、あんたがやって」",
+   "zh-CN": "“不是叫我坐着别动嘛。”妈妈说，“那你来做。”",
+   "zh-TW": "「不是叫我坐著別動嗎。」媽媽說，「那你來做。」"
+  },
+  {
+   "id": "y3_d_047",
+   "scene": "3",
+   "kind": "line",
+   "ko": "‘네’가 누구인지 몰라서 {name}과 다은이 둘 다 일어섰다. 어머니는 {name}을 가리켰다.",
+   "en": "{name} and Daeun both stood up, not sure which of them she meant. Her mother pointed at {name}.",
+   "ja": "「あんた」が誰なのかわからず、{name}とダウンは二人とも立ち上がった。母は{name}を指さした。",
+   "zh-CN": "不知道这个“你”说的是谁，{name}和多恩都站了起来。妈妈指了指{name}。",
+   "zh-TW": "不知道這個「你」說的是誰，{name}和多恩都站了起來。媽媽指了指{name}。"
+  },
+  {
+   "id": "y3_d_048",
+   "scene": "3",
+   "kind": "line",
+   "ko": "달걀이 여섯 개 나왔다. 네모난 프라이팬은 손잡이에 테이프가 감겨 있었다. 고시원에서도 라면만 끓였다.",
+   "en": "Out came six eggs. The square pan had tape wrapped around its handle. Even at the gosiwon, all he’d ever cooked was ramyeon.",
+   "ja": "卵が六つ出てきた。四角いフライパンの柄にはテープが巻いてあった。コシウォンでもラーメンしか作ったことがない。",
+   "zh-CN": "妈妈拿出六个鸡蛋。方形平底锅的把手上缠着胶带。在考试院的时候，他也只煮过泡面。",
+   "zh-TW": "媽媽拿出六顆蛋。方形平底鍋的把手上纏著膠帶。在考試院的時候，他也只煮過泡麵。"
+  },
+  {
+   "id": "y3_d_049",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“불 줄여.”",
+   "en": "“Turn it down.”",
+   "ja": "「火、弱めて」",
+   "zh-CN": "“火关小。”",
+   "zh-TW": "「火轉小。」"
+  },
+  {
+   "id": "y3_d_050",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“줄였는데요.”",
+   "en": "“I did.”",
+   "ja": "「弱めましたけど」",
+   "zh-CN": "“关小了。”",
+   "zh-TW": "「轉小了。」"
+  },
+  {
+   "id": "y3_d_051",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“더.”",
+   "en": "“More.”",
+   "ja": "「もっと」",
+   "zh-CN": "“再小点。”",
+   "zh-TW": "「再小一點。」"
+  },
+  {
+   "id": "y3_d_052",
+   "scene": "3",
+   "kind": "line",
+   "ko": "첫 번째 판이 익었다. 말라고 했다. 말았다. 가운데가 터졌다. 터진 데를 덮으려다가 다른 데가 터졌다. 어머니는 의자에 앉아서 보고만 있었다. 다은은 냉장고에 기대서 입을 막고 있었다.",
+   "en": "The first layer set. She told him to roll it. He rolled it. It split down the middle. He tried to cover the split and tore it somewhere else. Her mother watched from her chair and said nothing. Daeun leaned on the fridge with a hand over her mouth.",
+   "ja": "一枚目が焼けた。巻けと言われた。巻いた。真ん中が破れた。破れたところをかぶせようとして、別のところが破れた。母は椅子に座って見ているだけだった。ダウンは冷蔵庫に寄りかかって口を押さえていた。",
+   "zh-CN": "第一层熟了。妈妈叫他卷，他就卷。中间破了。想把破的地方盖住，又弄破了别处。妈妈坐在椅子上，只是看着。多恩靠着冰箱，捂着嘴。",
+   "zh-TW": "第一層熟了。媽媽叫他捲，他就捲。中間破了。想把破的地方蓋住，又弄破了別處。媽媽坐在椅子上，只是看著。多恩靠著冰箱，摀著嘴。"
+  },
+  {
+   "id": "y3_d_053",
+   "scene": "3",
+   "kind": "line",
+   "ko": "접시에 담으니까 노란 덩어리였다.",
+   "en": "On the plate it was a yellow lump.",
+   "ja": "皿に盛ると、黄色い塊だった。",
+   "zh-CN": "盛到盘子里，就是黄黄的一坨。",
+   "zh-TW": "盛到盤子裡，就是黃黃的一坨。"
+  },
+  {
+   "id": "y3_d_054",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“얘가 처음 싸 간 것도 저랬어.” 어머니가 말했다. “서울 간다고 역에서 까먹었는데, 반이 풀어졌더래.”",
+   "en": "“The first one she made looked like that, too,” her mother said. “She packed it for the trip to Seoul. She opened it at the station and half of it had come undone.”",
+   "ja": "「この子が最初に作って持ってったのも、こんなだった」母が言った。「ソウルに行くって、駅で開けて食べようとしたら、半分ほどけてたんだって」",
+   "zh-CN": "“她头一回自己做了带走的，也是这样。”妈妈说，“说是去首尔那天，在车站打开一吃，散了一半。”",
+   "zh-TW": "「她第一次自己做了帶走的，也是這樣。」媽媽說，「說是去首爾那天，在車站打開來吃，散了一半。」"
+  },
+  {
+   "id": "y3_d_055",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“반 아니고 다.” 다은이 말했다. “숟가락으로 먹었어.”",
+   "en": "“Not half. All of it,” Daeun said. “I ate it with a spoon.”",
+   "ja": "「半分じゃなくて全部」ダウンが言った。「スプーンで食べたもん」",
+   "zh-CN": "“不是一半，是全散了。”多恩说，“我是拿勺子吃的。”",
+   "zh-TW": "「不是一半，是全散了。」多恩說，「我是用湯匙吃的。」"
+  },
+  {
+   "id": "y3_d_056",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“그래도 다 먹었으면서.”",
+   "en": "“But you finished it.”",
+   "ja": "「それでも残さず食べたんでしょ」",
+   "zh-CN": "“那不也都吃完了。”",
+   "zh-TW": "「那還不是都吃完了。」"
+  },
+  {
+   "id": "y3_d_057",
+   "scene": "3",
+   "kind": "line",
+   "ko": "밥상을 폈다. 어머니가 만 것과 {name}이 만 것이 한 접시에 있었다. 어머니의 젓가락이 노란 덩어리 쪽으로 먼저 갔다.",
+   "en": "They set out the table. The roll her mother had made and the one {name} had made shared a plate. Her mother’s chopsticks went to the yellow lump first.",
+   "ja": "食卓を出した。母が巻いたものと{name}が巻いたものが、一つの皿に並んでいた。母の箸が先に黄色い塊へ伸びた。",
+   "zh-CN": "饭桌支起来了。妈妈卷的和{name}卷的放在一个盘子里。妈妈的筷子先伸向了那坨黄的。",
+   "zh-TW": "餐桌擺好了。媽媽捲的和{name}捲的放在同一個盤子裡。媽媽的筷子先伸向了那坨黃的。"
+  },
+  {
+   "id": "y3_d_058",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“간은 맞네.”",
+   "en": "“You got the salt right.”",
+   "ja": "「味は合ってる」",
+   "zh-CN": "“咸淡倒是正好。”",
+   "zh-TW": "「鹹淡倒是剛好。」"
+  },
+  {
+   "id": "y3_d_059",
+   "scene": "3",
+   "kind": "line",
+   "ko": "밥이 줄면 어머니가 또 펐다. 세 번째에 {name}이 손으로 밥그릇을 덮었다. 어머니가 그 손을 봤다. 손등과 손가락 마디를 봤다.",
+   "en": "Whenever his rice ran low, she filled the bowl again. The third time, {name} covered it with his hand. She looked at that hand. The back of it, the knuckles.",
+   "ja": "ごはんが減ると、母がまたよそった。三度目に{name}は手で茶碗をふさいだ。母がその手を見た。手の甲と、指の節を見た。",
+   "zh-CN": "饭一少，妈妈就给添上。添到第三回，{name}用手盖住了碗。妈妈看着那只手，看手背，看指节。",
+   "zh-TW": "飯一少，媽媽就幫他添上。添到第三次，{name}用手蓋住了碗。媽媽看著那隻手，看手背，看指節。"
+  },
+  {
+   "id": "y3_d_060",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“고생 많이 한 손이네.”",
+   "en": "“These hands have worked hard.”",
+   "ja": "「苦労してきた手だね」",
+   "zh-CN": "“这手吃过不少苦啊。”",
+   "zh-TW": "「這雙手吃過不少苦喔。」"
+  },
+  {
+   "id": "y3_d_061",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“…아니에요.”",
+   "en": "“…Not really.”",
+   "ja": "「……そんなことないです」",
+   "zh-CN": "“……没有。”",
+   "zh-TW": "「……沒有啦。」"
+  },
+  {
+   "id": "y3_d_062",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“얼굴은 웃으면 되는데 손은 못 숨겨.” 어머니가 말했다. 다은의 손도 한 번 보고, 자기 손도 봤다. “이 집에 있는 손은 다 그러네.”",
+   "en": "“You can put a smile on your face. Hands you can’t hide,” her mother said. She glanced at Daeun’s hands, then at her own. “Every pair in this house is the same.”",
+   "ja": "「顔は笑ってればいいけど、手は隠せないよ」母が言った。ダウンの手を見て、自分の手も見た。「この家にある手は、みんなそうだ」",
+   "zh-CN": "“脸上笑一笑就过去了，手可藏不住。”妈妈说。她看了一眼多恩的手，又看看自己的。“这屋里的手啊，都这样。”",
+   "zh-TW": "「臉上笑一笑就過去了，手可藏不住。」媽媽說。她看了一眼多恩的手，又看看自己的。「這屋子裡的手啊，都這樣。」"
+  },
+  {
+   "id": "y3_d_063",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“부모님은 뭐 하시고?”\n“아버지는 공장에 오래 다니셨어요. 창원에서요.”\n“그 손 닮았겠네.” 어머니가 고개를 끄덕였다. 더 묻지 않고 국을 떠 줬다.",
+   "en": "“And what do your parents do?”\n“My dad worked in a factory for a long time. In Changwon.”\n“Then you’ve got his hands.” Her mother nodded. She didn’t ask anything else. She ladled him some soup.",
+   "ja": "「ご両親は何を？」\n「父は長いこと工場に勤めてました。昌原で」\n「じゃあ、その手はお父さん似だね」母がうなずいた。それ以上は聞かず、汁をよそってくれた。",
+   "zh-CN": "“父母是做什么的？”\n“我爸在工厂干了很多年。在昌原。”\n“那这手是随他了。”妈妈点点头，没再多问，给他盛了碗汤。",
+   "zh-TW": "「父母是做什麼的？」\n「我爸在工廠做了很多年。在昌原。」\n「那這雙手是像他囉。」媽媽點點頭，沒再多問，幫他盛了碗湯。"
+  },
+  {
+   "id": "y3_d_064",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "밥그릇에서 손을 뗀다",
+   "en": "Take his hand off the bowl",
+   "ja": "茶碗から手をどける",
+   "zh-CN": "把手从碗上拿开",
+   "zh-TW": "把手從碗上拿開"
+  },
+  {
+   "id": "y3_d_065",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“그럼 반만요.”",
+   "en": "“Just half, then.”",
+   "ja": "「じゃあ、半分だけ」",
+   "zh-CN": "“那就半碗。”",
+   "zh-TW": "「那半碗就好。」"
+  },
+  {
+   "id": "y3_d_066",
+   "scene": "3",
+   "kind": "line",
+   "ko": "반이 아니었다. 다은이 자기 그릇을 내밀어서 넘치는 쪽을 받아 갔다.",
+   "en": "It wasn’t half. Daeun held out her own bowl and took what spilled over.",
+   "ja": "半分ではなかった。ダウンが自分の茶碗を差し出して、あふれそうな分を引き取った。",
+   "zh-CN": "哪里是半碗。多恩把自己的碗伸过来，接走了快要溢出来的那些。",
+   "zh-TW": "哪裡是半碗。多恩把自己的碗伸過來，接走了快要滿出來的那些。"
+  },
+  {
+   "id": "y3_d_067",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "“어머니도 드세요. 아까부터 안 드셨어요.”",
+   "en": "“You should eat, too. You’ve hardly touched yours.”",
+   "ja": "「お母さんも食べてください。さっきから召し上がってないですよ」",
+   "zh-CN": "“阿姨您也吃。从刚才起就没怎么吃。”",
+   "zh-TW": "「阿姨您也吃。從剛剛到現在都沒怎麼吃。」"
+  },
+  {
+   "id": "y3_d_068",
+   "scene": "3",
+   "kind": "line",
+   "ko": "어머니의 숟가락이 멈췄다. “그걸 또 세고 있었어?”",
+   "en": "Her mother’s spoon stopped. “You’ve been counting that, too?”",
+   "ja": "母のスプーンが止まった。「それもまた数えてたの？」",
+   "zh-CN": "妈妈的勺子停住了。“这你也在数？”",
+   "zh-TW": "媽媽的湯匙停住了。「這個你也在數喔？」"
+  },
+  {
+   "id": "y3_d_069",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“네. 세 숟갈이요.”",
+   "en": "“Yes. Three spoonfuls.”",
+   "ja": "「はい。三口です」",
+   "zh-CN": "“嗯。三勺。”",
+   "zh-TW": "「嗯。三口。」"
+  },
+  {
+   "id": "y3_d_070",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“얘, 이 사람 무서운 사람이다.” 어머니가 다은에게 말했다. 그러면서 네 번째 숟가락을 떴다.",
+   "en": "“This one’s dangerous,” her mother told Daeun. But she took a fourth.",
+   "ja": "「ちょっと、この人怖い人だよ」母がダウンに言った。そう言いながら、四口目をすくった。",
+   "zh-CN": "“闺女，这人可不得了。”妈妈对多恩说，一边舀起了第四勺。",
+   "zh-TW": "「女兒啊，這個人不得了喔。」媽媽對多恩說，一邊舀起了第四口。"
+  },
+  {
+   "id": "y3_d_071",
+   "scene": "4",
+   "kind": "title",
+   "ko": "봉투",
+   "en": "The Envelope",
+   "ja": "封筒",
+   "zh-CN": "信封",
+   "zh-TW": "信封"
+  },
+  {
+   "id": "y3_d_072",
+   "scene": "4",
+   "kind": "place",
+   "ko": "토요일 밤 · 부엌",
+   "en": "Saturday night · Kitchen",
+   "ja": "土曜の夜・台所",
+   "zh-CN": "周六夜里 · 厨房",
+   "zh-TW": "週六夜裡 · 廚房"
+  },
+  {
+   "id": "y3_d_073",
+   "scene": "4",
+   "kind": "line",
+   "ko": "다은이 씻으러 간 사이였다. 어머니가 {name}을 불렀다. 쌀통 뒤로 손을 넣어서 봉투를 꺼냈다. 신문지로 한 번 더 싸여 있었다.",
+   "en": "Daeun had gone to wash up. Her mother called {name} over. She reached behind the rice bin and pulled out an envelope. It had been wrapped in newspaper, too.",
+   "ja": "ダウンが風呂に行っている間だった。母が{name}を呼んだ。米びつの裏に手を入れて封筒を取り出した。新聞紙でもう一重くるんであった。",
+   "zh-CN": "多恩去洗澡了。妈妈把{name}叫过来，手伸到米缸后面，掏出一个信封。外头还裹了一层报纸。",
+   "zh-TW": "多恩去洗澡了。媽媽把{name}叫過來，手伸到米桶後面，掏出一個信封。外面還包了一層報紙。"
+  },
+  {
+   "id": "y3_d_074",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“이거 다은이 거야.”",
+   "en": "“This is Daeun’s.”",
+   "ja": "「これ、ダウンのだよ」",
+   "zh-CN": "“这是多恩的。”",
+   "zh-TW": "「這是多恩的。」"
+  },
+  {
+   "id": "y3_d_075",
+   "scene": "4",
+   "kind": "line",
+   "ko": "통장이었다. 받아서 폈다. 매달 같은 날에 돈이 들어와 있었다. 10만 원, 10만 원, 15만 원, 7만 원. 보낸 사람은 다 ‘김다은’이었다. 나간 줄은 하나도 없었다.",
+   "en": "It was a bankbook. He opened it. Money had come in on the same day every month. 100,000 won. 100,000 won. 150,000 won. 70,000 won. Every deposit was from Kim Daeun. There wasn’t a single withdrawal.",
+   "ja": "通帳だった。受け取って開いた。毎月同じ日に金が入っていた。10万ウォン、10万ウォン、15万ウォン、7万ウォン。送り主は全部『キム・ダウン』だった。出ていった行は一つもなかった。",
+   "zh-CN": "是本存折。他接过来翻开。每个月同一天都有钱进来。10万韩元，10万韩元，15万韩元，7万韩元。汇款人全是“金多恩”。一笔支出也没有。",
+   "zh-TW": "是本存摺。他接過來翻開。每個月同一天都有錢進來。10萬韓元，10萬韓元，15萬韓元，7萬韓元。匯款人全是「金多恩」。一筆支出也沒有。"
+  },
+  {
+   "id": "y3_d_076",
+   "scene": "4",
+   "kind": "line",
+   "ko": "7만 원이 찍힌 달이 있었다. 그달을 알 것 같았다. 영수증 뒷면에서 본 숫자가 있었다. 방 45만, 약 12만 8천, 버스 왕복 7만 8천.",
+   "en": "There was the month that said 70,000. He thought he knew which one it was. He remembered numbers on the back of a receipt. Rent 450,000. Medicine 128,000. Bus, round trip 78,000.",
+   "ja": "7万ウォンの月があった。どの月か、わかる気がした。レシートの裏で見た数字があった。家賃45万、薬代12万8千、バス往復7万8千。",
+   "zh-CN": "有一个月是7万韩元。他大概知道是哪个月。小票背面写过那几个数。房租45万，药费12万8千，往返车费7万8千。",
+   "zh-TW": "有一個月是7萬韓元。他大概知道是哪個月。收據背面寫過那幾個數字。房租45萬，藥費12萬8千，來回車錢7萬8千。"
+  },
+  {
+   "id": "y3_d_077",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“나 고기 사 먹으라고 보낸 거래.” 어머니가 말했다. “밤에 일하는 줄 알았으면 진작 돌려보냈지. 천이백 얼마야. 방 얻는 데 보태라고 해도 얘는 안 받아. 화만 내.”",
+   "en": "“She sent it so I could buy meat,” her mother said. “If I’d known she was working nights, I’d have sent it right back. It’s twelve million and something. I tell her to put it toward a place, and she won’t take it. She just gets mad.”",
+   "ja": "「私に肉でも食べろって送ってきたお金」母が言った。「夜働いてるって知ってたら、とっくに送り返してたよ。1,200万といくらか。部屋を借りる足しにしなって言っても、あの子は受け取らない。怒るばっかりで」",
+   "zh-CN": "“说是寄来给我买肉吃的。”妈妈说，“早知道她上夜班，我早就给她退回去了。一千二百来万。叫她拿去凑房子的钱，她也不要，光冲我发火。”",
+   "zh-TW": "「說是寄來給我買肉吃的。」媽媽說，「早知道她上大夜班，我早就退回去給她了。一千兩百多萬。叫她拿去貼補租房子，她也不收，只會跟我生氣。」"
+  },
+  {
+   "id": "y3_d_078",
+   "scene": "4",
+   "kind": "line",
+   "ko": "어머니가 통장을 도로 신문지에 쌌다.",
+   "en": "She wrapped the bankbook up in the newspaper again.",
+   "ja": "母は通帳をまた新聞紙にくるんだ。",
+   "zh-CN": "妈妈把存折又用报纸包好。",
+   "zh-TW": "媽媽把存摺又用報紙包好。"
+  },
+  {
+   "id": "y3_d_079",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“그러니까 그쪽이 갖고 있다가 줘요. 때 봐서. 둘이 방 얻을 때.”",
+   "en": "“So you hang on to it and give it to her. When the time’s right. When you two get a place.”",
+   "ja": "「だから、あなたが預かっておいて渡してちょうだい。頃合いを見て。二人で部屋を借りるときにでも」",
+   "zh-CN": "“所以你先收着，回头给她。看时候。等你俩租房子的时候。”",
+   "zh-TW": "「所以你先收著，之後再給她。看時機。等你們兩個租房子的時候。」"
+  },
+  {
+   "id": "y3_d_080",
+   "scene": "4",
+   "kind": "line",
+   "ko": "욕실에서 물소리가 났다.",
+   "en": "Water was running in the bathroom.",
+   "ja": "風呂場から水の音がしていた。",
+   "zh-CN": "浴室里传来水声。",
+   "zh-TW": "浴室裡傳來水聲。"
+  },
+  {
+   "id": "y3_d_081",
+   "scene": "4",
+   "kind": "line",
+   "ko": "1,200만 원. 자기도 모르게 더하고 있었다. 수첩의 숫자에 그걸 더하면 얼마인지. 석 달만 넣어 두었다가 빼면 얼마인지. 멈추려고 했는데 답이 벌써 나와 있었다.",
+   "en": "Twelve million won. He was adding before he knew it. What it came to on top of the figure in his notebook. What it would come to if he put it in for just three months and took it back out. He tried to stop, but he already had the answer.",
+   "ja": "1,200万ウォン。気づけば足し算をしていた。手帳の数字にそれを足したらいくらになるか。三か月だけ入れておいて引き出したらいくらになるか。やめようとしたが、答えはもう出ていた。",
+   "zh-CN": "1,200万韩元。他不知不觉就加了起来。加到本子上那个数字里，一共是多少。只放三个月就取出来，又是多少。他想停下，可答案已经出来了。",
+   "zh-TW": "1,200萬韓元。他不知不覺就加了起來。加到筆記本上那個數字裡，一共是多少。只放三個月就拿出來，又是多少。他想停下來，可是答案已經出來了。"
+  },
+  {
+   "id": "y3_d_082",
+   "scene": "4",
+   "kind": "choice",
+   "ko": "“직접 주세요.”",
+   "en": "“You should give it to her yourself.”",
+   "ja": "「お母さんから渡してください」",
+   "zh-CN": "“您亲手给她吧。”",
+   "zh-TW": "「您親手給她吧。」"
+  },
+  {
+   "id": "y3_d_083",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“내가 주면 안 받는다니까.”",
+   "en": "“I told you, she won’t take it from me.”",
+   "ja": "「私が渡したら受け取らないんだってば」",
+   "zh-CN": "“我给，她不要啊。”",
+   "zh-TW": "「我給，她不收啊。」"
+  },
+  {
+   "id": "y3_d_084",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“그럼 안 받는다고 할 때까지 옆에 있을게요.” {name}이 말했다. “안 괜찮으면 안 괜찮다고 하기로 했거든요. 저희 집에서는요.”",
+   "en": "“Then I’ll stay right there until she does,” {name} said. “We promised to say so when we’re not okay. That’s the rule at our house.”",
+   "ja": "「じゃあ、受け取るまで横にいます」{name}が言った。「大丈夫じゃないときは、大丈夫じゃないって言うことにしてるんです。うちでは」",
+   "zh-CN": "“那我就在旁边陪着，陪到她收下为止。”{name}说，“我们说好了，有事就直说，别说没事。我们家的规矩。”",
+   "zh-TW": "「那我就在旁邊陪著，陪到她收下為止。」{name}說，「我們說好了，有事就說，別說沒事。我們家的規矩。」"
+  },
+  {
+   "id": "y3_d_085",
+   "scene": "4",
+   "kind": "line",
+   "ko": "저희 집이라고 말해 놓고 {name}은 귀가 뜨거워졌다. 그런 집은 아직 없었다. 어머니는 못 들은 척했다.",
+   "en": "The words ‘our house’ made {name}’s ears burn. There was no such house yet. Her mother pretended she hadn’t heard.",
+   "ja": "『うち』と言ってしまって、{name}は耳が熱くなった。そんな家はまだなかった。母は聞こえなかったふりをした。",
+   "zh-CN": "“我们家”三个字一出口，{name}的耳朵就热了。那个家还没有呢。妈妈装作没听见。",
+   "zh-TW": "「我們家」三個字一出口，{name}的耳朵就熱了。那個家還不存在呢。媽媽裝作沒聽到。"
+  },
+  {
+   "id": "y3_d_086",
+   "scene": "4",
+   "kind": "choice",
+   "ko": "봉투를 받는다",
+   "en": "Take the envelope",
+   "ja": "封筒を受け取る",
+   "zh-CN": "收下信封",
+   "zh-TW": "收下信封"
+  },
+  {
+   "id": "y3_d_087",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“제가 갖고 있을게요.”",
+   "en": "“I’ll hold on to it.”",
+   "ja": "「僕が預かっておきます」",
+   "zh-CN": "“我先替她收着。”",
+   "zh-TW": "「我先幫她收著。」"
+  },
+  {
+   "id": "y3_d_088",
+   "scene": "4",
+   "kind": "line",
+   "ko": "“그래. 고마워.” 어머니가 {name}의 손등을 두 번 두드렸다. 아까 고생했다고 한 손이었다.",
+   "en": "“Good. Thank you.” She patted the back of {name}’s hand twice. The same hand she had said worked hard.",
+   "ja": "「そう。ありがとうね」母は{name}の手の甲を二度、軽くたたいた。さっき苦労してきたと言った手だった。",
+   "zh-CN": "“好，谢谢你啊。”妈妈在{name}的手背上轻轻拍了两下。就是刚才说吃过苦的那只手。",
+   "zh-TW": "「好，謝謝你喔。」媽媽在{name}的手背上輕輕拍了兩下。就是剛剛說吃過苦的那隻手。"
+  },
+  {
+   "id": "y3_d_089",
+   "scene": "4",
+   "kind": "line",
+   "ko": "가방 제일 밑에 넣었다. 옷으로 덮었다.",
+   "en": "He put it at the very bottom of his bag and covered it with clothes.",
+   "ja": "バッグのいちばん底に入れた。服をかぶせた。",
+   "zh-CN": "他把它塞到包的最底下，拿衣服盖住。",
+   "zh-TW": "他把它塞到包包最底下，用衣服蓋住。"
+  },
+  {
+   "id": "y3_d_090",
+   "scene": "5-가",
+   "kind": "title",
+   "ko": "파",
+   "en": "Green Onions",
+   "ja": "ねぎ",
+   "zh-CN": "大葱",
+   "zh-TW": "大蔥"
+  },
+  {
+   "id": "y3_d_091",
+   "scene": "5-가",
+   "kind": "place",
+   "ko": "이어서 · 부엌",
+   "en": "A little later · Kitchen",
+   "ja": "そのすぐあと・台所",
+   "zh-CN": "接着 · 厨房",
+   "zh-TW": "接著 · 廚房"
+  },
+  {
+   "id": "y3_d_092",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "다은이 머리에 수건을 감고 나왔다. 식탁 위에 신문지가 있었다. 어머니가 파를 썰고 있었다. 밤 열 시에.",
+   "en": "Daeun came out with a towel around her hair. On the table lay a sheet of newspaper. Her mother was chopping green onions. At ten at night.",
+   "ja": "ダウンが頭にタオルを巻いて出てきた。食卓の上に新聞紙があった。母がねぎを刻んでいた。夜の十時に。",
+   "zh-CN": "多恩头上包着毛巾出来了。桌上摊着报纸。妈妈在切大葱。晚上十点。",
+   "zh-TW": "多恩頭上包著毛巾出來了。桌上攤著報紙。媽媽在切大蔥。晚上十點。"
+  },
+  {
+   "id": "y3_d_093",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“이게 뭐예요?”",
+   "en": "“What’s this?”",
+   "ja": "「これ、なに？」",
+   "zh-CN": "“这是什么？”",
+   "zh-TW": "「這是什麼？」"
+  },
+  {
+   "id": "y3_d_094",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "어머니는 대답하지 않고 파만 썰었다. 다은이 통장을 폈다. 첫 장, 둘째 장. 넘기는 소리가 점점 느려졌다.",
+   "en": "Her mother went on chopping and didn’t answer. Daeun opened the bankbook. The first page, the second. The sound of turning pages got slower and slower.",
+   "ja": "母は答えずに、ねぎだけ刻んでいた。ダウンが通帳を開いた。一ページ目、二ページ目。めくる音がだんだん遅くなった。",
+   "zh-CN": "妈妈没回答，只顾切葱。多恩翻开存折。第一页，第二页。翻页的声音越来越慢。",
+   "zh-TW": "媽媽沒回答，只顧著切蔥。多恩翻開存摺。第一頁，第二頁。翻頁的聲音越來越慢。"
+  },
+  {
+   "id": "y3_d_095",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“엄마.”",
+   "en": "“Mom.”",
+   "ja": "「お母さん」",
+   "zh-CN": "“妈。”",
+   "zh-TW": "「媽。」"
+  },
+  {
+   "id": "y3_d_096",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“왜.”",
+   "en": "“What?”",
+   "ja": "「なに」",
+   "zh-CN": "“干吗？”",
+   "zh-TW": "「幹嘛？」"
+  },
+  {
+   "id": "y3_d_097",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“이걸 하나도 안 썼어?”",
+   "en": "“You didn’t spend any of this?”",
+   "ja": "「これ、全然使ってないの？」",
+   "zh-CN": "“这钱你一分都没花？”",
+   "zh-TW": "「這些錢妳一毛都沒花？」"
+  },
+  {
+   "id": "y3_d_098",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“썼어. 달걀 샀어.”",
+   "en": "“I did so. I bought eggs.”",
+   "ja": "「使ったよ。卵買った」",
+   "zh-CN": "“花了。买鸡蛋了。”",
+   "zh-TW": "「花了啊。買蛋了。」"
+  },
+  {
+   "id": "y3_d_099",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“안 썼네! 나간 게 없는데!”",
+   "en": "“You did not! Nothing’s gone out!”",
+   "ja": "「使ってないじゃん！　一回も出てってない！」",
+   "zh-CN": "“哪儿花了！根本没有支出！”",
+   "zh-TW": "「哪有花！根本沒有支出！」"
+  },
+  {
+   "id": "y3_d_100",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“매운 거 썰잖아. 말 시키지 마.”",
+   "en": "“I’m cutting onions here. Don’t make me talk.”",
+   "ja": "「辛いの切ってるんだから。話しかけないで」",
+   "zh-CN": "“我切葱呢，呛眼睛。别跟我说话。”",
+   "zh-TW": "「我在切蔥，嗆眼睛。別跟我說話。」"
+  },
+  {
+   "id": "y3_d_101",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "다은이 어머니 옆에 서서 파를 한 단 더 꺼냈다. 둘이 나란히 썰었다. 아무도 필요 없는 파가 도마에 쌓였다. 둘 다 눈물을 줄줄 흘리고 있었다.",
+   "en": "Daeun stood beside her and took out another bunch. They chopped side by side. A pile of green onions nobody needed grew on the board. Tears were streaming down both their faces.",
+   "ja": "ダウンは母の横に立って、ねぎをもう一束出した。二人並んで刻んだ。誰も要らないねぎがまな板に積もっていった。二人とも涙をぼろぼろ流していた。",
+   "zh-CN": "多恩站到妈妈旁边，又拿出一把葱。两个人并排切着。没人要的葱在砧板上越堆越高。两个人都哗哗地流眼泪。",
+   "zh-TW": "多恩站到媽媽旁邊，又拿出一把蔥。兩個人並排切著。沒人要的蔥在砧板上越堆越高。兩個人都嘩啦啦地流眼淚。"
+  },
+  {
+   "id": "y3_d_102",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“이거 수술비 해.” 다은이 말했다.",
+   "en": "“Use this for the surgery,” Daeun said.",
+   "ja": "「これ、手術代にして」ダウンが言った。",
+   "zh-CN": "“拿去做手术。”多恩说。",
+   "zh-TW": "「拿去開刀。」多恩說。"
+  },
+  {
+   "id": "y3_d_103",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“너 방 얻어.”",
+   "en": "“Use it for a place.”",
+   "ja": "「あんたの部屋代にしな」",
+   "zh-CN": "“你拿去租房。”",
+   "zh-TW": "「妳拿去租房子。」"
+  },
+  {
+   "id": "y3_d_104",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“수술비.”",
+   "en": "“Surgery.”",
+   "ja": "「手術代」",
+   "zh-CN": "“手术。”",
+   "zh-TW": "「開刀。」"
+  },
+  {
+   "id": "y3_d_105",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“방.”",
+   "en": "“A place.”",
+   "ja": "「部屋代」",
+   "zh-CN": "“租房。”",
+   "zh-TW": "「租房子。」"
+  },
+  {
+   "id": "y3_d_106",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "“반반.” 다은이 말했다. 코가 막혀서 ‘밤밤’처럼 들렸다.",
+   "en": "“Half and half,” Daeun said. Her nose was so stuffed up it came out ‘hab and hab.’",
+   "ja": "「はんぶんこ」ダウンが言った。鼻が詰まって『はんぶんご』に聞こえた。",
+   "zh-CN": "“一人一半。”多恩说。鼻子堵了，听着像“一棱一半”。",
+   "zh-TW": "「一人一半。」多恩說。鼻子塞住了，聽起來像「一能一半」。"
+  },
+  {
+   "id": "y3_d_107",
+   "scene": "5-가",
+   "kind": "line",
+   "ko": "{name}은 국물에 파를 넣어 버릴까 하다가 그만뒀다. 그냥 물을 한 잔씩 떠다 놓았다.",
+   "en": "{name} thought about throwing the onions into the soup, and thought better of it. He just brought them each a glass of water.",
+   "ja": "{name}は鍋にねぎを入れてしまおうかと思って、やめた。二人の前に水を一杯ずつ置いただけだった。",
+   "zh-CN": "{name}本想把葱倒进汤里，又作罢了，只给她们一人倒了杯水。",
+   "zh-TW": "{name}本來想把蔥倒進湯裡，又作罷了，只幫她們一人倒了杯水。"
+  },
+  {
+   "id": "y3_d_108",
+   "scene": "5-나",
+   "kind": "title",
+   "when": "봉투를 받은 판",
+   "ko": "가방",
+   "en": "The Bag",
+   "ja": "バッグ",
+   "zh-CN": "包",
+   "zh-TW": "包包"
+  },
+  {
+   "id": "y3_d_109",
+   "scene": "5-나",
+   "kind": "place",
+   "ko": "일요일 저녁 · 돌아오는 버스",
+   "en": "Sunday evening · The bus back",
+   "ja": "日曜の夕方・帰りのバス",
+   "zh-CN": "周日傍晚 · 回程的大巴",
+   "zh-TW": "週日傍晚 · 回程的巴士"
+  },
+  {
+   "id": "y3_d_110",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "다은은 고속도로에 올라가기도 전에 잠들었다. {name}의 어깨에 기대서 잤다. 가방은 발밑에 있었다. 버스가 흔들릴 때마다 발목에 닿았다.",
+   "en": "Daeun was asleep before they even reached the expressway, her head on {name}’s shoulder. The bag was by his feet. Every time the bus shook, it touched his ankle.",
+   "ja": "ダウンは高速に乗る前に眠ってしまった。{name}の肩にもたれて寝ていた。バッグは足元にあった。バスが揺れるたびに足首に当たった。",
+   "zh-CN": "还没上高速，多恩就靠着{name}的肩膀睡着了。包在脚边。车一晃，就碰到他的脚踝。",
+   "zh-TW": "還沒上高速公路，多恩就靠著{name}的肩膀睡著了。包包在腳邊。車一晃，就碰到他的腳踝。"
+  },
+  {
+   "id": "y3_d_111",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“응, 엄마.” 다은이 잠꼬대를 했다. “수술비는 내가 알아볼게. 응. 괜찮아.”",
+   "en": "“Yeah, Mom,” Daeun said in her sleep. “I’ll figure out the surgery money. Yeah. I’m okay.”",
+   "ja": "「うん、お母さん」ダウンが寝言を言った。「手術代は私がなんとかする。うん。大丈夫」",
+   "zh-CN": "“嗯，妈。”多恩说起了梦话，“手术费我来想办法。嗯。没事。”",
+   "zh-TW": "「嗯，媽。」多恩說起了夢話，「開刀的錢我來想辦法。嗯。沒事。」"
+  },
+  {
+   "id": "y3_d_112",
+   "scene": "5-나",
+   "kind": "choice",
+   "ko": "다은을 깨운다",
+   "en": "Wake Daeun",
+   "ja": "ダウンを起こす",
+   "zh-CN": "叫醒多恩",
+   "zh-TW": "叫醒多恩"
+  },
+  {
+   "id": "y3_d_113",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“다은 씨. 저 안 괜찮은 거 있어요.”",
+   "en": "“Daeun. I’ve got something that’s not okay.”",
+   "ja": "「ダウンさん。大丈夫じゃないこと、一つあります」",
+   "zh-CN": "“多恩。我有件事，不是没事。”",
+   "zh-TW": "「多恩。我有件事，不是沒事。」"
+  },
+  {
+   "id": "y3_d_114",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "다은이 눈을 떴다. {name}은 가방에서 신문지를 꺼냈다. 말하지 말아 달라는 부탁은 아니었는데 말하면 안 될 것 같았다고, 그런데 받자마자 이걸로 뭘 할 수 있는지부터 셌다고 했다. 끝까지 말하는 데 톨게이트 하나를 지났다.",
+   "en": "Daeun opened her eyes. {name} took the newspaper bundle out of the bag. He told her that her mother hadn’t asked him to keep quiet, but it had felt as if he wasn’t supposed to say. And that the minute he got it, he’d started working out what he could do with it. By the time he finished, they had passed a tollgate.",
+   "ja": "ダウンが目を開けた。{name}はバッグから新聞紙の包みを出した。黙っていてくれと頼まれたわけじゃないけれど、言ってはいけない気がしたこと。それなのに、受け取ってすぐ、これで何ができるかを数えたこと。最後まで話すのに、料金所を一つ過ぎた。",
+   "zh-CN": "多恩睁开了眼。{name}从包里拿出报纸包着的东西。他说，她妈妈没让他瞒着，可他总觉得不该说。还有，他一接过来，就先算起了这笔钱能干什么。等他说完，车已经过了一个收费站。",
+   "zh-TW": "多恩睜開了眼。{name}從包包裡拿出報紙包著的東西。他說，她媽媽沒叫他瞞著，可是他總覺得不該說。還有，他一接過來，就先算起了這筆錢能做什麼。等他說完，車已經過了一個收費站。"
+  },
+  {
+   "id": "y3_d_115",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "다은은 통장을 처음부터 끝까지 넘겼다. 울 줄 알았는데 창밖을 보면서 물었다.",
+   "en": "Daeun went through the bankbook from the first page to the last. He thought she would cry. She looked out the window and asked,",
+   "ja": "ダウンは通帳を最初から最後までめくった。泣くかと思ったら、窓の外を見ながら聞いた。",
+   "zh-CN": "多恩把存折从头翻到尾。他以为她会哭，她却看着窗外问：",
+   "zh-TW": "多恩把存摺從頭翻到尾。他以為她會哭，她卻看著窗外問："
+  },
+  {
+   "id": "y3_d_116",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“얼마까지 셌어요?”",
+   "en": "“How far did you count?”",
+   "ja": "「どこまで数えました？」",
+   "zh-CN": "“你算到哪儿了？”",
+   "zh-TW": "「你算到哪裡了？」"
+  },
+  {
+   "id": "y3_d_117",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“…석 달이요.”",
+   "en": "“…Three months.”",
+   "ja": "「……三か月です」",
+   "zh-CN": "“……三个月。”",
+   "zh-TW": "「……三個月。」"
+  },
+  {
+   "id": "y3_d_118",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“이자는?”",
+   "en": "“With interest?”",
+   "ja": "「利息は？」",
+   "zh-CN": "“利息呢？”",
+   "zh-TW": "「利息呢？」"
+  },
+  {
+   "id": "y3_d_119",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "“넣었어요.”",
+   "en": "“Included.”",
+   "ja": "「入れました」",
+   "zh-CN": "“算进去了。”",
+   "zh-TW": "「算進去了。」"
+  },
+  {
+   "id": "y3_d_120",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "다은이 웃었다. 웃다가 울었다. “우리 엄마도 진짜. 숨길 거면 끝까지 숨기지. 하필 제일 잘 세는 사람한테.”",
+   "en": "Daeun laughed. Then she cried. “Honestly, Mom. If you’re going to hide something, hide it. Of all people, she gives it to the one who counts everything.”",
+   "ja": "ダウンが笑った。笑って、それから泣いた。「うちのお母さんも、ほんとに。隠すなら最後まで隠せばいいのに。よりによって、いちばんよく数える人に渡して」",
+   "zh-CN": "多恩笑了。笑着笑着哭了。“我妈也真是的。要瞒就瞒到底嘛。偏偏交给一个最会算的人。”",
+   "zh-TW": "多恩笑了。笑著笑著哭了。「我媽也真是的。要瞞就瞞到底嘛。偏偏交給一個最會算的人。」"
+  },
+  {
+   "id": "y3_d_121",
+   "scene": "5-나",
+   "kind": "choice",
+   "ko": "깨우지 않는다. 나중에 말하자",
+   "en": "Let her sleep. Tell her later",
+   "ja": "起こさない。あとで話そう",
+   "zh-CN": "不叫醒她。以后再说吧",
+   "zh-TW": "不叫醒她。之後再說吧"
+  },
+  {
+   "id": "y3_d_122",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "지금은 피곤하니까. 수술 끝나고 말하자. 방을 얻을 때 주라고 했으니까 그게 맞다. 이유는 많았다. 하나 고르면 되는데 다 골랐다.",
+   "en": "She was tired. He’d tell her after the surgery. Her mother had said to give it to her when they got a place, so that was the right thing to do. There were plenty of reasons. He only needed one. He picked them all.",
+   "ja": "今は疲れているから。手術が終わってから話そう。部屋を借りるときに渡せと言われたのだから、それが正しい。理由はいくらでもあった。一つ選べばいいのに、全部選んだ。",
+   "zh-CN": "她现在累了。等做完手术再说。她妈妈说租房的时候给，那就该到时候给。理由多的是。挑一个就够了，他全挑上了。",
+   "zh-TW": "她現在累了。等開完刀再說。她媽媽說租房子的時候給，那就該到時候再給。理由多的是。挑一個就夠了，他全挑了。"
+  },
+  {
+   "id": "y3_d_123",
+   "scene": "5-나",
+   "kind": "line",
+   "ko": "창에 불빛이 지나갔다. 시골 불빛이 작아지고 서울 불빛이 커졌다. 버스에서 내릴 때까지 1,200만 원을 세 번 다르게 불려 봤다. 다은은 어깨에서 한 번도 안 깼다.",
+   "en": "Lights slid past the window. The country lights got smaller and the Seoul lights got bigger. Until they got off the bus, he made the twelve million won grow three different ways. Daeun never stirred on his shoulder.",
+   "ja": "窓を明かりが流れていった。田舎の明かりが小さくなり、ソウルの明かりが大きくなった。バスを降りるまでに、1,200万ウォンを三通りに増やしてみた。ダウンは肩の上で一度も目を覚まさなかった。",
+   "zh-CN": "灯光从窗外掠过。乡下的灯越来越小，首尔的灯越来越大。到下车为止，他用三种法子让那1,200万韩元涨了三回。多恩靠在他肩上，一次也没醒。",
+   "zh-TW": "燈光從窗外掠過。鄉下的燈越來越小，首爾的燈越來越大。到下車為止，他用三種方法讓那1,200萬韓元漲了三次。多恩靠在他肩上，一次也沒醒。"
+  },
+  {
+   "id": "y3_d_124",
+   "scene": "6",
+   "kind": "title",
+   "ko": "창문 큰 방",
+   "en": "The Room with the Big Window",
+   "ja": "窓の大きな部屋",
+   "zh-CN": "窗户大的房间",
+   "zh-TW": "窗戶大的房間"
+  },
+  {
+   "id": "y3_d_125",
+   "scene": "6",
+   "kind": "place",
+   "ko": "일요일 밤 · 다은의 새 방",
+   "en": "Sunday night · Daeun’s new room",
+   "ja": "日曜の夜・ダウンの新しい部屋",
+   "zh-CN": "周日夜里 · 多恩的新房间",
+   "zh-TW": "週日夜裡 · 多恩的新房間"
+  },
+  {
+   "id": "y3_d_126",
+   "scene": "6",
+   "kind": "line",
+   "when": "4장면에서 어머니에게 직접 주시라고 한 판",
+   "ko": "돌아오는 버스에서 다은은 창에 기대 잠들었다. 창 하나에 멀어지는 시골 불빛과 다가오는 서울 불빛이 같이 있었다.",
+   "en": "On the bus back, Daeun fell asleep against the window. In that one pane were the country lights falling behind and the Seoul lights drawing near.",
+   "ja": "帰りのバスで、ダウンは窓にもたれて眠った。一枚の窓に、遠ざかる田舎の明かりと、近づいてくるソウルの明かりが一緒に映っていた。",
+   "zh-CN": "回程的车上，多恩靠着车窗睡着了。一扇窗里，乡下的灯火渐渐远去，首尔的灯火渐渐近了。",
+   "zh-TW": "回程的車上，多恩靠著車窗睡著了。一扇窗裡，鄉下的燈火漸漸遠去，首爾的燈火漸漸近了。"
+  },
+  {
+   "id": "y3_d_126b",
+   "scene": "6",
+   "kind": "line",
+   "when": "버스에서 다은을 깨워 말한 판",
+   "ko": "둘 다 울고 나서 잠들었다. 터미널에서 기사가 깨웠다.",
+   "en": "They both cried and then they both fell asleep. The driver woke them at the terminal.",
+   "ja": "二人とも泣いて、そのまま眠ってしまった。ターミナルで運転手に起こされた。",
+   "zh-CN": "两个人哭完都睡着了，到了车站才被司机叫醒。",
+   "zh-TW": "兩個人哭完都睡著了，到了轉運站才被司機叫醒。"
+  },
+  {
+   "id": "y3_d_127",
+   "scene": "6",
+   "kind": "line",
+   "when": "4장면에서 어머니에게 직접 주시라고 한 판",
+   "ko": "30억을 세던 밤들이 있었다. 돌아오는 버스에서는 한 번도 안 셌다. 터미널에 내려서야 알았다.",
+   "en": "There had been nights when he lay awake counting his way to 3 billion won. On the bus back he hadn’t counted once. He only noticed when they got off at the terminal.",
+   "ja": "30億ウォンを数えていた夜が何度もあった。帰りのバスでは一度も数えなかった。ターミナルで降りてから、そのことに気づいた。",
+   "zh-CN": "有过多少个夜里，他都在算那30亿韩元。回程的车上，他一次也没算。到车站下了车才发觉。",
+   "zh-TW": "有過多少個夜裡，他都在算那30億韓元。回程的車上，他一次也沒算。到轉運站下了車才發覺。"
+  },
+  {
+   "id": "y3_d_127b",
+   "scene": "6",
+   "kind": "line",
+   "when": "버스에서 다은을 깨워 말한 판",
+   "ko": "30억을 세던 밤들이 있었다. 톨게이트를 지나고부터는 한 번도 안 셌다.",
+   "en": "There had been nights when he lay awake counting his way to 3 billion won. After the tollgate he hadn’t counted once.",
+   "ja": "30億ウォンを数えていた夜が何度もあった。料金所を過ぎてからは、一度も数えなかった。",
+   "zh-CN": "有过多少个夜里，他都在算那30亿韩元。过了收费站以后，他一次也没算。",
+   "zh-TW": "有過多少個夜裡，他都在算那30億韓元。過了收費站以後，他一次也沒算。"
+  },
+  {
+   "id": "y3_d_128",
+   "scene": "6",
+   "kind": "line",
+   "when": "방문 앞에서 말한 판(6-나)만 빼고",
+   "ko": "언덕을 십오 분 올라갔다. 다은은 문 앞에서 열쇠를 꺼내 놓고 안 꽂았다.",
+   "en": "They climbed the hill for fifteen minutes. At the door, Daeun got out her key and didn’t put it in the lock.",
+   "ja": "坂を十五分上った。ダウンはドアの前で鍵を出したまま、差し込まなかった。",
+   "zh-CN": "爬了十五分钟的坡。到了门口，多恩掏出钥匙，却没往锁里插。",
+   "zh-TW": "爬了十五分鐘的坡。到了門口，多恩拿出鑰匙，卻沒插進去。"
+  },
+  {
+   "id": "y3_d_129",
+   "scene": "6",
+   "kind": "line",
+   "when": "방문 앞에서 말한 판(6-나)만 빼고",
+   "ko": "“들어올래요? 반찬 받은 거 냉장고에 넣어야 되는데.” 다은이 열쇠를 봤다. “…사실 반찬은 혼자 넣을 수 있어요.”",
+   "en": "“Want to come in? I have to put the side dishes in the fridge.” Daeun looked at the key. “…I can actually do that by myself.”",
+   "ja": "「上がっていきます？　もらったおかず、冷蔵庫に入れなきゃいけないんですけど」ダウンが鍵を見た。「……ほんとは、おかずは一人で入れられます」",
+   "zh-CN": "“要进来吗？带回来的小菜得放进冰箱。”多恩看着钥匙。“……其实小菜我一个人放得了。”",
+   "zh-TW": "「要進來嗎？帶回來的小菜得放進冰箱。」多恩看著鑰匙。「……其實小菜我自己一個人放得了。」"
+  },
+  {
+   "id": "y3_d_130",
+   "scene": "6",
+   "kind": "line",
+   "ko": "방은 창문이 컸다. 달빛이 바닥에 네모나게 들어와 있었다. 반찬통 다섯 개를 냉장고에 넣는 데 1분도 안 걸렸다. 그다음에는 둘 다 할 일이 없었다.",
+   "en": "The room had a big window. Moonlight lay in a square on the floor. It took less than a minute to put five containers in the fridge. After that, neither of them had anything to do.",
+   "ja": "部屋の窓は大きかった。月明かりが床に四角く差し込んでいた。おかずの容器五つを冷蔵庫に入れるのに1分もかからなかった。それから、二人ともすることがなくなった。",
+   "zh-CN": "房间的窗户很大，月光在地上铺出一个方块。五个小菜盒放进冰箱，一分钟都没用到。然后两个人都没事可做了。",
+   "zh-TW": "房間的窗戶很大，月光在地上鋪出一個方塊。五個小菜盒放進冰箱，不到一分鐘。然後兩個人都沒事可做了。"
+  },
+  {
+   "id": "y3_d_131",
+   "scene": "6",
+   "kind": "line",
+   "ko": "벽에 영수증 그림들이 도로 붙어 있었다. 한 장이 새것이었다. 문 옆에 서서 손가락으로 뭔가를 세고 있는 남자였다. 열한 개.",
+   "en": "The receipt drawings were back up on the wall. One of them was new. A man standing next to a door, counting something on his fingers. Eleven of them.",
+   "ja": "壁にはレシートの絵がまた貼ってあった。一枚は新しかった。ドアの横に立って、指で何かを数えている男だった。十一。",
+   "zh-CN": "墙上又贴起了那些小票背面的画。有一张是新的。一个男人站在门边，掰着手指数什么。十一。",
+   "zh-TW": "牆上又貼起了那些收據背面的畫。有一張是新的。一個男人站在門邊，扳著手指數什麼。十一。"
+  },
+  {
+   "id": "y3_d_132",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“언제 그렸어요?”",
+   "en": "“When did you draw that?”",
+   "ja": "「いつ描いたんですか？」",
+   "zh-CN": "“什么时候画的？”",
+   "zh-TW": "「什麼時候畫的？」"
+  },
+  {
+   "id": "y3_d_133",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“아까 터미널 화장실에서요.” 다은이 말했다. “까먹을까 봐.”",
+   "en": "“In the terminal bathroom,” Daeun said. “Before I could forget.”",
+   "ja": "「さっきターミナルのトイレで」ダウンが言った。「忘れちゃうかと思って」",
+   "zh-CN": "“刚才在车站厕所里。”多恩说，“怕忘了。”",
+   "zh-TW": "「剛剛在轉運站的廁所裡。」多恩說，「怕忘記。」"
+  },
+  {
+   "id": "y3_d_134",
+   "scene": "6",
+   "kind": "choice",
+   "ko": "“이거 저 주면 안 돼요?”",
+   "en": "“Can I have this one?”",
+   "ja": "「これ、僕にくれませんか？」",
+   "zh-CN": "“这张能送我吗？”",
+   "zh-TW": "「這張可以送我嗎？」"
+  },
+  {
+   "id": "y3_d_135",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“안 돼요. 이거는 벽에 있어야 돼요.” 다은이 {name}의 소매를 잡았다. “보고 싶으면 와서 봐요.”",
+   "en": "“No. This one belongs on the wall.” Daeun took hold of {name}’s sleeve. “If you want to see it, come over and see it.”",
+   "ja": "「だめです。これは壁になきゃいけないんです」ダウンが{name}の袖をつかんだ。「見たくなったら、見に来てください」",
+   "zh-CN": "“不行。这张得待在墙上。”多恩拉住{name}的袖子。“想看就过来看。”",
+   "zh-TW": "「不行。這張要留在牆上。」多恩拉住{name}的袖子。「想看就過來看。」"
+  },
+  {
+   "id": "y3_d_136",
+   "scene": "6",
+   "kind": "choice",
+   "ko": "그림 앞에 서서 자기 손가락을 펴 본다",
+   "en": "Stand in front of it and hold up his own fingers",
+   "ja": "絵の前に立って、自分の指を開いてみる",
+   "zh-CN": "站在画前，伸开自己的手指",
+   "zh-TW": "站在畫前，張開自己的手指"
+  },
+  {
+   "id": "y3_d_137",
+   "scene": "6",
+   "kind": "line",
+   "ko": "다은이 옆에 와서 {name}의 손가락을 하나씩 접었다. 하나, 둘. 열까지 가고 나서 말했다. “하나 모자라네.” 자기 손가락을 하나 걸었다. “열하나.”",
+   "en": "Daeun came up next to {name} and folded his fingers down one by one. One, two. When she got to ten she said, “One short.” She hooked one of her own over his. “Eleven.”",
+   "ja": "ダウンが横に来て、{name}の指を一本ずつ折った。一、二。十まで行って言った。「一本足りないな」自分の指を一本からめた。「十一」",
+   "zh-CN": "多恩走过来，把{name}的手指一根一根弯下去。一，二。数到十，她说：“少一根。”然后勾上自己的一根手指。“十一。”",
+   "zh-TW": "多恩走過來，把{name}的手指一根一根彎下去。一，二。數到十，她說：「少一根。」然後勾上自己的一根手指。「十一。」"
+  },
+  {
+   "id": "y3_d_138",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“불 꺼도 돼요?” 다은이 물었다.",
+   "en": "“Can I turn off the light?” Daeun asked.",
+   "ja": "「電気、消してもいいですか？」ダウンが聞いた。",
+   "zh-CN": "“可以关灯吗？”多恩问。",
+   "zh-TW": "「可以關燈嗎？」多恩問。"
+  },
+  {
+   "id": "y3_d_139",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“은박지는요?”",
+   "en": "“What about the foil?”",
+   "ja": "「アルミホイルは？」",
+   "zh-CN": "“铝箔纸呢？”",
+   "zh-TW": "「鋁箔紙呢？」"
+  },
+  {
+   "id": "y3_d_140",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“밤인데요.” 다은이 스위치에 손을 올리고 {name}을 봤다. “안 괜찮으면 말해요.”",
+   "en": "“It’s night.” Daeun put her hand on the switch and looked at {name}. “If you’re not okay, say so.”",
+   "ja": "「夜ですよ」ダウンはスイッチに手を置いて{name}を見た。「大丈夫じゃなかったら、言ってくださいね」",
+   "zh-CN": "“都晚上了。”多恩把手放在开关上，看着{name}。“有事就直说。”",
+   "zh-TW": "「都晚上了。」多恩把手放在開關上，看著{name}。「有事就說。」"
+  },
+  {
+   "id": "y3_d_141",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“괜찮아요.” {name}이 말했다. “진짜로 괜찮은 거예요, 이건.”",
+   "en": "“I’m okay,” {name} said. “This time I mean it.”",
+   "ja": "「大丈夫です」{name}が言った。「これは、ほんとに大丈夫なやつです」",
+   "zh-CN": "“没事。”{name}说，“这回是真的没事。”",
+   "zh-TW": "「沒事。」{name}說，「這次是真的沒事。」"
+  },
+  {
+   "id": "y3_d_142",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“저도요.”",
+   "en": "“Me too.”",
+   "ja": "「私もです」",
+   "zh-CN": "“我也是。”",
+   "zh-TW": "「我也是。」"
+  },
+  {
+   "id": "y3_d_143",
+   "scene": "6",
+   "kind": "line",
+   "ko": "불이 꺼졌다. 창문이 커서 깜깜해지지는 않았다.",
+   "en": "The light went out. With a window that big, it never got all the way dark.",
+   "ja": "明かりが消えた。窓が大きくて、真っ暗にはならなかった。",
+   "zh-CN": "灯灭了。窗户大，屋里没有黑透。",
+   "zh-TW": "燈暗了。窗戶大，屋裡沒有全黑。"
+  },
+  {
+   "id": "y3_d_144",
+   "scene": "6",
+   "kind": "line",
+   "ko": "아침에 햇빛이 두 사람 얼굴에 똑같이 들어왔다. 다은이 눈도 안 뜨고 중얼거렸다.",
+   "en": "In the morning the sun fell on both their faces alike. Daeun mumbled without opening her eyes.",
+   "ja": "朝、日の光が二人の顔に同じように差し込んだ。ダウンが目も開けずにつぶやいた。",
+   "zh-CN": "早上，阳光一视同仁地照在两张脸上。多恩眼睛都没睁，嘟囔了一句。",
+   "zh-TW": "早上，陽光一視同仁地照在兩張臉上。多恩眼睛都沒睜，咕噥了一句。"
+  },
+  {
+   "id": "y3_d_145",
+   "scene": "6",
+   "kind": "line",
+   "ko": "“어, 햇빛 왔다.”",
+   "en": "“Oh. The sun came.”",
+   "ja": "「あ、お日さま来た」",
+   "zh-CN": "“啊，太阳来了。”",
+   "zh-TW": "「啊，太陽來了。」"
+  },
+  {
+   "id": "y3_d_146",
+   "scene": "6-나",
+   "kind": "title",
+   "when": "말하지 않은 판",
+   "ko": "반찬통",
+   "en": "The Container",
+   "ja": "おかずの容器",
+   "zh-CN": "小菜盒",
+   "zh-TW": "小菜盒"
+  },
+  {
+   "id": "y3_d_147",
+   "scene": "6-나",
+   "kind": "place",
+   "ko": "일요일 밤 · 다은의 새 방 앞",
+   "en": "Sunday night · Outside Daeun’s new room",
+   "ja": "日曜の夜・ダウンの新しい部屋の前",
+   "zh-CN": "周日夜里 · 多恩新房间的门口",
+   "zh-TW": "週日夜裡 · 多恩新房間的門口"
+  },
+  {
+   "id": "y3_d_148",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“들어올래요? 반찬 받은 거 냉장고에 넣어야 되는데.”",
+   "en": "“Want to come in? I have to put the side dishes in the fridge.”",
+   "ja": "「上がっていきます？　もらったおかず、冷蔵庫に入れなきゃいけないんですけど」",
+   "zh-CN": "“要进来吗？带回来的小菜得放进冰箱。”",
+   "zh-TW": "「要進來嗎？帶回來的小菜得放進冰箱。」"
+  },
+  {
+   "id": "y3_d_149",
+   "scene": "6-나",
+   "kind": "choice",
+   "ko": "문 앞에서 가방을 연다",
+   "en": "Open the bag at the door",
+   "ja": "ドアの前でバッグを開ける",
+   "zh-CN": "在门口打开包",
+   "zh-TW": "在門口打開包包"
+  },
+  {
+   "id": "y3_d_150",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“들어가기 전에요. 이거 먼저요.”",
+   "en": "“Before I go in. This first.”",
+   "ja": "「入る前に。これ、先に」",
+   "zh-CN": "“进去之前，先给你这个。”",
+   "zh-TW": "「進去之前，先給妳這個。」"
+  },
+  {
+   "id": "y3_d_151",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "신문지로 싼 것을 꺼냈다. 다은이 복도 불빛에 통장을 비춰 봤다. 넘기다가 7만 원이 찍힌 달에서 손이 멎었다.",
+   "en": "He took out the newspaper bundle. Daeun held the bankbook up to the hallway light. At the month that said 70,000, her hand stopped.",
+   "ja": "新聞紙の包みを取り出した。ダウンは廊下の明かりに通帳をかざした。めくっていた手が、7万ウォンの月で止まった。",
+   "zh-CN": "他拿出报纸包着的东西。多恩借着走廊的灯看存折。翻到7万韩元的那个月，手停住了。",
+   "zh-TW": "他拿出報紙包著的東西。多恩藉著走廊的燈看存摺。翻到7萬韓元的那個月，手停住了。"
+  },
+  {
+   "id": "y3_d_152",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“언제 받았어요?”",
+   "en": "“When did she give you this?”",
+   "ja": "「いつもらったんですか？」",
+   "zh-CN": "“什么时候给你的？”",
+   "zh-TW": "「什麼時候給你的？」"
+  },
+  {
+   "id": "y3_d_153",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“어젯밤에요. 버스에서 말하려고 했는데, 자고 있어서.” 거기까지 말하고 {name}은 고쳐 말했다. “아니요. 안 깨웠어요. 세고 있었어요. 이걸로 뭘 할 수 있는지.”",
+   "en": "“Last night. I was going to tell you on the bus, but you were asleep.” {name} stopped there and started over. “No. I didn’t wake you. I was counting. What I could do with it.”",
+   "ja": "「ゆうべです。バスで言おうと思ったんですけど、寝てたから」そこまで言って、{name}は言い直した。「いえ。起こさなかったんです。数えてました。これで何ができるか」",
+   "zh-CN": "“昨天晚上。本来想在车上说，看你睡着了。”说到这儿，{name}又改了口。“不是。是我没叫你。我在算，这笔钱能干什么。”",
+   "zh-TW": "「昨天晚上。本來想在車上說，看妳睡著了。」說到這裡，{name}又改了口。「不是。是我沒叫妳。我在算，這筆錢能做什麼。」"
+  },
+  {
+   "id": "y3_d_154",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "센서 등이 꺼졌다. 다은이 손을 흔들어서 다시 켰다.",
+   "en": "The sensor light went off. Daeun waved an arm to bring it back on.",
+   "ja": "センサーライトが消えた。ダウンが手を振って、もう一度つけた。",
+   "zh-CN": "感应灯灭了。多恩挥了挥手，灯又亮了。",
+   "zh-TW": "感應燈暗了。多恩揮了揮手，燈又亮了。"
+  },
+  {
+   "id": "y3_d_155",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“답 나왔어요?”",
+   "en": "“Did you get an answer?”",
+   "ja": "「答え、出ました？」",
+   "zh-CN": "“算出来了吗？”",
+   "zh-TW": "「算出來了嗎？」"
+  },
+  {
+   "id": "y3_d_156",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“네. 근데 제 답이 아니잖아요. 다은 씨 돈인데.”",
+   "en": "“Yeah. But it’s not my answer to have. It’s your money.”",
+   "ja": "「はい。でも、僕の答えじゃないですよね。ダウンさんのお金なのに」",
+   "zh-CN": "“算出来了。可那不该由我来算。是多恩你的钱。”",
+   "zh-TW": "「算出來了。可是那不該由我來算。是多恩妳的錢。」"
+  },
+  {
+   "id": "y3_d_157",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "다은은 통장을 가방에 넣고 지퍼를 끝까지 닫았다. 그러고는 문을 열었다. “들어와요. 반찬은 진짜로 넣어야 돼요. 상해요.”",
+   "en": "Daeun put the bankbook in her bag and pulled the zipper all the way shut. Then she opened the door. “Come in. I really do have to put the food away. It’ll go bad.”",
+   "ja": "ダウンは通帳をバッグにしまって、ファスナーを端まで閉めた。それからドアを開けた。「入って。おかずはほんとに入れなきゃ。傷んじゃう」",
+   "zh-CN": "多恩把存折放进包里，拉链一直拉到头。然后打开了门。“进来吧。小菜是真得放。会坏的。”",
+   "zh-TW": "多恩把存摺放進包包裡，拉鍊一直拉到底。然後打開了門。「進來吧。小菜真的要放。會壞掉。」"
+  },
+  {
+   "id": "y3_d_158",
+   "scene": "6-나",
+   "kind": "choice",
+   "ko": "가방을 고쳐 멘다",
+   "en": "Hitch the bag higher on his shoulder",
+   "ja": "バッグを肩にかけ直す",
+   "zh-CN": "把包往肩上提了提",
+   "zh-TW": "把包包往肩上拉了拉"
+  },
+  {
+   "id": "y3_d_159",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "들어가면 가방을 내려놓아야 했다.",
+   "en": "If he went in, he would have to put the bag down.",
+   "ja": "入ったら、バッグを下ろさなければならなかった。",
+   "zh-CN": "进了屋，就得把包放下。",
+   "zh-TW": "進了屋，就得把包包放下。"
+  },
+  {
+   "id": "y3_d_160",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“내일 일찍 나가야 돼서요.”",
+   "en": "“I’ve got to be up early tomorrow.”",
+   "ja": "「明日、朝早いので」",
+   "zh-CN": "“我明天得早起。”",
+   "zh-TW": "「我明天要早起。」"
+  },
+  {
+   "id": "y3_d_161",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "“아.” 다은이 열쇠를 꽂았다. “그럼 하나는 가져가요. 계란말이. 터진 거.”",
+   "en": "“Oh.” Daeun put the key in the lock. “Then take one with you. The egg roll. The one that split.”",
+   "ja": "「あ」ダウンが鍵を差し込んだ。「じゃあ、一つは持ってってください。卵焼き。破けたやつ」",
+   "zh-CN": "“哦。”多恩把钥匙插进锁里。“那你带一盒走。鸡蛋卷。破了的那个。”",
+   "zh-TW": "「喔。」多恩把鑰匙插進鎖孔。「那你帶一盒走。煎蛋捲。破掉的那個。」"
+  },
+  {
+   "id": "y3_d_162",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "집에 와서 반찬통을 열었다. 자기가 만든 노란 덩어리였다. 맛있었다. 가방은 문 옆에 그대로 두었다. 새벽 세 시까지 잠이 안 왔다. 세다가, 처음부터 다시 셌다.",
+   "en": "At home he opened the container. It was the yellow lump he’d made himself. It tasted good. He left the bag where it was, beside the door. He was awake until three in the morning. He counted, and then he counted again from the beginning.",
+   "ja": "家に帰って容器を開けた。自分で作った黄色い塊だった。おいしかった。バッグはドアの横に置いたままにした。午前三時まで眠れなかった。数えて、また最初から数え直した。",
+   "zh-CN": "回到家，他打开盒子。是自己做的那坨黄的。挺好吃。包就放在门边，没动。到凌晨三点还睡不着。他算着算着，又从头算了一遍。",
+   "zh-TW": "回到家，他打開盒子。是自己做的那坨黃的。滿好吃的。包包就放在門邊，沒動。到凌晨三點還睡不著。他算著算著，又從頭算了一遍。"
+  }
+ ]
+}
