@@ -12097,6 +12097,16 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			continue
 		if row.hook != hook or (row.kind == "hold") != hold:
 			continue
+		if _current.has("deadline"):
+			# The friend is sitting across the grill. The old watch feed
+			# and the in-person hotel reminder belong only to legacy saves.
+			if event_id == DEADLINE.SCENE.SUPPER and row.kind == "feed":
+				return {}
+			if event_id == DEADLINE.SCENE.PITCH and row.kind == "pin" and choice_index in [0,1]:
+				var bank := row.duplicate(true)
+				bank.params.backdrop_path = ""
+				bank.params.wrong_reply_key = "hands_on.pin.bank.error"
+				return bank
 		if not row.choices.is_empty() and not row.choices.any(func(index): return int(index) == choice_index):
 			continue
 		var choice_art: Dictionary = row.get("choice_backdrops", {})

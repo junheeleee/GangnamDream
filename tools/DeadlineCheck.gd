@@ -141,26 +141,23 @@ func _commit(event: Dictionary, id: String, answer: int, expense: int, lang: Str
 	return true
 
 
-func _case(way: int, lang: String) -> bool:
+func _load_prefix(train: bool, lang: String) -> void:
 	GameState.load_from_dict(prefix.duplicate(true))
-	var train := way < 3
-	# The production reader always has the W9 introduction.
-	var friend := true
-	var route := way % 3
 	GameState.cast.erase("hyunsu")
-	GameState.flags.arc_intro_hyunsu_seen = friend
+	GameState.flags.arc_intro_hyunsu_seen = true
 	GameState.housing = ["gosiwon","oneroom","villa","apartment","gangnam"][LANGUAGES.find(lang)]
 	if train:
 		GameState.apply_cast_effect("jaehyuk",{"flags":["first_train","answered_mother"]})
+
+
+func _case(way: int, lang: String) -> bool:
+	var train := way < 3
+	var route := way % 3
+	_load_prefix(train,lang)
 	var roots := ["arc_y3_father_avoidance_document"]
 	if D.due() != H.PITCH or not F.begin_chain(roots) or roots != [H.PITCH,"arc_y3_father_avoidance_document"]:
 		return _fail("parallel document")
-	GameState.load_from_dict(prefix.duplicate(true))
-	GameState.cast.erase("hyunsu")
-	GameState.flags.arc_intro_hyunsu_seen = friend
-	GameState.housing = ["gosiwon","oneroom","villa","apartment","gangnam"][LANGUAGES.find(lang)]
-	if train:
-		GameState.apply_cast_effect("jaehyuk",{"flags":["first_train","answered_mother"]})
+	_load_prefix(train,lang)
 	if not F.begin_chain([H.PITCH]):
 		return _fail("no pitch")
 	var event := _open(H.PITCH,lang)
@@ -175,6 +172,16 @@ func _case(way: int, lang: String) -> bool:
 			return _fail("prompt restore " + str([index,event.get("deadline")]))
 	if event.choices.size() != 3 or event.description.contains(H.word("scarf",lang)) != train:
 		return _fail("scarf")
+	# The train ride, the December call and the borrowed business card
+	# survive different saves. Their memories must not imply one another.
+	for flags in 8:
+		var memo := {"train":bool(flags & 1), "pears":bool(flags & 2),
+				"card":bool(flags & 4), "path":"10", "payment":-1}
+		var pages: Array = H._rows(H.PITCH,memo)[0]
+		if pages.has(68) != (memo.train and memo.pears) or pages.has(69) != memo.card \
+				or pages.has("scarf") != (memo.train and not memo.pears) \
+				or pages.has("pears") != (memo.pears and not memo.train):
+			return _fail("unearned memory")
 	var cash: float = GameState.money
 	for i in 2:
 		GameState.money = cost[i]-1
@@ -192,8 +199,13 @@ func _case(way: int, lang: String) -> bool:
 		if D.due() != H.SUPPER or not F.begin_chain([H.SUPPER]):
 			return _fail("no supper")
 		var dinner := _open(H.SUPPER,lang)
-		if not dinner.description.contains(H.word(91+route,lang)) or dinner.description.contains(H.word(96,lang)) != friend:
+		if not dinner.description.contains(H.word(91+route,lang)) or not dinner.description.contains(H.word(96,lang)):
 			return _fail("deposit")
+		for found in [true,false]:
+			var story := dinner.deadline.duplicate() as Dictionary
+			story.envelope = found
+			if H._rows(H.SUPPER,story)[0].has(93) != found:
+				return _fail("unused envelope")
 		var reply := way % 2
 		if not _commit(D.advance(dinner,reply,lang),H.SUPPER,reply,[-170000,30000][route],lang):
 			return false
@@ -212,7 +224,7 @@ func _case(way: int, lang: String) -> bool:
 	if D.due() != H.WARNING or not F.begin_chain([H.WARNING]):
 		return _fail("no warning")
 	var warning := _open(H.WARNING,lang)
-	if warning.description.contains(H.word(131,lang)) != friend or warning.description.contains(H.word(121,lang)) != (route < 2):
+	if not warning.description.contains(H.word(131,lang)) or warning.description.contains(H.word(121,lang)) != (route < 2):
 		return _fail("wrong witness")
 	for i in 3:
 		var trial := D.advance(warning,i,lang)
@@ -223,7 +235,7 @@ func _case(way: int, lang: String) -> bool:
 			return _fail("result placement")
 		for n in pages.size():
 			var shot := preload("res://systems/FamilyDoorPlayback.gd").cut(trial,true,n)
-			if shot.is_empty() or (not friend and shot.portrait == "hyunsu_accounting"):
+			if shot.is_empty():
 				return _fail("portrait")
 	var no_contact: Dictionary = warning.deadline.duplicate()
 	no_contact.friend = false

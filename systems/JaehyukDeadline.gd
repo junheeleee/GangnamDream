@@ -39,7 +39,7 @@ static func _current(id: String) -> bool:
 static func _stamp(id: String, path: String) -> Dictionary:
 	var start := _row(SCENE.PITCH)
 	var train := preload("res://systems/FamilyDoorMemory.gd").received_scarf()
-	var contact: bool = GameState.flags.get("arc_intro_hyunsu_seen",false) or GameState.cast_has_met("hyunsu") or FILM.read("arc_intro_04_hyunsu")
+	var contact: bool = GameState.flags.get("arc_intro_hyunsu_seen",false) or GameState.cast.get("hyunsu",{}).get("met",false) or FILM.read("arc_intro_04_hyunsu")
 	var stamp := {"path":path,"home":ImageRegistry._housing_background_id(GameState.housing),
 		"payment":int(start.get("choice_index",-1))}
 	match id:
@@ -47,10 +47,11 @@ static func _stamp(id: String, path: String) -> Dictionary:
 			var phone := FILM.choice_receipt(HISTORY.PHONE)
 			stamp.train = train
 			stamp.pears = phone.get("turn") == 96 and phone.has("family_door")
-			stamp.answered = GameState.cast_has_flag("jaehyuk","answered_mother")
+			stamp.answered = GameState.cast.get("jaehyuk",{}).get("flags",{}).get("answered_mother",false)
 			stamp.card = FILM.choice_receipt("arc_jaehyuk_02b_favor").get("turn") == 80
 		SCENE.SUPPER:
-			stamp.envelope = LOCKER.receipt(LOCKER.OFFER).get("choice_index") == 1
+			var locker := FILM.choice_receipt(LOCKER.OFFER)
+			stamp.envelope = locker.get("turn") == 4 and locker.get("choice_index") == 1
 			stamp.friend = contact
 		SCENE.WARNING:
 			stamp.train = train
@@ -142,8 +143,9 @@ static func can_commit(event: Dictionary, choice: Dictionary, lang: String) -> b
 	var id: String = event.id
 	if not active(id):
 		return not event.has("deadline")
-	if not proof(id,0).is_empty() or not proof(id,1).is_empty() or not proof(id,2).is_empty():
-		return false
+	for row in GameState.event_log:
+		if row.get("event_id") == id and row.get("turn") == GameState.turn:
+			return false
 	var index: int = event.get("choices",[]).find(choice)
 	if not _current(id) or not valid_record(id,GameState.turn,index,event.get("deadline")):
 		return false
