@@ -510,6 +510,11 @@ FLAG_SET_GD   = re.compile(
     r'\b(?:flags|flag_updates)\["([A-Za-z0-9_]+)"\]\s*=\s*[^=]')
 FLAG_KEY_CONSTANT = re.compile(r'^const\s+(\w+)\s*(?::=|=)\s*"([A-Za-z0-9_]+)"', re.M)
 FLAG_SET_CONSTANT_GD = re.compile(r'\b(?:flags|flag_updates)\[(\w+)\]\s*=(?!=)')
+# A generated choice can grant a flag when it is committed. Match only
+# a standalone append to the choice itself, never a cast member's flags.
+CHOICE_FLAG_APPEND_GD = re.compile(
+    r'^\s*(?:choice|option)\.flags\.append\(\s*([A-Z][A-Z0-9_]*)\s*\)\s*(?:#.*)?$'
+)
 FLAG_READ_GD  = [
     re.compile(r'\bf\.get\("([A-Za-z0-9_]+)"'),
     re.compile(r'\bflags\.get\("([A-Za-z0-9_]+)"'),
@@ -698,6 +703,9 @@ def check_flags():
                 for key in FLAG_SET_CONSTANT_GD.findall(line):
                     if key in flag_constants:
                         game_sets.add(flag_constants[key])
+                grant = CHOICE_FLAG_APPEND_GD.fullmatch(line)
+                if grant and grant[1] in flag_constants:
+                    game_sets.add(flag_constants[grant[1]])
                 for pat in FLAG_READ_GD:
                     for name in pat.findall(line):
                         game_reads_gd.setdefault(name, []).append("%s:%d" % (rel(f), ln_no))

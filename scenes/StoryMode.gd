@@ -7577,7 +7577,7 @@ func _render_current():
 	var cold_w240_general_outbound := not _read_only_replay \
 		and str(_current.get("id", "")) == W240_GENERAL_OUTBOUND \
 		and str(_pending_restore_context.get("event_id", "")) == W240_GENERAL_OUTBOUND
-	var cold_pitch_result := not _current.has("deadline") and str(_current.get("id", "")) == M27_JAEHYUK_PITCH \
+	var cold_pitch_result: bool = not _current.has("deadline") and str(_current.get("id", "")) == M27_JAEHYUK_PITCH \
 		and str(_pending_restore_context.get("event_id", "")) == M27_JAEHYUK_PITCH \
 		and str(_pending_restore_context.get("phase", "")) == "result"
 	var cold_daeun_outside := str(_current.get("id", "")) == "arc_daeun_02_regular" \
