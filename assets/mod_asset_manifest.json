@@ -2545,6 +2545,14 @@
     {
       "kind": "cg",
       "ids": [
+        "y4_shoelace"
+      ],
+      "relative_path": "cg/story/y4_shoelace.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "yoon_landing"
       ],
       "relative_path": "cg/story/yoon_landing.png",

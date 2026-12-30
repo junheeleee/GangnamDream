@@ -71,7 +71,7 @@ def main() -> int:
             else:
                 # Keep the reviewed native frames without cropping the edges.
                 if asset_id in {"yoon_landing", "cg_notebook_first_line", "autumn_hill", "autumn_noodles",
-                                "y2_door_room", "y2_door_ward", "y3_slipping_hand"}:
+                                "y2_door_room", "y2_door_ward", "y3_slipping_hand", "y4_shoelace"}:
                     allowed_sizes = {(1586, 992)}
                 elif asset_id in {"autumn_lunch", "y2_door_home", "y3_six_bowls"}:
                     allowed_sizes = {(1585, 992)}

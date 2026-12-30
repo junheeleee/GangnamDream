@@ -48,7 +48,11 @@ static func cut(p: Array, m: Dictionary) -> Dictionary:
 	elif n >= 69 and n <= 90:
 		PLACE._place(s,"hospital" if n < 74 else "changwon_hospital_room_empty","hospital")
 		if n in [72,73]: s.detail = "door_pair"
-		if n >= 75: SET._meet(s,"father","father_hospitalized")
+		if n in [81,82,83]:
+			s.insert = "y4_shoelace"
+			s.participants.append("father")
+			s.reveal = n == 81
+		elif n >= 75: SET._meet(s,"father","father_hospitalized")
 	elif n == 65 or (n >= 91 and n <= 103): PLACE._remote(s,"father","phone")
 	elif n >= 109 and n <= 132:
 		PLACE._place(s,"hospital" if n < 122 else "changwon_hospital_room_empty","hospital")

@@ -37,12 +37,12 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 465,
+  "inventory_count": 466,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 128,
+        "light": 129,
         "medium": 0,
         "heavy": 20,
         "severe": 11
@@ -67,7 +67,7 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 128,
+        "heavy": 129,
         "severe": 31
       },
       "Portrait": {
@@ -5967,6 +5967,23 @@
       "kind": "CG",
       "ids": [
         "y3_slipping_hand"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/story/y4_shoelace.png": {
+      "kind": "CG",
+      "ids": [
+        "y4_shoelace"
       ],
       "width": 1586,
       "height": 992,

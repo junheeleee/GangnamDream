@@ -629,7 +629,15 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 193 CG / 116 portraits / 190 backgrounds / 499 total.
+Inventory: 194 CG / 116 portraits / 190 backgrounds / 500 total.
+
+## 4년 차 창원 병실
+
+민준이 내려다본 장면이다. 입원복의 잔체크는 `npc_father_hospitalized`, 침구와 밤 조명은 `changwon_hospital_room_empty`, 사물의 윤곽과 질감은 `y2_door_room`과 대조했다. 1280×800 본편에서 매듭과 두 손이 대화창 위에 보였다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| CG | `assets/cg/story/y4_shoelace.png` | `y4_shoelace` | 1586x992 | no | `0e4bb25c17d0` | PASS-B | 화면 왼쪽의 아버지 오른손 검지가 매듭을 누르고 왼손이 고리를 돌린다. 손가락과 신발의 크기, 끈이 묶이는 방향을 확인했다. |
 
 ## 3년 차 창원 방문과 연말
 
