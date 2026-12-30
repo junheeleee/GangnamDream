@@ -1,0 +1,1269 @@
+{
+  "y4_1_000": {
+    "ko": "네 정거장",
+    "en": "Four Stops",
+    "ja": "四駅",
+    "zh-CN": "四站路",
+    "zh-TW": "四站"
+  },
+  "y4_1_001": {
+    "ko": "목요일 낮, 그리고 다음 날 열두 시 · 강남, 빌딩 앞 광장",
+    "en": "Thursday at noon, then twelve o’clock the next day · Gangnam, the plaza in front of the building",
+    "ja": "木曜の昼、そして翌日の十二時・江南、ビルの前の広場",
+    "zh-CN": "周四中午，以及第二天十二点 · 江南，大楼前的广场",
+    "zh-TW": "週四中午，以及隔天十二點 · 江南，大樓前的廣場"
+  },
+  "y4_1_002": {
+    "ko": "식판 사진이 왔다. 밥그릇 옆에 브이가 있었다.",
+    "en": "A picture of a lunch tray arrived. Beside the rice bowl, two fingers made a V.",
+    "ja": "給食トレーの写真が届いた。ご飯の器の横にピースがあった。",
+    "zh-CN": "收到一张餐盘的照片。饭碗旁边比着个V。",
+    "zh-TW": "收到一張餐盤的照片。飯碗旁邊比了個V。"
+  },
+  "y4_1_003": {
+    "ko": "‘점심이에요’",
+    "en": "‘This is lunch’",
+    "ja": "『お昼です』",
+    "zh-CN": "“午饭”",
+    "zh-TW": "「午餐」"
+  },
+  "y4_1_004": {
+    "ko": "‘점심에 먹는 점심이에요!!!’",
+    "en": "‘Lunch at lunchtime!!!’",
+    "ja": "『お昼に食べるお昼ごはんです！！！』",
+    "zh-CN": "“中午吃的午饭！！！”",
+    "zh-TW": "「中午吃的午餐！！！」"
+  },
+  "y4_1_005": {
+    "ko": "명함 사진이 따라왔다. 김다은. 주소를 봤다. {name}의 집에서 네 정거장이었다.",
+    "en": "Then came a picture of a business card. Kim Daeun. He looked at the address. It was four stops from {name}’s place.",
+    "ja": "続いて名刺の写真が来た。キム・ダウン。住所を見た。{name}の家から四駅だった。",
+    "zh-CN": "接着是一张名片的照片。金多恩。他看了看地址。离{name}家四站路。",
+    "zh-TW": "接著是一張名片的照片。金多恩。他看了看地址。離{name}家四站。"
+  },
+  "y4_1_006": {
+    "ko": "‘축하해요’",
+    "en": "‘Congratulations’",
+    "ja": "『おめでとうございます』",
+    "zh-CN": "“恭喜”",
+    "zh-TW": "「恭喜」"
+  },
+  "y4_1_007": {
+    "ko": "한 번에 보냈다. 지우지 않았다. ‘내일 점심 제가 살게요. 열두 시에요’라고 하나 더 보냈다.",
+    "en": "He sent it on the first try. He didn’t delete it. He sent one more. ‘Lunch is on me tomorrow. At twelve’",
+    "ja": "一度で送った。消さなかった。『明日のお昼、僕がおごります。十二時に』ともう一つ送った。",
+    "zh-CN": "一次就发出去了，没有删。他又发了一条。“明天中午我请客。十二点”",
+    "zh-TW": "一次就傳出去了，沒有刪。他又傳了一則。「明天中午我請客。十二點」"
+  },
+  "y4_1_008": {
+    "ko": "다음 날 다은은 이름표를 목에 걸고 뛰어나왔다. 벤치는 그대로였다. 재작년 가을에 다은이 잠들었던 자리였다. 둘은 거기 앉아서 김밥을 먹었다. 이번에는 아무도 안 잤다.",
+    "en": "The next day, Daeun came running out with a name badge around her neck. The bench was still there. It was where she’d fallen asleep the fall before last. The two of them sat down on it and ate gimbap. This time nobody fell asleep.",
+    "ja": "次の日、ダウンは名札を首から下げて走り出てきた。ベンチはそのままだった。おととしの秋、ダウンが眠ってしまった場所だった。二人はそこに座って海苔巻きを食べた。今度は誰も眠らなかった。",
+    "zh-CN": "第二天，多恩脖子上挂着工牌跑了出来。那张长椅还在。前年秋天，多恩就是在那儿睡着的。两个人坐在那儿吃紫菜包饭。这回谁也没睡着。",
+    "zh-TW": "隔天，多恩脖子上掛著識別證跑了出來。那張長椅還在。前年秋天，多恩就是在那裡睡著的。兩個人坐在那裡吃海苔飯捲。這次誰也沒睡著。"
+  },
+  "y4_1_009": {
+    "ko": "“{name}씨가 먼저 와 있어서요.” 다은이 말했다. “저 면접 날 하나도 안 무서웠어요. 길 잃어버리면 전화하면 되니까.”",
+    "en": "“You were already here, {name},” Daeun said. “So I wasn’t scared at all on the day of my interview. If I got lost, I could just call you.”",
+    "ja": "「{name}さんが先に来てたから」とダウンが言った。「面接の日、全然怖くなかったんです。道に迷ったら電話すればいいやって」",
+    "zh-CN": "“因为{name}你先来了嘛。”多恩说。“我面试那天一点儿都不怕。迷路了，给你打电话就行。”",
+    "zh-TW": "「因為{name}你先來了啊。」多恩說。「我面試那天一點都不怕。迷路了，打電話給你就好。」"
+  },
+  "y4_1_010": {
+    "ko": "“여기 저도 아직 잘 몰라요.”",
+    "en": "“I still don’t know my way around here, either.”",
+    "ja": "「僕もまだ、この辺よくわからないんですけど」",
+    "zh-CN": "“这一带我也还不熟。”",
+    "zh-TW": "「這一帶我也還不熟。」"
+  },
+  "y4_1_011": {
+    "ko": "“에이. 여기 사람이면서.”",
+    "en": "“Oh, come on. You live here.”",
+    "ja": "「またまた。ここの人なのに」",
+    "zh-CN": "“得了吧。你可是这儿的人。”",
+    "zh-TW": "「少來。你可是這裡的人。」"
+  },
+  "y4_1_012": {
+    "ko": "{name}은 앞 건물을 올려다봤다. 이 동네에 살면서도 그 건물 이름을 아직 몰랐다.",
+    "en": "{name} looked up at the building in front of them. He lived in this neighborhood, and he still didn’t know what it was called.",
+    "ja": "{name}は前のビルを見上げた。この町に住んでいながら、そのビルの名前をまだ知らなかった。",
+    "zh-CN": "{name}抬头看着面前那栋楼。住在这一带，他却还不知道那栋楼叫什么。",
+    "zh-TW": "{name}抬頭看著面前那棟樓。住在這一帶，他卻還不知道那棟樓叫什麼。"
+  },
+  "y4_1_013": {
+    "ko": "열두 시 사십 분에 다은이 손목을 봤다. “저 들어가야 돼요.” 말해 놓고 자기 말에 웃었다. “이거 해 보고 싶었어요. 저 들어가야 돼요, 하는 거.”",
+    "en": "At twelve forty, Daeun looked at her wrist. “I’ve got to get back in.” Then she laughed at herself. “I’ve always wanted to do that. ‘I’ve got to get back in.’”",
+    "ja": "十二時四十分、ダウンが手首を見た。「私、戻らなきゃ」言ってから、自分の言葉に笑った。「これ、やってみたかったんです。私、戻らなきゃ、っていうの」",
+    "zh-CN": "十二点四十分，多恩看了看手腕。“我得回去上班了。”说完，她自己先笑了。“我就想这么说一回。‘我得回去上班了。’”",
+    "zh-TW": "十二點四十分，多恩看了看手腕。「我得回去上班了。」說完，她自己先笑了。「我就想這樣說一次。『我得回去上班了。』」"
+  },
+  "y4_1_014": {
+    "ko": "명함을 한 장 받았다. 1번이라고 했다. 받는데 모서리가 떨렸다. 다은이 그걸 봤다.",
+    "en": "She gave him one of her cards. It was number one, she said. As he took it, the corner trembled. Daeun saw it.",
+    "ja": "名刺を一枚もらった。1番だという。受け取ると、角が震えた。ダウンがそれを見た。",
+    "zh-CN": "她给了他一张名片，说是第一张。他接过来，名片的角在抖。多恩看见了。",
+    "zh-TW": "她給了他一張名片，說是第一張。他接過來，名片的角在抖。多恩看見了。"
+  },
+  "y4_1_015": {
+    "ko": "“3번.”",
+    "en": "“Number 3.”",
+    "ja": "「3番」",
+    "zh-CN": "“第3条。”",
+    "zh-TW": "「第3條。」"
+  },
+  "y4_1_016": {
+    "ko": "“…손이 좀 그래요. 겨울부터요.”",
+    "en": "“…My hand’s been acting up. Since the winter.”",
+    "ja": "「……手がちょっと。冬から」",
+    "zh-CN": "“……手有点不对劲。从冬天开始的。”",
+    "zh-TW": "「……手有點不對勁。從冬天開始的。」"
+  },
+  "y4_1_017": {
+    "ko": "“병원은요?”",
+    "en": "“Have you seen a doctor?”",
+    "ja": "「病院は？」",
+    "zh-CN": "“去医院了吗？”",
+    "zh-TW": "「去醫院了嗎？」"
+  },
+  "y4_1_018": {
+    "ko": "“아직요.”",
+    "en": "“Not yet.”",
+    "ja": "「まだです」",
+    "zh-CN": "“还没。”",
+    "zh-TW": "「還沒。」"
+  },
+  "y4_1_019": {
+    "ko": "“저 점심시간 한 시간이거든요.” 다은이 이름표를 옷 속에 넣었다. “20분 남았어요. 예약 전화는 지금 해요. 제가 옆에 있을 때.”",
+    "en": "“I get an hour for lunch, you know.” Daeun tucked her badge inside her clothes. “I’ve got 20 minutes left. You’re calling to make an appointment right now. While I’m here with you.”",
+    "ja": "「私、お昼休み一時間なんです」ダウンが名札を服の中に入れた。「あと20分あります。予約の電話は今してください。私が隣にいるうちに」",
+    "zh-CN": "“我午休有一个小时。”多恩把工牌塞进衣服里。“还剩20分钟。预约电话现在就打。趁我在你旁边。”",
+    "zh-TW": "「我午休有一個小時。」多恩把識別證塞進衣服裡。「還剩20分鐘。預約電話現在就打。趁我在你旁邊。」"
+  },
+  "y4_1_020": {
+    "ko": "“바람이 차서요.”",
+    "en": "“It’s the wind. It’s cold.”",
+    "ja": "「風が冷たくて」",
+    "zh-CN": "“是风太凉了。”",
+    "zh-TW": "「是風太冷了。」"
+  },
+  "y4_1_021": {
+    "ko": "바람은 불지 않았다. 다은은 {name}의 손을 자기 주머니에 넣고 횡단보도까지 걸었다. 더 묻지는 않았다.",
+    "en": "There was no wind. Daeun put {name}’s hand in her own pocket and walked with him to the crosswalk. She didn’t ask anything more.",
+    "ja": "風は吹いていなかった。ダウンは{name}の手を自分のポケットに入れて、横断歩道まで歩いた。それ以上は聞かなかった。",
+    "zh-CN": "没有风。多恩把{name}的手放进自己口袋里，一起走到了斑马线。她没有再问。",
+    "zh-TW": "沒有風。多恩把{name}的手放進自己口袋裡，一起走到了斑馬線。她沒有再問。"
+  },
+  "y4_1_022": {
+    "ko": "열두 시 일 분",
+    "en": "12:01",
+    "ja": "十二時一分",
+    "zh-CN": "十二点零一分",
+    "zh-TW": "十二點零一分"
+  },
+  "y4_1_023": {
+    "ko": "목요일 낮",
+    "en": "Thursday, midday",
+    "ja": "木曜の昼",
+    "zh-CN": "周四中午",
+    "zh-TW": "週四中午"
+  },
+  "y4_1_024": {
+    "ko": "휴대폰이 울렸다. 사진이었다.",
+    "en": "His phone buzzed. It was a picture.",
+    "ja": "携帯が鳴った。写真だった。",
+    "zh-CN": "手机响了。是一张照片。",
+    "zh-TW": "手機響了。是一張照片。"
+  },
+  "y4_1_025": {
+    "ko": "식판이었다. 제육볶음, 콩나물국, 김치. 밥그릇 옆에 손가락으로 브이가 나와 있었다.",
+    "en": "It was a lunch tray. Spicy pork, bean sprout soup, kimchi. Beside the rice bowl, two fingers made a V.",
+    "ja": "給食トレーだった。豚肉の辛炒め、もやしスープ、キムチ。ご飯の器の横からピースが出ていた。",
+    "zh-CN": "是餐盘。辣炒猪肉，豆芽汤，泡菜。饭碗旁边，有两根手指比了个V。",
+    "zh-TW": "是餐盤。辣炒豬肉，豆芽湯，泡菜。飯碗旁邊，有兩根手指比了個V。"
+  },
+  "y4_1_026": {
+    "ko": "‘점심이에요’",
+    "en": "‘This is lunch’",
+    "ja": "『お昼です』",
+    "zh-CN": "“午饭”",
+    "zh-TW": "「午餐」"
+  },
+  "y4_1_027": {
+    "ko": "‘점심에 먹는 점심이에요!!!’",
+    "en": "‘Lunch at lunchtime!!!’",
+    "ja": "『お昼に食べるお昼ごはんです！！！』",
+    "zh-CN": "“中午吃的午饭！！！”",
+    "zh-TW": "「中午吃的午餐！！！」"
+  },
+  "y4_1_028": {
+    "ko": "{name}은 시계를 봤다. 열두 시 일 분이었다. 웃음이 났다. 답을 쓰려는데 사진이 하나 더 왔다. 손바닥에 올려놓은 명함이었다. 김다은. 이름 밑에 작은 글씨로 주소가 있었다.",
+    "en": "{name} looked at the clock. It was one minute past twelve. He smiled. He was about to answer when another picture came. It was a business card lying on her palm. Kim Daeun. Below her name, in small print, was an address.",
+    "ja": "{name}は時計を見た。十二時一分だった。笑みがこぼれた。返事を打とうとすると、写真がもう一枚来た。手のひらに載せた名刺だった。キム・ダウン。名前の下に、小さな字で住所があった。",
+    "zh-CN": "{name}看了看时间。十二点零一分。他笑了。正要回复，又来了一张照片。手心里放着一张名片。金多恩。名字下面用小字印着地址。",
+    "zh-TW": "{name}看了看時間。十二點零一分。他笑了。正要回覆，又來了一張照片。手心裡放著一張名片。金多恩。名字下面用小字印著地址。"
+  },
+  "y4_1_029": {
+    "ko": "강남구.",
+    "en": "Gangnam-gu.",
+    "ja": "江南区。",
+    "zh-CN": "江南区。",
+    "zh-TW": "江南區。"
+  },
+  "y4_1_030": {
+    "ko": "사진을 키웠다. 이름을 봐야 하는데 자꾸 주소를 읽었다.",
+    "en": "He enlarged the picture. It was her name he should have been looking at. He kept reading the address.",
+    "ja": "写真を拡大した。名前を見なければいけないのに、何度も住所を読んでいた。",
+    "zh-CN": "他把照片放大。该看的是名字，他却一遍遍地看着地址。",
+    "zh-TW": "他把照片放大。該看的是名字，他卻一遍一遍地看著地址。"
+  },
+  "y4_1_031": {
+    "ko": "‘오늘부터예요. 놀래 주려고 말 안 했어요. 저 이제 밤에 자요’",
+    "en": "‘I started today. I kept it a secret to surprise you. I sleep at night now’",
+    "ja": "『今日からです。びっくりさせたくて黙ってました。私、これからは夜に寝るんです』",
+    "zh-CN": "“今天第一天上班。想给你个惊喜，就没说。我以后晚上睡觉了”",
+    "zh-TW": "「今天第一天上班。想給你個驚喜，就沒說。我以後晚上睡覺了」"
+  },
+  "y4_1_032": {
+    "ko": "‘축하해요’라고 썼다. 지웠다. ‘정말 잘됐어요’라고 썼다. 그것도 지웠다. 둘 다 진짜였다. 그런데 손이 안 나갔다.",
+    "en": "He wrote ‘Congratulations.’ He deleted it. He wrote ‘I’m so happy for you.’ He deleted that, too. Both of them were true. But his thumb wouldn’t press send.",
+    "ja": "『おめでとうございます』と打った。消した。『本当によかったですね』と打った。それも消した。どちらも本心だった。なのに、指が動かなかった。",
+    "zh-CN": "他写了“恭喜”。删了。又写“真是太好了”。也删了。两句都是真心的。可手指就是按不下去。",
+    "zh-TW": "他寫了「恭喜」。刪了。又寫「真是太好了」。也刪了。兩句都是真心的。可是手指就是按不下去。"
+  },
+  "y4_1_033": {
+    "ko": "다은이 먼저 보냈다.",
+    "en": "Daeun wrote first.",
+    "ja": "ダウンのほうから先に来た。",
+    "zh-CN": "多恩先发了过来。",
+    "zh-TW": "多恩先傳了過來。"
+  },
+  "y4_1_034": {
+    "ko": "‘바쁘죠? 저녁에 얘기해요’",
+    "en": "‘You’re busy, aren’t you? Let’s talk tonight’",
+    "ja": "『忙しいですよね？　夜に話しましょう』",
+    "zh-CN": "“在忙吧？晚上再聊”",
+    "zh-TW": "「在忙吧？晚上再聊」"
+  },
+  "y4_1_035": {
+    "ko": "그제야 ‘잘됐어요’라고 보냈다. 마침표까지 찍었다. 찍고 나서 그 점만 보였다.",
+    "en": "Only then did he send ‘That’s great.’ He even put a period at the end. After that, the period was all he could see.",
+    "ja": "それでようやく『よかったです。』と送った。句点まで打った。打ってからは、その点しか目に入らなかった。",
+    "zh-CN": "他这才发了句“太好了。”连句号都打上了。发完以后，他眼里只剩下那个句号。",
+    "zh-TW": "他這才傳了句「太好了。」連句號都打上了。傳完以後，他眼裡只剩下那個句號。"
+  },
+  "y4_1_036": {
+    "ko": "건너편",
+    "en": "Across the Plaza",
+    "ja": "向こう側",
+    "zh-CN": "对面",
+    "zh-TW": "對面"
+  },
+  "y4_1_037": {
+    "ko": "다음 날 낮 열두 시 · 강남, 빌딩 앞 광장",
+    "en": "Twelve o’clock the next day · Gangnam, the plaza in front of the building",
+    "ja": "翌日の昼十二時・江南、ビルの前の広場",
+    "zh-CN": "第二天中午十二点 · 江南，大楼前的广场",
+    "zh-TW": "隔天中午十二點 · 江南，大樓前的廣場"
+  },
+  "y4_1_038": {
+    "ko": "근처에 올 일이 있었다. 그렇게 정하고 왔다.",
+    "en": "He had something to do in the area. That was what he’d decided to tell himself.",
+    "ja": "近くに来る用事があった。そういうことにして来た。",
+    "zh-CN": "他来附近办点事。他是这么跟自己说的。",
+    "zh-TW": "他來附近辦點事。他是這麼跟自己說的。"
+  },
+  "y4_1_039": {
+    "ko": "벤치는 그대로였다. 재작년 가을에 다은이 잠들었던 자리였다. 지금은 모르는 사람 둘이 커피를 마시고 있었다.",
+    "en": "The bench was still there. It was where Daeun had fallen asleep the fall before last. Now two strangers were sitting on it, drinking coffee.",
+    "ja": "ベンチはそのままだった。おととしの秋、ダウンが眠ってしまった場所だった。今は知らない二人がコーヒーを飲んでいた。",
+    "zh-CN": "那张长椅还在。前年秋天，多恩就是在那儿睡着的。现在有两个不认识的人坐在上面喝咖啡。",
+    "zh-TW": "那張長椅還在。前年秋天，多恩就是在那裡睡著的。現在有兩個不認識的人坐在上面喝咖啡。"
+  },
+  "y4_1_040": {
+    "ko": "열두 시가 되자 문이 열리고 사람들이 쏟아져 나왔다. 목에 다들 이름표를 걸고 있었다. 나무 옆에 서서 그걸 봤다. 그때는 다은이 입을 벌리고 구경했다. 진짜 다 같이 나온다, 하고.",
+    "en": "At twelve, the doors opened and people came pouring out. They all had badges around their necks. He stood next to a tree and watched. Last time, Daeun had been the one watching, with her mouth open. It’s true, she’d said. They really do all come out at once.",
+    "ja": "十二時になると、ドアが開いて人があふれ出てきた。みんな首に名札を下げていた。木の横に立って、それを見ていた。あの時はダウンが口を開けて見物していた。本当だ、本当にみんな一緒に出てくる、と。",
+    "zh-CN": "十二点一到，门开了，人群涌了出来。每个人脖子上都挂着工牌。他站在树旁边看着。那时候是多恩张着嘴看的。真的哎，还真是所有人一起出来的，她说。",
+    "zh-TW": "十二點一到，門開了，人群湧了出來。每個人脖子上都掛著識別證。他站在樹旁邊看著。那時候是多恩張著嘴看的。真的耶，大家真的一起走出來了，她說。"
+  },
+  "y4_1_041": {
+    "ko": "다은이 나왔다.",
+    "en": "Daeun came out.",
+    "ja": "ダウンが出てきた。",
+    "zh-CN": "多恩出来了。",
+    "zh-TW": "多恩出來了。"
+  },
+  "y4_1_042": {
+    "ko": "이름표를 걸고 있었다. 남색 코트를 입고 옆 사람과 뭐라고 말하면서 걸었다. 빨리 걸었다. 그 사람들 중에 섞여 있으니까 못 찾을 뻔했다. 옆 사람이 뭐라고 하자 다은이 고개를 젖히고 웃었다.",
+    "en": "She was wearing a badge. She had on a navy coat, and she was talking to the person beside her as she walked. She walked fast. Among all those people, he almost missed her. The other person said something, and Daeun threw her head back and laughed.",
+    "ja": "名札を下げていた。紺色のコートを着て、隣の人と何か話しながら歩いていた。速足だった。あの人たちの中に混じっていると、見落としそうだった。隣の人が何か言うと、ダウンがのけぞって笑った。",
+    "zh-CN": "她挂着工牌，穿着藏青色大衣，边走边跟旁边的人说着什么。走得很快。混在那些人里头，他差点没认出来。旁边的人说了句什么，多恩仰起头笑了。",
+    "zh-TW": "她掛著識別證，穿著深藍色大衣，邊走邊跟旁邊的人說著什麼。走得很快。混在那些人裡面，他差點沒認出來。旁邊的人說了句什麼，多恩仰起頭笑了。"
+  },
+  "y4_1_043": {
+    "ko": "이번에는 앞 건물 이름이 보였다. 4년째 그 이름을 외우고 있었다. 한 번도 들어가 본 적은 없었다.",
+    "en": "This time he could see the name of the building in front. For four years, he had known that name by heart. He had never once been inside.",
+    "ja": "今度は、前のビルの名前が見えた。4年間、ずっと覚えている名前だった。中に入ったことは一度もなかった。",
+    "zh-CN": "这一回，他看见了前面那栋楼的名字。这个名字，他背了4年。一次也没进去过。",
+    "zh-TW": "這一次，他看見了前面那棟樓的名字。這個名字，他背了4年。一次也沒進去過。"
+  },
+  "y4_1_044": {
+    "ko": "손을 든다",
+    "en": "Raise his hand",
+    "ja": "手を上げる",
+    "zh-CN": "举起手",
+    "zh-TW": "舉起手"
+  },
+  "y4_1_045": {
+    "ko": "“다은 씨!”",
+    "en": "“Daeun!”",
+    "ja": "「ダウンさん！」",
+    "zh-CN": "“多恩！”",
+    "zh-TW": "「多恩！」"
+  },
+  "y4_1_046": {
+    "ko": "목소리가 갈라졌다. 다은이 멈춰 서서 두리번거리다가 이쪽을 봤다. 얼굴이 환해졌다. 횡단보도가 빨간불인데 뛰어오려고 해서 옆 사람이 팔을 잡았다.",
+    "en": "His voice cracked. Daeun stopped, looked around, and saw him. Her face lit up. The light was red, but she was about to run across anyway, and the person beside her grabbed her arm.",
+    "ja": "声が裏返った。ダウンが立ち止まってきょろきょろして、こちらを見た。顔がぱっと明るくなった。横断歩道は赤なのに走ってこようとして、隣の人に腕をつかまれた。",
+    "zh-CN": "他的声音劈了。多恩停下来，东张西望，看见了他。她的脸一下子亮了。斑马线还是红灯，她就要跑过来，旁边的人一把拉住了她的胳膊。",
+    "zh-TW": "他的聲音啞了。多恩停下來，東張西望，看見了他。她的臉一下子亮了。斑馬線還是紅燈，她就要跑過來，旁邊的人一把拉住了她的手臂。"
+  },
+  "y4_1_047": {
+    "ko": "“저 사람이에요! 제가 말한 참치!”",
+    "en": "“That’s him! That’s the tuna guy I told you about!”",
+    "ja": "「あの人です！　私が話してたツナの人！」",
+    "zh-CN": "“就是他！我说的那个金枪鱼先生！”",
+    "zh-TW": "「就是他！我說的那個鮪魚先生！」"
+  },
+  "y4_1_048": {
+    "ko": "옆 사람들이 다 {name}을 봤다. {name}은 소매 끝을 손안으로 말아 쥐었다. 올이 풀려 있었다.",
+    "en": "The people beside her all looked at {name}. {name} curled his sleeves into his hands. The cuffs were fraying.",
+    "ja": "隣の人たちがみんな{name}を見た。{name}は袖口を手の中に握り込んだ。糸がほつれていた。",
+    "zh-CN": "旁边的人都看着{name}。{name}把袖口攥进手心里。袖口脱线了。",
+    "zh-TW": "旁邊的人都看著{name}。{name}把袖口握進手心裡。袖口脫線了。"
+  },
+  "y4_1_049": {
+    "ko": "나무 뒤로 물러선다",
+    "en": "Step back behind the tree",
+    "ja": "木の後ろに下がる",
+    "zh-CN": "退到树后面",
+    "zh-TW": "退到樹後面"
+  },
+  "y4_1_050": {
+    "ko": "왜 숨는지 자기도 몰랐다. 다은은 광장을 가로질러 식당 쪽으로 갔다. 벤치를 지나면서 잠깐 걸음을 늦추고 그 자리를 봤다. 그러고는 사람들을 따라 뛰었다.",
+    "en": "He didn’t know why he was hiding. Daeun crossed the plaza toward the restaurants. As she passed the bench, she slowed for a moment and looked at it. Then she ran to catch up with the others.",
+    "ja": "なぜ隠れるのか、自分でもわからなかった。ダウンは広場を横切って食堂のほうへ行った。ベンチを通り過ぎるとき、少し足を緩めてその場所を見た。それから、みんなを追って走っていった。",
+    "zh-CN": "为什么要躲，他自己也不知道。多恩穿过广场，往餐馆那边走。经过长椅的时候，她放慢脚步，看了看那个位置。然后跑着追上了大家。",
+    "zh-TW": "為什麼要躲，他自己也不知道。多恩穿過廣場，往餐廳那邊走。經過長椅的時候，她放慢腳步，看了看那個位置。然後跑著追上了大家。"
+  },
+  "y4_1_051": {
+    "ko": "다은이 본 자리를 봤다. 아무것도 없었다. 햇빛만 네모나게 떨어져 있었다.",
+    "en": "He looked where Daeun had looked. There was nothing there. Only sunlight, lying in a square.",
+    "ja": "ダウンが見ていた場所を見た。何もなかった。日差しだけが四角く落ちていた。",
+    "zh-CN": "他看了看多恩看过的地方。什么也没有。只有一块方方正正的阳光。",
+    "zh-TW": "他看了看多恩看過的地方。什麼也沒有。只有一塊方方正正的陽光。"
+  },
+  "y4_1_052": {
+    "ko": "1번",
+    "en": "Number One",
+    "ja": "1番",
+    "zh-CN": "第一张",
+    "zh-TW": "第一張"
+  },
+  "y4_1_053": {
+    "ko": "그날 저녁 · 편의점 창가 자리",
+    "en": "That evening · The window table at the convenience store",
+    "ja": "その日の夜・コンビニの窓際の席",
+    "zh-CN": "当天晚上 · 便利店靠窗的座位",
+    "zh-TW": "當天晚上 · 便利商店靠窗的座位"
+  },
+  "y4_1_054": {
+    "ko": "이제 여기서 일하지 않는데도 다은은 이리로 오자고 했다. ‘예약석’ 종이는 아직 붙어 있었다. 모서리가 다 닳았다.",
+    "en": "She didn’t work here anymore, but it was here that Daeun wanted to meet. The ‘Reserved’ sign was still up. Its corners were all worn.",
+    "ja": "もうここで働いていないのに、ダウンはここに来ようと言った。『予約席』の紙はまだ貼ってあった。角がすっかり擦り切れていた。",
+    "zh-CN": "多恩已经不在这儿上班了，还是说要来这里。“此座已预订”的纸还贴着。边角都磨毛了。",
+    "zh-TW": "多恩已經不在這裡上班了，還是說要來這裡。「已訂位」的紙還貼著。邊角都磨毛了。"
+  },
+  "y4_1_055": {
+    "ko": "“손 내밀어 봐요.”",
+    "en": "“Hold out your hand.”",
+    "ja": "「手、出してください」",
+    "zh-CN": "“手伸出来。”",
+    "zh-TW": "「手伸出來。」"
+  },
+  "y4_1_056": {
+    "ko": "다은이 {name}의 손바닥에 명함을 한 장 올려놓았다. 빳빳했다.",
+    "en": "Daeun put a business card on {name}’s palm. It was stiff and new.",
+    "ja": "ダウンが{name}の手のひらに名刺を一枚載せた。ぱりっとしていた。",
+    "zh-CN": "多恩把一张名片放在{name}手心里。硬挺挺的。",
+    "zh-TW": "多恩把一張名片放在{name}手心裡。硬挺挺的。"
+  },
+  "y4_1_057": {
+    "ko": "“1번이에요. 제일 먼저 뽑은 거. 2번은 엄마 줄 거예요.” 다은은 {name}의 얼굴을 보고 있었다. “왜 말이 없어요?”",
+    "en": "“It’s number one. The very first one they printed. Number two is for my mom.” Daeun was watching {name}’s face. “Why aren’t you saying anything?”",
+    "ja": "「1番です。いちばん最初に刷ったやつ。2番は母にあげます」ダウンは{name}の顔を見ていた。「どうして黙ってるんですか？」",
+    "zh-CN": "“这是第一张。最先印出来的。第二张要给我妈。”多恩看着{name}的脸。“你怎么不说话？”",
+    "zh-TW": "「這是第一張。最先印出來的。第二張要給我媽。」多恩看著{name}的臉。「你怎麼不說話？」"
+  },
+  "y4_1_058": {
+    "ko": "“좋아서요.”",
+    "en": "“I’m just happy.”",
+    "ja": "「うれしくて」",
+    "zh-CN": "“高兴的。”",
+    "zh-TW": "「太高興了。」"
+  },
+  "y4_1_059": {
+    "ko": "“안 좋은데요, 얼굴이.”",
+    "en": "“Your face doesn’t look happy.”",
+    "ja": "「うれしそうじゃないですよ、顔が」",
+    "zh-CN": "“你这张脸可不高兴。”",
+    "zh-TW": "「你這張臉可不像高興。」"
+  },
+  "y4_1_060": {
+    "ko": "명함을 들여다봤다. 명함 모서리가 조금씩 떨렸다. 오른손이었다. 왼손으로 옮겨 쥐었다. 다은이 그걸 봤다.",
+    "en": "He looked down at the card. Its corner was trembling a little. It was his right hand. He moved it to his left. Daeun saw it.",
+    "ja": "名刺をのぞき込んだ。角が小さく震えていた。右手だった。左手に持ち替えた。ダウンがそれを見た。",
+    "zh-CN": "他低头看着名片。名片的角在微微发抖。是右手。他换到左手拿着。多恩看见了。",
+    "zh-TW": "他低頭看著名片。名片的角在微微發抖。是右手。他換到左手拿著。多恩看見了。"
+  },
+  "y4_1_061": {
+    "ko": "“3번.” 다은이 말했다.",
+    "en": "“Number 3,” Daeun said.",
+    "ja": "「3番」とダウンが言った。",
+    "zh-CN": "“第3条。”多恩说。",
+    "zh-TW": "「第3條。」多恩說。"
+  },
+  "y4_1_062": {
+    "ko": "“…안 괜찮아요. 제가 먼저 갈 줄 알았어요.”",
+    "en": "“…I’m not okay. I thought I’d get there first.”",
+    "ja": "「……大丈夫じゃないです。僕が先に行くと思ってました」",
+    "zh-CN": "“……我有事。我以为会是我先到。”",
+    "zh-TW": "「……我有事。我以為會是我先到。」"
+  },
+  "y4_1_063": {
+    "ko": "말하고 나니 얼굴이 뜨거웠다. 다은은 놀라지 않았다.",
+    "en": "When he’d said it, his face was hot. Daeun wasn’t surprised.",
+    "ja": "言ってしまうと、顔が熱かった。ダウンは驚かなかった。",
+    "zh-CN": "说出口以后，他的脸发烫。多恩没有吃惊。",
+    "zh-TW": "說出口以後，他的臉發燙。多恩沒有吃驚。"
+  },
+  "y4_1_064": {
+    "ko": "“아, 그럴 줄 알았어요, 진짜.” 다은이 컵라면 뚜껑을 눌렀다. “그래서 제가 어제 전화도 못 하고. 말하면 딱 그 얼굴 할까 봐.”",
+    "en": "“Ugh, I knew it. I just knew it.” Daeun pressed down the lid of her cup noodles. “That’s why I couldn’t even call you yesterday. I thought if I told you, you’d make exactly that face.”",
+    "ja": "「ああ、そうだと思った。ほんとに」ダウンがカップ麺のふたを押さえた。「だから昨日、電話もできなくて。言ったら、まさにその顔をするんじゃないかって」",
+    "zh-CN": "“唉，我就知道。真的。”多恩按住了杯面的盖子。“所以昨天连电话都没敢打。怕我一说，你就是这副表情。”",
+    "zh-TW": "「唉，我就知道。真的。」多恩按住了杯麵的蓋子。「所以昨天連電話都不敢打。怕我一說，你就是這副表情。」"
+  },
+  "y4_1_065": {
+    "ko": "“미안해요.”",
+    "en": "“I’m sorry.”",
+    "ja": "「すみません」",
+    "zh-CN": "“对不起。”",
+    "zh-TW": "「對不起。」"
+  },
+  "y4_1_066": {
+    "ko": "“아니요. 말해 줘서 다행이에요.” 다은이 조금 웃었다. “근데 저는요, 거기가 강남인 거 첫날 지하철에서 내릴 때 알았어요. 면접 볼 때는 점심시간이 한 시간인지만 물어봤거든요.”",
+    "en": "“No. I’m glad you said it.” Daeun smiled a little. “But you know what? I only realized it was Gangnam when I got off the subway on my first day. All I asked at the interview was whether lunch was an hour.”",
+    "ja": "「いいえ。言ってくれてよかったです」ダウンが少し笑った。「でも私、あそこが江南だって、初日に地下鉄を降りるときに気づいたんですよ。面接では、お昼休みが一時間かどうかしか聞いてなかったから」",
+    "zh-CN": "“没有。你说出来就好。”多恩笑了笑。“不过我跟你说，那儿是江南，我是第一天下地铁的时候才发现的。面试时我只问了午休是不是一个小时。”",
+    "zh-TW": "「沒有。你說出來就好。」多恩笑了笑。「不過我跟你說，那裡是江南，我是第一天下捷運的時候才發現的。面試時我只問了午休是不是一個小時。」"
+  },
+  "y4_1_067": {
+    "ko": "{name}은 웃었다. 웃음이 나왔다. 나와서 자기가 제일 놀랐다.",
+    "en": "{name} laughed. He could still laugh. He was the one most surprised by it.",
+    "ja": "{name}は笑った。笑いが出た。出たことに、自分がいちばん驚いた。",
+    "zh-CN": "{name}笑了。居然笑出来了。最吃惊的是他自己。",
+    "zh-TW": "{name}笑了。居然笑出來了。最吃驚的是他自己。"
+  },
+  "y4_1_068": {
+    "ko": "“괜찮아요. 피곤해서 그래요.”",
+    "en": "“I’m okay. I’m just tired.”",
+    "ja": "「大丈夫です。疲れてるだけです」",
+    "zh-CN": "“没事。就是累了。”",
+    "zh-TW": "「沒事。就是累了。」"
+  },
+  "y4_1_069": {
+    "ko": "“그래요?” 다은은 더 묻지 않았다. 컵라면 뚜껑을 떼는 소리가 크게 났다. “피곤하면 그럴 수 있죠.”",
+    "en": "“Oh.” Daeun didn’t ask anything more. The lid of the cup noodles made a loud sound as it came off. “That happens when you’re tired.”",
+    "ja": "「そうですか」ダウンはそれ以上聞かなかった。カップ麺のふたをはがす音が大きく響いた。「疲れてると、そうなりますよね」",
+    "zh-CN": "“是吗？”多恩没有再问。撕开杯面盖子的声音很响。“累了是会这样。”",
+    "zh-TW": "「這樣啊？」多恩沒有再問。撕開杯麵蓋子的聲音很響。「累了是會這樣。」"
+  },
+  "y4_1_070": {
+    "ko": "명함을 지갑 제일 앞 칸에 넣었다. 다은은 라면을 반쯤 남겼다.",
+    "en": "He put the card in the very front of his wallet. Daeun left about half of her noodles.",
+    "ja": "名刺を財布のいちばん手前に入れた。ダウンはラーメンを半分ほど残した。",
+    "zh-CN": "他把名片放进钱包最前面那一格。多恩的面剩了一半。",
+    "zh-TW": "他把名片放進皮夾最前面那一格。多恩的麵剩了一半。"
+  },
+  "y4_1_071": {
+    "ko": "맨 나중에",
+    "en": "Save It for Last",
+    "ja": "いちばん最後に",
+    "zh-CN": "留到最后",
+    "zh-TW": "留到最後"
+  },
+  "y4_1_072": {
+    "ko": "두 주 뒤 저녁 · 카페",
+    "en": "Two weeks later, evening · A café",
+    "ja": "二週間後の夜・カフェ",
+    "zh-CN": "两周后的晚上 · 咖啡馆",
+    "zh-TW": "兩週後的晚上 · 咖啡館"
+  },
+  "y4_1_073": {
+    "ko": "주머니에 상자가 있었다. 사흘 동안 넣고 다녔다. 반지 값이면 종잣돈이 얼마였다. 그 계산을 하는 자기가 싫어서 하루를 더 넣고 다녔다.",
+    "en": "There was a box in his pocket. He had been carrying it around for three days. What a ring cost, and how much of his seed money that was. He hated himself for working it out, so he’d carried it one more day.",
+    "ja": "ポケットに箱があった。三日間持ち歩いていた。指輪の値段は、種銭のいくら分なのか。そんな計算をする自分が嫌で、もう一日持ち歩いた。",
+    "zh-CN": "口袋里有个小盒子，他已经揣了三天。一枚戒指的钱，合多少本金。他讨厌这样算账的自己，就又多揣了一天。",
+    "zh-TW": "口袋裡有個小盒子，他已經帶了三天。一枚戒指的錢，等於多少本金。他討厭這樣算帳的自己，就又多帶了一天。"
+  },
+  "y4_1_074": {
+    "ko": "다은은 첫 월급 이야기를 하고 있었다. 엄마한테 이불을 사 줬다고 했다. 덮을 게 있어야 빨기도 한다고 했다. 고개를 끄덕이면서 주머니 속에서 상자 모서리만 만졌다.",
+    "en": "Daeun was talking about her first paycheck. She’d bought her mom a new blanket, she said. You can’t wash one if you haven’t got another to sleep under. He nodded and kept touching the corner of the box in his pocket.",
+    "ja": "ダウンは初めての給料の話をしていた。母に布団を買ってあげたという。かけるものがほかにないと、洗うこともできないから、と。うなずきながら、ポケットの中で箱の角ばかり触っていた。",
+    "zh-CN": "多恩正说着第一个月的工资。她给妈妈买了床被子。她说，得有替换的，才能拆洗。他一边点头，一边在口袋里摸着盒子的角。",
+    "zh-TW": "多恩正說著第一個月的薪水。她買了床棉被給媽媽。她說，要有替換的，才能拿去洗。他一邊點頭，一邊在口袋裡摸著盒子的角。"
+  },
+  "y4_1_075": {
+    "ko": "“오늘 왜 이렇게 조용해요?”",
+    "en": "“You’re awfully quiet today.”",
+    "ja": "「今日はどうしてそんなに静かなんですか？」",
+    "zh-CN": "“你今天怎么这么安静？”",
+    "zh-TW": "「你今天怎麼這麼安靜？」"
+  },
+  "y4_1_076": {
+    "ko": "말이 안 나왔다. 그래서 다른 걸 꺼냈다. 지갑에서 오백 원짜리를 꺼내 탁자에 놓았다. 3년 가까이 따로 넣어 둔 동전이었다.",
+    "en": "The words wouldn’t come. So he took out something else. He took a 500-won coin from his wallet and put it on the table. He had kept that coin apart from the others for nearly three years.",
+    "ja": "言葉が出なかった。それで、別のものを出した。財布から500ウォン玉を取り出して、テーブルに置いた。3年近く、別にしまっておいた硬貨だった。",
+    "zh-CN": "话说不出口。于是他掏了别的。他从钱包里拿出一枚500韩元的硬币，放在桌上。这枚硬币，他单独收了快3年。",
+    "zh-TW": "話說不出口。於是他拿了別的出來。他從皮夾裡拿出一枚500韓元的硬幣，放在桌上。這枚硬幣，他單獨收了快3年。"
+  },
+  "y4_1_077": {
+    "ko": "“이거, 이제 받아 주세요.”",
+    "en": "“Take this now. Please.”",
+    "ja": "「これ、もう受け取ってください」",
+    "zh-CN": "“这个，你现在收下吧。”",
+    "zh-TW": "「這個，妳現在收下吧。」"
+  },
+  "y4_1_078": {
+    "ko": "말이 안 나왔다. 그래서 다른 말이 먼저 나왔다. “다은 씨. 저 안 괜찮은 거 있어요.”",
+    "en": "The words wouldn’t come. So other words came out first. “Daeun. There’s something I’m not okay about.”",
+    "ja": "言葉が出なかった。それで、別の言葉が先に出た。「ダウンさん。僕、大丈夫じゃないことがあります」",
+    "zh-CN": "话说不出口。结果别的话先跑了出来。“多恩。我有件事，不能说没事。”",
+    "zh-TW": "話說不出口。結果別的話先跑了出來。「多恩。我有件事，不能說沒事。」"
+  },
+  "y4_1_079": {
+    "ko": "다은의 얼굴이 하얘졌다.",
+    "en": "Daeun’s face went white.",
+    "ja": "ダウンの顔が真っ白になった。",
+    "zh-CN": "多恩的脸一下子白了。",
+    "zh-TW": "多恩的臉一下子白了。"
+  },
+  "y4_1_080": {
+    "ko": "왜 그러는지 몰랐다. 다은은 동전을 보고 있었다. 입술을 한 번 물었다가 놓았다.",
+    "en": "He didn’t know why. Daeun was looking at the coin. She bit her lip, then let it go.",
+    "ja": "なぜなのかわからなかった。ダウンは硬貨を見ていた。唇を一度かんで、離した。",
+    "zh-CN": "他不知道为什么。多恩看着那枚硬币。她咬了一下嘴唇，又松开。",
+    "zh-TW": "他不知道為什麼。多恩看著那枚硬幣。她咬了一下嘴唇，又鬆開。"
+  },
+  "y4_1_081": {
+    "ko": "왜 그러는지 몰랐다. 다은은 {name}의 입만 보고 있었다. 입술을 한 번 물었다가 놓았다.",
+    "en": "He didn’t know why. Daeun was looking only at {name}’s mouth. She bit her lip, then let it go.",
+    "ja": "なぜなのかわからなかった。ダウンは{name}の口元だけを見ていた。唇を一度かんで、離した。",
+    "zh-CN": "他不知道为什么。多恩只盯着{name}的嘴。她咬了一下嘴唇，又松开。",
+    "zh-TW": "他不知道為什麼。多恩只盯著{name}的嘴。她咬了一下嘴唇，又鬆開。"
+  },
+  "y4_1_082": {
+    "ko": "“…끝내자는 거예요?”",
+    "en": "“…Are you ending this?”",
+    "ja": "「……終わりにするってことですか？」",
+    "zh-CN": "“……你是要分手吗？”",
+    "zh-TW": "「……你是要分手嗎？」"
+  },
+  "y4_1_083": {
+    "ko": "“네?”",
+    "en": "“What?”",
+    "ja": "「え？」",
+    "zh-CN": "“啊？”",
+    "zh-TW": "「啊？」"
+  },
+  "y4_1_084": {
+    "ko": "“이거 받으면 끝나잖아요. 맨 나중에 받는 거라고 했는데.”",
+    "en": "“If I take this, it’s over. I was supposed to save it for last.”",
+    "ja": "「これをもらったら終わりじゃないですか。いちばん最後にもらうんだって言ったのに」",
+    "zh-CN": "“收了这个，不就结束了吗。说好留到最后的。”",
+    "zh-TW": "「收了這個，不就結束了嗎。說好留到最後的。」"
+  },
+  "y4_1_085": {
+    "ko": "“그 말 하려고 하루 종일 조용했던 거잖아요.”",
+    "en": "“That’s why you’ve been quiet all day. Because you were going to say that.”",
+    "ja": "「それを言おうとして、一日中黙ってたんでしょう」",
+    "zh-CN": "“你一整天不说话，就是为了说这个吧。”",
+    "zh-TW": "「你一整天不說話，就是為了說這個吧。」"
+  },
+  "y4_1_086": {
+    "ko": "“아니, 그게 아니라.”",
+    "en": "“No, that’s not it.”",
+    "ja": "「いや、そうじゃなくて」",
+    "zh-CN": "“不是，不是那个意思。”",
+    "zh-TW": "「不是，不是那個意思。」"
+  },
+  "y4_1_087": {
+    "ko": "근무표 뒷면이었다. 참치 손님한테 오백 원 받기. 받으면 끝나니까 맨 나중에.",
+    "en": "It was on the back of her shift schedule. ‘Collect 500 won from Tuna Guy. Save this for last. Once he pays up, it’s over.’",
+    "ja": "シフト表の裏だった。『ツナのお客さんから500ウォンもらう。もらったら終わりだから、いちばん最後に。』",
+    "zh-CN": "是写在排班表背面的。“收金枪鱼先生欠我的500韩元。收了就结束了，留到最后。”",
+    "zh-TW": "是寫在班表背面的。「跟鮪魚先生收那500韓元。收了就結束了，留到最後。」"
+  },
+  "y4_1_088": {
+    "ko": "상자를 꺼낸다",
+    "en": "Take out the box",
+    "ja": "箱を取り出す",
+    "zh-CN": "拿出盒子",
+    "zh-TW": "拿出盒子"
+  },
+  "y4_1_089": {
+    "ko": "급하게 꺼내다가 손이 미끄러졌다. 오른손이었다. 상자가 탁자에 부딪히고 바닥으로 떨어져서 옆자리까지 굴러갔다. 옆 사람이 주워 들었다. 뚜껑이 열려 있었다.",
+    "en": "He pulled it out in a hurry, and it slipped. It was his right hand. The box hit the table, fell to the floor, and rolled all the way to the next table. The person sitting there picked it up. The lid had come open.",
+    "ja": "慌てて出そうとして、手が滑った。右手だった。箱はテーブルに当たって床に落ち、隣の席まで転がった。隣の人が拾い上げた。ふたが開いていた。",
+    "zh-CN": "他掏得太急，手一滑。是右手。盒子磕在桌上，掉到地上，一直滚到了邻桌。邻桌的人捡了起来。盖子开着。",
+    "zh-TW": "他拿得太急，手一滑。是右手。盒子撞到桌子，掉到地上，一直滾到了隔壁桌。隔壁桌的人撿了起來。蓋子開著。"
+  },
+  "y4_1_090": {
+    "ko": "“…이거 떨어뜨리셨는데요.”",
+    "en": "“…I think you dropped this.”",
+    "ja": "「……これ、落としましたよ」",
+    "zh-CN": "“……您掉了这个。”",
+    "zh-TW": "「……您掉了這個。」"
+  },
+  "y4_1_091": {
+    "ko": "카페가 조용해졌다. 상자를 받아서 두 손으로 다은 앞에 놓았다. 준비한 말이 하나도 생각이 안 났다.",
+    "en": "The café went quiet. He took the box and set it down in front of Daeun with both hands. He couldn’t remember a single thing he’d planned to say.",
+    "ja": "カフェが静かになった。箱を受け取って、両手でダウンの前に置いた。用意していた言葉が一つも出てこなかった。",
+    "zh-CN": "咖啡馆里安静了下来。他接过盒子，双手放到多恩面前。准备好的话一句也想不起来。",
+    "zh-TW": "咖啡館裡安靜了下來。他接過盒子，雙手放到多恩面前。準備好的話一句也想不起來。"
+  },
+  "y4_1_092": {
+    "ko": "“끝내는 거 말고요. 그 반대요.”",
+    "en": "“I’m not ending it. The opposite.”",
+    "ja": "「終わりじゃなくて。その逆です」",
+    "zh-CN": "“不是结束。正好相反。”",
+    "zh-TW": "「不是結束。剛好相反。」"
+  },
+  "y4_1_093": {
+    "ko": "다은은 반지를 보고, {name}을 보고, 동전을 봤다. 그러더니 엎드려 버렸다. 어깨가 흔들렸다. 우는 줄 알았는데 웃는 소리가 섞여 있었다.",
+    "en": "Daeun looked at the ring, then at {name}, then at the coin. Then she put her head down on the table. Her shoulders shook. He thought she was crying, but there was laughter mixed in with it.",
+    "ja": "ダウンは指輪を見て、{name}を見て、硬貨を見た。それからテーブルに突っ伏してしまった。肩が震えていた。泣いているのかと思ったら、笑い声が混じっていた。",
+    "zh-CN": "多恩看看戒指，看看{name}，又看看那枚硬币。然后一下子趴在了桌上。她的肩膀在抖。以为她在哭，却听见里面夹着笑声。",
+    "zh-TW": "多恩看看戒指，看看{name}，又看看那枚硬幣。然後一下子趴在了桌上。她的肩膀在抖。以為她在哭，卻聽見裡面夾著笑聲。"
+  },
+  "y4_1_094": {
+    "ko": "다은은 반지를 보고, {name}을 봤다. 그러더니 엎드려 버렸다. 어깨가 흔들렸다. 우는 줄 알았는데 웃는 소리가 섞여 있었다.",
+    "en": "Daeun looked at the ring, then at {name}. Then she put her head down on the table. Her shoulders shook. He thought she was crying, but there was laughter mixed in with it.",
+    "ja": "ダウンは指輪を見て、{name}を見た。それからテーブルに突っ伏してしまった。肩が震えていた。泣いているのかと思ったら、笑い声が混じっていた。",
+    "zh-CN": "多恩看看戒指，又看看{name}。然后一下子趴在了桌上。她的肩膀在抖。以为她在哭，却听见里面夹着笑声。",
+    "zh-TW": "多恩看看戒指，又看看{name}。然後一下子趴在了桌上。她的肩膀在抖。以為她在哭，卻聽見裡面夾著笑聲。"
+  },
+  "y4_1_095": {
+    "ko": "“놀랐잖아요. 진짜로 놀랐잖아요.”",
+    "en": "“You scared me. You really, really scared me.”",
+    "ja": "「びっくりしたじゃないですか。本当にびっくりしたんですから」",
+    "zh-CN": "“你吓死我了。真的吓死我了。”",
+    "zh-TW": "「你嚇死我了。真的嚇死我了。」"
+  },
+  "y4_1_096": {
+    "ko": "“미안해요.”",
+    "en": "“I’m sorry.”",
+    "ja": "「すみません」",
+    "zh-CN": "“对不起。”",
+    "zh-TW": "「對不起。」"
+  },
+  "y4_1_097": {
+    "ko": "“강남은 어떡하고요.”",
+    "en": "“What about Gangnam?”",
+    "ja": "「江南はどうするんですか」",
+    "zh-CN": "“那江南怎么办？”",
+    "zh-TW": "「那江南怎麼辦？」"
+  },
+  "y4_1_098": {
+    "ko": "“아직이에요.” {name}이 말했다. “근데 다은 씨가 먼저 가 있으니까, 저는 천천히 가도 될 것 같아요.”",
+    "en": "“Not yet,” {name} said. “But you’re already there. So I think I can take my time.”",
+    "ja": "「まだです」と{name}が言った。「でも、ダウンさんが先に行ってるから、僕はゆっくりでもいい気がします」",
+    "zh-CN": "“还没到呢。”{name}说。“不过你已经先到了，我慢慢去也行。”",
+    "zh-TW": "「還沒到。」{name}說。「不過妳已經先到了，我慢慢去也可以。」"
+  },
+  "y4_1_099": {
+    "ko": "“저 아직 월세인데요.”",
+    "en": "“I’m still renting, you know.”",
+    "ja": "「私、まだ家賃払って暮らしてるんですけど」",
+    "zh-CN": "“我还在交月租呢。”",
+    "zh-TW": "「我還在繳月租耶。」"
+  },
+  "y4_1_100": {
+    "ko": "“네 정거장이에요.” {name}이 말했다. “걸어서 데리러 갈게요.”",
+    "en": "“It’s four stops,” {name} said. “I’ll walk over and get you.”",
+    "ja": "「四駅です」と{name}が言った。「歩いて迎えに行きます」",
+    "zh-CN": "“就四站路。”{name}说。“我走过去接你。”",
+    "zh-TW": "「才四站。」{name}說。「我走過去接妳。」"
+  },
+  "y4_1_101": {
+    "ko": "다은이 고개를 들었다. 눈이 다 젖어 있었다. 손을 내밀었다가, 손가락을 어느 걸 내밀어야 하는지 몰라서 다 폈다.",
+    "en": "Daeun looked up. Her eyes were all wet. She held out her hand, but she didn’t know which finger it was supposed to be, so she spread all of them.",
+    "ja": "ダウンが顔を上げた。目がすっかり濡れていた。手を出しかけて、どの指を出せばいいのかわからず、全部広げた。",
+    "zh-CN": "多恩抬起头，眼睛全湿了。她伸出手，不知道该伸哪根手指，就把五根都张开了。",
+    "zh-TW": "多恩抬起頭，眼睛全濕了。她伸出手，不知道該伸哪根手指，就把五根都張開了。"
+  },
+  "y4_1_102": {
+    "ko": "반지가 들어갔다. 옆자리에서 누가 박수를 쳤다.",
+    "en": "The ring went on. Someone at the next table clapped.",
+    "ja": "指輪が入った。隣の席で誰かが拍手した。",
+    "zh-CN": "戒指戴上了。邻桌有人鼓起了掌。",
+    "zh-TW": "戒指戴上了。隔壁桌有人鼓起了掌。"
+  },
+  "y4_1_103": {
+    "ko": "다은이 동전을 집어서 {name}의 손바닥에 도로 놓고 손가락을 접어 줬다.",
+    "en": "Daeun picked up the coin, put it back on {name}’s palm, and folded his fingers over it.",
+    "ja": "ダウンが硬貨をつまんで{name}の手のひらに戻し、指を折って握らせた。",
+    "zh-CN": "多恩拿起硬币，放回{name}手心里，把他的手指一根根合上。",
+    "zh-TW": "多恩拿起硬幣，放回{name}手心裡，把他的手指一根一根合上。"
+  },
+  "y4_1_104": {
+    "ko": "“이건 결혼식 날 받을게요.”",
+    "en": "“I’ll take this one on our wedding day.”",
+    "ja": "「これは、結婚式の日にもらいます」",
+    "zh-CN": "“这个，等婚礼那天我再收。”",
+    "zh-TW": "「這個，等婚禮那天我再收。」"
+  },
+  "y4_1_105": {
+    "ko": "“3번 그렇게 쓰지 마요.” 다은이 코를 훌쩍이며 말했다. “진짜 놀라니까.”",
+    "en": "“Don’t use number 3 like that,” Daeun said, sniffling. “You really scared me.”",
+    "ja": "「3番をそんなふうに使わないでください」ダウンが鼻をすすりながら言った。「本当にびっくりするから」",
+    "zh-CN": "“第3条不许这么用。”多恩吸着鼻子说。“真的很吓人。”",
+    "zh-TW": "「第3條不准這樣用。」多恩吸著鼻子說。「真的很嚇人。」"
+  },
+  "y4_1_106": {
+    "ko": "주머니에서 손을 뺀다. 빈손으로",
+    "en": "Take his hand out of his pocket. Empty",
+    "ja": "ポケットから手を出す。何も持たずに",
+    "zh-CN": "把手从口袋里抽出来。空着手",
+    "zh-TW": "把手從口袋裡抽出來。空著手"
+  },
+  "y4_1_107": {
+    "ko": "“…잔돈이 있어서요. 그냥, 생각나서.”",
+    "en": "“…I had some change. It just made me think of it.”",
+    "ja": "「……小銭があったので。なんとなく、思い出して」",
+    "zh-CN": "“……正好有零钱。就是，想起来了。”",
+    "zh-TW": "「……剛好有零錢。就是，想起來了。」"
+  },
+  "y4_1_108": {
+    "ko": "“…아니에요. 좀 피곤해서요.”",
+    "en": "“…It’s nothing. I’m just a little tired.”",
+    "ja": "「……いえ。ちょっと疲れてて」",
+    "zh-CN": "“……没什么。就是有点累。”",
+    "zh-TW": "「……沒什麼。就是有點累。」"
+  },
+  "y4_1_109": {
+    "ko": "다은은 {name}의 주머니를 봤다. 네모난 게 비쳤을지도 모른다.",
+    "en": "Daeun looked at {name}’s pocket. Maybe she could see the shape of something square in it.",
+    "ja": "ダウンは{name}のポケットを見た。四角いものの形が浮いていたのかもしれない。",
+    "zh-CN": "多恩看了看{name}的口袋。也许看出了那个方方的形状。",
+    "zh-TW": "多恩看了看{name}的口袋。也許看出了那個方方的形狀。"
+  },
+  "y4_1_110": {
+    "ko": "“아.” 다은이 숨을 내쉬었다. 마음이 놓인 소리 같기도 하고 아닌 것 같기도 했다. 동전을 {name} 쪽으로 밀었다. “그럼 넣어 두세요. 아직 아니니까.”",
+    "en": "“Oh.” Daeun let out a breath. It might have been relief, and it might not. She pushed the coin toward {name}. “Then put it away. It’s not time yet.”",
+    "ja": "「ああ」ダウンが息をついた。ほっとしたようにも、そうでないようにも聞こえた。硬貨を{name}のほうに押した。「じゃあ、しまっておいてください。まだですから」",
+    "zh-CN": "“哦。”多恩呼出一口气。像是放了心，又像不是。她把硬币推向{name}。“那先收着吧。还不到时候。”",
+    "zh-TW": "「喔。」多恩呼出一口氣。像是放了心，又像不是。她把硬幣推向{name}。「那先收著吧。還不到時候。」"
+  },
+  "y4_1_111": {
+    "ko": "아직 아니라는 말은 동전 이야기였다. 그런데 둘 다 잠깐 서로를 못 봤다.",
+    "en": "She meant the coin. But for a moment, they couldn’t look at each other.",
+    "ja": "まだ、というのは硬貨の話だった。それでも二人とも、しばらく相手の顔を見られなかった。",
+    "zh-CN": "还不到时候，说的是硬币。可两个人一时都没敢看对方。",
+    "zh-TW": "還不到時候，說的是硬幣。可是兩個人一時都不敢看對方。"
+  },
+  "y4_1_112": {
+    "ko": "“아.” 다은이 숨을 내쉬었다. 마음이 놓인 소리 같기도 하고 아닌 것 같기도 했다. “피곤하면 피곤하다고 하지.”",
+    "en": "“Oh.” Daeun let out a breath. It might have been relief, and it might not. “If you’re tired, just say you’re tired.”",
+    "ja": "「ああ」ダウンが息をついた。ほっとしたようにも、そうでないようにも聞こえた。「疲れてるなら、疲れてるって言えばいいのに」",
+    "zh-CN": "“哦。”多恩呼出一口气。像是放了心，又像不是。“累了就说累了嘛。”",
+    "zh-TW": "「喔。」多恩呼出一口氣。像是放了心，又像不是。「累了就說累了嘛。」"
+  },
+  "y4_1_113": {
+    "ko": "식은 커피를 마저 마셨다. 둘 다 잠깐 서로를 못 봤다.",
+    "en": "He drank the rest of his cold coffee. For a moment, they couldn’t look at each other.",
+    "ja": "冷めたコーヒーの残りを飲んだ。二人とも、しばらく相手の顔を見られなかった。",
+    "zh-CN": "他把凉掉的咖啡喝完了。两个人一时都没敢看对方。",
+    "zh-TW": "他把涼掉的咖啡喝完了。兩個人一時都不敢看對方。"
+  },
+  "y4_1_114": {
+    "ko": "집에 와서 상자를 서랍에 넣었다. 서랍이 잘 안 닫혔다.",
+    "en": "At home, he put the box in a drawer. The drawer wouldn’t close all the way.",
+    "ja": "家に帰って、箱を引き出しに入れた。引き出しがうまく閉まらなかった。",
+    "zh-CN": "回到家，他把盒子放进抽屉。抽屉关不严。",
+    "zh-TW": "回到家，他把盒子放進抽屜。抽屜關不緊。"
+  },
+  "y4_1_115": {
+    "ko": "우편물",
+    "en": "The Mail",
+    "ja": "郵便",
+    "zh-CN": "信",
+    "zh-TW": "信"
+  },
+  "y4_1_116": {
+    "ko": "목요일 저녁 · 지금 사는 방",
+    "en": "Thursday evening · At home",
+    "ja": "木曜の夜・今住んでいる部屋",
+    "zh-CN": "周四晚上 · 现在住的地方",
+    "zh-TW": "週四晚上 · 現在住的地方"
+  },
+  "y4_1_117": {
+    "ko": "부산에서 온 봉투였다. 지연이 내려간 지 아홉 달이 넘었다. 봉투 안에 명함이 한 장 들어 있었다.",
+    "en": "The envelope was from Busan. It had been more than nine months since Jiyeon moved down there. Inside was a business card.",
+    "ja": "釜山からの封筒だった。ジヨンが向こうに行って九か月が過ぎていた。封筒の中に名刺が一枚入っていた。",
+    "zh-CN": "是从釜山寄来的信封。智妍过去已经九个多月了。信封里放着一张名片。",
+    "zh-TW": "是從釜山寄來的信封。智妍過去已經九個多月了。信封裡放著一張名片。"
+  },
+  "y4_1_118": {
+    "ko": "‘한지연’",
+    "en": "‘Han Jiyeon’",
+    "ja": "『ハン・ジヨン』",
+    "zh-CN": "“韩智妍”",
+    "zh-TW": "「韓智妍」"
+  },
+  "y4_1_119": {
+    "ko": "그 밑에 작은 사무소 이름과 전화번호가 있었다. 아버지 회사 이름은 어디에도 없었다. 뒷면에 볼펜 글씨가 있었다.",
+    "en": "Below it were the name of a small office and a phone number. Her father’s company wasn’t mentioned anywhere. On the back, she had written something in pen.",
+    "ja": "その下に、小さな事務所の名前と電話番号があった。父親の会社の名前はどこにもなかった。裏にボールペンの字があった。",
+    "zh-CN": "下面是一家小事务所的名字和电话号码。哪儿都没有她父亲公司的名字。背面用圆珠笔写着字。",
+    "zh-TW": "下面是一間小事務所的名字和電話號碼。哪裡都沒有她父親公司的名字。背面用原子筆寫著字。"
+  },
+  "y4_1_120": {
+    "ko": "‘제 거예요. 이제 안 넣어도 돼요.’",
+    "en": "‘This one’s mine. I don’t have to put it back anymore.’",
+    "ja": "『私のです。もう、しまわなくていいんです。』",
+    "zh-CN": "“这是我自己的。不用再收回去了。”",
+    "zh-TW": "「這是我自己的。不用再收回去了。」"
+  },
+  "y4_1_121": {
+    "ko": "두 번 읽고 나서야 무슨 말인지 알았다. 비 오는 날 꺼냈다가 도로 넣은 명함이 있었다. 그날은 손등에 번호를 적어 줬다.",
+    "en": "He had to read it twice before he understood. One rainy day, she had taken out a card and put it back. That day, she’d written her number on his hand.",
+    "ja": "二度読んで、ようやく意味がわかった。雨の日に、取り出してまたしまった名刺があった。あの日は、手の甲に番号を書いてくれた。",
+    "zh-CN": "看了两遍，他才明白过来。有个下雨天，她掏出一张名片，又收了回去。那天她把号码写在了他手背上。",
+    "zh-TW": "看了兩遍，他才明白過來。有個下雨天，她抽出一張名片，又收了回去。那天她把號碼寫在了他手背上。"
+  },
+  "y4_1_122": {
+    "ko": "전화를 걸었다. 신호가 가자마자 받았다.",
+    "en": "He called her. She picked up right away.",
+    "ja": "電話をかけた。呼び出し音が鳴ったとたんに出た。",
+    "zh-CN": "他打了电话。刚一响，她就接了。",
+    "zh-TW": "他打了電話。才剛響，她就接了。"
+  },
+  "y4_1_123": {
+    "ko": "“왔어요? 왔죠?”",
+    "en": "“Did it come? It came, didn’t it?”",
+    "ja": "「届きました？　届いたんですね？」",
+    "zh-CN": "“到了？到了吧？”",
+    "zh-TW": "「到了？到了吧？」"
+  },
+  "y4_1_124": {
+    "ko": "“왔어요.”",
+    "en": "“It came.”",
+    "ja": "「届きました」",
+    "zh-CN": "“到了。”",
+    "zh-TW": "「到了。」"
+  },
+  "y4_1_125": {
+    "ko": "“오늘 첫 계약 했어요. 소형 빌라. 천장에 물 샌 자국 있는 거 제가 찾았어요. 도배를 새로 했는데 냄새가 났거든요.” 말이 빨랐다. 뒤에서 버스가 서는 소리가 났다. “수수료 얼마인지 알아요? 영수증도 있어요. 제 이름으로 된 거.”",
+    "en": "“I closed my first deal today. A little villa. I was the one who found the water stain on the ceiling. They’d put up new wallpaper, but I could smell it.” She was talking fast. Behind her, a bus was pulling up. “Want to know what my fee was? I’ve got a receipt, too. With my name on it.”",
+    "ja": "「今日、初めての契約をしたんです。小さな集合住宅。天井に水漏れの跡があるの、私が見つけたんですよ。壁紙は張り替えてあったけど、匂いがしたから」早口だった。後ろでバスの止まる音がした。「手数料、いくらだと思います？　領収書もあります。私の名前の」",
+    "zh-CN": "“我今天签了第一单。是套低层小公寓。天花板上有漏水的印子，是我发现的。墙纸是新贴的，可我闻出味儿来了。”她说得很快。背后有公交车进站的声音。“你猜佣金多少？还有收据呢。上面是我的名字。”",
+    "zh-TW": "「我今天簽了第一筆。是間小小的低樓層集合住宅。天花板上有漏水的痕跡，是我發現的。壁紙是新貼的，可是我聞出味道來了。」她說得很快。背後有公車進站的聲音。「你猜佣金多少？還有收據喔。上面是我的名字。」"
+  },
+  "y4_1_126": {
+    "ko": "“잘했어요.”",
+    "en": "“Well done.”",
+    "ja": "「やりましたね」",
+    "zh-CN": "“真棒。”",
+    "zh-TW": "「好厲害。」"
+  },
+  "y4_1_127": {
+    "ko": "“저 지금 뭐 신고 있게요.”",
+    "en": "“Guess what I’m wearing on my feet.”",
+    "ja": "「私が今、何を履いてるかわかります？」",
+    "zh-CN": "“你猜我现在脚上穿的什么。”",
+    "zh-TW": "「你猜我現在腳上穿什麼。」"
+  },
+  "y4_1_128": {
+    "ko": "수화기 너머에서 찍, 찍 소리가 났다. {name}은 웃었다. 붙으면 돌려준다던 슬리퍼였다.",
+    "en": "Squeak, squeak, came through the phone. {name} laughed. They were the slippers she’d said she’d give back when she passed.",
+    "ja": "受話口の向こうで、キュッ、キュッと音がした。{name}は笑った。受かったら返すと言っていたサンダルだった。",
+    "zh-CN": "听筒里传来吱、吱两声。{name}笑了。是她说考过了就还的那双拖鞋。",
+    "zh-TW": "聽筒裡傳來吱、吱兩聲。{name}笑了。是她說考上就還的那雙拖鞋。"
+  },
+  "y4_1_129": {
+    "ko": "“붙었잖아요.”",
+    "en": "“You passed.”",
+    "ja": "「受かりましたよね」",
+    "zh-CN": "“你不是考过了吗。”",
+    "zh-TW": "「妳不是考上了嗎。」"
+  },
+  "y4_1_130": {
+    "ko": "“네. 근데 안 돌려줄 거예요.”",
+    "en": "“I did. But you’re not getting them back.”",
+    "ja": "「はい。でも返しませんからね」",
+    "zh-CN": "“嗯。可我不还了。”",
+    "zh-TW": "「嗯。可是我不還了。」"
+  },
+  "y4_1_131": {
+    "ko": "전화를 끊고 방을 둘러봤다. 조용했다. 4년째 같은 숫자를 적고 있는 수첩이 책상에 있었다.",
+    "en": "After they hung up, he looked around the room. It was quiet. On the desk was the notebook where he’d been writing down the same number for four years.",
+    "ja": "電話を切って、部屋を見回した。静かだった。4年間、同じ数字を書いている手帳が机にあった。",
+    "zh-CN": "挂了电话，他环顾房间。很安静。桌上放着那个记事本，4年来写的都是同一个数字。",
+    "zh-TW": "掛了電話，他環顧房間。很安靜。桌上放著那本記事本，4年來寫的都是同一個數字。"
+  },
+  "y4_1_132": {
+    "ko": "이틀",
+    "en": "Two Days",
+    "ja": "二日間",
+    "zh-CN": "两天",
+    "zh-TW": "兩天"
+  },
+  "y4_1_133": {
+    "ko": "두 주 뒤 저녁 · 시장 골목 국숫집",
+    "en": "Two weeks later, evening · The noodle shop in the market alley",
+    "ja": "二週間後の夜・市場の路地の麺屋",
+    "zh-CN": "两周后的晚上 · 市场巷子里的面馆",
+    "zh-TW": "兩週後的晚上 · 市場巷子裡的麵館"
+  },
+  "y4_1_134": {
+    "ko": "지연은 교육을 받으러 이틀 동안 서울에 왔다. 어디 가고 싶냐고 물으니 바로 대답했다. 고르는 데 1초도 안 걸렸다.",
+    "en": "Jiyeon was in Seoul for two days of training. He asked where she wanted to go, and she answered at once. It took her less than 1 second to choose.",
+    "ja": "ジヨンは研修で二日間だけソウルに来た。どこに行きたいかと聞くと、すぐに答えた。選ぶのに1秒もかからなかった。",
+    "zh-CN": "智妍来首尔参加两天的培训。问她想去哪儿，她马上回答了。选的时候连1秒都没用上。",
+    "zh-TW": "智妍來首爾參加兩天的研習。問她想去哪裡，她馬上回答了。選的時候連1秒都不到。"
+  },
+  "y4_1_135": {
+    "ko": "“쫄면이요.”",
+    "en": "“Jjolmyeon.”",
+    "ja": "「チョルミョンがいいです」",
+    "zh-CN": "“辣拌筋面。”",
+    "zh-TW": "「辣拌筋麵。」"
+  },
+  "y4_1_136": {
+    "ko": "벽의 메뉴판 옆에 안내문이 한 장 붙어 있었다. 아주머니는 물통을 내려놓으면서 {name}을 보지 않았다. 지연이 그쪽으로 고개를 돌리기 전에 {name}은 물을 따라 줬다.",
+    "en": "There was a notice on the wall next to the menu. The owner didn’t look at {name} as she set down the water. Before Jiyeon could turn her head that way, {name} poured her a glass.",
+    "ja": "壁のメニューの横に、案内文が一枚貼ってあった。おばさんは水を置きながら、{name}を見なかった。ジヨンがそちらに顔を向ける前に、{name}は水を注いだ。",
+    "zh-CN": "墙上菜单旁边贴着一张通知。老板娘放下水壶，没有看{name}。趁智妍还没转过头去，{name}给她倒了杯水。",
+    "zh-TW": "牆上菜單旁邊貼著一張通知。老闆娘放下水壺，沒有看{name}。趁智妍還沒轉過頭去，{name}幫她倒了杯水。"
+  },
+  "y4_1_137": {
+    "ko": "지연은 이제 울지 않고 먹었다. 코만 조금 훌쩍였다. 탁자 위에 휴대폰을 세워 놓지 않았다. {name}은 그걸 보고 있었다.",
+    "en": "Jiyeon no longer cried when she ate it. She only sniffled a little. She hadn’t stood her phone up on the table. {name} was looking at the place where it used to be.",
+    "ja": "ジヨンはもう泣かずに食べた。少し鼻をすするだけだった。テーブルに携帯を立てていなかった。{name}はそれを見ていた。",
+    "zh-CN": "智妍吃的时候不再掉眼泪了，只是吸了吸鼻子。她没有把手机立在桌上。{name}一直看着那个地方。",
+    "zh-TW": "智妍吃的時候不再掉眼淚了，只是吸了吸鼻子。她沒有把手機立在桌上。{name}一直看著那個地方。"
+  },
+  "y4_1_138": {
+    "ko": "“왜요?”",
+    "en": "“What?”",
+    "ja": "「何ですか？」",
+    "zh-CN": "“怎么了？”",
+    "zh-TW": "「怎麼了？」"
+  },
+  "y4_1_139": {
+    "ko": "“20분 안 맞춰서요.”",
+    "en": "“You didn’t set it for 20 minutes.”",
+    "ja": "「20分、セットしてないなと思って」",
+    "zh-CN": "“你没设20分钟。”",
+    "zh-TW": "「妳沒設20分鐘。」"
+  },
+  "y4_1_140": {
+    "ko": "“아.” 지연이 젓가락을 멈췄다. “부산에서는 아무도 안 기다려서, 까먹었어요. 맞추는 거.”",
+    "en": "“Oh.” Jiyeon’s chopsticks stopped. “Nobody’s waiting for me in Busan. I forgot all about setting it.”",
+    "ja": "「あ」ジヨンの箸が止まった。「釜山では誰も待ってないから、忘れてました。セットするの」",
+    "zh-CN": "“啊。”智妍停下筷子。“在釜山没有人等我，我都忘了。忘了要设。”",
+    "zh-TW": "「啊。」智妍停下筷子。「在釜山沒有人等我，我都忘了。忘了要設。」"
+  },
+  "y4_1_141": {
+    "ko": "나와서 걸었다. 지연은 간판마다 고개를 들었다. 저 집은 3층에 물이 샐 거고, 저 집은 세가 비싸게 나왔다고 했다. 옆얼굴을 봤다. 여기 처음 온 날에는 메뉴 하나를 못 고르던 사람이었다.",
+    "en": "They went out and walked. Jiyeon looked up at every sign. That one’s going to leak on the third floor, she said. The rent’s too high on that one. He looked at the side of her face. The first time she came here, she hadn’t been able to choose one thing from a menu.",
+    "ja": "外に出て歩いた。ジヨンは看板のたびに顔を上げた。あの家は3階が水漏れする、あの家は家賃が高すぎる、と言った。横顔を見た。初めてここに来た日には、メニュー一つ選べなかった人だった。",
+    "zh-CN": "出来以后，他们散着步。智妍见一块招牌就抬头看一眼。说那家3楼会漏水，那家的租金开高了。他看着她的侧脸。第一次来这儿的时候，她连菜单上的一样东西都选不出来。",
+    "zh-TW": "出來以後，他們散著步。智妍看到招牌就抬頭看一眼。說那家3樓會漏水，那家的租金開太高了。他看著她的側臉。第一次來這裡的時候，她連菜單上的一樣東西都選不出來。"
+  },
+  "y4_1_142": {
+    "ko": "“내일 몇 시 기차예요?”",
+    "en": "“What time’s your train tomorrow?”",
+    "ja": "「明日、何時の列車ですか？」",
+    "zh-CN": "“明天几点的火车？”",
+    "zh-TW": "「明天幾點的火車？」"
+  },
+  "y4_1_143": {
+    "ko": "지연이 가방에서 표를 꺼내서 보여 줬다. 시각이 적혀 있었다. 그러고는 표를 접어서 주머니에 넣었다. 웃지 않았다.",
+    "en": "Jiyeon took the ticket out of her bag and showed him. The time was printed on it. Then she folded it and put it in her pocket. She wasn’t smiling.",
+    "ja": "ジヨンがカバンから切符を出して見せた。時刻が書いてあった。それから折って、ポケットに入れた。笑っていなかった。",
+    "zh-CN": "智妍从包里拿出车票给他看。上面印着时间。然后她把票折起来，放进口袋。她没有笑。",
+    "zh-TW": "智妍從包包裡拿出車票給他看。上面印著時間。然後她把票摺起來，放進口袋。她沒有笑。"
+  },
+  "y4_1_144": {
+    "ko": "“안 정했으면 좋겠다고 생각하면서 끊었어요.”",
+    "en": "“The whole time I was buying it, I was wishing I didn’t have to pick a time.”",
+    "ja": "「決まってなければいいのにって思いながら、買いました」",
+    "zh-CN": "“买票的时候，我一直在想，要是不用定时间就好了。”",
+    "zh-TW": "「買票的時候，我一直在想，要是不用決定時間就好了。」"
+  },
+  "y4_1_145": {
+    "ko": "“그럼 자주 와요. 기다릴게요.”",
+    "en": "“Then come often. I’ll be waiting.”",
+    "ja": "「じゃあ、ちょくちょく来てください。待ってます」",
+    "zh-CN": "“那你常来。我等你。”",
+    "zh-TW": "「那妳常來。我等妳。」"
+  },
+  "y4_1_146": {
+    "ko": "지연은 지하철역까지 가는 동안 두 번 걸음을 늦췄다. 개찰구 앞에서 돌아섰다.",
+    "en": "On the way to the subway, Jiyeon slowed down twice. In front of the gate, she turned around.",
+    "ja": "地下鉄の駅まで歩く間、ジヨンは二度足を緩めた。改札の前で振り返った。",
+    "zh-CN": "往地铁站走的路上，智妍两次放慢了脚步。到了检票口前，她转过身来。",
+    "zh-TW": "往捷運站走的路上，智妍兩次放慢了腳步。到了閘門前，她轉過身來。"
+  },
+  "y4_1_147": {
+    "ko": "“아까 그거, 한 번만 더 해 봐요.”",
+    "en": "“Say that last part again.”",
+    "ja": "「さっきの、もう一回だけ言ってみてください」",
+    "zh-CN": "“刚才那句，再说一遍。”",
+    "zh-TW": "「剛剛那句，再說一次。」"
+  },
+  "y4_1_148": {
+    "ko": "“기다릴게요?”",
+    "en": "“I’ll be waiting?”",
+    "ja": "「待ってます？」",
+    "zh-CN": "“我等你？”",
+    "zh-TW": "「我等妳？」"
+  },
+  "y4_1_149": {
+    "ko": "“맨 끝에 ‘요’만 빼고.”",
+    "en": "“Just for me, this time. Drop the polite ending.”",
+    "ja": "「今度は敬語なしで」",
+    "zh-CN": "“这次别跟我那么客气。”",
+    "zh-TW": "「這次別跟我那麼客氣。」"
+  },
+  "y4_1_150": {
+    "ko": "귀가 뜨거워졌다. 뒤에 줄이 있었다.",
+    "en": "His ears burned. There was a line behind them.",
+    "ja": "耳が熱くなった。後ろに列ができていた。",
+    "zh-CN": "他的耳朵烫了。后面还排着队。",
+    "zh-TW": "他的耳朵燙了。後面還排著隊。"
+  },
+  "y4_1_151": {
+    "ko": "“…기다릴게.”",
+    "en": "“…I’ll wait for you.”",
+    "ja": "「……待ってるよ」",
+    "zh-CN": "“……等你。”",
+    "zh-TW": "「……等妳。」"
+  },
+  "y4_1_152": {
+    "ko": "지연이 눈을 감았다 떴다. 뭔가를 고른 사람의 얼굴이었다. “응.” 그러고는 개찰구에 카드를 댔다. 아무 소리도 안 났다. 자기 명함이었다. 둘 다 웃었다.",
+    "en": "Jiyeon closed her eyes, then opened them. It was the face of someone who had made up her mind. “Okay.” Then she held her card to the gate. Nothing happened. It was her own business card. They both laughed.",
+    "ja": "ジヨンが目を閉じて、開けた。何かを選んだ人の顔だった。「うん」それから改札にカードをかざした。何の音もしなかった。自分の名刺だった。二人とも笑った。",
+    "zh-CN": "智妍闭上眼睛，又睁开。那是做了选择的人的脸。“嗯。”然后她把卡贴在检票口上。没有声音。原来是她自己的名片。两个人都笑了。",
+    "zh-TW": "智妍閉上眼睛，又睜開。那是做了選擇的人的臉。「嗯。」然後她把卡片貼在閘門上。沒有聲音。原來是她自己的名片。兩個人都笑了。"
+  },
+  "y4_1_153": {
+    "ko": "“부산에 있어요. 거기 지연 씨 거잖아요.”",
+    "en": "“Stay in Busan. That’s yours, down there.”",
+    "ja": "「釜山にいてください。あそこはジヨンさんのものでしょう」",
+    "zh-CN": "“留在釜山吧。那是你自己的地方。”",
+    "zh-TW": "「留在釜山吧。那是妳自己的地方。」"
+  },
+  "y4_1_154": {
+    "ko": "지연은 대답하지 않았다. 바람이 불어서 머리카락이 입에 들어갔는데 떼지 않았다.",
+    "en": "Jiyeon didn’t answer. The wind blew a strand of hair into her mouth. She didn’t brush it away.",
+    "ja": "ジヨンは答えなかった。風が吹いて髪が口に入ったのに、払わなかった。",
+    "zh-CN": "智妍没有回答。风吹过来，头发进了嘴里，她也没去拨开。",
+    "zh-TW": "智妍沒有回答。風吹過來，頭髮跑進嘴裡，她也沒去撥開。"
+  },
+  "y4_1_155": {
+    "ko": "“고마워요.” 나중에 말했다. “잡아 줄 줄 알았는데. 이게 더 좋은 말인데 왜 더 서운하지.”",
+    "en": "“Thank you,” she said, after a while. “I thought you’d ask me to stay. This is a better thing to say. So why does it hurt more?”",
+    "ja": "「ありがとうございます」しばらくして言った。「引き止めてくれると思ってました。こっちのほうがいい言葉なのに、どうして余計に寂しいんだろう」",
+    "zh-CN": "“谢谢。”过了一会儿她说。“我还以为你会留我。明明这句话更好，怎么反而更难过呢。”",
+    "zh-TW": "「謝謝。」過了一會兒她說。「我還以為你會留我。明明這句話更好，怎麼反而更難過呢。」"
+  },
+  "y4_1_156": {
+    "ko": "다음 날 기차는 제시간에 떠났다.",
+    "en": "The next day, the train left on time.",
+    "ja": "次の日、列車は定刻に出た。",
+    "zh-CN": "第二天，火车准点开走了。",
+    "zh-TW": "隔天，火車準時開走了。"
+  },
+  "y4_1_157": {
+    "ko": "아무 말도 하지 못한다",
+    "en": "He can’t say anything",
+    "ja": "何も言えない",
+    "zh-CN": "什么也说不出来",
+    "zh-TW": "什麼也說不出來"
+  },
+  "y4_1_158": {
+    "ko": "지연은 5분쯤 기다렸다. 시계는 보지 않았다. 그런데 정확히 5분쯤 되자 가방을 들었다. 버릇은 몸에 남아 있는 모양이었다.",
+    "en": "Jiyeon waited for about 5 minutes. She didn’t look at a clock. But after exactly 5 minutes, she picked up her bag. It seemed her body still had the habit.",
+    "ja": "ジヨンは5分ほど待った。時計は見なかった。それなのに、ちょうど5分たったころにカバンを持ち上げた。癖は体に残っているようだった。",
+    "zh-CN": "智妍等了大约5分钟。她没有看表。可是正好到5分钟的时候，她拎起了包。看来习惯还留在身体里。",
+    "zh-TW": "智妍等了大約5分鐘。她沒有看錶。可是剛好到5分鐘的時候，她拿起了包包。看來習慣還留在身體裡。"
+  },
+  "y4_1_159": {
+    "ko": "“들어갈게요. 내일 일찍 나가야 돼서.”",
+    "en": "“I should go in. I have to leave early tomorrow.”",
+    "ja": "「もう行きますね。明日、早く出なきゃいけないので」",
+    "zh-CN": "“我进去了。明天得早点走。”",
+    "zh-TW": "「我進去了。明天得早點走。」"
+  },
+  "y4_1_160": {
+    "ko": "2층",
+    "en": "The Second Floor",
+    "ja": "2階",
+    "zh-CN": "2楼",
+    "zh-TW": "2樓"
+  },
+  "y4_1_161": {
+    "ko": "토요일 저녁 · 현수의 새 방",
+    "en": "Saturday evening · Hyunsu’s new place",
+    "ja": "土曜の夕方・ヒョンスの新しい部屋",
+    "zh-CN": "周六傍晚 · 贤秀的新家",
+    "zh-TW": "週六傍晚 · 賢秀的新家"
+  },
+  "y4_1_162": {
+    "ko": "“형, 여기요! 2층이요!”",
+    "en": "“Hyung, up here! Second floor!”",
+    "ja": "「兄さん、こっちです！　2階です！」",
+    "zh-CN": "“哥，这儿！2楼！”",
+    "zh-TW": "「哥，這裡！2樓！」"
+  },
+  "y4_1_163": {
+    "ko": "현수가 창문으로 상체를 다 내밀고 손을 흔들었다. 넥타이를 풀다 만 채였다. 회계법인에 정직원이 됐다고 했다. 전세를 얻었다고 했다. 방이 두 개였다.",
+    "en": "Hyunsu was leaning halfway out the window, waving. His tie was half undone. He’d been made permanent at the accounting firm, he said. He’d gotten a place on a jeonse lease. It had two rooms.",
+    "ja": "ヒョンスが窓から上半身を乗り出して手を振っていた。ネクタイが途中までほどけていた。会計法人で正社員になったという。チョンセで部屋を借りたという。部屋が二つあった。",
+    "zh-CN": "贤秀半个身子探出窗外，挥着手。领带解到一半。他说在会计师事务所转正了，还租了一套全租房。有两个房间。",
+    "zh-TW": "賢秀半個身子探出窗外，揮著手。領帶解到一半。他說在會計師事務所升正職了，還租了間全租房。有兩個房間。"
+  },
+  "y4_1_164": {
+    "ko": "집들이라고 했는데 손님은 {name} 혼자였다. 상에 삼겹살과 라면이 같이 있었다.",
+    "en": "It was supposed to be a housewarming party, but {name} was the only guest. On the table there was grilled pork belly, and there was ramyeon, too.",
+    "ja": "引っ越し祝いだというのに、客は{name}一人だった。食卓にサムギョプサルとラーメンが一緒に並んでいた。",
+    "zh-CN": "说是乔迁请客，客人却只有{name}一个。桌上摆着五花肉，还有泡面。",
+    "zh-TW": "說是喬遷請客，客人卻只有{name}一個。桌上擺著五花肉，還有泡麵。"
+  },
+  "y4_1_165": {
+    "ko": "“물은 걱정하지 마세요. 저울도 샀어요.”",
+    "en": "“Don’t worry about the water. I bought a scale, too.”",
+    "ja": "「水は心配しないでください。はかりも買いました」",
+    "zh-CN": "“水不用担心。我还买了秤。”",
+    "zh-TW": "「水不用擔心。我還買了秤。」"
+  },
+  "y4_1_166": {
+    "ko": "창문을 열어 봤다. 바람이 들어왔다. 방음이 잘돼서 옆집 소리는 하나도 안 났다.",
+    "en": "He tried the window. A breeze came in. When he closed it, the place was so quiet that he couldn’t hear a thing from next door.",
+    "ja": "窓を開けてみた。風が入ってきた。閉めると、隣の部屋の音は何も聞こえなかった。",
+    "zh-CN": "他打开窗户试了试。风吹了进来。一关上，隔壁的声音一点儿也听不见。",
+    "zh-TW": "他打開窗戶試了試。風吹了進來。一關上，隔壁的聲音一點也聽不見。"
+  },
+  "y4_1_167": {
+    "ko": "“좋다.”",
+    "en": "“Nice.”",
+    "ja": "「いいな」",
+    "zh-CN": "“真好。”",
+    "zh-TW": "「真好。」"
+  },
+  "y4_1_168": {
+    "ko": "“좋죠? 등기부도 떼 봤어요. 깨끗해요. 근저당 없고.” 현수가 {name}을 봤다. 안경을 벗었다가 다시 썼다. “형, 표정이 이상한데.”",
+    "en": "“It is, isn’t it? I even pulled the property register. It’s clean. No liens.” Hyunsu looked at {name}. He took off his glasses and put them back on. “Hyung, you’ve got a funny look on your face.”",
+    "ja": "「いいでしょう？　登記簿も取りました。きれいです。抵当もなくて」ヒョンスが{name}を見た。眼鏡を外して、またかけた。「兄さん、変な顔してますよ」",
+    "zh-CN": "“好吧？房产登记我也查了。干净的，没有抵押。”贤秀看着{name}，摘下眼镜，又戴上了。“哥，你表情怪怪的。”",
+    "zh-TW": "「很棒吧？房屋登記我也查了。乾淨的，沒有抵押。」賢秀看著{name}，摘下眼鏡，又戴上了。「哥，你表情怪怪的。」"
+  },
+  "y4_1_169": {
+    "ko": "한 칸",
+    "en": "One Cell",
+    "ja": "一マス",
+    "zh-CN": "一格",
+    "zh-TW": "一格"
+  },
+  "y4_1_170": {
+    "ko": "이어서 · 현수의 새 방",
+    "en": "Moments later · Hyunsu’s new place",
+    "ja": "続けて・ヒョンスの新しい部屋",
+    "zh-CN": "接着 · 贤秀的新家",
+    "zh-TW": "接著 · 賢秀的新家"
+  },
+  "y4_1_171": {
+    "ko": "소주를 따르는데 병목이 잔에 부딪혀 소리가 났다. 두 번, 세 번. 오른손을 내리고 왼손으로 병을 잡았다. 현수는 못 본 척했다. 표를 보다가 틀린 칸을 찾았을 때 하는 얼굴이었다.",
+    "en": "As he poured the soju, the neck of the bottle clinked against the glass. Twice, three times. He lowered his right hand and took the bottle in his left. Hyunsu pretended not to see. He had the look he got when he was going over a table and found the cell that was wrong.",
+    "ja": "焼酎を注ごうとして、瓶の口がグラスに当たって鳴った。二回、三回。右手を下ろして、左手で瓶を持った。ヒョンスは見ないふりをした。表を見ていて、間違ったマスを見つけたときの顔だった。",
+    "zh-CN": "倒烧酒的时候，瓶口碰着杯子直响。两声，三声。他放下右手，换左手拿瓶子。贤秀装作没看见。那是他查表时发现有一格填错了的表情。",
+    "zh-TW": "倒燒酒的時候，瓶口碰著杯子直響。兩聲，三聲。他放下右手，換左手拿瓶子。賢秀裝作沒看見。那是他查表時發現有一格填錯了的表情。"
+  },
+  "y4_1_172": {
+    "ko": "“축하해. 근데 나는 좀 초조하다.”",
+    "en": "“Congratulations. I’ve got to admit, it makes me a little anxious.”",
+    "ja": "「おめでとう。でも俺は、ちょっと焦る」",
+    "zh-CN": "“恭喜你。不过说真的，我有点着急。”",
+    "zh-TW": "「恭喜你。不過說真的，我有點著急。」"
+  },
+  "y4_1_173": {
+    "ko": "“알아요.” 현수가 말했다. “저도 시험 떨어졌을 때 형 방에 불 켜져 있으면 짜증 났어요. 아, 저 형은 또 뭐 하네, 하고.”",
+    "en": "“I know,” Hyunsu said. “After I failed my exam, it used to bug me when I saw the light on in your room. Ugh, he’s up doing something again.”",
+    "ja": "「わかります」とヒョンスが言った。「僕も試験に落ちたとき、兄さんの部屋の明かりがついてると腹が立ちました。ああ、あの人はまた何かやってるって」",
+    "zh-CN": "“我知道。”贤秀说。“我考试没过那会儿，看见你屋里亮着灯就来气。唉，这个人又在忙什么了。”",
+    "zh-TW": "「我知道。」賢秀說。「我考試沒過那時候，看到你房裡亮著燈就一肚子火。唉，這個人又在忙什麼了。」"
+  },
+  "y4_1_174": {
+    "ko": "“내가?”",
+    "en": "“Me?”",
+    "ja": "「俺が？」",
+    "zh-CN": "“我？”",
+    "zh-TW": "「我？」"
+  },
+  "y4_1_175": {
+    "ko": "“네. 근데 형 수첩 보니까 3만 원이 틀려 있더라고요.” 현수가 고기를 뒤집었다. “솔직히 그거 보고 살 것 같았어요.”",
+    "en": "“Yes. And then I saw your notebook, and you were off by 30,000 won.” Hyunsu turned the meat over. “Honestly, seeing that made me feel like I could go on living.”",
+    "ja": "「はい。でも兄さんの手帳を見たら、3万ウォン合ってなくて」ヒョンスが肉を裏返した。「正直、あれを見て、生きていける気がしました」",
+    "zh-CN": "“嗯。可后来看了你的记事本，差了3万韩元。”贤秀翻着肉。“说实话，看到那个，我觉得自己又能活下去了。”",
+    "zh-TW": "「嗯。可是後來看了你的記事本，差了3萬韓元。」賢秀翻著肉。「說實話，看到那個，我覺得自己又活得下去了。」"
+  },
+  "y4_1_176": {
+    "ko": "{name}은 웃다가 고기를 떨어뜨렸다. 현수가 새 젓가락을 꺼내 줬다. 그러고는 지나가듯이 말했다. “병원 한번 가 봐요. 손이요.”",
+    "en": "{name} laughed so hard that he dropped his meat. Hyunsu got him a new pair of chopsticks. Then he said, as if in passing, “You should have a doctor look at that. Your hand.”",
+    "ja": "{name}は笑って肉を落とした。ヒョンスが新しい箸を出してくれた。それから、ついでのように言った。「一度、病院に行ってみてください。手」",
+    "zh-CN": "{name}笑得把肉都掉了。贤秀给他拿了双新筷子。然后像是随口一说：“去医院看看吧。你那只手。”",
+    "zh-TW": "{name}笑得把肉都掉了。賢秀幫他拿了雙新筷子。然後像是隨口一說：「去醫院看看吧。你那隻手。」"
+  },
+  "y4_1_177": {
+    "ko": "“잘됐다. 진짜로.”",
+    "en": "“That’s great. Really.”",
+    "ja": "「よかったな。本当に」",
+    "zh-CN": "“太好了。真的。”",
+    "zh-TW": "「太好了。真的。」"
+  },
+  "y4_1_178": {
+    "ko": "“고마워요.”",
+    "en": "“Thanks.”",
+    "ja": "「ありがとうございます」",
+    "zh-CN": "“谢谢哥。”",
+    "zh-TW": "「謝謝哥。」"
+  },
+  "y4_1_179": {
+    "ko": "현수는 더 말하지 않았다. 집에 올 때 남은 고기를 싸 줬다. 봉지 안에 종이가 한 장 들어 있었다. 병원 이름과 전화번호가 현수 글씨로 적혀 있었다.",
+    "en": "Hyunsu didn’t say anything more. When it was time to go, he packed up the leftover meat for him. In the bag was a slip of paper. It had the name of a hospital and a phone number on it, in Hyunsu’s handwriting.",
+    "ja": "ヒョンスはそれ以上言わなかった。帰るとき、残った肉を包んでくれた。袋の中に紙が一枚入っていた。病院の名前と電話番号が、ヒョンスの字で書いてあった。",
+    "zh-CN": "贤秀没再说什么。临走时，他把剩下的肉打包给他带上。袋子里有张纸条，是贤秀的字，写着医院的名字和电话号码。",
+    "zh-TW": "賢秀沒再說什麼。臨走時，他把剩下的肉打包給他帶上。袋子裡有張紙條，是賢秀的字，寫著醫院的名字和電話號碼。"
+  },
+  "y4_1_180": {
+    "ko": "집에 오는 길에 문자가 와 있었다. ‘저 오늘부터 낮에 일해요. 점심에 점심 먹었어요’ {name}은 ‘축하해요’라고 보냈다. 지우지 않고 한 번에 보냈다. 금방 답이 왔다. ‘고마워요, 참치 손님’",
+    "en": "There was a text on his way home. ‘I work days now, starting today. I had lunch at lunchtime’ {name} sent back ‘Congratulations.’ He didn’t delete it. He sent it on the first try. The answer came right away. ‘Thank you, Tuna Guy’",
+    "ja": "帰り道、メッセージが来ていた。『今日から昼に働いてます。お昼にお昼ごはんを食べました』{name}は『おめでとうございます』と返した。消さずに、一度で送った。すぐに返事が来た。『ありがとうございます、ツナのお客さん』",
+    "zh-CN": "回家路上，来了条短信。“我从今天起白天上班了。中午吃了午饭”{name}回了句“恭喜”。没有删，一次就发出去了。马上有了回复。“谢谢，金枪鱼先生”",
+    "zh-TW": "回家路上，來了則簡訊。「我從今天起白天上班了。中午吃了午餐」{name}回了句「恭喜」。沒有刪，一次就傳出去了。馬上有了回覆。「謝謝，鮪魚先生」"
+  }
+}

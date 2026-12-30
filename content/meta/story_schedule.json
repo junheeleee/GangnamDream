@@ -1,6 +1,13 @@
 {
   "schema_version": 1,
   "slots": {
+    "first_arrival": [
+      {"id":"arc_daeun_year4_together","weeks":[148,148],"priority":10,"when":{"full_run":true,"first_arrival":true,"none":["arc_daeun_year4_together_seen"]}},
+      {"id":"arc_jiyeon_year4_call","weeks":[148,148],"priority":20,"when":{"full_run":true,"first_arrival":true,"all":["jiyeon_exam_accepted"],"none":["arc_jiyeon_year4_call_seen"]}},
+      {"id":"hyunsu_year4_echo","weeks":[148,148],"priority":30,"when":{"full_run":true,"first_arrival":true,"none":["hyunsu_passed","hyunsu_year4_echo_seen"]}},
+      {"id":"arc_daeun_proposal_answer","weeks":[150,150],"priority":40,"when":{"full_run":true,"first_arrival":true,"all":["arc_daeun_year4_together_seen"],"none":["daeun_married","arc_daeun_proposal_seen"]}},
+      {"id":"arc_jiyeon_year4_seoul","weeks":[150,150],"priority":50,"when":{"full_run":true,"first_arrival":true,"all":["arc_jiyeon_year4_call_seen","jiyeon_exam_accepted"],"none":["arc_jiyeon_year4_seoul_seen"]}}
+    ],
     "family_door": [
       {"id":"arc_father_04_visit","weeks":[91,91],"priority":10,"when":{"full_run":true,"father_passed":false,"all":["arc_father_03_seen"],"none":["sent_money_instead","visited_father","father_visit_deferred"]}},
       {"id":"arc_father_04_visit","weeks":[92,92],"priority":20,"when":{"full_run":true,"father_passed":false,"all":["arc_father_03_seen","sent_money_instead"],"none":["visited_father","father_visit_deferred"]}},

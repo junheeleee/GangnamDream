@@ -18,6 +18,7 @@ const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
 const CASINO_CLOCKS := "casino_no_clocks"
+const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 const PROPERTY_OFFER := "arc_sangchul_known_offer"
 const PROPERTY_TERM := 24
@@ -272,6 +273,11 @@ static func begin_chain(event_ids: Array) -> bool:
 	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
 		roots.push_front(PICNIC.ID)
 		extended = true
+	var arrival := ARRIVAL.due()
+	if arrival != "" and roots.front() != arrival:
+		roots.erase(arrival)
+		roots.push_front(arrival)
+		extended = true
 	if GUARANTOR.prepend(roots):
 		extended = true
 	if extended and (roots.size() > 64 or event_ids.is_read_only() or DataRegistry.find_event(roots[0]).is_empty()):
@@ -296,6 +302,8 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if arrival != "":
+		state.chain.arrival = arrival
 	if weekend:
 		state.chain.daeun_weekend = true
 	if deadline != "":
@@ -516,6 +524,11 @@ static func close_result(
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 	if applied.get("december_call",false):
 		receipt.december_call = true
+	if ARRIVAL.owns(event_id):
+		var branch: Variant = applied.get("arrival")
+		if not ARRIVAL.valid_record(event_id,GameState.turn,choice_index,branch):
+			return false
+		receipt.arrival = branch.duplicate()
 	if GUARANTOR.owns(event_id):
 		var branch: Variant = applied.get("guarantor")
 		if not GUARANTOR.valid_record(event_id,GameState.turn,choice_index,branch):
@@ -982,6 +995,8 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("arrival"):
+			witness.arrival = record.arrival
 		if record.has("guarantor"):
 			witness.guarantor = record.guarantor
 		if record.get("december_call",false):
@@ -1516,6 +1531,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
 			return false
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.has("arrival") and not ARRIVAL.valid_record(record.event_id,at_turn,choice_index,record.arrival):
+		return false
 	if record.has("guarantor") or record.event_id in GUARANTOR.I.ORDER or record.event_id in [GUARANTOR.S.REPORT,GUARANTOR.S.APPROACH]:
 		if not GUARANTOR.valid_record(record.event_id,at_turn,choice_index,record.get("guarantor")):
 			return false

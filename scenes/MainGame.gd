@@ -9038,6 +9038,7 @@ func _next_arc_id(
 	# ── 프로포즈 — 최고 호감의 연인에게 (결혼 진엔딩 게이트). Y4(t≥150)부터 열어
 	#    헌신한 커플은 36세에 결혼하고 남은 기간을 신혼으로 — 마지막까지 미루는 '질질 끄는' 느낌 제거. ──
 	if t >= 150 and VISITS.local_partner(t)=="daeun" \
+			and not STORY_SCHEDULER.ARRIVAL.reserved(STORY_SCHEDULER.ARRIVAL.P.PROPOSAL,t) \
 			and GameState.get_cast_affinity("daeun") >= 55 \
 			and not f.get("arc_daeun_proposal_seen", false) \
 			and LIVING.EVENINGS.ready("proposal", t, father_is_passed):
@@ -9320,6 +9321,7 @@ func _next_arc_id(
 
 	# 김다은 Year 4 — 강남 취직 (함께 궤적)
 	if t >= 145 and not VISITS.daeun_ended() and f.get("arc_daeun_year3_together_seen", false) \
+			and not STORY_SCHEDULER.ARRIVAL.reserved(STORY_SCHEDULER.ARRIVAL.P.DAEUN,t) \
 			and not f.get("arc_daeun_year4_together_seen", false):
 		return "arc_daeun_year4_together"
 	# 아버지 기일 — 별세 정점으로부터 48주 뒤, 마지막 해의 회수.

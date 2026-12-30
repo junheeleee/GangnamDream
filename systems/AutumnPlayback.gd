@@ -8,6 +8,8 @@ var _remaining := 0.0
 var _cue := ""
 var _show_insert := false
 var _ambient := ""
+const CUE_DB := {"pen_ballpoint":-7.0,"phone_vibrate":-8.0,"paper_handle":-16.0,
+	"chip_place":-7.0,"dice_roll":-9.0}
 
 func _finish_preview(frame) -> void:
 	if _remaining > 0.0:
@@ -30,6 +32,14 @@ func prepare(frame, section: Array, shot: Dictionary) -> void:
 		_finish_preview(frame)
 		if is_instance_valid(_voice):
 			_voice.stop()
+		if section[0] == "arrival" and frame._current.id == "arc_daeun_proposal_answer":
+			# The cafe remains audible from the fall through the silent
+			# handover. Reconstruct just the score on a mid-result load.
+			var row := int(section[1])
+			if row in [89,90,91]:
+				BGMPlayer.enter_ambient_bed(0.0)
+			elif row in [71,92] or frame._restoring_story_frame:
+				BGMPlayer.restore_sequence_music(frame._current,shot.insert)
 		_source = key
 		_cue = ""
 		match shot.detail:
@@ -39,6 +49,14 @@ func prepare(frame, section: Array, shot: Dictionary) -> void:
 				_cue = "slides_run"
 			"pen":
 				_cue = "pen_ballpoint"
+			"phone":
+				_cue = "phone_vibrate"
+			"card":
+				_cue = "paper_handle"
+			"coin":
+				_cue = "chip_place"
+			"ring_box":
+				_cue = "dice_roll"
 		_show_insert = shot.reveal
 	if _ambient != shot.ambience:
 		_ambient = shot.ambience
@@ -46,13 +64,19 @@ func prepare(frame, section: Array, shot: Dictionary) -> void:
 
 func enter(frame, live: bool) -> void:
 	_finish_preview(frame)
-	var fresh: bool = live and not frame._read_only_replay and not frame._advance_hold_active \
+	# StoryMode opens the first result page directly, without a live
+	# paragraph advance. Only this one impact belongs to that entry.
+	var fall: bool = _cue == "dice_roll" and frame._pending_after_result and not frame._restoring_story_frame
+	var fresh: bool = (live or fall) and not frame._read_only_replay and not frame._advance_hold_active \
 		and frame._pending_restore_context.is_empty() and not frame._showing_choices
 	if fresh and not _cue.is_empty():
 		if not is_instance_valid(_voice):
 			_voice = AudioStreamPlayer.new()
 			frame.add_child(_voice)
-		AudioManager.play_on(_voice, _cue, -7.0 if _cue == "pen_ballpoint" else -1.0)
+		AudioManager.play_on(_voice, _cue, CUE_DB.get(_cue,-1.0))
+		if fall:
+			# Give the recorded tabletop tumble a lower, heavier impact.
+			_voice.pitch_scale = 0.74
 	if fresh and _show_insert and not frame._living_reduced_motion():
 		_remaining = 0.85
 		frame._text_panel.hide()

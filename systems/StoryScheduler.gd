@@ -3,6 +3,7 @@ extends RefCounted
 ## Earlier meetings win within a receipt slot, then lower priority numbers.
 ## A null end keeps late saves eligible.
 
+const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const TABLE := preload("res://content/meta/story_schedule.json")
 const V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT := preload("res://systems/HanbitRecruitment.gd")
@@ -17,6 +18,8 @@ const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 # FullStoryFlow expands this first ID into the same ordered chain at entry.
 static func quiet_week_source() -> String:
 	var roots := []
+	var arrival := ARRIVAL.due()
+	if arrival != "": return arrival
 	if preload("res://systems/GuarantorStory.gd").prepend(roots):
 		return roots.front()
 	return GameState.CAREER_CONTRACT.quiet_week_source()
@@ -63,6 +66,8 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 		if not selected.is_empty() and (order > best_order or (order == best_order and row.priority >= best)):
 			continue
 		if preload("res://systems/GuarantorStory.gd").retired(row.id,flags):
+			continue
+		if row.id == VISITS.CALL and not row.when.has("first_arrival") and ARRIVAL.reserved(row.id,week):
 			continue
 		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):
@@ -190,6 +195,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("unless_consumed") and _consumed(conditions.unless_consumed):
 		return false
 	if conditions.has("unless_completed") and V2.has_completed_bundle(conditions.unless_completed):
+		return false
+	if conditions.has("first_arrival") and not ARRIVAL.eligible(facts.event_id):
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false

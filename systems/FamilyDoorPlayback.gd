@@ -7,6 +7,9 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("arrival"):
+		return preload("res://systems/FirstArrivalStage.gd").cut(
+			pages[source],event.arrival.home,event.arrival.job)
 	if event.has("guarantor"):
 		return preload("res://systems/GuarantorStage.gd").cut(pages[source],event.guarantor.home)
 	if event.has("picnic"):
@@ -47,6 +50,12 @@ static func present(frame, source: int, force: bool) -> void:
 	if changed or force or frame._bg_img.texture == null:
 		var resource := ImageRegistry.get_cg(art) if frame._current_uses_cg else ImageRegistry.get_background(art)
 		frame._bg_img.texture = ImageRegistry.load_texture(resource)
+		# Family pages bypass StoryMode's generic result CG. Award it on
+		# the actual reveal, not on selecting an answer or viewing a replay.
+		if event.has("arrival") and result and frame._pending_result_choice_index == 0 \
+				and not frame._read_only_replay and shot.insert == "cg_romance_proposal_daeun" \
+				and frame._bg_img.texture != null:
+			MetaProgression.record_cg_unlocked(shot.insert)
 		FRAME.show(frame._bg_img, shot.insert)
 		frame._apply_story_surface_palette(frame._current_uses_cg, true)
 		frame._configure_living_scene()
@@ -61,6 +70,8 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if frame._current.has("arrival") and speaker in ["daeun","jiyeon","hyunsu"]:
+		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("weekend"):
 		if speaker in ["daeun","eun_mom"]:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")

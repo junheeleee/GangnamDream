@@ -353,7 +353,9 @@ static func _opening(page: String, ending_id: String) -> Dictionary:
 		"daeunEnd0":
 			if ending_id != "with_daeun" or GameState.flags.get("daeun_divorced", false):
 				return {}
-			if pick("arc_daeun_year4_together") == 1:
+			# In the new visit both versions send the text. The choice is
+			# whether to tell Daeun how he feels once they meet.
+			if pick("arc_daeun_year4_together") == 1 and not FILM.choice_receipt("arc_daeun_year4_together").has("arrival"):
 				return _memory("unsent", "subway")
 			match pick("arc_daeun_wedding_night"):
 				0: return _memory("teaRing", "daeun_newlywed_home")
@@ -363,6 +365,13 @@ static func _opening(page: String, ending_id: String) -> Dictionary:
 					return _memory("newToMe", "daeun_newlywed_home")
 		"jiyeonEnd0":
 			if ending_id != "jiyeon_man":
+				return {}
+			if FILM.choice_receipt("arc_jiyeon_year4_call").has("arrival"):
+				var supper := FILM.choice_receipt("arc_jiyeon_year4_seoul")
+				if supper.has("arrival") and pick("arc_jiyeon_year4_seoul") == 0:
+					# Replay the card she actually tried at the gate.
+					return {"title":LIFE.line("waitingGateTitle"),"place":"seoul_station_parents_ticket_gate",
+						"line":preload("res://systems/FirstArrivalPages.gd").line(152, LocaleManager.language)}
 				return {}
 			if pick("arc_jiyeon_wedding_gap_decision") == 0 and pick("arc_jiyeon_year4_call") == 0:
 				return _memory("stamped", "office")

@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 const WEEKEND := preload("res://systems/DaeunWeekend.gd")
@@ -3045,6 +3046,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("arrival"):
+		resume_context.arrival = _current.arrival.duplicate()
 	if _current.has("guarantor"):
 		resume_context.guarantor = _current.guarantor.duplicate()
 	if _current.has("deadline"):
@@ -4272,6 +4275,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
+	if not _read_only_replay and ARRIVAL.owns(id):
+		return ARRIVAL.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not JIYEON_SPEECH.owns(id):
 		if _read_only_replay:
 			return source
@@ -4327,6 +4332,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("arrival") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return ARRIVAL.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("guarantor") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -9812,6 +9821,10 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 	if _current.get("locker_step") == "station":
 		return
 	var id := str(_current.get("id", ""))
+	# The envelope comes before the call. Older readings are calls throughout.
+	if id == DECISION_PHONE.CALL and _current.has("arrival") and _current_presentation.get("channel") != "phone":
+		_clear_decision_phone()
+		return
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
 		wallet = preload("res://scenes/TradingFloor.gd").october_wallet()
@@ -12462,18 +12475,21 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("guarantor"):
+	if _current.has("guarantor") or _current.has("arrival"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
-		var next := GUARANTOR.advance(_current,idx,LocaleManager.language)
+		var arrival := _current.has("arrival")
+		var episode := ARRIVAL if arrival else GUARANTOR
+		var key := "arrival_choice" if arrival else "guarantor_choice"
+		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():
 			return
-		if not next.has("guarantor_choice"):
+		if not next.has(key):
 			_advance_prompt(next,idx)
 			return
 		_current = next
 		EventManager.current_event = next
-		idx = next.guarantor_choice
+		idx = next[key]
 		choices = next.choices
 		choice = choices[idx]
 	if _current.has("picnic") or _current.has("deadline") or (_current.has("weekend") and not _read_only_replay):
