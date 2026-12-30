@@ -33,7 +33,7 @@
 | [x] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_daeun.json)의 맡은 돈, [편도표](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_jiyeon.json), [돗자리](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_alone.json). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. [분기와 옛 저장](#109112주와-부산행) | 841·838 |
 | [x] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep2.json) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep3.json)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
 | [x] | 133~144 | [값](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json). 카페에서 한 대답과 목욕탕에서 아버지에게 한 말을 함께 확인한다. | 833·845 |
-| [~] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md). 이미 받은 제안을 반복하지 않는다. 약속을 지켰는지 177주 서류가 읽는다. | 841·834 |
+| [~] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
 | [ ] | 161~177 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md). 부산과 서울에서 도울 수 있는 사람을 구분한다. 174주 휴식, 177주 원본과 빈칸, 상대의 동의를 확인한다. | 836·846 |
 | [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 다녀온 사람과 못 간 사람, 188주 생존과 사별, 190주 약속과 192주 결과를 대조한다. | 833·845 |
 | [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)의 아직 갚지 않은 500원 또는 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
@@ -318,6 +318,31 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 - `LifeReview._opening`은 이 편을 읽은 판에서 옛 축하 문자와 도장 이야기를 꺼내지 않는다. 지연과 기다리기로 한 판은 개찰구에서 명함을 꺼낸 152를 읽는다. 옛 통화와 새 통화의 결말은 `FirstArrivalCheck._memories`에서 따로 확인했다.
 - `df3515357`에서 20경로를 다시 돌리고 옛 저장 23개를 열었다. 17판은 240주를 마쳤고, 두 창업 경로는 181주를 보낸 뒤 과로로 끝났다. 같은 시드의 두 판은 166주에 처음 다른 답을 골랐다. 계속 일한 쪽은 211주에 과로로 끝났고 쉰 쪽은 240주를 마쳤다. `y4first/confirm.log`와 `order/verify-candidate.log`에서 확인했다.
 - `6bb5bab60`에서 옛 진행의 청혼과 결혼식이 이어지는지 다시 확인했다. 따로 열리는 장면은 `arc_daeun_proposal_answer`만 추가됐다. `y4first/check-union`에 본편과 후속 변경의 영향 검사 173개 결과를 모았다.
+
+## 153주 토요일, 157주 월요일과 177주 저녁 「세 갈래」
+
+[~] [원고 259칸](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json)과 [14절](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md) 모두 7854168fe를 쓴다. 번호는 `locale/three_paths.json`에서 `y4_2_` 다음 세 자리다. `story_schedule.json`의 `three_paths`와 저장한 선택 기록으로 세 날짜를 잇는다. 기존 장면을 읽던 도중에 불러오면 원래 선택지로 이어진다.
+
+| 원고 | 본편에서 읽는 곳 | 확인할 선택과 결과 |
+|---|---|---|
+| 1 환승역 000~022 | 153주 `arc_y4_three_promises` 또는 `_deal_only` | 노랑은 아버지, 파랑은 27층, 주황은 각자의 약속이다. 아버지가 이미 돌아가신 판에는 토요일과 월요일을 열지 않는다. |
+| 2-가 보호자 023~036 | 018의 결과 | 저녁 약을 받아 적고 `made_time_for_father`를 남긴다. |
+| 2-나 이름표 037~054 | 019의 결과 | 저장한 이름을 쓴다. 초대전, 현재 보유 종목, 설비비, 나머지 순으로 이유 하나만 붙인다. 수고비 180만 원은 한 번만 지급한다. |
+| 2-다 다은의 어머니 055~070 | 020의 결과 | 통장을 받아 숨기고 아직 돌려주지 않은 판에서만 066~069가 나온다. 버스는 여섯 시다. |
+| 2-라 20분 071~076 | 021의 결과 | 서울에서 계속 만나기로 한 지연이 네 시에 도착한다. |
+| 2-마 자기 차례 077~082 | 022의 결과 | 혼자 병원에 간다. 현수를 모르면 014를 읽지 않는다. |
+| 3 월요일 083~102 | 157주 `arc_36_unexpected_hand`, `_person_deal`, `_father_deal` | 놓친 두 자리의 사정만 읽고 한 곳을 고른다. 다은에게 못 갔다면 089에서 직원이 전한다. 095로 뒤늦게 27층을 찾으면 서류만 달라지고 수고비는 없다. |
+| 4-가 자리 하나 103~120 | 177주 `arc_y4_borrowed_name` 및 관계별 변형의 상철 사무실 | 「임가」에서 이용하거나 진실을 묻고 이후 끊지 않은 판만 상철을 만난다. 약혼 여부로 112와 113을 가른다. |
+| 4-나 빈칸 121~136 | 같은 날 조 이사의 27층 | 신고, 용서, 상환, 절연, 만난 적 없는 판에는 조 이사가 서류를 준다. 136 뒤에 119 또는 120만 붙인다. |
+| 5-가 다은의 이름 137~174 | `arc_y4_borrowed_name`, `_document_gap` | 원본이면 사본을 받는다. 요약이면 원본을 요구한다. 민준 혼자 신청하거나 거두거나 다은에게 가져갈 수도 있다. |
+| 5-나 지연의 이름 175~188 | `_jiyeon`, `_jiyeon_document_gap` | 같은 복사기와 원본 요구, 금액 축소, 철회 대사는 14절에 따라 한 번 번역한 문장을 다시 쓴다. 지연에게 가져가면 다음 질문을 받기 전까지 정산하지 않는다. |
+| 6-가 식탁 189~211 | 173 또는 174를 고른 결과 | 고시원이면 다은의 방이다. 근무표에 이름을 쓰던 날 들은 말에 맞춰 196·199와 197·200 중 한 쌍을 쓴다. 자석은 그대로다. |
+| 6-나 유리문 212~239 | 187 또는 188 이후 225와 228 | 알고 왔다고 답했는지 몰랐다고 했는지 따로 남긴다. 영수증에 따라 230, 231 또는 둘 다 생략한다. 지연의 이름은 끝까지 빈칸이다. |
+| 4-다 이름 두 칸 240~258 | `_self` 또는 `_document_gap` | 현수를 모르는 판은 247, 철회하면 257로 간다. 요약을 받은 판만 258을 선택할 수 있다. |
+
+- 증인 전화는 153주 뒤에도 올 수 있다. 016의 1심 선고는 신고·체포 기록과 153주 전 증인 전화 응답이 모두 있어야 보여 준다. 늦은 전화는 유지한다.
+- 177주에 다은이 직접 서명한 판만 `three_paths_daeun_signed`를 남기고 3천만 원을 한 번 받는다. 5년 차 이름 해지 비용은 3천6백만 원으로 정했다. 해지는 5년 차 첫 편에서만 처리한다. 어머니 통장은 이 돈과 무관하며 잔액과 자산에 더하지 않는다.
+- 167주 식탁에서 같은 약속을 다시 고르는 일과 182주 이후 옛 서류 제안은 새로 읽은 기록이 있을 때만 막는다. 2년 차 `arc_sangchul_mirror`는 다른 시기의 장면이므로 그대로 둔다.
 
 ## 완성 뒤
 
