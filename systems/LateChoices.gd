@@ -174,12 +174,19 @@ static func _room() -> String:
 # different things. None of them certifies that money moved.
 static func _paper() -> String:
 	for id in [PAPER.SEOUL,PAPER.SEOUL_GAP,PAPER.CONTRACT,PAPER.DOCUMENT_GAP,"arc_y4_borrowed_name"]:
-		var index := _read(id,177,177,4)
+		var current := P.FILM.choice_receipt(id).has("three_paths")
+		var index := _read(id,177,177,5 if current else 4)
 		if index < 0: continue
 		# The per-week read receipt only proves the selection. The event
 		# log has the actual terms. Check that both describe the same answer.
 		var signed := preload("res://systems/YearFiveChoices.gd").receipt(id,177)
 		if signed.get("choice_index") != index or signed.get("turn") != 177: return ""
+		if current or signed.has("three_paths"):
+			var action := preload("res://systems/YearFiveChoices.gd").paths_paper(signed)
+			if action == "": return ""
+			# Only the single-name application got a filing number. The
+			# general appointment still works without the old paper anecdote.
+			return "filed" if action == "filed" else "three_paths"
 		if index == 2: return "withdrawn"
 		var terms: Variant = signed.get("contract_terms")
 		if not terms is Dictionary: return "copyOnly"
@@ -206,7 +213,8 @@ static func _offer(book: Dictionary) -> Dictionary:
 	if V.any_flag(V.BLOCKED.sangchul) or GameState.flags.get("sangchul_truth_buried",false): branch = "closed"
 	elif PAPER.negotiation() == "network": branch = "network"
 	elif paper == "filed": branch = "receipt"
-	return _prompt(209,branch,[str(reader.branch)+"Back"+str(int(reader.pick)),paper],{"paper":paper})
+	var lead := "" if paper == "three_paths" else paper
+	return _prompt(209,branch,[str(reader.branch)+"Back"+str(int(reader.pick)),lead],{"paper":paper})
 
 
 static func _review(book: Dictionary) -> Dictionary:
@@ -245,7 +253,11 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			var source := _source()
 			if source != "": return _prompt(week,source)
 		155:
-			if _south(): return _prompt(week,"south",["clash"+str(_read("arc_y4_three_promises_deal_only",153,153,3))])
+			if _south():
+				const SAT := "arc_y4_three_promises_deal_only"
+				# The visit at Seoul Station did not involve an evening clinic or a ward call.
+				if P.FILM.choice_receipt(SAT).has("three_paths"): return _prompt(week,"south")
+				return _prompt(week,"south",["clash"+str(_read(SAT,153,153,3))])
 		160:
 			var old := _past(book,150)
 			if old.get("branch","") in ["friend","address","pencil"]:

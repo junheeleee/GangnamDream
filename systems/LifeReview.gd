@@ -378,6 +378,8 @@ static func _opening(page: String, ending_id: String) -> Dictionary:
 			if pick("arc_jiyeon_year4_seoul") == 0:
 				return _memory("waitingGate", "jiyeon_seoul_cafe_two_coffees")
 		"familyEnd0":
+			if FILM.choice_receipt("arc_y4_three_promises_deal_only").has("three_paths"):
+				return CONSEQUENCES.saturday_memory()
 			match pick("arc_y4_three_promises_deal_only"):
 				0: return _memory("pillTime", "changwon_hospital_room_empty")
 				1: return _memory("clinicTime", "hospital_night_intake_w164")

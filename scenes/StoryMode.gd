@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const THREE := preload("res://systems/ThreePaths.gd")
 const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const GUARANTOR := preload("res://systems/GuarantorStory.gd")
 const PICNIC := preload("res://systems/HanRiverPicnic.gd")
@@ -3046,6 +3047,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("three_paths"):
+		resume_context.three_paths = _current.three_paths.duplicate()
 	if _current.has("arrival"):
 		resume_context.arrival = _current.arrival.duplicate()
 	if _current.has("guarantor"):
@@ -4275,6 +4278,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
+	if not _read_only_replay and THREE.owns(id):
+		return THREE.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and ARRIVAL.owns(id):
 		return ARRIVAL.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not JIYEON_SPEECH.owns(id):
@@ -4332,6 +4337,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("three_paths") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return THREE.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("arrival") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -4552,7 +4561,8 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		source = YEAR_FIVE.result(id, idx, source)
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
-		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
+		if not _current.has("three_paths"):
+			source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = LATER_OUTINGS.result(id, idx, source, _current.get(JIYEON_SPEECH.TICKET, false))
 		if id == YEAR_ONE_CONTINUITY.RACE_WARNING and idx == 1:
 			source = YEAR_ONE_CONTINUITY.line("race_slip_loss")
@@ -12475,12 +12485,12 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("guarantor") or _current.has("arrival"):
+	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
-		var arrival := _current.has("arrival")
-		var episode := ARRIVAL if arrival else GUARANTOR
-		var key := "arrival_choice" if arrival else "guarantor_choice"
+		var kind := "three_paths" if _current.has("three_paths") else ("arrival" if _current.has("arrival") else "guarantor")
+		var episode: GDScript = {"three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
+		var key := kind + "_choice"
 		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():
 			return

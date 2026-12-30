@@ -809,6 +809,7 @@ def evalconds(conds, S):
         c = c.replace('FULL_STORY_FLOW.is_full_run()', 'False')
         # FirstArrival.reserved() is false without FullStoryFlow. These two
         # legacy routes must still reach the old visit and proposal.
+        c = c.replace("STORY_SCHEDULER.THREE.read_week(177)", "False")
         for key in ("DAEUN", "PROPOSAL"):
             c = c.replace(f"STORY_SCHEDULER.ARRIVAL.reserved(STORY_SCHEDULER.ARRIVAL.P.{key},t)", "False")
         # Only a fresh FullStoryFlow save receives the guarantor storyline.

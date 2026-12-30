@@ -75,11 +75,30 @@ static func filed_condition() -> String:
 	return condition() if int(filed.get("choice_index", -1)) == 0 else ""
 
 
+# September reuses the old event IDs, but not all of the original answers.
+# Use the signed receipt rather than the partner at the time of the callback.
+static func paths_paper(paper: Dictionary) -> String:
+	var m: Variant = paper.get("three_paths")
+	if not m is Dictionary or m.get("part") != "desk" or paper.get("turn") != 177: return ""
+	var partner: Variant = m.get("partner")
+	var ix: Variant = paper.get("choice_index")
+	if partner not in ["","daeun","jiyeon"] or not m.get("original") is bool: return ""
+	if typeof(ix) not in [TYPE_INT,TYPE_FLOAT] or ix < 0 or ix > 4 or ix != int(ix): return ""
+	if ix == 2: return "declined"
+	if ix >= 3:
+		if partner == "jiyeon": return "asked"
+		return "signed" if partner == "daeun" and ix == 3 else ""
+	if not m.original: return "requested" if ix == 0 else "filed"
+	if partner == "": return "filed" if ix == 1 else ""
+	return "filed" if ix == 0 else "review"
+
+
 static func earlier_paper() -> String:
 	const FOUR := preload("res://systems/YearFourChoices.gd")
 	for id in [FOUR.SEOUL, FOUR.SEOUL_GAP]:
 		var paper := receipt(id, 177)
 		if paper.is_empty(): continue
+		if paper.has("three_paths"): return line("old_counter") if paths_paper(paper) == "filed" else ""
 		var terms: Variant = paper.get("contract_terms")
 		if not terms is Dictionary: return ""
 		var index: int = FOUR.contract_index(id, int(paper.get("choice_index", -1)))
@@ -91,6 +110,7 @@ static func earlier_paper() -> String:
 		return ""
 	for id in ["arc_y4_borrowed_name_self", "arc_y4_borrowed_name_document_gap"]:
 		var paper := receipt(id, 177)
+		if paper.has("three_paths"): return line("old_counter") if paths_paper(paper) == "filed" else ""
 		if int(paper.get("choice_index", -1)) == 1:
 			return line("old_counter")
 		if paper.get("contract_terms", {}).get("condition") == "direct":

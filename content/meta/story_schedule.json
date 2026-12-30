@@ -1,6 +1,18 @@
 {
   "schema_version": 1,
   "slots": {
+    "three_paths": [
+      {"id":"arc_y4_three_promises","weeks":[153,153],"priority":10,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_three_promises_seen"]}},
+      {"id":"arc_y4_three_promises_deal_only","weeks":[153,153],"priority":20,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_three_promises_seen"]}},
+      {"id":"arc_36_unexpected_hand","weeks":[157,157],"priority":30,"when":{"full_run":true,"three_paths":true,"none":["arc_36_unexpected_hand_seen"]}},
+      {"id":"arc_36_unexpected_hand_father_deal","weeks":[157,157],"priority":40,"when":{"full_run":true,"three_paths":true,"none":["arc_36_unexpected_hand_seen"]}},
+      {"id":"arc_36_unexpected_hand_person_deal","weeks":[157,157],"priority":50,"when":{"full_run":true,"three_paths":true,"none":["arc_36_unexpected_hand_seen"]}},
+      {"id":"arc_y4_borrowed_name","weeks":[177,177],"priority":60,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_borrowed_name_seen"]}},
+      {"id":"arc_y4_borrowed_name_jiyeon","weeks":[177,177],"priority":70,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_borrowed_name_seen"]}},
+      {"id":"arc_y4_borrowed_name_jiyeon_document_gap","weeks":[177,177],"priority":80,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_borrowed_name_seen"]}},
+      {"id":"arc_y4_borrowed_name_self","weeks":[177,177],"priority":90,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_borrowed_name_seen"]}},
+      {"id":"arc_y4_borrowed_name_document_gap","weeks":[177,177],"priority":100,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_borrowed_name_seen"]}}
+    ],
     "first_arrival": [
       {"id":"arc_daeun_year4_together","weeks":[148,148],"priority":10,"when":{"full_run":true,"first_arrival":true,"none":["arc_daeun_year4_together_seen"]}},
       {"id":"arc_jiyeon_year4_call","weeks":[148,148],"priority":20,"when":{"full_run":true,"first_arrival":true,"all":["jiyeon_exam_accepted"],"none":["arc_jiyeon_year4_call_seen"]}},

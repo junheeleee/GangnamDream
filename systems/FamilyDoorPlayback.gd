@@ -7,6 +7,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("three_paths"):
+		return preload("res://systems/ThreePathsStage.gd").cut(pages[source],event.three_paths.home,event.three_paths.broker)
 	if event.has("arrival"):
 		return preload("res://systems/FirstArrivalStage.gd").cut(
 			pages[source],event.arrival.home,event.arrival.job)
@@ -70,6 +72,8 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if frame._current.has("three_paths"):
+		frame._name_tag.text = preload("res://systems/ThreePathsStage.gd").caption(speaker,frame._story_player_display_name())
 	if frame._current.has("arrival") and speaker in ["daeun","jiyeon","hyunsu"]:
 		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("weekend"):

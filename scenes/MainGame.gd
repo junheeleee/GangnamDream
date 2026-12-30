@@ -8677,7 +8677,7 @@ func _chapter_four_causal_arc_id(
 		return _chapter_four_relationship_event_id(
 			"arc_y4_body_witness",
 			"arc_y4_body_witness_hyunsu")
-	if t == 167 and not father_is_passed \
+	if t == 167 and not father_is_passed and not STORY_SCHEDULER.THREE.read_week(153) \
 			and f.get("arc_y4_body_witness_seen", false) \
 			and not f.get("arc_y4_family_table_seen", false):
 		var unattached_family_id := "arc_y4_family_commitment_none"
@@ -9074,7 +9074,7 @@ func _next_arc_id(
 	if t >= 182 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("arc_daeun_wedding_day_seen", false) \
 			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-			and not f.get("arc_daeun_test_seen", false):
+			and not f.get("arc_daeun_test_seen", false) and not STORY_SCHEDULER.THREE.read_week(177):
 		return "arc_daeun_the_test"
 	# ④ 최종 선택 — 돈이냐 배우자냐. 마감 임박 또는 30억 달성 시,
 	#    아내의 믿음을 서류로 쓴 대가를 성공 엔딩보다 먼저 결산한다.
