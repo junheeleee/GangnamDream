@@ -94,6 +94,8 @@ jobs:
                tools/story_order_arrival.json tools/story_order_arrival.py \
                tools/ThreePaths*Check.* systems/ThreePaths*.gd locale/three_paths.json \
                tools/story_order_three.json tools/story_order_three.py \
+               tools/story_order_door212.json tools/story_order_door212.py \
+               systems/Door212*.gd tools/Door212Check.* locale/door212*.json \
                tools/FirstArrival*Check.* systems/FirstArrival*.gd locale/first_arrival.json \
                tools/story_order_guarantor.json tools/story_order_guarantor.py \
                tools/Guarantor*Check.* systems/Guarantor*.gd systems/ImgaScene.gd systems/ShovelScene.gd \

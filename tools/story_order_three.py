@@ -39,13 +39,19 @@ def _train_selections(records):
     return {**records, FLOOR: [153, 1]}
 
 
+def _dates(name, duration):
+    if name in ("firm_water", "firm_job") and duration == 173:
+        return [153, 157]
+    return list(DAYS)
+
+
 def check_dates(name, first, weeks):
     check_calendar(name, first, weeks)
     entries = [(w, k) for w, page in enumerate(weeks, 1) for k in page]
     dates = [(w, k) for w, k in entries if k.startswith((SAT, MON, DESK))]
-    require([w for w, _ in dates] == list(DAYS) and not OLD.intersection(k for _, k in entries)
+    require([w for w, _ in dates] == _dates(name, len(weeks)) and not OLD.intersection(k for _, k in entries)
             and dates[0][1] == (SAT if first == DAEUN else FLOOR)
-            and dates[1][1].startswith(MON) and dates[2][1].startswith(DESK),
+            and dates[1][1].startswith(MON) and (len(weeks) < 177 or dates[2][1].startswith(DESK)),
             f"{name}: lost, repeated, or obsolete Three Paths meeting")
 
 
@@ -124,13 +130,13 @@ class ThreeTrace:
         self.buttons.append(button)
 
     def _meetings(self, partner, receipts):
-        (_, sat, picked, start), (_, mon, repaired, monday), (_, desk, answer, paper) = self.live
-        train, second, button = self.buttons
-        before, after, signed = (self.flags[w] for w in DAYS)
+        (_, sat, picked, start), (_, mon, repaired, monday) = self.live[:2]
+        train, second = self.buttons[:2]
+        before, after = self.flags[153], self.flags[157]
         targets = ["father", "deal", "person"]
         missed = [v for i, v in enumerate(targets) if i != train]
         require(train in range(3) and picked == [0, 2, 1][train]
-                and all(m["partner"] == partner for m in (start, monday, paper))
+                and all(r[3]["partner"] == partner for r in self.live)
                 and start["part"] == "sat" and start["path"] == "" and before.get(SAT + "_seen")
                 and sat == (SAT if partner == "daeun" else FLOOR)
                 and _flag_group(before, SAT + "_protected_", [targets[train]])
@@ -146,6 +152,11 @@ class ThreeTrace:
                 and after.get("arc_36_unexpected_hand_seen") and after.get("arc_y4_missed_cost_seen")
                 and _flag_group(after, "arc_y4_missed_cost_repaired_", [missed[second]]),
                 f"{self.name}: Monday must repair exactly one missed meeting")
+        if len(self.live) == 2:
+            self._memories(receipts, start, None)
+            return
+        _, desk, answer, paper = self.live[2]
+        button, signed = self.buttons[2], self.flags[177]
         original = train == 1 or missed[second] == "deal"
         suffix, targets = _desk(partner, original, paper["path"])
         asked = partner == "jiyeon" and answer in (3, 4)
@@ -190,15 +201,21 @@ class ThreeTrace:
         told = len(store) == 5 and picks.get("ep4_bus") == 2 and picks.get("ep4_goal") == 0
         require(start["held"] is bool(held) and start["news"] is witness
                 and start["knows_jo"] is known and start["reason"] == self.reason
-                and (not known or start["reason"] != 50) and paper["bike"] == bicycle
+                and (not known or start["reason"] != 50)
+                and start["friend"] is bool(prior.get("arc_intro_hyunsu_seen")),
+                f"{self.name}: wrong envelope, witness, friend or reason")
+        if paper is not None:
+            require(paper["bike"] == bicycle
                 and paper["knows_sangchul"] is ("arc_y3_imga_cafe" in picks)
                 and paper["told"] is told and paper["learned"] is (picks.get("arc_invest_guidance") == 0)
                 and paper["slippers"] is (len(hill) == 3 and not prior.get("autumn_package_seen"))
-                and start["friend"] is paper["friend"] is bool(prior.get("arc_intro_hyunsu_seen"))
+                and start["friend"] is paper["friend"]
                 and paper["engaged"] is (paper["partner"] == "daeun" and bool(self.flags[177].get("daeun_married")))
                 and paper["room"] is (paper["home"] == "goshiwon_room"),
                 f"{self.name}: wrong envelope, trial, witness or memory")
         for week, m in ((153, start), (177, paper)):
+            if m is None:
+                continue
             flags = self.flags[week]
             shut = any(flags.get(k) for k in CLOSED) or (not flags.get("sangchul_used_fully")
                     and (flags.get("cut_sangchul_network") or flags.get("sangchul_network_final_use")))
@@ -209,7 +226,13 @@ class ThreeTrace:
         first, prior, spring = arrival
         last, patch = expected
         log = [r for group in final["flags"]["full_story_flow_preview"]["read_receipts"].values() for r in group]
-        require(self.logged == self.live == _rows(log) and [row[0] for row in self.live] == list(DAYS)
+        dates = _dates(self.name, patch.get("duration", 240))
+        if 177 not in dates:
+            require(final["ending_id"] == "burnout" and 177 not in self.flags
+                    and not final["flags"].get(DESK + "_seen")
+                    and not final["flags"].get("three_paths_daeun_signed"),
+                    f"{self.name}: signature after an early ending")
+        require(self.logged == self.live == _rows(log) and [row[0] for row in self.live] == dates
                 and fingerprint(self.live) == patch["stamp"], f"{self.name}: missing or changed Three Paths receipt")
         partner = "daeun" if first == DAEUN else "jiyeon" if first == CALL and [150, SEOUL, 0] in choices else ""
         self._meetings(partner, log)
@@ -229,7 +252,7 @@ class ThreeTrace:
         # the actual signature. Merely appearing in a review is not consent.
         wedding = any(k == "arc_daeun_wedding_day" for _, k, _ in choices)
         later = [w for w, k, _ in choices if k == "arc_daeun_final_choice_decision"]
-        signed = self.flags[177].get("three_paths_daeun_signed")
+        signed = self.flags.get(177, {}).get("three_paths_daeun_signed")
         require(later == ([228] if signed and wedding else []),
                 f"{self.name}: missing or unexpected second signature decision")
 

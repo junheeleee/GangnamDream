@@ -22,7 +22,9 @@ import zlib
 import full_story_policy_run as policy
 from story_order_arrival import (ArrivalTrace, apply_arrival, carry_call, spring_selections,
                                  check_controls as check_arrival_controls)
-from story_order_three import (ThreeTrace, apply_three, carry_floor, check_three_recovery,
+from story_order_door212 import (NightTrace, apply_night, carry_seat, check_night_recovery,
+                                 check_controls as check_night_controls)
+from story_order_three import (ThreeTrace, apply_three, carry_floor,
                                check_controls as check_three_controls)
 from story_order_door import DoorTrace
 from story_order_guarantor import (GuarantorTrace, carry_report, apply_guarantor,
@@ -120,7 +122,7 @@ def open_trace(folder, name):
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
             reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None,
-            autumn=None, family=None, health=None, deadline=None, weekend=None, arrival=None, three=None):
+            autumn=None, family=None, health=None, deadline=None, weekend=None, arrival=None, three=None, night=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -137,6 +139,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     spring = SpringTrace(name)
     guarantor = GuarantorTrace(name)
     visitor = ArrivalTrace(name)
+    midnight = NightTrace(name) if night is not None else None
     paths = ThreeTrace(name) if three is not None else None
     paid = []
     meetings = []
@@ -164,6 +167,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 visitor.observe(kind, week, data)
             if paths is not None:
                 paths.observe(kind, week, data)
+            if midnight is not None:
+                midnight.observe(kind, week, data)
             if visit is not None:
                 guarantor.observe(kind, week, data)
                 visit.observe(kind, week, data)
@@ -209,6 +214,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                         target = 72 if week == 170 else (73 if friday is not None else 88)
                         if three is not None:
                             target = 77 if week == 170 else 78
+                        if night is not None:
+                            target = 96 if week == 170 else 97
                         require(state["health"] == target,
                                 f"{name}: W{week} health {state['health']}, expected {target}")
                     if visit is None and name == CHASE and week in (170, 187):
@@ -269,7 +276,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
         sale = autumn is not None and name in ACQUISITIONS
         if weekend is not None and weekend["ending"] == "burnout":
             sale = False
-            require(name in ACQUISITIONS and duration == (183 if three else 181)
+            require(name in ACQUISITIONS and duration == (173 if night else 183 if three else 181)
                     and not terminal
                     and [102, "drama_startup_offer", 0] in choices
                     and [148, "health_insomnia", 0] in choices
@@ -277,7 +284,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                     and [158 if three else 159, "work_burnout_monday", 0] in choices
                     and [163 if three else 166, "drama_burnout_warning", 0] in choices
                     and [168, "arc_daeun_families_meet", 0] in choices
-                    and [175, "arc_daeun_wedding_prep", 2] in choices
+                    and ([171, "health_checkup_00", 1] if night else [175, "arc_daeun_wedding_prep", 2]) in choices
                     and state["health"] == 0
                     and not any(c[1] == "startup_acquisition_offer" for c in choices),
                     f"{name}: wrong startup or burnout history")
@@ -315,6 +322,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
         spring.verify(final, choices)
         guarantor.verify(final, weeks)
     if arrival is not None:
+        if midnight is not None:
+            three = midnight.compare(final, choices, night, three, fingerprint)
         if paths is not None:
             arrival = paths.compare(final, choices, arrival, three, fingerprint)
         visitor.compare(final, choices, arrival, fingerprint)
@@ -1150,7 +1159,7 @@ def verify(root, reference, profiles, family, controls):
                                autumn=reference["autumn"]["routes"][name],
                                family=family["campaigns"][name], deadline=friday[name],
                                weekend=reference["weekend"].get(name), arrival=reference["arrival"][name],
-                               three=reference["three"][name], paired_choices=chase if name == CHASE else None)
+                               three=reference["three"][name], night=reference["night"][name], paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
@@ -1175,7 +1184,7 @@ def verify(root, reference, profiles, family, controls):
                     fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
                     jeongseon=reference["jeongseon"]["rest"],
                     autumn=reference["autumn"]["rest"], family=family["campaigns"]["rest"], deadline=friday["rest"],
-                    paired_choices=recovered, arrival=reference["arrival"]["rest"], three=reference["three"]["rest"])
+                    paired_choices=recovered, arrival=reference["arrival"]["rest"], three=reference["three"]["rest"], night=reference["night"]["rest"])
     require(chase == recovered and not any(c[1] == "drama_burnout_warning" for c in chase),
             "different replies where no warning was offered")
     compare({"chase_rest": reference["rest"]}, {"chase_rest": other})
@@ -1196,14 +1205,14 @@ def verify(root, reference, profiles, family, controls):
                       autumn=reference["autumn"]["routes"][CHASE],
                       family=family["campaigns"][STRAIN.get(side, side)], deadline=friday[side],
                       health=hp[side], paired_choices=choices[side], arrival=reference["arrival"][side],
-                      three=reference["three"][side])
+                      three=reference["three"][side], night=reference["night"][side])
         compare({side: expected}, {side: run}, duration=length)
         endings[side] = run["ending"]
         if length == WEEKS:
             full[side] = run
-    check_three_recovery(reference, spring_selections(family["selections"]), choices, hp, endings)
+    check_night_recovery(reference, spring_selections(family["selections"]), choices, hp, endings)
     require(len(full) == 18, "missing full runs including the recovery case")
-    print("STORY_ORDER_PAIR_OK previous W166 split checked, current W217 split, both pairs finish W240")
+    print("STORY_ORDER_PAIR_OK previous W166 and W217 splits checked, current W161 calls, both pairs finish W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -1244,7 +1253,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 traces=6")
 
 
 def test_trace_formats():
@@ -1423,7 +1432,13 @@ def main():
     require(fingerprint(three) == "a6fae54b49d7129070a4afcb4f863ae2dc9be45182623964fc7e961ab5a13356", "unreviewed Three Paths recording")
     reference = apply_three(before_three, three, fingerprint)
     carry_floor(controls, reference, fingerprint)
+    before_night = reference
+    night = load(HERE / "story_order_door212.json")
+    require(fingerprint(night) == "8d26d471b3c46f50db455c3d0207e7700c0e92f3e917ae8d125a8da7e349915e", "unreviewed night recording")
+    reference = apply_night(before_night, night, fingerprint)
+    carry_seat(controls, reference, fingerprint)
     if args.self_test:
+        check_night_controls(before_night, night, fingerprint)
         check_three_controls(before_three, three, fingerprint)
         check_arrival_controls(before_arrival, arrival, fingerprint)
         check_weekend_controls(before_weekend, weekend, fingerprint)

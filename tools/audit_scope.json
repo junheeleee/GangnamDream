@@ -5638,6 +5638,8 @@
         "locale/door212*.json",
         "tools/story_order_three.py",
         "tools/story_order_three.json",
+        "tools/story_order_door212.py",
+        "tools/story_order_door212.json",
         "systems/ThreePaths*.gd",
         "tools/ThreePaths*Check.*",
         "locale/three_paths.json",
