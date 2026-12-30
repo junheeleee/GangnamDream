@@ -647,7 +647,8 @@ static func _stairs() -> Dictionary:
 	if key == "pass" and contact in [0, 1, 2]:
 		var suffix: String = ["present", "called", "missed"][contact]
 		var follow := pick("arc_y4_father_final_contact_" + suffix)
-		if follow >= 0 and follow <= (3 if contact == 2 else 2):
+		var ward := FILM.choice_receipt("arc_y4_father_crisis_contact")
+		if (ward.get("turn") == 185 and ward.has("changwon")) or (follow >= 0 and follow <= (3 if contact == 2 else 2)):
 			var memory: String = ["visit", "call", "later"][contact]
 			parts.append(memory)
 			places[memory] = "changwon_hospital_room_empty" if contact == 0 else HOME

@@ -18,6 +18,7 @@ const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
 const CASINO_CLOCKS := "casino_no_clocks"
+const CHANGWON := preload("res://systems/Changwon.gd")
 const NIGHT_DOOR := preload("res://systems/Door212.gd")
 const THREE := preload("res://systems/ThreePaths.gd")
 const ARRIVAL := preload("res://systems/FirstArrival.gd")
@@ -275,6 +276,8 @@ static func begin_chain(event_ids: Array) -> bool:
 	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
 		roots.push_front(PICNIC.ID)
 		extended = true
+	var changwon := CHANGWON.due(roots)
+	if CHANGWON.replace_root(roots,changwon): extended = true
 	var pair := NIGHT_DOOR.due()
 	if NIGHT_DOOR.prepend(roots,pair): extended = true
 	var paths := THREE.due()
@@ -308,6 +311,7 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if changwon != "": state.chain.changwon = changwon
 	if not pair.is_empty(): state.chain.door212 = NIGHT_DOOR.marked(pair)
 	if paths != "": state.chain.three_paths = paths
 	if arrival != "":
@@ -489,7 +493,7 @@ static func close_result(
 	elif pending_id != event_id:
 		return false
 	var event: Dictionary = DataRegistry.find_event(event_id)
-	var choices: Variant = _event_choices(event,THREE.owns(event_id))
+	var choices: Variant = _event_choices(event,THREE.owns(event_id),CHANGWON.owns(event_id))
 	if not choices is Array or choice_index < 0 \
 			or choice_index >= (choices as Array).size():
 		return false
@@ -532,6 +536,11 @@ static func close_result(
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 	if applied.get("december_call",false):
 		receipt.december_call = true
+	if CHANGWON.owns(event_id):
+		var saved_paths: Variant = applied.get("changwon")
+		if not CHANGWON.valid_record(event_id,GameState.turn,choice_index,saved_paths):
+			return false
+		receipt.changwon = saved_paths.duplicate()
 	if NIGHT_DOOR.owns(event_id):
 		var saved_paths: Variant = applied.get("door212")
 		if not NIGHT_DOOR.valid_record(event_id,GameState.turn,choice_index,saved_paths):
@@ -1013,6 +1022,8 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("changwon"):
+			witness.changwon = record.changwon
 		if record.has("door212"):
 			witness.door212 = record.door212
 		if record.has("three_paths"):
@@ -1045,6 +1056,7 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 		return false
 	var witness := _applied_choice_witness(event_id, choice_index, at_turn)
 	if not witness.is_empty():
+		if record.get("changwon") != witness.get("changwon"): return false
 		if record.get("door212") != witness.get("door212"): return false
 		if record.get("three_paths") != witness.get("three_paths"): return false
 		return _integer_equals(sequence, int(witness["sequence"]))
@@ -1165,12 +1177,13 @@ static func _pending_authored_follow_up(chain: Dictionary) -> String:
 		return ""
 	var last: Dictionary = closed_results.back()
 	var previous: Dictionary = DataRegistry.find_event(last["event_id"])
-	var choices := _event_choices(previous,last.has("three_paths"))
+	var choices := _event_choices(previous,last.has("three_paths"),last.has("changwon"))
 	var index := int(last["choice_index"])
 	return _follow_up_id(choices[index]) if index >= 0 and index < choices.size() else ""
 
 
-static func _event_choices(event: Dictionary, three_paths := false) -> Array:
+static func _event_choices(event: Dictionary, three_paths := false, changwon := false) -> Array:
+	if changwon: return CHANGWON.catalog(event)
 	if three_paths and not event.is_empty(): return THREE.catalog(event)
 	if is_full_run() and event.has("year_scene_year"):
 		var year_index: Variant = event.get("year_scene_year", null)
@@ -1546,7 +1559,7 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			or not record.get("expression", null) is bool:
 		return false
 	var event: Dictionary = DataRegistry.find_event(record["event_id"])
-	var choices: Variant = _event_choices(event,record.has("three_paths"))
+	var choices: Variant = _event_choices(event,record.has("three_paths"),record.has("changwon"))
 	if not choices is Array or not _bounded_integer(
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
@@ -1556,6 +1569,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
 			return false
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.has("changwon") and not CHANGWON.valid_record(record.event_id,at_turn,choice_index,record.changwon):
+		return false
 	if record.has("door212") and not NIGHT_DOOR.valid_record(record.event_id,at_turn,choice_index,record.door212):
 		return false
 	if record.has("three_paths") and not THREE.valid_record(record.event_id,at_turn,choice_index,record.three_paths):
@@ -1641,7 +1656,7 @@ static func _valid_chain(chain: Dictionary, state: Dictionary, at_turn: int) -> 
 				or _read_record(state, at_turn, actual) != record:
 			return false
 		var event: Dictionary = DataRegistry.find_event(record["event_id"])
-		var choice: Dictionary = _event_choices(event,record.has("three_paths"))[int(record["choice_index"])]
+		var choice: Dictionary = _event_choices(event,record.has("three_paths"),record.has("changwon"))[int(record["choice_index"])]
 		authored_follow_up = _follow_up_id(choice)
 		if not authored_follow_up.is_empty():
 			pending.push_front(authored_follow_up)

@@ -547,6 +547,12 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if family.has("family_choice"):
 			family_index = int(family.family_choice)
 			authored_choice = family.choices[family_index]
+	var changwon := {}
+	if current.has("changwon"):
+		changwon = preload("res://systems/Changwon.gd").advance(current, requested_index, LocaleManager.language)
+		if changwon.is_empty():
+			_fail("invalid changwon reply: %s[%d]" % [event_id, requested_index])
+			return
 	var door212 := {}
 	if current.has("door212"):
 		door212 = preload("res://systems/Door212.gd").advance(current, requested_index, LocaleManager.language)
@@ -589,6 +595,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
 				or (current.has("autumn_answers") and story.get("_current").get("autumn_answers") != answers) \
 				or (current.has("family_door") and story.get("_current").get("family_ward") != requested_index) \
+				or (current.has("changwon") and story._current.get("changwon") != changwon.changwon) \
 				or (current.has("door212") and story._current.get("door212") != door212.door212) \
 				or (current.has("three_paths") and story._current.get("three_paths") != three_paths.three_paths) \
 				or (current.has("arrival") and story._current.get("arrival") != arrival.arrival) \
@@ -635,6 +642,8 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		var committed := 0 if authored_choice.has("locker_amount") or trip_commit or autumn_commit else requested_index
 		if family_index >= 0:
 			committed = family_index
+		if current.has("changwon"):
+			committed = int(changwon.get("changwon_choice", -1))
 		if current.has("door212"):
 			committed = int(door212.get("door212_choice", -1))
 		if current.has("three_paths"):
@@ -644,6 +653,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if current.has("guarantor"):
 			committed = int(guarantor.get("guarantor_choice", -1))
 		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (current.has("changwon") and receipts[0].get("changwon") != changwon.changwon) \
 				or (current.has("door212") and receipts[0].get("door212") != door212.door212) \
 				or (current.has("three_paths") and receipts[0].get("three_paths") != three_paths.three_paths) \
 				or (current.has("arrival") and receipts[0].get("arrival") != arrival.arrival) \
@@ -667,6 +677,9 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if family_index >= 0:
 		answer.family_choice = family_index
 		answer.family_door = family.family_door
+	if current.has("changwon"):
+		answer.changwon_choice = changwon.changwon_choice
+		answer.changwon = changwon.changwon
 	if current.has("door212"):
 		answer.door212_choice = door212.door212_choice
 		answer.door212 = door212.door212

@@ -10,6 +10,10 @@ const FEE := 3000000
 
 
 static func line(key: String) -> String:
+	if key in ["visit", "call", "later"]:
+		var contact := preload("res://systems/YearOneFilm.gd").choice_receipt("arc_y4_father_crisis_contact")
+		if contact.has("changwon") and contact.get("turn") == 185:
+			key = {"visit":"visitLace", "call":"callWard", "later":"laterWard"}[key]
 	var text: String = COPY.data[key][LocaleManager.language]
 	return LocaleManager.saved_story_line(text)
 

@@ -221,6 +221,8 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		reply_id += ":autumn:" + str(current.autumn_answers)
 	if current.has("weekend"):
 		reply_id += ":weekend:" + str(current.weekend.path)
+	if current.has("changwon"):
+		reply_id += ":changwon:" + str(current.changwon.path)
 	if current.has("door212"):
 		reply_id += ":door212:" + str(current.door212.path)
 	if current.has("three_paths"):

@@ -95,6 +95,7 @@ jobs:
                tools/ThreePaths*Check.* systems/ThreePaths*.gd locale/three_paths.json \
                tools/story_order_three.json tools/story_order_three.py \
                tools/story_order_door212.json tools/story_order_door212.py \
+               systems/Changwon*.gd tools/ChangwonCheck.* locale/changwon.json \
                systems/Door212*.gd tools/Door212Check.* locale/door212*.json \
                tools/FirstArrival*Check.* systems/FirstArrival*.gd locale/first_arrival.json \
                tools/story_order_guarantor.json tools/story_order_guarantor.py \

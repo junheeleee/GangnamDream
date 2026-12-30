@@ -7808,6 +7808,9 @@ func _check_father_direct_progress() -> void:
 			GameState.cast["father"]["stage"] = "hospitalized"
 			var root_id := "arc_father_passing"
 			_expect(FULL_STORY_FLOW.begin_chain([root_id]), "W188 could not open exact root chain")
+			# This fixture resumes a pre-Changwon platform or meeting chain.
+			# New two-choice endings are exercised separately in ChangwonCheck.
+			GameState.flags[FULL_STORY_FLOW.STATE_KEY].chain.erase("changwon")
 			GameState.pending_story_queue = [root_id]
 			GameState.story_return_scene = "res://scenes/MainGame.tscn"
 			if not await _spawn_full_story_fixture():

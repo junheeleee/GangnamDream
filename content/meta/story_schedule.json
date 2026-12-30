@@ -1,6 +1,17 @@
 {
   "schema_version": 1,
   "slots": {
+    "changwon": [
+      {"id":"arc_father_call_on_ktx_number","weeks":[174,174],"priority":10,"when":{"full_run":true,"changwon":true,"none":["arc_father_call_on_ktx_seen"],"all":["arc_father_03_seen","arc_father_medication_seen"]}},
+      {"id":"arc_y4_bill_night","weeks":[181,181],"priority":20,"when":{"full_run":true,"changwon":true,"none":["arc_y4_bill_night_seen"]}},
+      {"id":"arc_y4_bill_night_jiyeon","weeks":[181,181],"priority":30,"when":{"full_run":true,"changwon":true,"none":["arc_y4_bill_night_seen"]}},
+      {"id":"arc_y4_bill_night_unattached","weeks":[181,181],"priority":40,"when":{"full_run":true,"changwon":true,"none":["arc_y4_bill_night_seen"]}},
+      {"id":"arc_y4_father_crisis_contact","weeks":[185,185],"priority":50,"when":{"full_run":true,"changwon":true,"none":["arc_y4_father_crisis_contact_seen"],"all":["arc_y4_bill_night_seen"]}},
+      {"id":"arc_y4_father_crisis_stabilized","weeks":[188,188],"priority":60,"when":{"full_run":true,"changwon":true,"none":["arc_father_passing_seen"]}},
+      {"id":"arc_father_passing","weeks":[188,188],"priority":70,"when":{"full_run":true,"changwon":true,"none":["arc_father_passing_seen"]}},
+      {"id":"arc_year4_close","weeks":[192,192],"priority":80,"when":{"full_run":true,"changwon":true,"none":["arc_year4_close_seen"]}},
+      {"id":"arc_year4_close_father_passed","weeks":[192,192],"priority":90,"when":{"full_run":true,"changwon":true,"none":["arc_year4_close_seen"]}}
+    ],
     "door212": [
       {"id":"arc_36_body_signal","weeks":[161,161],"priority":10,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}},
       {"id":"arc_y4_body_witness","weeks":[161,161],"priority":20,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}},

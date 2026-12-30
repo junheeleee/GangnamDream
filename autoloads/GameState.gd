@@ -2595,6 +2595,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const CHANGWON := preload("res://systems/Changwon.gd")
+	if event.has("changwon") or CHANGWON.owns(event.get("id","")):
+		if not CHANGWON.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	const NIGHT_DOOR := preload("res://systems/Door212.gd")
 	if event.has("door212") or NIGHT_DOOR.owns(event.get("id","")):
 		if not NIGHT_DOOR.can_commit(event,authored_choice,LocaleManager.language):
@@ -2916,6 +2920,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("changwon"):
+		event_entry.changwon = event.changwon.duplicate()
 	if event.has("door212"):
 		event_entry.door212 = event.door212.duplicate()
 	if event.has("three_paths"):

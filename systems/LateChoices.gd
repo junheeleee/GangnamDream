@@ -134,6 +134,10 @@ static func train_reply(allow_follow_only := false) -> String:
 	var call := _read("arc_father_call_on_ktx_number",174,174,2)
 	var heard := _read("arc_y4_father_call_answered_on_ktx",174,174,3)
 	var missed := _read("arc_y4_father_call_missed_on_ktx",174,174,4)
+	if call >= 0 and heard < 0 and missed < 0:
+		var train := P.FILM.choice_receipt("arc_father_call_on_ktx_number")
+		if train.has("changwon"):
+			return "heardRiver" if call == 0 else "missedRiver"
 	# The station used to read just the follow-up. Keep that path for an
 	# older log with no dial entry, never for a conflicting or invalid dial.
 	if allow_follow_only and call < 0 and P.FILM.choice_receipt("arc_father_call_on_ktx_number").is_empty():
