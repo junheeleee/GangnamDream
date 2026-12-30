@@ -33,7 +33,7 @@
 | [x] | 109~112 및 부산행 | [괜찮아요 열한 번](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_daeun.json)의 맡은 돈, [편도표](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_jiyeon.json), [돗자리](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/plain-korean/y3_love_alone.json). 지연은 수정본이 지정한 기존 한도원건설 기사와 두 사람의 대화를 잇는다. [분기와 옛 저장](#109112주와-부산행) | 841·838 |
 | [x] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep2.json) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep3.json)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
 | [x] | 133~144 | [값](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json). 카페에서 한 대답과 목욕탕에서 아버지에게 한 말을 함께 확인한다. | 833·845 |
-| [~] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
+| [x] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
 | [ ] | 161~177 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md). 부산과 서울에서 도울 수 있는 사람을 구분한다. 174주 휴식, 177주 원본과 빈칸, 상대의 동의를 확인한다. | 836·846 |
 | [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 다녀온 사람과 못 간 사람, 188주 생존과 사별, 190주 약속과 192주 결과를 대조한다. | 833·845 |
 | [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)의 아직 갚지 않은 500원 또는 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
@@ -296,7 +296,7 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 148~152주 먼저 도착한 사람
 
-[x] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행은 「세 갈래」까지 반영한 뒤 닫는다.
+[x] [다섯 언어 181칸](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json)과 [배치 메모](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [13절](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)을 102b42e39로 맞췄다. 148~157주 행에는 177주에 받는 서류와 대답까지 포함한다.
 
 원고 번호는 `locale/first_arrival.json`의 `y4_1_` 뒤 세 자리다. 일정표 `first_arrival`에서 148주 첫 만남을 고른다. 150주에는 이 판에서 읽은 첫 만남의 기록과 현재 관계를 함께 확인한다. 옛 사건을 읽던 중이거나 결과를 저장한 판에는 새 장면 표시가 없어 그대로 이어진다.
 
@@ -321,7 +321,7 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 
 ## 153주 토요일, 157주 월요일과 177주 저녁 「세 갈래」
 
-[~] [원고 259칸](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json)과 [14절](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md) 모두 7854168fe를 쓴다. 번호는 `locale/three_paths.json`에서 `y4_2_` 다음 세 자리다. `story_schedule.json`의 `three_paths`와 저장한 선택 기록으로 세 날짜를 잇는다. 기존 장면을 읽던 도중에 불러오면 원래 선택지로 이어진다.
+[x] [원고 259칸](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json)과 [14절](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md) 모두 7854168fe를 쓴다. 번호는 `locale/three_paths.json`에서 `y4_2_` 다음 세 자리다. `story_schedule.json`의 `three_paths`와 저장한 선택 기록으로 세 날짜를 잇는다. 기존 장면을 읽던 도중에 불러오면 원래 선택지로 이어진다.
 
 | 원고 | 본편에서 읽는 곳 | 확인할 선택과 결과 |
 |---|---|---|
@@ -332,17 +332,21 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 | 2-라 20분 071~076 | 021의 결과 | 서울에서 계속 만나기로 한 지연이 네 시에 도착한다. |
 | 2-마 자기 차례 077~082 | 022의 결과 | 혼자 병원에 간다. 현수를 모르면 014를 읽지 않는다. |
 | 3 월요일 083~102 | 157주 `arc_36_unexpected_hand`, `_person_deal`, `_father_deal` | 놓친 두 자리의 사정만 읽고 한 곳을 고른다. 다은에게 못 갔다면 089에서 직원이 전한다. 095로 뒤늦게 27층을 찾으면 서류만 달라지고 수고비는 없다. |
-| 4-가 자리 하나 103~120 | 177주 `arc_y4_borrowed_name` 및 관계별 변형의 상철 사무실 | 「임가」에서 이용하거나 진실을 묻고 이후 끊지 않은 판만 상철을 만난다. 약혼 여부로 112와 113을 가른다. |
+| 4-가 자리 하나 103~120 | 177주 `arc_y4_borrowed_name` 및 관계별 변형의 상철 사무실 | 「임가」에서 상철을 이용하거나 일을 묻어 두기로 했고 이후에도 연락을 끊지 않은 판만 상철을 만난다. 약혼 여부로 112와 113을 가른다. |
 | 4-나 빈칸 121~136 | 같은 날 조 이사의 27층 | 신고, 용서, 상환, 절연, 만난 적 없는 판에는 조 이사가 서류를 준다. 136 뒤에 119 또는 120만 붙인다. |
 | 5-가 다은의 이름 137~174 | `arc_y4_borrowed_name`, `_document_gap` | 원본이면 사본을 받는다. 요약이면 원본을 요구한다. 민준 혼자 신청하거나 거두거나 다은에게 가져갈 수도 있다. |
 | 5-나 지연의 이름 175~188 | `_jiyeon`, `_jiyeon_document_gap` | 같은 복사기와 원본 요구, 금액 축소, 철회 대사는 14절에 따라 한 번 번역한 문장을 다시 쓴다. 지연에게 가져가면 다음 질문을 받기 전까지 정산하지 않는다. |
 | 6-가 식탁 189~211 | 173 또는 174를 고른 결과 | 고시원이면 다은의 방이다. 근무표에 이름을 쓰던 날 들은 말에 맞춰 196·199와 197·200 중 한 쌍을 쓴다. 자석은 그대로다. |
 | 6-나 유리문 212~239 | 187 또는 188 이후 225와 228 | 알고 왔다고 답했는지 몰랐다고 했는지 따로 남긴다. 영수증에 따라 230, 231 또는 둘 다 생략한다. 지연의 이름은 끝까지 빈칸이다. |
-| 4-다 이름 두 칸 240~258 | `_self` 또는 `_document_gap` | 현수를 모르는 판은 247, 철회하면 257로 간다. 요약을 받은 판만 258을 선택할 수 있다. |
+| 4-다 이름 두 칸 240~258 | `_self` 또는 `_document_gap` | 현수를 모르는 판은 247, 철회하면 257로 간다. 요약을 받은 판만 258을 선택할 수 있다. 249로 신청하면 원본과 요약 모두 181주에 접수번호를 기억한다. |
 
 - 증인 전화는 153주 뒤에도 올 수 있다. 016의 1심 선고는 신고·체포 기록과 153주 전 증인 전화 응답이 모두 있어야 보여 준다. 늦은 전화는 유지한다.
 - 177주에 다은이 직접 서명한 판만 `three_paths_daeun_signed`를 남기고 3천만 원을 한 번 받는다. 5년 차 이름 해지 비용은 3천6백만 원으로 정했다. 해지는 5년 차 첫 편에서만 처리한다. 어머니 통장은 이 돈과 무관하며 잔액과 자산에 더하지 않는다.
 - 167주 식탁에서 같은 약속을 다시 고르는 일과 182주 이후 옛 서류 제안은 새로 읽은 기록이 있을 때만 막는다. 2년 차 `arc_sangchul_mirror`는 다른 시기의 장면이므로 그대로 둔다.
+- `y4three/ui/display-final`과 `ui/report-final`에서 18가지 상황을 다섯 언어로 확인했다. 앞선 주차는 준비한 기록을 쓰고 153·157·177주는 실제 선택과 결과 화면을 거쳤다. 259칸이 각 언어에서 모두 나왔고 본문 4,295회, 버튼 805회, 저장과 복원 570회를 대조했다. 960×600, 1280×720, 1280×800에서 큰 글씨와 키보드·가상 패드를 썼다. 낮은 멘탈, 언어 변경과 기본 이름 화면은 `ui/STATUS.md`의 별도 7판이다.
+- `ThreePathsCheck`가 다섯 언어에서 선택과 복원 250건을 확인했다. 혼자 요약을 보고 신청한 판의 접수 기록을 고쳐 `filing-fixed`에서 재확인했다. 봉투를 건넨 세 경우와 숨긴 경우는 109주 결산을 그대로 써서 `envelope-check`에서 확인했다.
+- `y4three/order/evidence.tsv`에서 같은 20경로의 152주까지 사건·선택·체력·멘탈이 같았다. 다은 7판, 지연 7판, 혼자 6판이다. 181주 돌봄 선택이 달라진 두 판은 188주에 아버지가 돌아가셨다. 217주에 처음 다른 답을 고른 두 판은 모두 240주를 마쳤다.
+- `db2ffd67f`에서 18판이 240주에 도착했고 창업 두 판은 183주 정산 뒤 과로로 끝났다. `y4three/confirm.log`에서 옛 저장 23개도 열었다. 이후 109주 봉투 기록을 같은 상수로 읽고 167주 가족 약속의 옛 저장 조건을 모의 검사에 반영했다. `y4three/check-union`에서 변경 범위에 해당하는 검사 175개가 모두 통과했다.
 
 ## 완성 뒤
 
