@@ -160,6 +160,12 @@ func _paper(lang: String) -> bool:
 				if GameState.flags.get(A.JIYEON_LIED,false) != (who == "jiyeon" and i == 4): return false
 				if GameState.event_log.back().has("contract_terms"): return false
 				var filed: bool = i == (0 if who == "" else 1)
+				if GameState.flags.get("arc_y4_borrowed_name_own_name_counteroffer",false) != (filed and who == ""):
+					failure += " solo filing " + id
+					return false
+				if GameState.flags.get("arc_y4_borrowed_name_reduced_to_self",false) != (filed and who != ""):
+					failure += " reduce " + id
+					return false
 				var paper := preload("res://systems/LateChoices.gd")._paper()
 				if paper != ("filed" if filed else "three_paths"):
 					failure += " paper " + paper

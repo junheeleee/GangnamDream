@@ -175,7 +175,11 @@ static func _choice(catalogue: Array, row: int, index: int) -> Dictionary:
 			choice.flags.append("made_time_for_father" if row == 18 else "delayed_father_visit")
 			choice.effects = visit.effects.duplicate()
 			if row == 19: choice.effects.money = FLOOR_FEE
-	if row in [157,181]:
+	# Solo applications get a filing number even with only the summary.
+	# Reusing the old incomplete form would record a couple's reduction.
+	if row == 249:
+		choice.flags = ["arc_y4_borrowed_name_seen","arc_y4_borrowed_name_own_name_counteroffer"]
+	elif row in [157,181]:
 		choice.flags = ["arc_y4_borrowed_name_seen","arc_y4_borrowed_name_reduced_to_self"]
 	choice.erase("result_paragraph_backgrounds")
 	return choice
