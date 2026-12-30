@@ -1,6 +1,7 @@
 extends RefCounted
 ## W161. The legacy W164 menu can be a second root if Hyunsu never met
 ## the player. Previously opened chains never receive this episode marker.
+const CLINIC_FLAG := "door212_clinic"
 const P := preload("res://systems/Door212Pages.gd")
 const STAGE := preload("res://systems/Door212Stage.gd")
 const FACT := preload("res://systems/ThreePathsFacts.gd")
@@ -144,7 +145,7 @@ static func _menu(id: String, m: Dictionary, lang: String) -> Dictionary:
 		if outcome.visit:
 			choice.effects.money = -P.NIGHT_FEE
 			choice.flags.append("went_to_hospital")
-			choice.flags.append("door212_clinic")
+			choice.flags.append(CLINIC_FLAG)
 		if view.options[picked] == 129: choice.flags.append("door212_told_father")
 	event.choices = DataRegistry.find_event(id).choices.duplicate(true)
 	event.choices[target] = choice
