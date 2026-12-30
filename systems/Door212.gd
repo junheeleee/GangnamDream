@@ -134,6 +134,13 @@ static func _menu(id: String, m: Dictionary, lang: String) -> Dictionary:
 	if id != TRAIN:
 		choice.flags = ["arc_y4_body_witness_seen","arc_y4_body_chose_"+["care","deadline","alone"][target]]
 		if target != 0: choice.flags.append("ignored_body")
+		# The former three outcomes now become known only after the last reply.
+		# Resolve one of them, without charging for a meal or a second exam.
+		var stop := FILM.choice_receipt(TRAIN)
+		var rested: bool = stop.get("turn") == 161 and stop.get("choice_index") == 1
+		var effect_index := 0 if outcome.visit else (1 if rested else 2)
+		var prior: Dictionary = DataRegistry.find_event(TRAIN).choices[effect_index].effects
+		choice.effects = {"health":prior.health,"mental":prior.mental}
 		if outcome.visit:
 			choice.effects.money = -P.NIGHT_FEE
 			choice.flags.append("went_to_hospital")

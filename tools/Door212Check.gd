@@ -130,6 +130,8 @@ func _run_night(lang: String, who: String, step: int, dawn: int, father: int) ->
 	var roots := [A.TRAIN,"health_checkup_00"]
 	if not F.begin_chain(roots) or roots != [A.TRAIN,id] or not F.valid_session(): return false
 	if not _answer(A.TRAIN,[step%2],step%2) or GameState.money != 1000000: return false
+	GameState.health = 50
+	GameState.mental = 50
 	var path := [step]
 	if step != 0: path.append(dawn)
 	elif who != "daeun": path.append_array([0,0])
@@ -138,6 +140,10 @@ func _run_night(lang: String, who: String, step: int, dawn: int, father: int) ->
 	var treated := step == 0 or dawn == 0 or father == 0
 	failure += " payment"
 	if GameState.money != 1000000 - (62000 if treated else 0): return false
+	var condition := [55,48] if treated else ([53,53] if step%2 == 1 else [45,47])
+	if GameState.health != condition[0] or GameState.mental != condition[1]:
+		failure += " vitals %s vs %s" % [[GameState.health,GameState.mental],condition]
+		return false
 	if GameState.flags.get("door212_clinic",false) != treated or GameState.flags.get("door212_told_father",false) != (father == 0): return false
 	if not GameState.flags.get("arc_y4_body_chose_"+["care","deadline","alone"][step],false): return false
 	if GameState.flags.get("ignored_body",false) != (step != 0): return false
