@@ -34,8 +34,8 @@
 | [x] | 114~132 | [삽](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep2.json) 장면 2에서 눈이 녹아 삽이 드러나자 둘이 뒷산 낙엽송 세 그루 밑에 다시 묻었던 일을 떠올린다. 그 기억을 먼저 보여 주고 재혁을 찾아갈지 증거로 불러낼지 고른다. [임가](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep3.json)에서는 명함이 없어도 기사와 중개업소 기록을 확인할 수 있다. | 833·846 |
 | [x] | 133~144 | [값](https://github.com/junheeleee/GangnamDream/blob/3bbf2787ced049d48e55fc2bb75665ba9c74392e/docs/queue_backlog/plain-korean/y3_ep4.json). 카페에서 한 대답과 목욕탕에서 아버지에게 한 말을 함께 확인한다. | 833·845 |
 | [x] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
-| [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 174주 기차와 177주 서류의 순서 대조는 다음 행에 남긴다. | 836·846 |
-| [ ] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
+| [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
+| [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
 | [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)의 아직 갚지 않은 500원 또는 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
 | [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
@@ -366,6 +366,29 @@ ORDER-833 설정 확인 범위는 `assets/CHARACTER_VISUAL_BIBLE.md`, `docs/{STO
 `Door212Check`는 다섯 언어 540회에 걸쳐 마지막 응답, 저장 복원, 중복 적용 거절과 진료비를 확인했다. `y4door/ui/matrix.log`와 `display.log`는 앞선 기록을 준비한 뒤 161주 본편 화면에서 가상 패드, Enter, Space로 진행한 50판이다. 960×600, 1280×720, 1280×800의 큰 글씨로 언어마다 141칸을 모두 확인했다. 원고와 대조한 표시 3,235건과 저장 복원 360회에서 차이가 없었다.
 
 db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 160주까지 이전 판과 같은 사건과 선택을 확인했다. 18판은 240주까지 4,099건을 대조했다. 창업을 계속한 두 판은 163주 경고 뒤 171주 검진을 미뤘고, 이전 183주보다 이른 173주에 과로로 끝났다. 두 판 모두 177주 서명 기록은 없다. 현수를 모르는 두 경로는 별도로 다섯 언어에서 지연과의 통화 또는 혼자 119에 전화하는 선택까지 확인했다.
+
+## 174~192주 창원
+
+원고는 65e507327의 16절과 `y4_ep4.json`이다. 다섯 언어 203칸을 `locale/changwon.json`에 그대로 넣었다. 새로 열린 주에만 `changwon` 기록이 붙는다. 이미 열려 있던 승강장·회의실 등은 이전 진행 방식으로 복원한다.
+
+| 장면과 원고 번호 | 본편 위치 | 화면과 기록에서 확인한 내용 |
+|---|---|---|
+| 1 23초 000~028 | 174주 `arc_father_call_on_ktx_number` | 전화를 걸거나 손을 뗀다. 175주 환승과 177주 연락처에서 두 답을 구별한다. |
+| 9월 서류 | 177주 `arc_y4_borrowed_name`과 변주 | 174주 기차와 181주 병동 사이에 「세 갈래」 서류와 서명 결과를 읽는다. |
+| 2 밤 열한 시 사십칠 분 029~056 | 181주 `arc_y4_bill_night`, `_jiyeon`, `_unattached` | 병원비 487,300원, 병동 전화, 야간진료 순으로 보여 준다. 병동 전화만 인계로 기록한다. 저장 번호는 차례대로 0·2·1이다. |
+| 3 병동에서 온 문자 057~068 | 185주 `arc_y4_father_crisis_contact` | 기차·전화·거절 중 하나를 고른다. 병실에서 다시 답해도 승차권 58,000원은 한 번만 빠진다. |
+| 4-가 두드리는 소리 069~090 | 기차를 택한 뒤 병실 | 081~083에 `y4_shoelace`를 보여 준다. 손을 잡거나, 문 앞에 있었다고 말하거나, 호흡을 맞춘다. 2년 차 방문에 맞춰 087·088이 갈린다. |
+| 4-나 끊지 마라 091~103 | 즉시 통화 결과 | 47분 12초 동안 기다린 기록을 남긴다. |
+| 4-다 5분 104~108 | 거절 결과 | 문자에 답한 시간과 두 시간 뒤의 전화를 구별한다. |
+| 5-가 세면대까지 109~132 | 188주 `arc_y4_father_crisis_stabilized` | 첫 답은 밤 전화, 둘째는 검사 동행이다. 112는 신발을 산 판에만 보인다. |
+| 5-나 숫자 133~163 | 188주 `arc_father_passing` | 첫 답은 첫차, 둘째는 계약이다. 141은 8월에 전화한 판, 143·144는 신발을 산 판에만 나온다. |
+| 5-다 방명록 164~178 | 사별 두 답의 공통 뒷부분 | 연인이나 현수, 경찰서 동행, 상철과 만난 일과 목욕탕 대답을 구별한다. 계약한 판에만 화환이 보인다. |
+| 6 12월 31일 179~202 | 192주 `arc_year4_close`, `_father_passed` | 세 답 모두 통화와 199의 법원 우편으로 이어진다. 강남에 거주하는 판은 192를 쓴다. |
+
+`arc_father_medication`과 `_chapter_four_father_outcome_id`는 유지했다. 약 확인, 병실 이동, 병동 인계 중 둘 이상이면 고비를 넘긴다. 185주의 연락 방법은 판정에 쓰지 않는다.
+
+- `ChangwonCheck`의 260건과 `y4changwon/ui/report.log`의 실제 화면 110경로, 언어 전환 10경로를 확인했다. 표시된 본문·선택지 2185건을 대조하고 저장 284회와 언어 전환 24회를 거쳤다. 시험용 기록으로 장면을 열고 패드·Enter·Space로 진행했다. 첫 연말 필기 검사는 필기 동작을 빠뜨려 수정한 뒤 재실행했다.
+- 6f8d8fb88에서 옛 저장 23개와 20경로를 재검사했다. 173주까지 이전과 같은 장면·선택·체력·멘탈을 확인했다. 창업 두 경로는 173주에 끝났고 나머지 18경로는 240주까지 4,084건을 대조했다. 화면에서 누른 답과 저장 번호를 따로 비교했다. 177주 서명과 188주 생사, 192주 두 통화와 세 답을 함께 검사했다. 영향 검사 165종을 통과했다.
 
 ## 완성 뒤
 
