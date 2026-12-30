@@ -281,6 +281,8 @@ class Job(dict):
 
 class State:
     def __init__(s):
+        # Legacy flow has no FullStoryFlow receipt for the March visit.
+        s.three_paths_saturday = False
         s.t = 0; s.age = 33; s.flags = {
             # Representative A/B traces take the week-one Secure Work route.
             # Non-application causality is locked by the Godot runtime checks.
@@ -1304,7 +1306,7 @@ def chapter_four_causal_event(S):
         return chapter_four_relationship_event(
             S, "arc_y4_body_witness",
             "arc_y4_body_witness_hyunsu")
-    if t == 167 and not father_death_is_monotonic(S) \
+    if t == 167 and not father_death_is_monotonic(S) and not S.three_paths_saturday \
             and f.get("arc_y4_body_witness_seen") \
             and not f.get("arc_y4_family_table_seen"):
         unattached_id = "arc_y4_family_commitment_none"
@@ -2426,6 +2428,16 @@ if not CHAPTER5_FINALE_DIRECT_SOURCE_OK:
     print("  ✗ M56~M60 direct StoryMode ingress/AP 비재질문/ending release 소스 계약")
 else:
     print("  ✓ M56~M60 direct StoryMode ingress·AP 재질문 0·W240 canonical release")
+
+# The old family table is still reachable when resuming a legacy game.
+table_state = State()
+table_state.t = 167
+table_state.flags["arc_y4_body_witness_seen"] = True
+legacy_table = chapter_four_causal_event(table_state)
+table_state.three_paths_saturday = True
+if legacy_table != "arc_y4_family_commitment_none" or chapter_four_causal_event(table_state):
+    fail += 1
+    print("  ✗ 167주 옛 가족 약속과 환승역의 약속이 겹치거나 사라짐")
 
 alive_father_state = State()
 damaged_father_states = []
