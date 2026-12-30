@@ -5,6 +5,7 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const SPEECH := preload("res://systems/JiyeonSpeech.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const AUTUMN := preload("res://systems/AutumnMeetings.gd")
+const WEEKEND := preload("res://systems/DaeunWeekendScene.gd")
 const COST := preload("res://systems/YearThreeFilm.gd")
 const HISTORY := preload("res://systems/FamilyDoorHistory.gd")
 const INVITATION := preload("res://systems/CasinoInvitation.gd")
@@ -92,7 +93,7 @@ static func stamp(part: String) -> Dictionary:
 	var m := {"part":part, "path":"", "partner":partner(),
 		"home":ImageRegistry._housing_background_id(GameState.housing), "job":str(GameState.current_job.get("id",""))}
 	if part != "desk":
-		m.held = f.get("daeun_envelope_held", false) and not VISITS.any_flag([
+		m.held = f.get(WEEKEND.HELD, false) and not VISITS.any_flag([
 			"daeun_envelope_mother", "daeun_envelope_bus", "daeun_envelope_door"])
 	if part == "mon":
 		# The original menu listed the last two options in reverse order.

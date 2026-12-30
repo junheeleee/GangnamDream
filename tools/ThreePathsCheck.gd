@@ -111,10 +111,11 @@ func _march(lang: String) -> bool:
 			_at(153,lang)
 			_partner(who)
 			GameState.mental = 90
-			GameState.flags.daeun_envelope_held = true
+			for flag in A.FACT.WEEKEND._settlement("00011").flags:
+				GameState.flags[flag] = true
 			var first := A.SAT + ("" if who == "daeun" else "_deal_only")
 			var before := A.FACT.stamp("sat")
-			if before.partner != who or not _start(first) or not _answer(first,[line],[0,2,1][line]):
+			if not before.held or before.partner != who or not _start(first) or not _answer(first,[line],[0,2,1][line]):
 				return false
 			if GameState.money != 1000000 + (A.FLOOR_FEE if line == 1 else 0): return false
 			var memory := preload("res://systems/AfterChoice.gd").saturday_memory()
@@ -174,6 +175,16 @@ func _paper(lang: String) -> bool:
 
 
 func _earlier() -> bool:
+	failure = "mother passbook"
+	for path in ["0000","00010","000110","00011"]:
+		_at(153,"ko")
+		_partner("daeun")
+		var settled := A.FACT.WEEKEND._settlement(path)
+		for flag in settled.flags: GameState.flags[flag] = true
+		var m := A.FACT.stamp("sat")
+		var hidden: bool = path == "00011"
+		if m.held != hidden or P.page(m).endings[2].has(66) != hidden: return false
+		if settled.effects.money != -A.FACT.WEEKEND.FARE: return false
 	failure = "old records"
 	for week in [153,157]:
 		_at(week,"ko")
