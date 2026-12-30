@@ -69,7 +69,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	# A fixed transfer or guarantee belongs to the last question, never
 	# to a preliminary reply sharing its event ID. In particular the two
 	# texts before the three guarantee decisions have no third button.
-	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival")) \
+	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival") or current.has("three_paths")) \
 			and current.choices[0].has("scene_prompt"):
 		var visible: Array[int] = []
 		for button in _visible_choice_buttons(story):
@@ -92,12 +92,12 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		_ensure_policy_seed()
 		var seed_key := _policy_rng.seed + str(current.deadline.path).length()
 		return visible_indices[posmod(seed_key,visible_indices.size())]
-	if (current.has("guarantor") or current.has("arrival")) and not visible_indices.is_empty():
+	if (current.has("guarantor") or current.has("arrival") or current.has("three_paths")) and not visible_indices.is_empty():
 		# Keep retries stable without consuming rolls for later unrelated events.
 		_ensure_policy_seed()
 		var base := _policy_rng
 		_policy_rng = RandomNumberGenerator.new()
-		_policy_rng.seed = base.seed + hash([event_id, str(current.arrival.path if current.has("arrival") else current.guarantor.path)])
+		_policy_rng.seed = base.seed + hash([event_id, str(current.three_paths.path if current.has("three_paths") else (current.arrival.path if current.has("arrival") else current.guarantor.path))])
 		var response := super(current, visible_indices)
 		_policy_rng = base
 		return response
