@@ -117,7 +117,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
 - KO/EN 사건: 각각 131파일 · 1895건, ID 일치
-- 패키지 사건: 1895건 · 현재 shipping 사건: 1830건 · author-only reference 원고: 65건
+- 패키지 사건: 1895건 · 현재 shipping 사건: 1831건 · author-only reference 원고: 64건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 499장 · source raster: 628장
 - 게임 pack 대상 raster: 620장 · ImageRegistry 외부 pack 대상: 121장
