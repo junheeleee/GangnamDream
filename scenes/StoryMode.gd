@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const NIGHT_DOOR := preload("res://systems/Door212.gd")
 const THREE := preload("res://systems/ThreePaths.gd")
 const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const GUARANTOR := preload("res://systems/GuarantorStory.gd")
@@ -3047,6 +3048,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("door212"):
+		resume_context.door212 = _current.door212.duplicate()
 	if _current.has("three_paths"):
 		resume_context.three_paths = _current.three_paths.duplicate()
 	if _current.has("arrival"):
@@ -4278,6 +4281,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
+	if not _read_only_replay and NIGHT_DOOR.owns(id):
+		return NIGHT_DOOR.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and THREE.owns(id):
 		return THREE.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and ARRIVAL.owns(id):
@@ -4337,6 +4342,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("door212") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return NIGHT_DOOR.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("three_paths") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -4561,7 +4570,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		source = YEAR_FIVE.result(id, idx, source)
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
-		if not _current.has("three_paths"):
+		if not _current.has("three_paths") and not _current.has("door212"):
 			source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = LATER_OUTINGS.result(id, idx, source, _current.get(JIYEON_SPEECH.TICKET, false))
 		if id == YEAR_ONE_CONTINUITY.RACE_WARNING and idx == 1:
@@ -5168,6 +5177,8 @@ func _refresh_continue_hint_text() -> void:
 		_continue_hint.text = _advance_legend()
 
 func _direct_continue_choice_index() -> int:
+	if _current.has("door212") and NIGHT_DOOR.P.tapping(_current.door212):
+		return -1
 	if _pending_after_result or _is_chapter_card \
 			or bool(_current.get("timed", false)):
 		return -1
@@ -12468,9 +12479,13 @@ func _advance_prompt(next: Dictionary, index: int) -> void:
 	_current_transition_mode = "explicit_move" if _resolve_story_background_id(next.background) != _event_background_id else ""
 	_current = next
 	EventManager.current_event = _current
-	AudioManager.play("ink_confirm", -6.0)
+	if not next.has("door212") or next.door212.path not in ["0k","0kk"]:
+		AudioManager.play("ink_confirm", -6.0)
 	AudioManager.play_haptic(&"commit_choice")
 	_render_current()
+	if next.has("door212") and NIGHT_DOOR.P.tapping(next.door212):
+		_complete_typing()
+		_show_choices()
 
 
 func _on_choice(idx: int):
@@ -12485,15 +12500,18 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths"):
+	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths") or _current.has("door212"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
 		var kind := "three_paths" if _current.has("three_paths") else ("arrival" if _current.has("arrival") else "guarantor")
-		var episode: GDScript = {"three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
+		if _current.has("door212"): kind = "door212"
+		var episode: GDScript = {"door212":NIGHT_DOOR, "three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
 		var key := kind + "_choice"
 		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():
 			return
+		if kind == "door212" and NIGHT_DOOR.P.tapping(_current.door212):
+			AudioManager.play("box_land", -13.0 if _current.door212.path == "0" else -4.0)
 		if not next.has(key):
 			_advance_prompt(next,idx)
 			return

@@ -43,6 +43,10 @@ func prepare(frame, section: Array, shot: Dictionary) -> void:
 		_source = key
 		_cue = ""
 		match shot.detail:
+			"door_latch":
+				_cue = "door_latch"
+			"door_pair":
+				_cue = "box_land"
 			"slides":
 				_cue = "slides_walk" if int(section[1]) == 4 else "slides_turn"
 			"approaching_slides":
@@ -74,6 +78,12 @@ func enter(frame, live: bool) -> void:
 			_voice = AudioStreamPlayer.new()
 			frame.add_child(_voice)
 		AudioManager.play_on(_voice, _cue, CUE_DB.get(_cue,-1.0))
+		if _cue == "box_land":
+			_voice.volume_db -= 8.0
+			var initial := _source
+			frame.get_tree().create_timer(0.22).timeout.connect(func():
+				if _source == initial and is_instance_valid(_voice):
+					AudioManager.play_on(_voice,"box_land",-9.0))
 		if fall:
 			# Give the recorded tabletop tumble a lower, heavier impact.
 			_voice.pitch_scale = 0.74

@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "slots": {
+    "door212": [
+      {"id":"arc_36_body_signal","weeks":[161,161],"priority":10,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}},
+      {"id":"arc_y4_body_witness","weeks":[161,161],"priority":20,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}},
+      {"id":"arc_y4_body_witness_jiyeon","weeks":[161,161],"priority":30,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}},
+      {"id":"arc_y4_body_witness_hyunsu","weeks":[161,161],"priority":40,"when":{"full_run":true,"door212":true,"none":["arc_36_body_signal_seen","arc_y4_body_witness_seen"]}}
+    ],
     "three_paths": [
       {"id":"arc_y4_three_promises","weeks":[153,153],"priority":10,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_three_promises_seen"]}},
       {"id":"arc_y4_three_promises_deal_only","weeks":[153,153],"priority":20,"when":{"full_run":true,"three_paths":true,"none":["arc_y4_three_promises_seen"]}},

@@ -18,6 +18,7 @@ const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
 const CASINO_CLOCKS := "casino_no_clocks"
+const NIGHT_DOOR := preload("res://systems/Door212.gd")
 const THREE := preload("res://systems/ThreePaths.gd")
 const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const GUARANTOR := preload("res://systems/GuarantorStory.gd")
@@ -274,6 +275,8 @@ static func begin_chain(event_ids: Array) -> bool:
 	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
 		roots.push_front(PICNIC.ID)
 		extended = true
+	var pair := NIGHT_DOOR.due()
+	if NIGHT_DOOR.prepend(roots,pair): extended = true
 	var paths := THREE.due()
 	if THREE.replace_root(roots,paths): extended = true
 	var arrival := ARRIVAL.due()
@@ -305,6 +308,7 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if not pair.is_empty(): state.chain.door212 = NIGHT_DOOR.marked(pair)
 	if paths != "": state.chain.three_paths = paths
 	if arrival != "":
 		state.chain.arrival = arrival
@@ -528,6 +532,11 @@ static func close_result(
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 	if applied.get("december_call",false):
 		receipt.december_call = true
+	if NIGHT_DOOR.owns(event_id):
+		var saved_paths: Variant = applied.get("door212")
+		if not NIGHT_DOOR.valid_record(event_id,GameState.turn,choice_index,saved_paths):
+			return false
+		receipt.door212 = saved_paths.duplicate()
 	if THREE.owns(event_id):
 		var saved_paths: Variant = applied.get("three_paths")
 		if not THREE.valid_record(event_id,GameState.turn,choice_index,saved_paths):
@@ -1004,6 +1013,8 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("door212"):
+			witness.door212 = record.door212
 		if record.has("three_paths"):
 			witness.three_paths = record.three_paths
 		if record.has("arrival"):
@@ -1034,6 +1045,7 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 		return false
 	var witness := _applied_choice_witness(event_id, choice_index, at_turn)
 	if not witness.is_empty():
+		if record.get("door212") != witness.get("door212"): return false
 		if record.get("three_paths") != witness.get("three_paths"): return false
 		return _integer_equals(sequence, int(witness["sequence"]))
 	# A conflicting retained entry is never replaced by a historical assertion.
@@ -1544,6 +1556,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
 			return false
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.has("door212") and not NIGHT_DOOR.valid_record(record.event_id,at_turn,choice_index,record.door212):
+		return false
 	if record.has("three_paths") and not THREE.valid_record(record.event_id,at_turn,choice_index,record.three_paths):
 		return false
 	if record.has("arrival") and not ARRIVAL.valid_record(record.event_id,at_turn,choice_index,record.arrival):

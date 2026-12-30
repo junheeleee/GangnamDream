@@ -67,7 +67,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         "max_mental", "has_item", "daeun_photo_ready", "daeun_recall_ready",
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "first_arrival", "three_paths", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "door212", "first_arrival", "three_paths", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -179,6 +179,9 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(name(conditions[field]), where + " " + field)
     require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("daeun_weekend", False)) is bool, where + " April visit")
+    if "door212" in conditions:
+        require(not alternative and conditions.get("full_run") is True and conditions["door212"] is True,
+                where + " door212")
     if "three_paths" in conditions:
         require(not alternative and conditions.get("full_run") is True and conditions["three_paths"] is True,
                 where + " three_paths")
@@ -414,6 +417,12 @@ def validate(table, main):
             and len(slots.get("three_paths", [])) == 10
             and all(row["when"].get("three_paths") for row in slots["three_paths"]),
             "unwired three paths")
+    night = (ROOT / "systems/Door212.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("door212",' in night and "NIGHT_DOOR.due()" in flow
+            and len(slots.get("door212", [])) == 4
+            and all(row["when"].get("door212") and row["weeks"] == [161, 161] for row in slots["door212"]),
+            "unwired Thursday night")
+    calls.append((None, "door212"))
     calls.append((None, "three_paths"))
     calls.append((None, "first_arrival"))
     calls += [(None, slot) for slot in family_slots]
