@@ -20,6 +20,8 @@ const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 # FullStoryFlow expands this first ID into the same ordered chain at entry.
 static func quiet_week_source() -> String:
 	var roots := []
+	var first_day := preload("res://systems/FirstDay.gd").due()
+	if first_day != "": return first_day
 	var pair := NIGHT_DOOR.due()
 	if not pair.is_empty(): return pair.front()
 	var paths := THREE.due()

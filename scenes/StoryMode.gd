@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const FIRST_DAY := preload("res://systems/FirstDay.gd")
 const CHANGWON := preload("res://systems/Changwon.gd")
 const NIGHT_DOOR := preload("res://systems/Door212.gd")
 const THREE := preload("res://systems/ThreePaths.gd")
@@ -3049,6 +3050,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("first_day"):
+		resume_context.first_day = _current.first_day.duplicate()
 	if _current.has("changwon"):
 		resume_context.changwon = _current.changwon.duplicate()
 	if _current.has("door212"):
@@ -4284,6 +4287,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
+	if not _read_only_replay and FIRST_DAY.owns(id):
+		return FIRST_DAY.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and CHANGWON.owns(id):
 		return CHANGWON.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and NIGHT_DOOR.owns(id):
@@ -4347,6 +4352,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("first_day") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return FIRST_DAY.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("changwon") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -12509,13 +12518,14 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths") or _current.has("door212") or _current.has("changwon"):
+	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths") or _current.has("door212") or _current.has("changwon") or _current.has("first_day"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
 		var kind := "three_paths" if _current.has("three_paths") else ("arrival" if _current.has("arrival") else "guarantor")
+		if _current.has("first_day"): kind = "first_day"
 		if _current.has("changwon"): kind = "changwon"
 		if _current.has("door212"): kind = "door212"
-		var episode: GDScript = {"changwon":CHANGWON, "door212":NIGHT_DOOR, "three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
+		var episode: GDScript = {"first_day":FIRST_DAY, "changwon":CHANGWON, "door212":NIGHT_DOOR, "three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
 		var key := kind + "_choice"
 		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():

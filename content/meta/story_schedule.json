@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
   "slots": {
+    "first_day": [
+      {"id":"arc_y5_first_table","weeks":[194,196],"priority":10,"when":{"full_run":true}}
+    ],
     "changwon": [
       {"id":"arc_father_call_on_ktx_number","weeks":[174,174],"priority":10,"when":{"full_run":true,"changwon":true,"none":["arc_father_call_on_ktx_seen"],"all":["arc_father_03_seen","arc_father_medication_seen"]}},
       {"id":"arc_y4_bill_night","weeks":[181,181],"priority":20,"when":{"full_run":true,"changwon":true,"none":["arc_y4_bill_night_seen"]}},

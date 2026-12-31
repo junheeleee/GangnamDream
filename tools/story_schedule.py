@@ -425,6 +425,11 @@ def validate(table, main):
             and len(slots.get("door212", [])) == 4
             and all(row["when"].get("door212") and row["weeks"] == [161, 161] for row in slots["door212"]),
             "unwired Thursday night")
+    first_day = (ROOT / "systems/FirstDay.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("first_day",' in first_day and "FIRST_DAY.due()" in flow
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_day", [])]
+            == [("arc_y5_first_table", [194,196], {"full_run": True})], "unwired first weekend")
+    calls.append((None, "first_day"))
     episode = (ROOT / "systems/Changwon.gd").read_text(encoding="utf-8")
     require('SCHEDULE.pick("changwon",' in episode and "CHANGWON.due(roots)" in flow
             and [r["weeks"][0] for r in slots.get("changwon", [])] == [174,181,181,181,185,188,188,192,192]

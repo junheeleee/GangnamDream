@@ -201,6 +201,10 @@ static func first_night(week: int) -> String:
 		var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
 		if not reads.get(str(week), []).is_empty():
 			return ""
+		# Hajin already met the player in January. A later legacy save
+		# with only the old post still gets its dinner call or map.
+		if pair.offer == 210 and FILM.choice_receipt("arc_y5_first_table").has("first_day"):
+			return ""
 		var sent := _answered(reads, pair.offer, pair.start)
 		if offer:
 			return pair.start.values()[0] if sent.is_empty() else ""

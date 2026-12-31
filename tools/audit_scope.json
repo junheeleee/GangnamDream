@@ -5271,6 +5271,30 @@
       ]
     },
     {
+      "tool": "tools/FirstDayCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "quit_after_frames": 3600,
+      "success_marker": "FIRST_DAY_OK",
+      "why": "하진과 처음 만난 주말의 보관함 회상, 신발 끈, 보증금과 연락처, 결제 전후 저장을 대조한다.",
+      "paths": [
+        "tools/FirstDayCheck.*",
+        "systems/FirstDay.gd",
+        "locale/first_day.json",
+        "systems/FirstLocker.gd",
+        "systems/YearOneFilm.gd",
+        "systems/YearFiveFilm.gd",
+        "systems/FullStoryFlow.gd",
+        "systems/StoryScheduler.gd",
+        "systems/FamilyDoorPlayback.gd",
+        "content/meta/story_schedule.json",
+        "content/events*/arc_pre_ending.json",
+        "autoloads/GameState.gd",
+        "autoloads/EventManager.gd",
+        "scenes/StoryMode.gd"
+      ]
+    },
+    {
       "tool": "tools/ChangwonCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
@@ -5667,6 +5691,9 @@
         "tools/story_order_spring.py",
         "tools/story_order_spring.json",
         "systems/Changwon*.gd",
+        "tools/FirstDayCheck.*",
+        "systems/FirstDay.gd",
+        "locale/first_day.json",
         "tools/ChangwonCheck.*",
         "locale/changwon.json",
         "systems/Door212*.gd",
