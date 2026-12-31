@@ -22,7 +22,9 @@ import zlib
 import full_story_policy_run as policy
 from story_order_arrival import (ArrivalTrace, apply_arrival, carry_call, spring_selections,
                                  check_controls as check_arrival_controls)
-from story_order_changwon import (ChangwonTrace, apply_changwon, check_recovery as check_changwon_recovery,
+from story_order_first_day import (FirstDayTrace, apply_first_day, check_recovery as check_first_day_recovery,
+                                   check_controls as check_first_day_controls)
+from story_order_changwon import (ChangwonTrace, apply_changwon,
                                   check_controls as check_changwon_controls)
 from story_order_door212 import (NightTrace, apply_night, carry_seat,
                                  check_controls as check_night_controls)
@@ -124,7 +126,7 @@ def open_trace(folder, name):
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
             reunion_picks=None, fee=None, twenty=None, jeongseon=None, paired_choices=None,
-            autumn=None, family=None, health=None, deadline=None, weekend=None, arrival=None, three=None, night=None, changwon=None):
+            autumn=None, family=None, health=None, deadline=None, weekend=None, arrival=None, three=None, night=None, changwon=None, first_day=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -141,6 +143,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     spring = SpringTrace(name)
     guarantor = GuarantorTrace(name)
     visitor = ArrivalTrace(name)
+    january = FirstDayTrace(name) if first_day is not None else None
     winter = ChangwonTrace(name) if changwon is not None else None
     midnight = NightTrace(name) if night is not None else None
     paths = ThreeTrace(name) if three is not None else None
@@ -174,6 +177,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 midnight.observe(kind, week, data)
             if winter is not None:
                 winter.observe(kind, week, data)
+            if january is not None:
+                january.observe(kind, week, data)
             if visit is not None:
                 guarantor.observe(kind, week, data)
                 visit.observe(kind, week, data)
@@ -329,6 +334,8 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
     if arrival is not None:
         if midnight is not None:
             if winter is not None:
+                if january is not None:
+                    changwon = january.compare(final, choices, first_day, changwon, fingerprint)
                 night = winter.compare(final, choices, changwon, night, fingerprint)
             three = midnight.compare(final, choices, night, three, fingerprint)
         if paths is not None:
@@ -1166,7 +1173,8 @@ def verify(root, reference, profiles, family, controls):
                                autumn=reference["autumn"]["routes"][name],
                                family=family["campaigns"][name], deadline=friday[name],
                                weekend=reference["weekend"].get(name), arrival=reference["arrival"][name],
-                               three=reference["three"][name], night=reference["night"][name], changwon=reference["changwon"][name], paired_choices=chase if name == CHASE else None)
+                               three=reference["three"][name], night=reference["night"][name], changwon=reference["changwon"][name],
+                      first_day=reference["first_day"][name], paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
@@ -1191,7 +1199,8 @@ def verify(root, reference, profiles, family, controls):
                     fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
                     jeongseon=reference["jeongseon"]["rest"],
                     autumn=reference["autumn"]["rest"], family=family["campaigns"]["rest"], deadline=friday["rest"],
-                    paired_choices=recovered, arrival=reference["arrival"]["rest"], three=reference["three"]["rest"], night=reference["night"]["rest"], changwon=reference["changwon"]["rest"])
+                    paired_choices=recovered, arrival=reference["arrival"]["rest"], three=reference["three"]["rest"], night=reference["night"]["rest"], changwon=reference["changwon"]["rest"],
+                      first_day=reference["first_day"]["rest"])
     require(chase == recovered and not any(c[1] == "drama_burnout_warning" for c in chase),
             "different replies where no warning was offered")
     compare({"chase_rest": reference["rest"]}, {"chase_rest": other})
@@ -1212,12 +1221,13 @@ def verify(root, reference, profiles, family, controls):
                       autumn=reference["autumn"]["routes"][CHASE],
                       family=family["campaigns"][STRAIN.get(side, side)], deadline=friday[side],
                       health=hp[side], paired_choices=choices[side], arrival=reference["arrival"][side],
-                      three=reference["three"][side], night=reference["night"][side], changwon=reference["changwon"][side])
+                      three=reference["three"][side], night=reference["night"][side], changwon=reference["changwon"][side],
+                      first_day=reference["first_day"][side])
         compare({side: expected}, {side: run}, duration=length)
         endings[side] = run["ending"]
         if length == WEEKS:
             full[side] = run
-    check_changwon_recovery(reference, spring_selections(family["selections"]), choices, hp, endings)
+    check_first_day_recovery(reference, spring_selections(family["selections"]), choices, hp, endings)
     require(len(full) == 18, "missing full runs including the recovery case")
     print("STORY_ORDER_PAIR_OK previous W166 and W217 splits checked, current W161 calls, both pairs finish W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
@@ -1260,7 +1270,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 first_day_controls=4 traces=6")
 
 
 def test_trace_formats():
@@ -1449,7 +1459,13 @@ def main():
             "unreviewed Changwon recording")
     before_winter = reference
     reference = apply_changwon(reference, winter, fingerprint)
+    january = load(HERE / "story_order_first_day.json")
+    require(fingerprint(january) == "612432da95a1d7cec2079c676e11f6b9a3d0afccadc18063221e963e7b14dc96",
+            "unreviewed January weekend recording")
+    before_january = reference
+    reference = apply_first_day(reference, january, fingerprint)
     if args.self_test:
+        check_first_day_controls(before_january, january, fingerprint)
         check_changwon_controls(before_winter, winter, fingerprint)
         check_night_controls(before_night, night, fingerprint)
         check_three_controls(before_three, three, fingerprint)
