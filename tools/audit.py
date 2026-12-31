@@ -2233,7 +2233,7 @@ def _founder_direct_receipt_owned_ids():
     return set(re.findall(r'^const (?:OFFER|TEAM|SALE|DINNER) := "([^"]+)"', owner, re.M))
 
 
-def _last_coin_direct_receipt_owned_ids():
+def _last_coin_direct_receipt_owned_ids(*, state=None):
     root = Path(ROOT)
     schedule = json.loads((root / "content/meta/story_schedule.json").read_text())
     magnet = "arc_y5_daeun_magnet"
@@ -2246,7 +2246,7 @@ def _last_coin_direct_receipt_owned_ids():
         ("systems/FullStoryFlow.gd", ('LAST_COIN.due()', 'LAST_COIN.valid_record(', 'receipt.last_coin =')),
         ("autoloads/GameState.gd", ('LAST_COIN.can_commit(', 'event.last_coin.shortfall', 'event_entry.last_coin =')),
     ):
-        owner = (root / path).read_text()
+        owner = state if path == "autoloads/GameState.gd" and state is not None else (root / path).read_text()
         if not all(link in owner for link in links):
             return set()
     return {magnet}
@@ -2334,6 +2334,10 @@ def _self_test_chapter5_direct_wiring():
     if len(founder_wired) != 4:
         raise AssertionError("expected all four late founder stages")
     dedicated = r3_wired | jiyeon_wired | career_wired | founder_wired
+    coin_wired = _last_coin_direct_receipt_owned_ids()
+    if coin_wired != {"arc_y5_daeun_magnet"} or coin_wired & dedicated:
+        raise AssertionError("expected a distinct W197 magnet receipt owner")
+    dedicated |= coin_wired
     if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")
     with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
@@ -2392,6 +2396,9 @@ def _self_test_chapter5_direct_wiring():
         raise AssertionError("general prefix-index source reads were not recognized")
     game_source = open(os.path.join(
         ROOT, "autoloads", "GameState.gd"), encoding="utf-8").read()
+    missing_magnet = game_source.replace("event_entry.last_coin =", "event_entry.removed_last_coin =")
+    if _last_coin_direct_receipt_owned_ids(state=missing_magnet):
+        raise AssertionError("magnet without a receipt writer remained exempt")
     broken_game = game_source.replace(
         '"chapter5_general_debt_memory_reconnect_"',
         '"removed_chapter5_general_debt_memory_reconnect_"')
@@ -2430,7 +2437,7 @@ def _self_test_chapter5_direct_wiring():
     if _legacy_save_only_flag_reader_allowed(
             "arbitrary_missing_flag", [legacy_reader]):
         raise AssertionError("arbitrary producerless flag remained exempt")
-    print("AUDIT_CHAPTER5_DIRECT_WIRING_SELF_TEST_OK cases=15")
+    print("AUDIT_CHAPTER5_DIRECT_WIRING_SELF_TEST_OK cases=17")
 
 # ══════════════════════════════════════════════════════════════
 # 8) EN/KR 조건 일치 검사 — events_en/ 파일의 conditions가

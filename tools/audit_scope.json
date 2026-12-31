@@ -2384,8 +2384,12 @@
     },
     {
       "tool": "tools/audit.py --self-test-chapter5-direct-wiring",
-      "why": "5장 causal·property finale·general finale direct receipt 소유 루트만 inert 예외이며 임의·배선 제거 사건은 다시 적발되는지 변이 검사",
+      "why": "5장 자석과 결말 등 선택 기록이 따로 저장되는 사건만 예외로 인정하고 저장 연결을 끊으면 다시 적발하는지 확인",
       "paths": [
+        "content/meta/story_schedule.json",
+        "systems/LastCoin.gd",
+        "systems/FullStoryFlow.gd",
+        "autoloads/GameState.gd",
         "content/meta/chapter5_causal_ledger.json",
         "content/meta/chapter5_finale_ledger.json",
         "content/meta/chapter5_general_finale_ledger.json",
