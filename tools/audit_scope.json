@@ -5271,6 +5271,32 @@
       ]
     },
     {
+      "tool": "tools/LastCoinCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "quit_after_frames": 3600,
+      "success_marker": "LAST_COIN_OK",
+      "why": "다은의 이름과 통장, 예식 비용, 오백 원의 사연과 하객, 저장 전후 표시를 대조한다.",
+      "paths": [
+        "tools/LastCoinCheck.*",
+        "systems/LastCoin*.gd",
+        "locale/last_coin.json",
+        "systems/FirstArrival.gd",
+        "systems/YearOneFilm.gd",
+        "systems/ThreePaths*.gd",
+        "systems/FullStoryFlow.gd",
+        "systems/StoryScheduler.gd",
+        "systems/FamilyDoorPlayback.gd",
+        "content/meta/story_schedule.json",
+        "content/events*/arc_y5_daeun_magnet.json",
+        "systems/LifeDecisions.gd",
+        "content/events*/arc_daeun_married.json",
+        "autoloads/GameState.gd",
+        "autoloads/EventManager.gd",
+        "scenes/StoryMode.gd"
+      ]
+    },
+    {
       "tool": "tools/FirstDayCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
@@ -5691,6 +5717,9 @@
         "tools/story_order_spring.py",
         "tools/story_order_spring.json",
         "systems/Changwon*.gd",
+        "tools/LastCoinCheck.*",
+        "systems/LastCoin*.gd",
+        "locale/last_coin.json",
         "tools/FirstDayCheck.*",
         "systems/FirstDay.gd",
         "locale/first_day.json",

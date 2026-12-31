@@ -7,6 +7,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("last_coin"):
+		return preload("res://systems/LastCoinPages.gd").cut(pages[source],event.last_coin)
 	if event.has("first_day"):
 		return preload("res://systems/FirstDay.gd").cut(pages[source],event.first_day)
 	if event.has("changwon"):
@@ -64,6 +66,8 @@ static func present(frame, source: int, force: bool) -> void:
 				and not frame._read_only_replay and shot.insert == "cg_romance_proposal_daeun" \
 				and frame._bg_img.texture != null:
 			MetaProgression.record_cg_unlocked(shot.insert)
+		if event.has("last_coin") and shot.reveal and not frame._read_only_replay and frame._bg_img.texture != null:
+			MetaProgression.record_cg_unlocked(shot.insert)
 		FRAME.show(frame._bg_img, shot.insert)
 		frame._apply_story_surface_palette(frame._current_uses_cg, true)
 		frame._configure_living_scene()
@@ -99,6 +103,8 @@ static func caption(frame) -> bool:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 		elif speaker in ["mother","shop"]:
 			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word(speaker,LocaleManager.language)
+	if frame._current.has("last_coin") and speaker in ["daeun","jaehyuk"]:
+		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("first_day") and speaker == "hajin":
 		frame._name_tag.text = preload("res://systems/FirstDay.gd").line(101,LocaleManager.language)
 	frame._name_panel.visible = not frame._name_tag.text.is_empty()

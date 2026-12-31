@@ -2595,6 +2595,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const LAST_COIN := preload("res://systems/LastCoin.gd")
+	if event.has("last_coin") or LAST_COIN.owns(event.get("id","")):
+		if not LAST_COIN.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	const FIRST_DAY := preload("res://systems/FirstDay.gd")
 	if event.has("first_day") or FIRST_DAY.owns(event.get("id","")):
 		if not FIRST_DAY.can_commit(event,authored_choice,LocaleManager.language):
@@ -2770,6 +2774,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if _full_story_run() and id in ["drama_startup_offer", "startup_opportunity"] and receipt_choice_index == 0:
 		if not flags.get("startup_growing", false):
 			add_deferred_event("startup_first_user_traction", 8)
+	# The bank replaces only the unpaid part of the contract with
+	# personal debt. The passbook never enters the household balance.
+	if event.has("last_coin") and LAST_COIN.RELEASED in choice.get("flags",[]):
+		loans["bank"] += int(event.last_coin.shortfall)
 	var cash_before_effects: float = money
 	apply_effects(effect_payload)
 	var cash_paid: float = money - cash_before_effects
@@ -2924,6 +2932,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("last_coin"):
+		event_entry.last_coin = event.last_coin.duplicate()
 	if event.has("first_day"):
 		event_entry.first_day = event.first_day.duplicate()
 	if event.has("changwon"):

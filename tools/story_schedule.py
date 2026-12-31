@@ -425,6 +425,13 @@ def validate(table, main):
             and len(slots.get("door212", [])) == 4
             and all(row["when"].get("door212") and row["weeks"] == [161, 161] for row in slots["door212"]),
             "unwired Thursday night")
+    spring = (ROOT / "systems/LastCoin.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("last_coin",' in spring and "LAST_COIN.due()" in flow
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("last_coin", [])]
+            == [(key,[week,week],{"full_run": True}) for week,key in (
+                (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
+                (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
+    calls.append((None, "last_coin"))
     first_day = (ROOT / "systems/FirstDay.gd").read_text(encoding="utf-8")
     require('SCHEDULE.pick("first_day",' in first_day and "FIRST_DAY.due()" in flow
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_day", [])]

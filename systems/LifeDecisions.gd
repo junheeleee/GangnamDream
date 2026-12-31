@@ -200,6 +200,10 @@ static func ready(step: String, week: int, bereaved: bool) -> bool:
 		"day": {"wedding_prep": 5},
 	}
 	var f: Dictionary = GameState.flags
+	# Only the new W150 proposal reserves the spring ceremony. Old
+	# proposals and already open wedding chapters keep their old queue.
+	if week <= 203 and step in ["prep","day","home","meet"] and preload("res://systems/LastCoin.gd").reserved():
+		if step in ["prep","day"] or week >= 197: return false
 	if step == "prep" and not bereaved and not f.get("arc_daeun_families_seen", false):
 		return false
 	if step == "day" and not f.get("arc_daeun_wedding_seen", false):

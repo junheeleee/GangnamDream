@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_daeun_magnet",
+    "title": "The Magnet",
+    "description": "The shift schedule was on the refrigerator door. The paper had worn thin. Of the three lines, the last was covered by a magnet.\n\nDaeun moved the magnet.\n\n‘3. If you’re not okay, say so.’",
+    "choices": [
+      {
+        "text": "Tell her everything and undo it",
+        "result_text": "He sat down on the floor and told it from the beginning. How much it was, where he had put it, when he had meant to tell her, and why he hadn’t. The last part took longest. There was no reason."
+      },
+      {
+        "text": "“Just a little longer.”",
+        "result_text": "“I can take your name off in ten months. If I do it now, we lose a lot. Both of us lose.”"
+      }
+    ]
+  }
+]
