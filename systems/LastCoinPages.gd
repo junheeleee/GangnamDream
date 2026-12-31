@@ -135,6 +135,7 @@ static func cut(p: Array, m: Dictionary) -> Dictionary:
 		if n == 73: s.insert = base+"mother_reaction"
 		if n in [75,76]: s.insert = base+"father_reaction"
 		if n >= 88 and n <= 96: s.participants = ["player","jaehyuk"]
+		if n == 107 and m.coin: s.detail = "coin"
 		s.ambience = "room"
 		s.reveal = n in [70,97,120]
 	elif n >= 130 and n <= 138:

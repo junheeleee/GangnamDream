@@ -48,6 +48,12 @@ func _answer(id: String, path: Array, expected: int, includes := "", excludes :=
 		if current.is_empty() or step >= current.choices.size(): return false
 		script.append(current.description)
 		_cover(current.family_pages)
+		if id == A.P.DAY:
+			var sounds := []
+			for row in current.family_pages:
+				if A.P.cut(row,current.last_coin).detail == "coin": sounds.append(row[1])
+			var handover: bool = current.last_coin.path != "" and current.last_coin.coin > 0
+			if sounds != ([107] if handover else []): return false
 		var page := A.P.page(current.last_coin)
 		var number: int = page.options[step]
 		if current.choices[step].text != A.P.line(number,lang): return false
