@@ -2233,11 +2233,31 @@ def _founder_direct_receipt_owned_ids():
     return set(re.findall(r'^const (?:OFFER|TEAM|SALE|DINNER) := "([^"]+)"', owner, re.M))
 
 
+def _last_coin_direct_receipt_owned_ids():
+    root = Path(ROOT)
+    schedule = json.loads((root / "content/meta/story_schedule.json").read_text())
+    magnet = "arc_y5_daeun_magnet"
+    if not any(row["id"] == magnet and row["weeks"] == [197, 197]
+               for row in schedule["slots"].get("last_coin", [])):
+        return set()
+    for path, links in (
+        ("systems/LastCoin.gd", ('SCHEDULE.pick("last_coin",', '_settle(m,option)',
+                                'option.flags.append(CROSSED)', 'option.flags.append(RELEASED)')),
+        ("systems/FullStoryFlow.gd", ('LAST_COIN.due()', 'LAST_COIN.valid_record(', 'receipt.last_coin =')),
+        ("autoloads/GameState.gd", ('LAST_COIN.can_commit(', 'event.last_coin.shortfall', 'event_entry.last_coin =')),
+    ):
+        owner = (root / path).read_text()
+        if not all(link in owner for link in links):
+            return set()
+    return {magnet}
+
+
 def _chapter5_direct_receipt_owned_ids():
     return _chapter5_causal_direct_receipt_owned_ids() \
         | _chapter5_finale_direct_receipt_owned_ids() \
         | _chapter5_general_finale_direct_receipt_owned_ids() \
         | _r3_direct_receipt_owned_ids() \
+        | _last_coin_direct_receipt_owned_ids() \
         | _founder_direct_receipt_owned_ids() \
         | _career_direct_receipt_owned_ids() \
         | _jiyeon_direct_receipt_owned_ids()
