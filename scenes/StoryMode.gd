@@ -5195,6 +5195,10 @@ func _refresh_continue_hint_text() -> void:
 		_continue_hint.text = _advance_legend()
 
 func _direct_continue_choice_index() -> int:
+	# Even when lending is unavailable, the number has not been offered
+	# in the prose. Show that line and let the player say it explicitly.
+	if _current.has("first_day"):
+		return -1
 	if _current.has("door212") and NIGHT_DOOR.P.tapping(_current.door212):
 		return -1
 	if _pending_after_result or _is_chapter_card \
