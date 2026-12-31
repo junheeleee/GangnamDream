@@ -44,7 +44,7 @@ static func _locker() -> int:
 static func _work() -> String:
 	var routines: Dictionary = FLOW.snapshot().get("routine_receipts",{})
 	if routines.get(str(FILM.SHIFT_WEEK),{}).get("warehouse_pay",0) > 0: return "first"
-	var work: Dictionary = GameState.flags.get("warehouse_basics",{})
+	var work: Dictionary = GameState.flags.get(preload("res://systems/LivingBudget.gd").BASE_WORK, {})
 	var history := ""
 	for key in work:
 		if work[key].get("sorted",0) > 0:
