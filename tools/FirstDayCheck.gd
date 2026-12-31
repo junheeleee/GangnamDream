@@ -69,6 +69,11 @@ func _answer(id: String, path: Array, expected: int, includes := "", excludes :=
 		var number: int = [[21,25],[50,52],[63,72],[85,87]][at][step]
 		if at == 2 and GameState.money < A.MEAL + A.LOAN:
 			if current.choices.size() != 1: return false
+			var frame := preload("res://scenes/StoryMode.gd").new()
+			frame._current = current
+			var skip: int = frame._direct_continue_choice_index()
+			frame.free()
+			if skip != -1: return false
 			number = 72
 		if current.choices[step].text != A.line(number,lang): return false
 		seen[number] = true

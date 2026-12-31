@@ -279,7 +279,12 @@ static func begin_chain(event_ids: Array) -> bool:
 		extended = true
 	var first_day := FIRST_DAY.due()
 	if first_day != "" and not roots.has(first_day):
-		roots.push_front(first_day)
+		# A migrated save may already have locked the contract opening.
+		# Finish that queue before spending any money on the weekend.
+		if GameState.chapter5_causal_is_owned_event(roots.front()):
+			roots.append(first_day)
+		else:
+			roots.push_front(first_day)
 		extended = true
 	var changwon := CHANGWON.due(roots)
 	if CHANGWON.replace_root(roots,changwon): extended = true
