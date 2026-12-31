@@ -4576,5 +4576,19 @@
     "ja": "一週間ぶりに図書館に行くと、両手に折り畳み椅子を一脚ずつ提げた司書が会釈した。",
     "zh-CN": "一周后，敏俊又去了图书馆。管理员一手拎着一把折叠椅，朝他点了点头。",
     "zh-TW": "一週後，敏俊又去了圖書館。館員一手提著一張折疊椅，朝他點了點頭。"
+  },
+  "lift_heardRiver": {
+    "ko": "“그쪽이 좋다.” 아버지도 서울에 올 때면 기차 오른쪽에 앉는다는 걸 그날 처음 알았다.",
+    "en": "“That’s the good side.” Until that day, he’d never known his father also sat on the right on the way to Seoul.",
+    "ja": "「そっちがええよ」父もソウルに来るときは列車の右側に座ると、その日初めて知った。",
+    "zh-CN": "“那边好。”他那天才知道，父亲坐火车来首尔也喜欢坐右边。",
+    "zh-TW": "「那邊好。」他那天才知道，父親坐火車來首爾也喜歡坐右邊。"
+  },
+  "lift_missedRiver": {
+    "ko": "기차에서 아버지한테 전화를 걸까 말까 하다가 강도 못 봤다.",
+    "en": "He’d spent so long wondering whether to call his father on the train that he’d missed the river.",
+    "ja": "列車で父に電話しようか迷っているうちに、川まで見逃した。",
+    "zh-CN": "在火车上光顾着犹豫要不要给父亲打电话，连江都没看见。",
+    "zh-TW": "在火車上光顧著猶豫要不要打電話給父親，連江都沒看見。"
   }
 }

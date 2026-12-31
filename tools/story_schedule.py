@@ -67,7 +67,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         "max_mental", "has_item", "daeun_photo_ready", "daeun_recall_ready",
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "first_arrival", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "changwon", "door212", "first_arrival", "three_paths", "daeun_weekend", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "unless_chapter5_product", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -179,6 +179,15 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(name(conditions[field]), where + " " + field)
     require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("daeun_weekend", False)) is bool, where + " April visit")
+    if "changwon" in conditions:
+        require(not alternative and conditions.get("full_run") is True and conditions["changwon"] is True,
+                where + " changwon")
+    if "door212" in conditions:
+        require(not alternative and conditions.get("full_run") is True and conditions["door212"] is True,
+                where + " door212")
+    if "three_paths" in conditions:
+        require(not alternative and conditions.get("full_run") is True and conditions["three_paths"] is True,
+                where + " three_paths")
     if "first_arrival" in conditions:
         require(not alternative and conditions.get("full_run") is True and conditions["first_arrival"] is True,
                 where + " first_arrival")
@@ -406,6 +415,29 @@ def validate(table, main):
     require('SCHEDULE.pick("first_arrival",' in arrival and "ARRIVAL.due()" in flow
             and all(row["when"].get("first_arrival") for row in slots.get("first_arrival", [])),
             "unwired first arrival")
+    paths = (ROOT / "systems/ThreePaths.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("three_paths",' in paths and "THREE.due()" in flow
+            and len(slots.get("three_paths", [])) == 10
+            and all(row["when"].get("three_paths") for row in slots["three_paths"]),
+            "unwired three paths")
+    night = (ROOT / "systems/Door212.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("door212",' in night and "NIGHT_DOOR.due()" in flow
+            and len(slots.get("door212", [])) == 4
+            and all(row["when"].get("door212") and row["weeks"] == [161, 161] for row in slots["door212"]),
+            "unwired Thursday night")
+    first_day = (ROOT / "systems/FirstDay.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("first_day",' in first_day and "FIRST_DAY.due()" in flow
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_day", [])]
+            == [("arc_y5_first_table", [194,196], {"full_run": True})], "unwired first weekend")
+    calls.append((None, "first_day"))
+    episode = (ROOT / "systems/Changwon.gd").read_text(encoding="utf-8")
+    require('SCHEDULE.pick("changwon",' in episode and "CHANGWON.due(roots)" in flow
+            and [r["weeks"][0] for r in slots.get("changwon", [])] == [174,181,181,181,185,188,188,192,192]
+            and all(r["when"].get("changwon") and r["weeks"][0] == r["weeks"][1] for r in slots["changwon"]),
+            "unwired Changwon dates")
+    calls.append((None, "changwon"))
+    calls.append((None, "door212"))
+    calls.append((None, "three_paths"))
     calls.append((None, "first_arrival"))
     calls += [(None, slot) for slot in family_slots]
     require(slots and len(slots) == len(calls)

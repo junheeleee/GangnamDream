@@ -48,6 +48,8 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 	elif id == "arc_y4_body_witness" and week > 144 and week <= 192 and finished and idx == 0:
 		return "clinic"
 	elif week == 153 and finished and idx == 2 and id in REVIEW:
+		# The new 27th-floor visit hands him a nameplate, not a marked loan form.
+		if FILM.choice_receipt(id).has("three_paths"): return ""
 		return "copy"
 	elif week >= 200 and week <= 216 and finished and Y5.far_from_goal():
 		if week <= 208 and (id == "hyunsu_year5_call" or free_evening) and Y5.hyunsu_ready(GameState.flags) and stage("soup") < 2:

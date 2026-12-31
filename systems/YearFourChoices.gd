@@ -99,6 +99,7 @@ static func has_contract_terms(id: String, idx: int) -> bool:
 
 
 static func choice_text(event: Dictionary, idx: int, original: String) -> String:
+	if event.has("three_paths"): return original
 	if event.get("id") in BOTTOM and idx == 2:
 		return line("stake") % LocaleManager.format_whole_won(stake(event.choices[idx]))
 	if event.get("id") in [SEOUL, SEOUL_GAP]: return original

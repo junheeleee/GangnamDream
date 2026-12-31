@@ -35,9 +35,9 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # Continue checking the room, relationships and guards in old save scenes,
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
-# The casino invitation and the W109 hometown visit can both start scheduled chains.
-EXPECTED_ROOT_COUNT = 445
-EXPECTED_EXPOSED_COUNT = 613
+# W194–196 now schedules arc_y5_first_table directly, including the first meeting with Hajin.
+EXPECTED_ROOT_COUNT = 447
+EXPECTED_EXPOSED_COUNT = 615
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

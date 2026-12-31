@@ -69,8 +69,8 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	# A fixed transfer or guarantee belongs to the last question, never
 	# to a preliminary reply sharing its event ID. In particular the two
 	# texts before the three guarantee decisions have no third button.
-	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival")) \
-			and current.choices[0].has("scene_prompt"):
+	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212")) \
+			and ((current.has("door212") and current.door212.path != "") or (not current.has("door212") and current.choices[0].has("scene_prompt"))):
 		var visible: Array[int] = []
 		for button in _visible_choice_buttons(story):
 			visible.append(int(button.get_meta("choice_index", -1)))
@@ -92,12 +92,17 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		_ensure_policy_seed()
 		var seed_key := _policy_rng.seed + str(current.deadline.path).length()
 		return visible_indices[posmod(seed_key,visible_indices.size())]
-	if (current.has("guarantor") or current.has("arrival")) and not visible_indices.is_empty():
+	if (current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212") or current.has("changwon") or current.has("first_day")) and not visible_indices.is_empty():
 		# Keep retries stable without consuming rolls for later unrelated events.
 		_ensure_policy_seed()
 		var base := _policy_rng
 		_policy_rng = RandomNumberGenerator.new()
-		_policy_rng.seed = base.seed + hash([event_id, str(current.arrival.path if current.has("arrival") else current.guarantor.path)])
+		var script_path := ""
+		for k in ["first_day","changwon","door212","three_paths","arrival","guarantor"]:
+			if current.has(k):
+				script_path = str(current[k].path)
+				break
+		_policy_rng.seed = base.seed + hash([event_id, script_path])
 		var response := super(current, visible_indices)
 		_policy_rng = base
 		return response

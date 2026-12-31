@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 445,
-    "exposed_count": 613,
+    "root_count": 447,
+    "exposed_count": 615,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "5a81c2ba9a7341f88867b56775b99b8fb026fa01f8cd724f3ff4d1ca2e770e6e",
-    "exposed_ids_sha256": "888c967398783fde5010fdd6ff785caed3876525e54c6c8efc211ec2013529e9"
+    "root_ids_sha256": "c2118460917d357b352c668837fc94ecf8a02a552679e14c3ed94c44bd2ce1e1",
+    "exposed_ids_sha256": "330848dd366540b0898436bd5701b7ac6c24e2e10b09430b57b1a4dfe435bf29"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1606,6 +1606,12 @@
       "location",
       "relationship"
     ],
+    "arc_y4_body_witness_jiyeon": [
+      "father_life",
+      "housing",
+      "location",
+      "relationship"
+    ],
     "arc_y4_borrowed_name": [
       "location",
       "relationship"
@@ -1766,6 +1772,12 @@
       "relationship"
     ],
     "arc_y5_final_week_jiyeon_outbound": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y5_first_table": [
+      "employment",
       "housing",
       "location",
       "relationship"

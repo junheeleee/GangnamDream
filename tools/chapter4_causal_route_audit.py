@@ -218,7 +218,7 @@ EXPECTED_BOSSES = [45, 92, 140, 192, 237, 240]
 EXPECTED_OWNER_IDS = {
     153: set(GROUPS["m39"]),
     157: set(M40_EVENTS),
-    161: {"arc_36_body_signal"},
+    161: {"arc_36_body_signal", "arc_y4_body_witness_jiyeon"},
     164: set(GROUPS["m41"]),
     167: set(GROUPS["m42"]),
     174: {"arc_father_call_on_ktx_number"},

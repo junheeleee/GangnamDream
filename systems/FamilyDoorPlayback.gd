@@ -7,6 +7,14 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	var pages: Array = event.get("family_result_pages" if result else "family_pages", [])
 	if source < 0 or source >= pages.size():
 		return {}
+	if event.has("first_day"):
+		return preload("res://systems/FirstDay.gd").cut(pages[source],event.first_day)
+	if event.has("changwon"):
+		return preload("res://systems/ChangwonStage.gd").cut(pages[source],event.changwon)
+	if event.has("door212"):
+		return preload("res://systems/Door212Stage.gd").cut(pages[source],event.door212.home,event.door212.partner)
+	if event.has("three_paths"):
+		return preload("res://systems/ThreePathsStage.gd").cut(pages[source],event.three_paths.home,event.three_paths.broker)
 	if event.has("arrival"):
 		return preload("res://systems/FirstArrivalStage.gd").cut(
 			pages[source],event.arrival.home,event.arrival.job)
@@ -70,6 +78,8 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if frame._current.has("three_paths") or frame._current.has("door212") or frame._current.has("changwon"):
+		frame._name_tag.text = preload("res://systems/ThreePathsStage.gd").caption(speaker,frame._story_player_display_name())
 	if frame._current.has("arrival") and speaker in ["daeun","jiyeon","hyunsu"]:
 		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("weekend"):
@@ -89,6 +99,8 @@ static func caption(frame) -> bool:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 		elif speaker in ["mother","shop"]:
 			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word(speaker,LocaleManager.language)
+	if frame._current.has("first_day") and speaker == "hajin":
+		frame._name_tag.text = preload("res://systems/FirstDay.gd").line(101,LocaleManager.language)
 	frame._name_panel.visible = not frame._name_tag.text.is_empty()
 	frame._update_communication_badge("" if frame._showing_choices else view.get("channel",""), view.get("state",""))
 	return true

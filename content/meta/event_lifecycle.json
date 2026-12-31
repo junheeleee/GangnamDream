@@ -5,17 +5,17 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1895,
-    "shipping_events": 1830,
-    "author_only_events": 65,
+    "shipping_events": 1831,
+    "author_only_events": 64,
     "tagged_author_only_events": 60,
-    "ledger_only_author_only_events": 5
+    "ledger_only_author_only_events": 4
   },
   "sha256": {
     "packaged_event_ids": "8af16c99b963504b265ffc5647167ec8ec95d20a1d9e50aac2e9e2843e39944f",
-    "shipping_event_ids": "7598e7a7aa77e9ebe00006351f91b294e18a0a5b9c182db32e69f2133c8e9ad8",
-    "author_only_event_ids": "7a1d36452f07827010e718064ea23f19bcf0337ae4b8f30050128618ad865735",
+    "shipping_event_ids": "bf6cd4f6d040a31ee5677f81327ca420bffc6ff7737d2c664ad38da486bdbee4",
+    "author_only_event_ids": "c8562d3d5bd31e9f71d26a41ad1488b84b29a93bfd3ea195d68aad071be7c1fd",
     "tagged_author_only_event_ids": "18562bc32cd42dbe3dfd0bf60a89ff4f9a56091700466e4cefac20f61595e77e",
-    "ledger_only_author_only_event_ids": "d2f8edc1617ebdfdd56c8fe15d843450415039570793e7094d37c7d7f56b4199"
+    "ledger_only_author_only_event_ids": "6b9ce8fee5d0ed14c9f0e3de7819e8b6ac3e004dba8f0eb0bb04cc8e26f038b5"
   },
   "contract": {
     "weight": 0,
@@ -29,7 +29,6 @@
       "review_after": "ORDER-841",
       "measurement": "jiyeon_year5_ingress",
       "event_ids": [
-        "arc_y4_body_witness_jiyeon",
         "arc_y4_three_promises_jiyeon_and_deal"
       ]
     },
@@ -63,7 +62,6 @@
     "arc_y3_relationship_departure_unattached",
     "arc_y3_truth_heard_by_hyunsu",
     "arc_y3_truth_unproven",
-    "arc_y4_body_witness_jiyeon",
     "arc_y4_three_promises_jiyeon_and_deal",
     "arc_y5_after_goal_hyunsu_career",
     "arc_y5_career_reviewer_receipt_minseo",

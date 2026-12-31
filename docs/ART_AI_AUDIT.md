@@ -629,7 +629,15 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 193 CG / 116 portraits / 190 backgrounds / 499 total.
+Inventory: 195 CG / 116 portraits / 190 backgrounds / 501 total.
+
+## 4년 차 창원 병실
+
+민준이 내려다본 장면이다. 입원복의 잔체크는 `npc_father_hospitalized`, 침구와 밤 조명은 `changwon_hospital_room_empty`, 사물의 윤곽과 질감은 `y2_door_room`과 대조했다. 1280×800 본편에서 매듭과 두 손이 대화창 위에 보였다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| CG | `assets/cg/story/y4_shoelace.png` | `y4_shoelace` | 1586x992 | no | `0e4bb25c17d0` | PASS-B | 화면 왼쪽의 아버지 오른손 검지가 매듭을 누르고 왼손이 고리를 돌린다. 손가락과 신발의 크기, 끈이 묶이는 방향을 확인했다. |
 
 ## 3년 차 창원 방문과 연말
 
@@ -857,3 +865,11 @@ Inventory: 193 CG / 116 portraits / 190 backgrounds / 499 total.
 | 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
 |---|---|---|---|---|---|---|---|
 | CG | `assets/cg/story/y3_six_bowls_v1.png` | `y3_six_bowls` | 1585x992 | no | `c04d04be40fd` | PASS-A | 민준과 재혁 사이에 앉은 어머니가 밥그릇을 들고 밥을 뜬다. 웃는 세 얼굴과 손, 맞은편 빈 자리의 수저, 뒤쪽 밥솥을 확인했다. |
+
+## 5년 차 신촌 편의점
+
+첫해 편의점 창가와 5년 차 민준 초상을 참고해 생성했다. 왼쪽은 검은 코트의 민준, 오른쪽은 둥근 안경과 올리브색 패딩을 입은 정하진이다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| CG | `assets/cg/story/y5_tuna.png` | `y5_tuna` | 1586x992 | no | `bbf9c6678af9` | PASS-B | 두 사람의 등이 나란히 굽고 유리에는 각자의 얼굴이 비친다. 두 손에 든 삼각김밥과 하진 옆 캐리어의 크기를 확인했다. |

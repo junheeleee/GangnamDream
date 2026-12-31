@@ -3,6 +3,8 @@ extends RefCounted
 ## Earlier meetings win within a receipt slot, then lower priority numbers.
 ## A null end keeps late saves eligible.
 
+const NIGHT_DOOR := preload("res://systems/Door212.gd")
+const THREE := preload("res://systems/ThreePaths.gd")
 const ARRIVAL := preload("res://systems/FirstArrival.gd")
 const TABLE := preload("res://content/meta/story_schedule.json")
 const V2 := preload("res://systems/DemoCoreLoopV2.gd")
@@ -18,6 +20,12 @@ const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 # FullStoryFlow expands this first ID into the same ordered chain at entry.
 static func quiet_week_source() -> String:
 	var roots := []
+	var first_day := preload("res://systems/FirstDay.gd").due()
+	if first_day != "": return first_day
+	var pair := NIGHT_DOOR.due()
+	if not pair.is_empty(): return pair.front()
+	var paths := THREE.due()
+	if paths != "": return paths
 	var arrival := ARRIVAL.due()
 	if arrival != "": return arrival
 	if preload("res://systems/GuarantorStory.gd").prepend(roots):
@@ -195,6 +203,12 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("unless_consumed") and _consumed(conditions.unless_consumed):
 		return false
 	if conditions.has("unless_completed") and V2.has_completed_bundle(conditions.unless_completed):
+		return false
+	if conditions.has("changwon") and facts.context.get("changwon_id") != facts.event_id:
+		return false
+	if conditions.has("door212") and facts.context.get("door212_id") != facts.event_id:
+		return false
+	if conditions.has("three_paths") and facts.context.get("three_paths_id") != facts.event_id:
 		return false
 	if conditions.has("first_arrival") and not ARRIVAL.eligible(facts.event_id):
 		return false

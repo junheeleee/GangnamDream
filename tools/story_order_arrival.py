@@ -142,10 +142,13 @@ class ArrivalTrace:
         self.live = []
         self.logged = []
         self.flags = {}
+        self.ward_button = 2
 
     def observe(self, kind, w, data):
         if kind == "story_choice":
             k, i = data["event_id"], data["authored_index"]
+            if w == 181 and k.startswith("arc_y4_bill_night") and "changwon" in data:
+                self.ward_button = 1  # the second visible answer commits legacy index 2
             recorded = _rows(data.get("state_delta", {}).get("event_log", {}).get("appended_tail", []))
             if not recorded and "arrival" not in data and "arrival_choice" not in data:
                 return
@@ -221,7 +224,7 @@ class ArrivalTrace:
         care = bool(facts.get("father_care_coordinated"))
         bills = [i for w, k, i in choices if w == 181 and k.startswith("arc_y4_bill_night")]
         require(not (called and visited) and care != bool(facts.get("father_care_left_open"))
-                and len(bills) == 1 and care == (bills[0] == 2), f"{self.name}: incorrect care decision")
+                and len(bills) == 1 and care == (bills[0] == self.ward_button), f"{self.name}: incorrect care decision")
         alive = sum((called or visited, paid, care)) >= 2
         hospital = "arc_y4_father_crisis_stabilized" if alive else "arc_father_passing"
         require(any(w == 188 and k == hospital for w, k, _ in choices),

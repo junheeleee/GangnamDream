@@ -70,7 +70,7 @@ CHAPTER4_BODY_GUARDS = (
             and not f.get("arc_y4_body_witness_seen", false):
         return _chapter_four_relationship_event_id(
             "arc_y4_body_witness", "arc_y4_body_witness_hyunsu")''',
-    '''if t == 167 and not father_is_passed \\
+    '''if t == 167 and not father_is_passed and not STORY_SCHEDULER.THREE.read_week(153) \\
             and f.get("arc_y4_body_witness_seen", false) \\
             and not f.get("arc_y4_family_table_seen", false):
         var unattached_family_id := "arc_y4_family_commitment_none"
@@ -223,6 +223,7 @@ def chapter4_body_chain_members(
         model_guard = guard.replace(', false', '').replace('var ', '').replace(':=', '=')
         model_guard = model_guard.replace('not father_is_passed',
                                           'not father_death_is_monotonic(S)')
+        model_guard = model_guard.replace("STORY_SCHEDULER.THREE.read_week(153)", "S.three_paths_saturday")
         model_guard = model_guard.replace('_chapter_four_relationship_event_id(',
                                           'chapter_four_relationship_event(S,')
         model_guard = model_guard.replace('unattached_family_id', 'unattached_id')
@@ -698,7 +699,7 @@ func next(): pass\n''')
             and not f.get("arc_y4_body_witness_seen"):
         return chapter_four_relationship_event(
             S, "arc_y4_body_witness", "arc_y4_body_witness_hyunsu")
-    if t == 167 and not father_death_is_monotonic(S) \\
+    if t == 167 and not father_death_is_monotonic(S) and not S.three_paths_saturday \\
             and f.get("arc_y4_body_witness_seen") \\
             and not f.get("arc_y4_family_table_seen"):
         unattached_id = "arc_y4_family_commitment_none"
@@ -740,6 +741,7 @@ def next(): pass
             ('and f.get("arc_y4_body_witness_seen", false)', 'and true'),
             ('not EventManager._check_conditions(taxi.conditions)', 'false'),
             ('"arc_y4_body_witness_hyunsu"', '"unrelated"'),
+            ('not STORY_SCHEDULER.THREE.read_week(153)', 'true'),
             ('t == 167', 't == 168')):
         mutations.append((body_events, body_source.replace(old, new, 1)))
     for damaged, source in mutations:
@@ -751,6 +753,7 @@ def next(): pass
     selector_mutations = (
             (body_source.replace('if partner_id == "daeun"',
                                  'if partner_id == "jiyeon"'), model_source),
+            (body_source, model_source.replace('not S.three_paths_saturday', 'True')),
             (body_source, model_source.replace('t == 164', 't == 165')),
             (body_source, model_source.replace('min_health', 'min_mental')),
             (body_source, model_source.replace('def chapter_four_causal_event(',

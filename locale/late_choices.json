@@ -2707,5 +2707,19 @@
     "ja": "マンションの値段を見ていて窓を開けた晩、外で誰かがずっと笑っていた。今夜は、一緒に笑える人に会いたかった。",
     "zh-CN": "那晚看房价时，他打开窗，听见外面有人笑了好久。今晚他想见个能一起笑的人。",
     "zh-TW": "那晚看房價時，他打開窗，聽見外頭有人笑了好久。今晚他想見個能一起笑的人。"
+  },
+  "heardRiver": {
+    "ko": "창원에서 올라오던 기차에서 아버지와 통화한 기록이 남아 있었다. 강을 지나는 동안 둘 다 한마디도 안 했는데 벌써 6분이 넘었다.",
+    "en": "The call from the train back from Changwon was still in his log. More than six minutes, and neither of them had said a word as the train crossed the river.",
+    "ja": "昌原から帰る列車で父と話した履歴が残っていた。川を渡る間、二人とも黙っていたのに、通話時間は六分を超えていた。",
+    "zh-CN": "通话记录里还有从昌原回来的火车上打给父亲的那一通。过江时两个人都没说话，一看竟然打了六分多钟。",
+    "zh-TW": "通話紀錄裡還有從昌原回來的火車上打給父親的那一通。過江時兩個人都沒說話，一看竟然打了六分多鐘。"
+  },
+  "missedRiver": {
+    "ko": "창원에서 올라오던 기차에서도 이렇게 아버지 이름에 손가락을 올려놓고 있었다. 그때는 그대로 화면을 껐다.",
+    "en": "On the train back from Changwon, he’d held his finger over his father’s name just like this. That time he’d let the screen go dark.",
+    "ja": "昌原から帰る列車でも、こうして父の名前の上に指を置いていた。あのときはそのまま画面を消した。",
+    "zh-CN": "从昌原回来的火车上，他也这样把手指停在父亲的名字上。那次他直接关了屏幕。",
+    "zh-TW": "從昌原回來的火車上，他也這樣把手指停在父親的名字上。那次他直接關了螢幕。"
   }
 }

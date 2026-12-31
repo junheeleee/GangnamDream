@@ -1,0 +1,730 @@
+{
+  "y5_0_000": {
+    "ko": "목요일 밤 · 지금 사는 방",
+    "en": "Thursday night · Home",
+    "ja": "木曜の夜・今の部屋",
+    "zh-CN": "周四晚上 · 住处",
+    "zh-TW": "週四晚上 · 住處"
+  },
+  "y5_0_001": {
+    "ko": "쪽지가 하나 와 있었다. 작년에 고향 동네 게시판에서 방 이야기를 주고받은 사람이었다.",
+    "en": "There was a message from someone who’d asked him about rooms on their hometown forum last year.",
+    "ja": "メッセージが一通届いていた。去年、地元の掲示板で部屋探しの相談に乗った相手だった。",
+    "zh-CN": "有人发来一条私信。去年在老家的论坛上，两人聊过租房的事。",
+    "zh-TW": "有人發來一條私信。去年在老家的論壇上，兩人聊過租房的事。"
+  },
+  "y5_0_002": {
+    "ko": "‘작년에 신촌 고시원 창문 여쭤봤던 사람인데요. 저 토요일에 진짜 올라가요’",
+    "en": "‘I asked you about that window at the goshiwon in Sinchon last year. I’m actually coming up on Saturday!’",
+    "ja": "『去年、新村のコシウォンの窓のことで伺った者です。今度の土曜、ほんとにソウルに行きます』",
+    "zh-CN": "“去年问过您新村考试院窗户的事，还记得吗？这周六我真要去首尔了。”",
+    "zh-TW": "「去年問過您新村考試院窗戶的事，還記得嗎？這週六我真要去首爾了。」"
+  },
+  "y5_0_003": {
+    "ko": "사진이 붙어 있었다. 커튼이 쳐진 방이었다. 사진을 키웠다. 커튼 밑으로 빛이 새는지 봤다. 안 샜다.",
+    "en": "The photo showed a room with the curtains drawn. He zoomed in to see if any light came through at the bottom. None did.",
+    "ja": "写真が添えてあった。カーテンを閉めた部屋だ。拡大して、下から光が漏れていないか見た。漏れていなかった。",
+    "zh-CN": "还附了张照片。房间里拉着窗帘。他把照片放大，想看看窗帘下边透不透光。一点也不透。",
+    "zh-TW": "還附了張照片。房間裡拉著窗簾。他把照片放大，想看看窗簾下邊透不透光。一點也不透。"
+  },
+  "y5_0_004": {
+    "ko": "그 건물이었다. 복도 끝 방이었다. {name}이 기지개를 켤 때마다 손등을 벽에 찧던 방의 옆방이었다.",
+    "en": "He knew the building. The room at the end of the hall, right next to the one where {name} used to scrape his knuckles against the wall every time he stretched.",
+    "ja": "あの建物だ。廊下の突き当たり。{name}が伸びをするたび壁に手の甲をぶつけた、あの部屋の隣だった。",
+    "zh-CN": "就是那栋楼，走廊尽头那间。以前{name}一伸懒腰，手背就会撞上墙。他住的那间就在隔壁。",
+    "zh-TW": "就是那棟樓，走廊盡頭那間。以前{name}一伸懶腰，手背就會撞上牆。他住的那間就在隔壁。"
+  },
+  "y5_0_005": {
+    "ko": "‘그 방 창문 열면 벽입니다’",
+    "en": "‘Open that window and you’ll be looking at a wall.’",
+    "ja": "『そこ、窓を開けると壁ですよ』",
+    "zh-CN": "“那扇窗打开就是墙。”",
+    "zh-TW": "「那扇窗打開就是牆。」"
+  },
+  "y5_0_006": {
+    "ko": "바로 답이 왔다.",
+    "en": "The reply came right away.",
+    "ja": "すぐに返事が来た。",
+    "zh-CN": "对方马上回了消息。",
+    "zh-TW": "對方馬上回了消息。"
+  },
+  "y5_0_007": {
+    "ko": "‘헉 거기 사셨어요?’",
+    "en": "‘Wait, you lived there?’",
+    "ja": "『えっ、住んでたんですか？』",
+    "zh-CN": "“啊？您住过那儿？”",
+    "zh-TW": "「啊？您住過那兒？」"
+  },
+  "y5_0_008": {
+    "ko": "‘배운 대로 물어봤거든요. 창문 열면 뭐가 보이냐고. 근데 주인분이 밝다고만 하셔서’",
+    "en": "‘I did what you told me. Asked what I’d see out the window. All the landlord would say was that the room was bright.’",
+    "ja": "『教わったとおりに聞いたんです。窓から何が見えますかって。でも大家さん、明るいですよとしか言わなくて』",
+    "zh-CN": "“我照您教的问了，打开窗能看见什么。房东只说屋里亮堂。”",
+    "zh-TW": "「我照您教的問了，打開窗能看見什麼。房東只說屋裡亮堂。」"
+  },
+  "y5_0_009": {
+    "ko": "‘혹시 토요일에 같이 봐 주시면 안 돼요? 저 밥 살게요. 비싼 건 말고요’",
+    "en": "‘Could you come see it with me on Saturday? Dinner’s on me. Somewhere cheap, though.’",
+    "ja": "『土曜、一緒に見てもらえませんか？　ご飯おごります。高いのは無理ですけど』",
+    "zh-CN": "“周六您能陪我去看看吗？我请您吃饭。太贵的可不行。”",
+    "zh-TW": "「週六您能陪我去看看嗎？我請您吃飯。太貴的可不行。」"
+  },
+  "y5_0_010": {
+    "ko": "토요일 밤 아홉 시 · 신촌역 출구",
+    "en": "Saturday, 9 p.m. · Outside Sinchon Station",
+    "ja": "土曜の夜九時・新村駅の出口",
+    "zh-CN": "周六晚上九点 · 新村站出口",
+    "zh-TW": "週六晚上九點 · 新村站出口"
+  },
+  "y5_0_011": {
+    "ko": "캐리어 바퀴가 하나 없었다. 그걸 끌고 계단을 올라온 모양이었다. 하진은 키가 작았고 땀에 젖어 있었다. 오른쪽 신발 끈이 풀려서 바닥에 끌리고 있었다.",
+    "en": "A wheel was missing from the suitcase. Hajin must have hauled it up the stairs like that. He was short and drenched in sweat. His right shoelace trailed along the pavement.",
+    "ja": "スーツケースの車輪が一つなかった。そのまま階段を引きずり上げてきたらしい。小柄なハジンは汗だくだった。右の靴ひもがほどけて地面を引きずっていた。",
+    "zh-CN": "行李箱少了个轮子。看来是这么一路拖上楼梯的。河镇个子不高，浑身是汗。右脚的鞋带散了，拖在地上。",
+    "zh-TW": "行李箱少了個輪子。看來是這麼一路拖上樓梯的。河鎮個子不高，渾身是汗。右腳的鞋帶散了，拖在地上。"
+  },
+  "y5_0_012": {
+    "ko": "“안녕하세요. 쪽지 드렸던 사람입니다.” 뉴스 하는 사람 같은 말투였다. 한마디 할 때마다 조금씩 늦었다. 머릿속에서 한 번 고치고 말하는 사람의 속도였다.",
+    "en": "“Good evening. I’m the one who contacted you.” He sounded like a news anchor. Every sentence came a beat late, as if he’d rehearsed it once in his head.",
+    "ja": "「こんばんは。先日ご連絡を差し上げた者です」ニュースを読むような口調だった。一言ごとに少し間があく。頭の中で一度言い直してから口にする人の間だった。",
+    "zh-CN": "“您好，我就是给您发私信的人。”说话像在播新闻。每句话都慢半拍，像是先在脑子里改一遍才说出口。",
+    "zh-TW": "「您好，我就是給您發私信的人。」說話像在播新聞。每句話都慢半拍，像是先在腦子裡改一遍才說出口。"
+  },
+  "y5_0_013": {
+    "ko": "그 속도를 알았다.",
+    "en": "He knew that pause.",
+    "ja": "その間には覚えがあった。",
+    "zh-CN": "这半拍，他再熟悉不过了。",
+    "zh-TW": "這半拍，他再熟悉不過了。"
+  },
+  "y5_0_014": {
+    "ko": "“밥은 묵었어요?”",
+    "en": "“Had your supper yet?”",
+    "ja": "「ご飯、もう食べたんですかい？」",
+    "zh-CN": "“吃饭了没哇？”",
+    "zh-TW": "「吃飯了沒哇？」"
+  },
+  "y5_0_015": {
+    "ko": "말하고 나서 {name}이 더 놀랐다. 밖에서는 한 번도 안 나온 말이었다.",
+    "en": "{name} startled himself. He’d never let his hometown accent slip in public before.",
+    "ja": "口にしていちばん驚いたのは{name}だった。外で地元のなまりが出たのは初めてだった。",
+    "zh-CN": "说完，{name}自己倒吓了一跳。出了家门，那口乡音从没露过。",
+    "zh-TW": "說完，{name}自己倒嚇了一跳。出了家門，那口鄉音從沒露過。"
+  },
+  "y5_0_016": {
+    "ko": "하진이 {name}을 봤다. 입꼬리가 흔들렸다.",
+    "en": "Hajin looked at {name}. The corners of his mouth twitched.",
+    "ja": "ハジンが{name}を見た。口元がぴくっと動いた。",
+    "zh-CN": "河镇看着{name}，嘴角动了动。",
+    "zh-TW": "河鎮看著{name}，嘴角動了動。"
+  },
+  "y5_0_017": {
+    "ko": "“…아니요. 기차에서부터 굶었어요.” 말투가 무너졌다. 끝이 올라갔다. “저 티 많이 나요?”",
+    "en": "“…No. Haven’t eaten since I got on the train.” The careful diction slipped. His voice rose at the end. “Can you really tell?”",
+    "ja": "「……いえ。汽車に乗ってから何も食べてなくて」よそ行きの口調が崩れた。語尾が跳ねた。「僕、そんなにわかります？」",
+    "zh-CN": "“……没呢。从上火车就一直饿着。”端着的腔调一下散了，尾音往上扬。“我口音很明显吗？”",
+    "zh-TW": "「……沒呢。從上火車就一直餓著。」端著的腔調一下散了，尾音往上揚。「我口音很明顯嗎？」"
+  },
+  "y5_0_018": {
+    "ko": "“안 나요. 잘하시는데요.”",
+    "en": "“No. You’re doing fine.”",
+    "ja": "「わかりませんよ。お上手です」",
+    "zh-CN": "“不明显。您说得挺好的。”",
+    "zh-TW": "「不明顯。您說得挺好的。」"
+  },
+  "y5_0_019": {
+    "ko": "“얼마나 걸려요? 진짜로 안 나는 데.”",
+    "en": "“How long does it take? Before nobody can tell?”",
+    "ja": "「どれくらいかかります？　ほんとにわからなくなるまで」",
+    "zh-CN": "“得多久啊？到真听不出来。”",
+    "zh-TW": "「得多久啊？到真聽不出來。」"
+  },
+  "y5_0_020": {
+    "ko": "“저는 10년째요.” {name}이 말했다. “방금 난 거고요.”",
+    "en": "“I’m in my tenth year,” said {name}. “And you just heard me.”",
+    "ja": "「僕は今年で十年目です」と{name}が言った。「で、今出ました」",
+    "zh-CN": "“我这都第十年了。”{name}说，“刚才不也露馅了嘛。”",
+    "zh-TW": "「我這都第十年了。」{name}說，「剛才不也露餡了嘛。」"
+  },
+  "y5_0_021": {
+    "ko": "쪼그려 앉아서 끈을 묶어 준다",
+    "en": "Crouch down and tie his shoe",
+    "ja": "しゃがんで靴ひもを結んでやる",
+    "zh-CN": "蹲下来帮他系鞋带",
+    "zh-TW": "蹲下來幫他綁鞋帶"
+  },
+  "y5_0_022": {
+    "ko": "세게 당겨서 두 번 묶었다. 한 번만 묶으면 또 풀린다. {name}의 손은 조금 떨렸지만 매듭은 단단했다.",
+    "en": "He pulled the lace tight and tied a double knot. A single one would come loose again. His hands shook a little, but {name} got it good and tight.",
+    "ja": "きつく引いて二度結んだ。一度だとまたほどける。{name}の手は少し震えたが、結び目は固かった。",
+    "zh-CN": "用力拉紧，打了两个结。只打一个还会散。{name}的手有点抖，结却打得很牢。",
+    "zh-TW": "用力拉緊，打了兩個結。只打一個還會散。{name}的手有點抖，結卻打得很牢。"
+  },
+  "y5_0_023": {
+    "ko": "“아버지도 이렇게 묶어 주는데.” 하진이 정수리 위에서 말했다.",
+    "en": "“My dad ties them like that, too,” Hajin said from above him.",
+    "ja": "「うちの父もこうやって結んでくれるんです」頭の上でハジンが言った。",
+    "zh-CN": "“我爸也这么给我系。”河镇的声音从头顶传来。",
+    "zh-TW": "「我爸也這麼幫我綁。」河鎮的聲音從頭頂傳來。"
+  },
+  "y5_0_024": {
+    "ko": "끈을 한 번 더 당겼다.",
+    "en": "He gave the lace one last tug.",
+    "ja": "もう一度ひもを引いた。",
+    "zh-CN": "又拉了一下鞋带。",
+    "zh-TW": "又拉了一下鞋帶。"
+  },
+  "y5_0_025": {
+    "ko": "“끈 풀렸어요.”",
+    "en": "“Your shoe’s untied.”",
+    "ja": "「ひも、ほどけてますよ」",
+    "zh-CN": "“您鞋带散了。”",
+    "zh-TW": "「您鞋帶散了。」"
+  },
+  "y5_0_026": {
+    "ko": "하진이 쪼그려 앉아서 묶었다. 금방 또 풀릴 것 같은 매듭이었다. {name}은 캐리어를 대신 들었다. 없는 바퀴 쪽을 자기가 들었다.",
+    "en": "Hajin squatted and tied it in a knot that looked ready to come undone. {name} took the suitcase, lifting the end with the missing wheel.",
+    "ja": "ハジンはしゃがんで結んだ。すぐにほどけそうな結び目だった。{name}が代わりにスーツケースを持った。車輪のないほうを持ち上げた。",
+    "zh-CN": "河镇蹲下系好了鞋带。那结看着一会儿就会散。{name}接过行李箱，抬起少了轮子的那一头。",
+    "zh-TW": "河鎮蹲下綁好了鞋帶。那結看著一會兒就會散。{name}接過行李箱，抬起少了輪子的那一頭。"
+  },
+  "y5_0_027": {
+    "ko": "열 시 · 편의점",
+    "en": "10 p.m. · Convenience store",
+    "ja": "夜十時・コンビニ",
+    "zh-CN": "晚上十点 · 便利店",
+    "zh-TW": "晚上十點 · 便利店"
+  },
+  "y5_0_028": {
+    "ko": "첫해에 다은을 만난 편의점이었다. 냉장고 유리에 시계 그림이 아직 붙어 있었다. 스무 번째쯤 되는 그림이었다.",
+    "en": "It was the store where he’d met Daeun that first year. A drawing of a clock was still taped to the fridge. It had to be the twentieth one by now.",
+    "ja": "一年目にダウンと出会った店だった。冷蔵庫のガラスにはまだ時計の絵が貼ってあった。もう二十枚目くらいだろうか。",
+    "zh-CN": "就是头一年遇见多恩的那家店。冷柜的玻璃门上还贴着一张画着钟的纸。差不多是第二十张了吧。",
+    "zh-TW": "就是頭一年遇見多恩的那家店。冷藏櫃的玻璃門上還貼著一張畫著鐘的紙。差不多是第二十張了吧。"
+  },
+  "y5_0_029": {
+    "ko": "진열대에 삼각김밥이 하나 남아 있었다. 전주비빔이었다. 하진이 그걸 집어서 뒤집어 봤다. 값을 보고 있었다. 도로 놓을까 말까 하는 손이었다.",
+    "en": "One rice triangle was left on the shelf. Jeonju bibimbap. Hajin turned it over to check the price. His hand hovered over the shelf.",
+    "ja": "棚に三角おにぎりが一つ残っていた。全州ビビンバ。ハジンが手に取って裏返した。値段を見ていた。棚に戻そうかと手が迷っていた。",
+    "zh-CN": "货架上只剩一个三角饭团，全州拌饭味的。河镇拿起来翻过来看价钱。手悬在那里，犹豫着要不要放回去。",
+    "zh-TW": "貨架上只剩一個三角飯團，全州拌飯味的。河鎮拿起來翻過來看價錢。手懸在那裡，猶豫著要不要放回去。"
+  },
+  "y5_0_030": {
+    "ko": "빨간 딱지가 붙어 있었다. 1+1.",
+    "en": "A red sticker. Buy one, get one free.",
+    "ja": "赤いシールが貼ってあった。ひとつ買うともうひとつ無料。",
+    "zh-CN": "上面有张红贴纸。买一送一。",
+    "zh-TW": "上面有張紅貼紙。買一送一。"
+  },
+  "y5_0_031": {
+    "ko": "냉장고 앞으로 갔다. 뒤쪽에 참치가 있었다. 두 개를 집었다.",
+    "en": "He went over to the fridge. Tuna, right at the back. He took two.",
+    "ja": "冷蔵庫の前に行った。奥にツナがあった。二つ取った。",
+    "zh-CN": "他走到冷柜前，后排还有金枪鱼的。他拿了两个。",
+    "zh-TW": "他走到冷藏櫃前，後排還有鮪魚的。他拿了兩個。"
+  },
+  "y5_0_032": {
+    "ko": "“이거 하나 더 가져가셔야 돼요.”",
+    "en": "“You need to take one more.”",
+    "ja": "「これ、もうひとつ持っていかないと」",
+    "zh-CN": "“您还得再拿一个。”",
+    "zh-TW": "「您還得再拿一個。」"
+  },
+  "y5_0_033": {
+    "ko": "“하나만 살 건데요.”",
+    "en": "“I’m only buying one.”",
+    "ja": "「ひとつしか買いませんけど」",
+    "zh-CN": "“我只买一个。”",
+    "zh-TW": "「我只買一個。」"
+  },
+  "y5_0_034": {
+    "ko": "“하나 값이에요.”",
+    "en": "“They only charge you for one.”",
+    "ja": "「ひとつ分の値段ですよ」",
+    "zh-CN": "“只收一个的钱。”",
+    "zh-TW": "「只收一個的錢。」"
+  },
+  "y5_0_035": {
+    "ko": "하진이 바코드 화면을 봤다. 정말로 하나 값만 떴다. 돈을 내고도 영수증을 뒤집어 봤다.",
+    "en": "Hajin checked the display. It really was the price of one. Even after they’d paid, he turned the receipt over.",
+    "ja": "ハジンがレジの画面を見た。ほんとにひとつ分だった。会計が済んでもレシートを裏返して見ていた。",
+    "zh-CN": "河镇盯着收银屏幕，还真只算了一个。付完钱又把小票翻过来看。",
+    "zh-TW": "河鎮盯著收銀螢幕，還真只算了一個。付完錢又把收據翻過來看。"
+  },
+  "y5_0_036": {
+    "ko": "“진짜 이것만 내면 돼요? 나중에 따로 내는 거 아니고요?”",
+    "en": "“Is that really all? They won’t charge us later?”",
+    "ja": "「ほんとにこれだけでいいんですか？　後から別に払うとか？」",
+    "zh-CN": "“真只付这些就行？以后不会再收钱吧？”",
+    "zh-TW": "「真只付這些就行？以後不會再收錢吧？」"
+  },
+  "y5_0_037": {
+    "ko": "하마터면 웃을 뻔했다.",
+    "en": "He nearly laughed.",
+    "ja": "危うく笑うところだった。",
+    "zh-CN": "他差点笑出来。",
+    "zh-TW": "他差點笑出來。"
+  },
+  "y5_0_038": {
+    "ko": "“그런 행사는 저도 아직 못 봤어요.”",
+    "en": "“I’ve never seen a deal like that.”",
+    "ja": "「そういうキャンペーンは僕もまだ見たことないですね」",
+    "zh-CN": "“这种促销我也还没见过。”",
+    "zh-TW": "「這種促銷我也還沒見過。」"
+  },
+  "y5_0_039": {
+    "ko": "창가에 앉아서 먹었다. 하진은 참치부터 먹었다. 두 입 만에 없어졌다.",
+    "en": "They ate by the window. Hajin went for the tuna first. It was gone in two bites.",
+    "ja": "窓際に座って食べた。ハジンはツナから食べた。二口でなくなった。",
+    "zh-CN": "两人坐在窗边吃了起来。河镇先吃的金枪鱼，两口就没了。",
+    "zh-TW": "兩人坐在窗邊吃了起來。河鎮先吃的鮪魚，兩口就沒了。"
+  },
+  "y5_0_040": {
+    "ko": "하진의 휴대폰이 떨렸다. 하진이 읽다가 화면을 이쪽으로 돌렸다.",
+    "en": "Hajin’s phone buzzed. He read the message and turned the screen around.",
+    "ja": "ハジンの携帯が震えた。読み終えると、画面をこちらに向けた。",
+    "zh-CN": "河镇的手机震了一下。他看完，把屏幕转了过来。",
+    "zh-TW": "河鎮的手機震了一下。他看完，把螢幕轉了過來。"
+  },
+  "y5_0_041": {
+    "ko": "‘통장 명의만 빌려주시면 됩니다. 건당 200. 당일 지급.’",
+    "en": "‘Just let us use a bank account in your name. Two million won a time. Same-day payment.’",
+    "ja": "『銀行口座の名義を貸していただくだけです。1件200万ウォン。即日払い』",
+    "zh-CN": "“只需借用您名下的银行账户。每笔200万韩元，当天结清。”",
+    "zh-TW": "「只需借用您名下的銀行帳戶。每筆200萬韓元，當天結清。」"
+  },
+  "y5_0_042": {
+    "ko": "“이런 거 진짜로 줘요?”",
+    "en": "“Do they really pay you?”",
+    "ja": "「こういうの、ほんとにくれるんですか？」",
+    "zh-CN": "“这个真会给钱吗？”",
+    "zh-TW": "「這個真會給錢嗎？」"
+  },
+  "y5_0_043": {
+    "ko": "“저도 받았어요. 서울 와서 얼마 안 됐을 때.” {name}이 말했다. “지우고 물류창고에 전화했어요. 거기는 새벽 네 시에도 받아요. 장갑도 줘요.”",
+    "en": "“I got one, too. Just after I moved to Seoul,” said {name}. “I deleted it and called a warehouse. They answer even at four in the morning. They give you gloves, too.”",
+    "ja": "「僕にも来ました。ソウルに来てすぐの頃に」と{name}が言った。「消して、物流倉庫に電話しました。あそこ、朝四時でも出てくれるんです。手袋もくれますよ」",
+    "zh-CN": "“我刚来首尔没多久也收到过。”{name}说，“我删了，给物流仓库打了电话。那边凌晨四点都有人接，还发手套。”",
+    "zh-TW": "「我剛來首爾沒多久也收到過。」{name}說，「我刪了，給物流倉庫打了電話。那邊凌晨四點都有人接，還發手套。」"
+  },
+  "y5_0_044": {
+    "ko": "“신촌역 17번까지 갔었어요. 봉투 들고.” {name}이 말했다. “청소하는 아주머니가 그러더라고요. 넣고 가는 사람은 많은데 찾아가는 사람은 못 봤다고.”",
+    "en": "“I got as far as locker 17 at Sinchon Station, envelope in hand,” said {name}. “The cleaner said she saw plenty of people putting things in, but never anyone taking them out.”",
+    "ja": "「新村駅のロッカー、17番まで行きましたよ。封筒を持って」と{name}が言った。「掃除のおばさんが言うんです。入れていく人は大勢いるのに、取りに来る人は見たことないって」",
+    "zh-CN": "“我拿着信封，都走到新村站17号寄存柜前了。”{name}说，“打扫卫生的阿姨说，见过好多人往里放东西，没见过有人来取。”",
+    "zh-TW": "「我拿著信封，都走到新村站17號置物櫃前了。」{name}說，「打掃衛生的阿姨說，見過好多人往裡放東西，沒見過有人來取。」"
+  },
+  "y5_0_045": {
+    "ko": "“줘요.” {name}이 말했다. “저는 받았어요. 오만 원짜리로 마흔 장.” 하진이 씹다가 멈췄다. “나중에 보니까 보낸 사람 칸에 네 글자가 적혀 있었어요. 아들전세.” 냉장고 모터가 돌았다. “그 네 글자가 아직도 보여요.”",
+    "en": "“They do,” said {name}. “I got forty 50,000-won bills.” Hajin stopped chewing. “Later I saw what it said in the sender field. ‘Son’s rent deposit.’” The fridge hummed to life. “I can still see it.”",
+    "ja": "「くれますよ」と{name}が言った。「僕は受け取りました。五万ウォン札で四十枚」ハジンの口が止まった。「後で見たら、振込人の欄に『息子の敷金』って」冷蔵庫のモーターが回り始めた。「今もあの字が目に浮かぶんです」",
+    "zh-CN": "“给。”{name}说，“我拿到了，四十张五万韩元的。”河镇停下来不嚼了。“后来一看，汇款人那栏写着‘儿子租房押金’。”冷柜的马达响了。“那几个字我到现在还看得见。”",
+    "zh-TW": "「給。」{name}說，「我拿到了，四十張五萬韓元的。」河鎮停下來不嚼了。「後來一看，匯款人那欄寫著『兒子租房押金』。」冷藏櫃的馬達響了。「那幾個字我到現在還看得見。」"
+  },
+  "y5_0_046": {
+    "ko": "“줘요. 세 장 더 구해 오면 더 줘요.” {name}이 말했다. 하진이 다시 쳐다봤다. 참치를 골라 준 사람을 보던 얼굴이 아니었다. 의자가 조금 뒤로 밀렸다. “…지금은요?” “지금은 지우라고 하는 사람이고요.”",
+    "en": "“They pay. Get them three more cards and they pay more,” said {name}. Hajin looked at him again, nothing like the way he’d looked at the man who’d picked out the tuna. His chair slid back a little. “…And now?” “Now I’m telling you to delete it.”",
+    "ja": "「くれますよ。カードをあと三枚持っていけば、もっと」と{name}が言った。ハジンがもう一度こっちを見た。ツナを選んでくれた人を見る目とは違った。椅子が少し後ろにずれた。「……今は？」「今は、消しなさいって言う側です」",
+    "zh-CN": "“给。再找三张卡来，还能多给。”{name}说。河镇又看了他一眼。跟刚才看那个帮他挑饭团的人时，眼神不一样了。椅子往后挪了一点。“……那现在呢？”“现在我劝您删了它。”",
+    "zh-TW": "「給。再找三張卡來，還能多給。」{name}說。河鎮又看了他一眼。跟剛才看那個幫他挑飯團的人時，眼神不一樣了。椅子往後挪了一點。「……那現在呢？」「現在我勸您刪了它。」"
+  },
+  "y5_0_047": {
+    "ko": "하진은 문자를 지웠다. 참치 포장지를 반으로 접고 또 반으로 접었다. 그러고 나서야 말했다.",
+    "en": "Hajin deleted the message. He folded the wrapper in half, then in half again. Only then did he speak.",
+    "ja": "ハジンはメッセージを消した。ツナの包みを半分に折り、もう半分に折った。それからやっと口を開いた。",
+    "zh-CN": "河镇删了短信。把饭团的包装纸对折，又对折了一次。这才开了口。",
+    "zh-TW": "河鎮刪了簡訊。把飯團的包裝紙對折，又對折了一次。這才開了口。"
+  },
+  "y5_0_048": {
+    "ko": "“저희 아빠가요. 이름을 한 번 잘못 썼거든요.”",
+    "en": "“My dad once signed his name in the wrong place.”",
+    "ja": "「うちの父が、一度、名前を書くところを間違えたんです」",
+    "zh-CN": "“我爸有一回，签错了名。”",
+    "zh-TW": "「我爸有一回，簽錯了名。」"
+  },
+  "y5_0_049": {
+    "ko": "물컵을 하진 쪽으로 밀었다.",
+    "en": "He pushed a glass of water toward Hajin.",
+    "ja": "水の入ったコップをハジンのほうへ押した。",
+    "zh-CN": "他把水杯往河镇那边推了推。",
+    "zh-TW": "他把水杯往河鎮那邊推了推。"
+  },
+  "y5_0_050": {
+    "ko": "아무 말 하지 않고 듣는다",
+    "en": "Listen without saying a word",
+    "ja": "黙って聞く",
+    "zh-CN": "不插话，听他说",
+    "zh-TW": "不插話，聽他說"
+  },
+  "y5_0_051": {
+    "ko": "하진은 오래 말했다. 얼마인지도 말했다. {name}이 끝자리까지 외우던 숫자보다는 작았다. 작다고 말하지 않았다.",
+    "en": "Hajin talked for a long time. He even told him the amount. It was less than the sum {name} knew down to the last digit. He kept that to himself.",
+    "ja": "ハジンは長いこと話した。金額まで話した。{name}が一の位まで覚えている数字より小さかった。小さいとは言わなかった。",
+    "zh-CN": "河镇说了很久。连金额都说了。比{name}记到个位数的那笔钱少。他没说少。",
+    "zh-TW": "河鎮說了很久。連金額都說了。比{name}記到個位數的那筆錢少。他沒說少。"
+  },
+  "y5_0_052": {
+    "ko": "“저희 아버지도요.”",
+    "en": "“My dad did, too.”",
+    "ja": "「うちの父もです」",
+    "zh-CN": "“我爸也是。”",
+    "zh-TW": "「我爸也是。」"
+  },
+  "y5_0_053": {
+    "ko": "하진이 씹다가 멈췄다. 둘은 유리에 비친 서로를 봤다. 똑같이 등이 굽어 있었다. 동시에 폈다.",
+    "en": "Hajin stopped chewing. They looked at each other in the glass, both hunched over in exactly the same way. They straightened up at the same time.",
+    "ja": "ハジンが噛むのをやめた。二人はガラスに映った互いの姿を見た。同じように背中が丸まっていた。同時に背筋を伸ばした。",
+    "zh-CN": "河镇嚼到一半停了。两人看着映在玻璃上的对方，背弓得一模一样。又同时挺直了腰。",
+    "zh-TW": "河鎮嚼到一半停了。兩人看著映在玻璃上的對方，背弓得一模一樣。又同時挺直了腰。"
+  },
+  "y5_0_054": {
+    "ko": "일요일 낮 · 신촌 언덕, 방 세 군데",
+    "en": "Sunday afternoon · Three rooms on the hill in Sinchon",
+    "ja": "日曜の昼・新村の坂の上、三つの部屋",
+    "zh-CN": "周日下午 · 新村坡上的三间房",
+    "zh-TW": "周日下午 · 新村坡上的三間房"
+  },
+  "y5_0_055": {
+    "ko": "{name}은 방에 들어갈 때마다 4년 동안 배운 걸 다 했다.",
+    "en": "In every room, {name} put four years of practice to work.",
+    "ja": "部屋に入るたびに{name}はこの四年で覚えたことを全部やった。",
+    "zh-CN": "每进一间房，{name}都把四年来学的本事用了一遍。",
+    "zh-TW": "每進一間房，{name}都把四年來學的本事用了一遍。"
+  },
+  "y5_0_056": {
+    "ko": "창문을 열어 봤다. 벽을 두드렸다. 마루에 동전을 굴렸다. 화장실 물을 내리고 부엌으로 뛰었다. 고지서를 봤다. “싼 데는 이유가 있어요.” 말하고 나서 누구 말인지 생각났다. 틀린 말은 아니었다. 그 사람이 가르쳐 준 것 중에는 맞는 것도 많았다.",
+    "en": "He opened the window. Knocked on the wall. Rolled a coin across the floor. Flushed the toilet and ran to the kitchen. Checked the bills. “There’s always a reason it’s cheap.” Then he remembered who’d said that. The man had been right about quite a few things.",
+    "ja": "窓を開けた。壁をたたいた。床に硬貨を転がした。トイレの水を流して台所に走った。請求書を見た。「安いのには理由があるんです」言ってから誰の言葉か思い出した。間違ってはいなかった。あの人に教わったことには、正しいことも多かった。",
+    "zh-CN": "开窗，敲墙，在地板上滚硬币。按下马桶冲水键就往厨房跑。又看了账单。“便宜总有便宜的道理。”说完才想起这是谁的话。这话没错。那个人教他的，好些都没错。",
+    "zh-TW": "開窗，敲牆，在地板上滾硬幣。按下馬桶衝水鍵就往廚房跑。又看了帳單。「便宜總有便宜的道理。」說完才想起這是誰的話。這話沒錯。那個人教他的，好些都沒錯。"
+  },
+  "y5_0_057": {
+    "ko": "하진은 뒤에서 휴대폰에 다 받아 적었다. “동전. 벽. 물. 고지서. 적었어요.”",
+    "en": "Hajin typed it all into his phone behind him. “Coin. Wall. Water. Bills. Got it.”",
+    "ja": "後ろでハジンが全部携帯に打ち込んでいた。「硬貨。壁。水。請求書。メモしました」",
+    "zh-CN": "河镇跟在后面，一条条记进手机。“硬币。墙。水。账单。记下了。”",
+    "zh-TW": "河鎮跟在後面，一條條記進手機。「硬幣。牆。水。帳單。記下了。」"
+  },
+  "y5_0_058": {
+    "ko": "세 번째 방이 괜찮았다. 창문이 끝까지 열렸고 앞이 트여 있었다. 보증금이 오백 모자랐다.",
+    "en": "The third room was good. The window opened all the way, with a clear view. Hajin was five million won short of the deposit.",
+    "ja": "三つ目がよかった。窓が全開になり、目の前が開けていた。保証金が五百万ウォン足りなかった。",
+    "zh-CN": "第三间不错。窗能开到底，视野开阔。押金还差五百万韩元。",
+    "zh-TW": "第三間不錯。窗能開到底，視野開闊。押金還差五百萬韓元。"
+  },
+  "y5_0_059": {
+    "ko": "하진은 창가에 서서 말이 없었다. 그 등이 뭘 세고 있는지 {name}은 알았다.",
+    "en": "Hajin stood silent by the window. Just looking at his back, {name} knew what he was adding up.",
+    "ja": "ハジンが黙って窓辺に立っていた。その背中を見て、{name}には何を計算しているかわかった。",
+    "zh-CN": "河镇站在窗前不说话。光看背影，{name}就知道他在算什么。",
+    "zh-TW": "河鎮站在窗前不說話。光看背影，{name}就知道他在算什麼。"
+  },
+  "y5_0_060": {
+    "ko": "“저 그냥 그 방 할게요.” 하진이 창문을 닫으면서 말했다. “창문 열면 벽인 데.”",
+    "en": "“I’ll take the other one,” Hajin said, closing the window. “The one facing the wall.”",
+    "ja": "「やっぱりあの部屋にします」窓を閉めながらハジンが言った。「開けると壁のところ」",
+    "zh-CN": "“我还是要那间吧。”河镇关上窗，“开窗就是墙的那间。”",
+    "zh-TW": "「我還是要那間吧。」河鎮關上窗，「開窗就是牆的那間。」"
+  },
+  "y5_0_061": {
+    "ko": "“괜찮겠어요?”",
+    "en": "“You sure?”",
+    "ja": "「大丈夫ですか？」",
+    "zh-CN": "“真没关系吗？”",
+    "zh-TW": "「真沒關係嗎？」"
+  },
+  "y5_0_062": {
+    "ko": "“벽은 보증금을 안 받잖아요.”",
+    "en": "“The wall doesn’t ask for a deposit.”",
+    "ja": "「壁は保証金を取りませんから」",
+    "zh-CN": "“墙又不收押金。”",
+    "zh-TW": "「牆又不收押金。」"
+  },
+  "y5_0_063": {
+    "ko": "“오백, 제가 빌려줄게요.”",
+    "en": "“I’ll lend you the five million won.”",
+    "ja": "「五百万ウォン、僕が貸します」",
+    "zh-CN": "“五百万韩元，我借给您。”",
+    "zh-TW": "「五百萬韓元，我借給您。」"
+  },
+  "y5_0_064": {
+    "ko": "하진이 한 걸음 물러났다.",
+    "en": "Hajin took a step back.",
+    "ja": "ハジンが一歩下がった。",
+    "zh-CN": "河镇往后退了一步。",
+    "zh-TW": "河鎮往後退了一步。"
+  },
+  "y5_0_065": {
+    "ko": "“왜요? 저 어제 처음 보셨잖아요.”",
+    "en": "“Why? We only met yesterday.”",
+    "ja": "「どうしてですか？　昨日会ったばかりなのに」",
+    "zh-CN": "“为什么？咱们昨天才认识啊。”",
+    "zh-TW": "「為什麼？咱們昨天才認識啊。」"
+  },
+  "y5_0_066": {
+    "ko": "“이자는 안 받을게요.”",
+    "en": "“No interest.”",
+    "ja": "「利息は取りません」",
+    "zh-CN": "“不收利息。”",
+    "zh-TW": "「不收利息。」"
+  },
+  "y5_0_067": {
+    "ko": "“그게 더 무서운데요.”",
+    "en": "“That scares me even more.”",
+    "ja": "「それが余計に怖いです」",
+    "zh-CN": "“那就更吓人了。”",
+    "zh-TW": "「那就更嚇人了。」"
+  },
+  "y5_0_068": {
+    "ko": "할 말이 없었다. 맞는 말이었다. {name}은 수첩을 한 장 뜯어서 창틀에 놓았다. 하진이 썼다. 오백만 원. 갚는 날, 12월 31일. 그 밑에 자기 이름을 썼다. 정하진.",
+    "en": "He had a point. {name} tore a sheet out of his notebook and laid it on the sill. Hajin wrote down five million won. Repayment date, December 31. Underneath, he signed his name. Jeong Hajin.",
+    "ja": "返す言葉がなかった。もっともだった。{name}は手帳から一枚破って窓枠に置いた。ハジンが書いた。五百万ウォン。返済日、十二月三十一日。その下に自分の名前を書いた。チョン・ハジン。",
+    "zh-CN": "还真是。{name}无话可说，从笔记本撕下一页放在窗台上。河镇写了起来。五百万韩元。还款日，十二月三十一日。下面签上了自己的名字。郑河镇。",
+    "zh-TW": "還真是。{name}無話可說，從筆記本撕下一頁放在窗台上。河鎮寫了起來。五百萬韓元。還款日，十二月三十一日。下面簽上了自己的名字。鄭河鎮。"
+  },
+  "y5_0_069": {
+    "ko": "“그다음 칸은요? 보증 서는 사람 쓰는 데.”",
+    "en": "“What about the next line? For the guarantor.”",
+    "ja": "「次の欄は？　保証人が名前を書くところ」",
+    "zh-CN": "“下一栏呢？担保人签字的地方。”",
+    "zh-TW": "「下一欄呢？擔保人簽字的地方。」"
+  },
+  "y5_0_070": {
+    "ko": "“그 칸은 안 만들어요.” {name}이 말했다.",
+    "en": "“There won’t be one,” said {name}.",
+    "ja": "「その欄は作りません」と{name}が言った。",
+    "zh-CN": "“不留那一栏。”{name}说。",
+    "zh-TW": "「不留那一欄。」{name}說。"
+  },
+  "y5_0_071": {
+    "ko": "하진은 종이를 창문에 비춰 봤다. 휴대폰에 또 적었다. ‘보증인 칸 없는 종이도 있음.’",
+    "en": "Hajin held the paper up to the window. He added a note on his phone. ‘Some forms don’t have a line for a guarantor.’",
+    "ja": "ハジンは紙を窓にかざした。また携帯に打ち込んだ。『保証人欄のない紙もある』",
+    "zh-CN": "河镇把纸举到窗前对着光看了看，又在手机里记了一句。“也有不用填担保人的借条。”",
+    "zh-TW": "河鎮把紙舉到窗前對著光看了看，又在手機裡記了一句。「也有不用填擔保人的借條。」"
+  },
+  "y5_0_072": {
+    "ko": "“돈 말고 번호를 하나 줄게요.”",
+    "en": "“I can give you a number instead of money.”",
+    "ja": "「お金の代わりに電話番号をひとつ教えます」",
+    "zh-CN": "“钱就算了，给您个电话号码吧。”",
+    "zh-TW": "「錢就算了，給您個電話號碼吧。」"
+  },
+  "y5_0_073": {
+    "ko": "물류센터 번호였다.",
+    "en": "It was the number of a distribution center.",
+    "ja": "物流センターの番号だった。",
+    "zh-CN": "是物流中心的电话。",
+    "zh-TW": "是物流中心的電話。"
+  },
+  "y5_0_074": {
+    "ko": "“석 달이면 오백 모을까요?”",
+    "en": "“Could I save five million in three months?”",
+    "ja": "「三か月で五百万、貯まりますか？」",
+    "zh-CN": "“三个月能攒够五百万吗？”",
+    "zh-TW": "「三個月能攢夠五百萬嗎？」"
+  },
+  "y5_0_075": {
+    "ko": "{name}은 속으로 계산했다. 방값, 밥값, 버스비. “다섯 달이요. 아프지 않으면.”",
+    "en": "{name} worked it out. Rent, meals, bus fare. “Five months. If you don’t get sick.”",
+    "ja": "{name}は暗算した。家賃、食費、バス代。「五か月ですね。体を壊さなければ」",
+    "zh-CN": "{name}心算了一下。房租、饭钱、公交费。“五个月吧。要是不生病的话。”",
+    "zh-TW": "{name}心算了一下。房租、飯錢、公車費。「五個月吧。要是不生病的話。」"
+  },
+  "y5_0_076": {
+    "ko": "“다섯 달.” 하진이 적었다. 그러고는 다시 열린 창문 쪽을 봤다. “이 방 그때까지 있을까요?”",
+    "en": "“Five months.” Hajin wrote it down and looked back at the open window. “Will this room still be here then?”",
+    "ja": "「五か月」ハジンがメモした。それからまた開いた窓を見た。「その頃までここ、空いてますかね？」",
+    "zh-CN": "“五个月。”河镇记了下来，又看向敞开的窗户。“到时候这间房还在吗？”",
+    "zh-TW": "「五個月。」河鎮記了下來，又看向敞開的窗戶。「到時候這間房還在嗎？」"
+  },
+  "y5_0_077": {
+    "ko": "없을 것이다. 둘 다 알았다.",
+    "en": "It wouldn’t. They both knew it.",
+    "ja": "空いていないだろう。二人ともわかっていた。",
+    "zh-CN": "不会在了。两个人都知道。",
+    "zh-TW": "不會在了。兩個人都知道。"
+  },
+  "y5_0_078": {
+    "ko": "일요일 저녁 · 하진의 방",
+    "en": "Sunday evening · Hajin’s room",
+    "ja": "日曜の夕方・ハジンの部屋",
+    "zh-CN": "周日傍晚 · 河镇的房间",
+    "zh-TW": "周日傍晚 · 河鎮的房間"
+  },
+  "y5_0_079": {
+    "ko": "하진이 커튼을 걷고 창문을 열었다. 손바닥만큼 앞에 벽이 있었다. 하진이 벽을 만져 봤다.",
+    "en": "Hajin pulled the curtain back and opened the window. The wall was a hand’s breadth away. He reached out and touched it.",
+    "ja": "ハジンがカーテンを引いて窓を開けた。手のひら一つ分先に壁があった。ハジンは壁に触ってみた。",
+    "zh-CN": "河镇拉开窗帘，打开窗。一掌远就是墙。他伸手摸了摸。",
+    "zh-TW": "河鎮拉開窗簾，打開窗。一掌遠就是牆。他伸手摸了摸。"
+  },
+  "y5_0_080": {
+    "ko": "“진짜 벽이네요.”",
+    "en": "“It really is a wall.”",
+    "ja": "「ほんとに壁ですね」",
+    "zh-CN": "“还真是墙啊。”",
+    "zh-TW": "「還真是牆啊。」"
+  },
+  "y5_0_081": {
+    "ko": "“말했잖아요.”",
+    "en": "“Told you.”",
+    "ja": "「言ったでしょう」",
+    "zh-CN": "“我说了吧。”",
+    "zh-TW": "「我說了吧。」"
+  },
+  "y5_0_082": {
+    "ko": "“그래도 열리는 벽이에요, 이건.”",
+    "en": "“At least I can open the window.”",
+    "ja": "「でもここの窓、壁があっても開くんですね」",
+    "zh-CN": "“好歹这窗还能打开呢。”",
+    "zh-TW": "「好歹這窗還能打開呢。」"
+  },
+  "y5_0_083": {
+    "ko": "짐은 바퀴 없는 캐리어 하나였다. {name}은 가방에서 컵라면 두 개와 눈금 있는 컵을 꺼냈다. 하진이 물을 부으려는 걸 막고 눈금을 보여 줬다. 둘이 바닥에 쪼그려 앉아서 눈높이를 맞췄다.",
+    "en": "His only luggage was the suitcase with the missing wheel. {name} took two cups of instant noodles and a measuring cup from his bag. He stopped Hajin as he started to pour and pointed to the markings. They crouched down to read them at eye level.",
+    "ja": "荷物は車輪の取れたスーツケース一つだった。{name}はかばんからカップ麺を二つと計量カップを出した。お湯を注ごうとするハジンを止め、目盛りを指した。二人で床にしゃがんで目の高さを合わせた。",
+    "zh-CN": "行李就一个缺了轮子的箱子。{name}从包里拿出两盒杯面和一个带刻度的杯子。河镇正要倒水，他拦了一下，指给他看刻度。两人蹲在地上，视线跟刻度齐平。",
+    "zh-TW": "行李就一個缺了輪子的箱子。{name}從包裡拿出兩盒杯麵和一個帶刻度的杯子。河鎮正要倒水，他攔了一下，指給他看刻度。兩人蹲在地上，視線跟刻度齊平。"
+  },
+  "y5_0_084": {
+    "ko": "“이거 다 빚인데.” 하진이 말했다. “뭐로 갚아요?”",
+    "en": "“I owe you for all this,” Hajin said. “How do I pay you back?”",
+    "ja": "「借りてばっかりですね」ハジンが言った。「どうやって返せばいいですか？」",
+    "zh-CN": "“这下欠您的可多了。”河镇说，“怎么还啊？”",
+    "zh-TW": "「這下欠您的可多了。」河鎮說，「怎麼還啊？」"
+  },
+  "y5_0_085": {
+    "ko": "“안 갚아도 돼요.”",
+    "en": "“You don’t have to.”",
+    "ja": "「返さなくていいですよ」",
+    "zh-CN": "“不用还。”",
+    "zh-TW": "「不用還。」"
+  },
+  "y5_0_086": {
+    "ko": "하진은 그 말을 안 믿었다. {name}도 안 믿었었다.",
+    "en": "Hajin didn’t believe it. Neither had {name}, back then.",
+    "ja": "ハジンは信じなかった。あの頃の{name}もそうだった。",
+    "zh-CN": "河镇不信。当年{name}也不信。",
+    "zh-TW": "河鎮不信。當年{name}也不信。"
+  },
+  "y5_0_087": {
+    "ko": "“다음에 누가 올라오면요. 하나 더 사세요.”",
+    "en": "“Next time someone comes up to Seoul, buy one extra.”",
+    "ja": "「今度誰かがこっちに来たら、もうひとつ買ってあげてください」",
+    "zh-CN": "“下回有人来首尔，您也多买一个吧。”",
+    "zh-TW": "「下回有人來首爾，您也多買一個吧。」"
+  },
+  "y5_0_088": {
+    "ko": "“1+1이요?”",
+    "en": "“Like the two-for-one?”",
+    "ja": "「ひとつ買うともうひとつ、ですか？」",
+    "zh-CN": "“买一送一？”",
+    "zh-TW": "「買一送一？」"
+  },
+  "y5_0_089": {
+    "ko": "“네. 하나 값이니까.”",
+    "en": "“Yeah. You only pay for one.”",
+    "ja": "「ええ。ひとつ分の値段ですから」",
+    "zh-CN": "“对。反正只收一个的钱。”",
+    "zh-TW": "「對。反正只收一個的錢。」"
+  },
+  "y5_0_090": {
+    "ko": "하진이 적었다. ‘하나 더.’",
+    "en": "Hajin wrote it down. ‘One extra.’",
+    "ja": "ハジンがメモした。『もうひとつ』",
+    "zh-CN": "河镇记了下来。“多买一个。”",
+    "zh-TW": "河鎮記了下來。「多買一個。」"
+  },
+  "y5_0_091": {
+    "ko": "계단을 내려오는데 위에서 목소리가 났다. 문이 덜 닫혀 있었다.",
+    "en": "On the way down the stairs, he heard a voice overhead. The door hadn’t quite shut.",
+    "ja": "階段を下りていると、上から声がした。ドアが閉まりきっていなかった。",
+    "zh-CN": "下楼时，头顶传来说话声。门没关严。",
+    "zh-TW": "下樓時，頭頂傳來說話聲。門沒關嚴。"
+  },
+  "y5_0_092": {
+    "ko": "“아빠. 내 왔다. 어, 밥 묵었다. …참치. 아니, 진짜 좋은 사람 만났다니까.”",
+    "en": "“Dad, I’m here. Yeah, I’ve eaten. …Tuna. I mean it, Dad. I met a really good guy.”",
+    "ja": "「父ちゃん、着いたで。うん、飯食うた。……ツナ。ほんまにええ人に会うたんやって」",
+    "zh-CN": "“爸，我到啦。嗯，吃了。……金枪鱼。真的，我碰上个大好人了。”",
+    "zh-TW": "「爸，我到啦。嗯，吃了。……鮪魚。真的，我碰上個大好人了。」"
+  },
+  "y5_0_093": {
+    "ko": "{name}은 계단에 서서 조금 듣다가 내려왔다.",
+    "en": "{name} stood on the stairs listening for a moment, then went down.",
+    "ja": "{name}は階段で少し立ち聞きしてから下りていった。",
+    "zh-CN": "{name}在楼梯上站着听了一会儿，才往下走。",
+    "zh-TW": "{name}在樓梯上站著聽了一會兒，才往下走。"
+  },
+  "y5_0_094": {
+    "ko": "하나 더",
+    "en": "One Extra",
+    "ja": "もうひとつ",
+    "zh-CN": "多买一个",
+    "zh-TW": "多買一個"
+  },
+  "y5_0_095": {
+    "ko": "고향 동네 게시판에 글이 하나 올라왔다.",
+    "en": "Someone had posted on the forum for his hometown.",
+    "ja": "地元の掲示板に書き込みがあった。",
+    "zh-CN": "老家的论坛上多了个帖子。",
+    "zh-TW": "老家的論壇上多了個帖子。"
+  },
+  "y5_0_096": {
+    "ko": "‘토요일에 서울 올라가요. 신촌에 고시원 방을 알아보고 있는데요.’",
+    "en": "‘I’m coming up to Seoul on Saturday. I’m looking at a goshiwon in Sinchon.’",
+    "ja": "『土曜にソウルに行きます。新村でコシウォンを探してます』",
+    "zh-CN": "“我周六去首尔，正在新村找考试院。”",
+    "zh-TW": "「我週六去首爾，正在新村找考試院。」"
+  },
+  "y5_0_097": {
+    "ko": "‘헉, 혹시 거기 사셨어요?’",
+    "en": "‘Wait, did you live there?’",
+    "ja": "『えっ、もしかしてそこに住んでたんですか？』",
+    "zh-CN": "“啊？您以前住过那儿？”",
+    "zh-TW": "「啊？您以前住過那兒？」"
+  },
+  "y5_0_098": {
+    "ko": "‘창문 열면 뭐가 보이냐고 물어봤는데 주인분이 밝다고만 하셔서요.’",
+    "en": "‘I asked what I’d see out the window, but all the landlord said was that it was bright.’",
+    "ja": "『窓から何が見えるか聞いたんですけど、大家さん、明るいとしか言わなくて』",
+    "zh-CN": "“我问打开窗能看见什么，房东只说屋里亮堂。”",
+    "zh-TW": "「我問打開窗能看見什麼，房東只說屋裡亮堂。」"
+  },
+  "y5_0_099": {
+    "ko": "5년째 외우고 있는 번호였다. “허리로 들지 말고 무릎으로 들어요. 첫날 안 도망가면 둘째 날부터는 이름을 불러 줘요.”",
+    "en": "He’d known the number by heart for five years. “Lift with your knees, not your back. Make it through the first day and they’ll call you by name the next.”",
+    "ja": "五年前からそらで言える番号だ。「腰じゃなく膝で持ち上げてください。初日に逃げなきゃ、二日目からは名前で呼んでくれます」",
+    "zh-CN": "这个号码他背了五年。“搬东西要屈膝，别用腰硬扛。头一天没跑，第二天他们就会叫您的名字了。”",
+    "zh-TW": "這個號碼他背了五年。「搬東西要屈膝，別用腰硬扛。頭一天沒跑，第二天他們就會叫您的名字了。」"
+  },
+  "y5_0_100": {
+    "ko": "“그런 문자는 지우세요. 통장을 남한테 넘기면 안 돼요.”",
+    "en": "“Delete that message. Never let anyone else use your account.”",
+    "ja": "「そういうメッセージは消してください。人に口座を渡しちゃだめです」",
+    "zh-CN": "“这种短信删了吧。银行账户不能交给别人。”",
+    "zh-TW": "「這種簡訊刪了吧。銀行帳戶不能交給別人。」"
+  },
+  "y5_0_101": {
+    "ko": "하진",
+    "en": "Hajin",
+    "ja": "ハジン",
+    "zh-CN": "河镇",
+    "zh-TW": "河鎮"
+  },
+  "y5_0_102": {
+    "ko": "정하진",
+    "en": "Jeong Hajin",
+    "ja": "チョン・ハジン",
+    "zh-CN": "郑河镇",
+    "zh-TW": "鄭河鎮"
+  },
+  "y5_0_103": {
+    "ko": "“저도 거기서 일해 봤어요. 허리로 들지 말고 무릎으로 들어요.”",
+    "en": "“I’ve worked there, too. Bend your knees when you lift. Go easy on your back.”",
+    "ja": "「僕もそこで働きました。持ち上げるときは腰じゃなく膝を使ってください」",
+    "zh-CN": "“我也在那儿干过。搬东西要屈膝，别用腰硬扛。”",
+    "zh-TW": "「我也在那兒乾過。搬東西要屈膝，別用腰硬扛。」"
+  }
+}

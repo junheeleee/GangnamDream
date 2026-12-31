@@ -2595,6 +2595,22 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const FIRST_DAY := preload("res://systems/FirstDay.gd")
+	if event.has("first_day") or FIRST_DAY.owns(event.get("id","")):
+		if not FIRST_DAY.can_commit(event,authored_choice,LocaleManager.language):
+			return false
+	const CHANGWON := preload("res://systems/Changwon.gd")
+	if event.has("changwon") or CHANGWON.owns(event.get("id","")):
+		if not CHANGWON.can_commit(event,authored_choice,LocaleManager.language):
+			return false
+	const NIGHT_DOOR := preload("res://systems/Door212.gd")
+	if event.has("door212") or NIGHT_DOOR.owns(event.get("id","")):
+		if not NIGHT_DOOR.can_commit(event,authored_choice,LocaleManager.language):
+			return false
+	const THREE := preload("res://systems/ThreePaths.gd")
+	if event.has("three_paths") or THREE.owns(event.get("id","")):
+		if not THREE.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	const ARRIVAL := preload("res://systems/FirstArrival.gd")
 	if event.has("arrival") or ARRIVAL.owns(event.get("id","")):
 		if not ARRIVAL.can_commit(event,authored_choice,LocaleManager.language):
@@ -2695,7 +2711,7 @@ func apply_choice(event, authored_choice) -> bool:
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
 	var contract_terms := {}
-	var terms_index: int = YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
+	var terms_index: int = -1 if event.has("three_paths") else YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
 	if terms_index >= 0:
 		contract_terms = YEAR_FOUR.terms(terms_index)
 	if not contract_terms.is_empty() or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
@@ -2908,6 +2924,14 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("first_day"):
+		event_entry.first_day = event.first_day.duplicate()
+	if event.has("changwon"):
+		event_entry.changwon = event.changwon.duplicate()
+	if event.has("door212"):
+		event_entry.door212 = event.door212.duplicate()
+	if event.has("three_paths"):
+		event_entry.three_paths = event.three_paths.duplicate()
 	if event.has("arrival"):
 		event_entry.arrival = event.arrival.duplicate()
 	if event.has("guarantor"):

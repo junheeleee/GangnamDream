@@ -59,7 +59,20 @@ static func _is_syllable(point: int) -> bool:
 	return point >= 0xAC00 and point <= 0xD7A3
 
 
+# The laundromat and the last notebook page recall the same Saturday.
+# Replay a line the player read, rather than describing a different appointment.
+const PATH_PAGES := preload("res://systems/ThreePathsPages.gd")
+const SATURDAY_LINES := {
+	"path_father":[23,29,"hospital"], "path_deal":[37,54,"meeting"],
+	"path_daeun":[55,57,"convenience_afternoon_exterior"],
+	"path_jiyeon":[71,75,"seoul_station_parents_concourse"],
+	"path_clinic":[77,82,"hospital_clinic_day"],
+}
+
+
 static func _passage(key: String) -> String:
+	if SATURDAY_LINES.has(key):
+		return LocaleManager.saved_story_line(PATH_PAGES.line(SATURDAY_LINES[key][1], LocaleManager.language))
 	if key in ["visit", "call", "later"]:
 		return preload("res://systems/LifeDecisions.gd").line(key)
 	return text(key)
@@ -244,6 +257,22 @@ static func _paper() -> Dictionary:
 	const LEADS := {P.SEOUL:"borrow_jiyeon", P.SEOUL_GAP:"borrow_missing",
 		P.DOCUMENT_GAP:"borrow_gap", P.CONTRACT:"borrow_alone", "arc_y4_borrowed_name":"borrow_daeun"}
 	for id in LEADS:
+		var receipt := FILM.choice_receipt(id)
+		if receipt.has("three_paths"):
+			if GameState.turn < 177: return {}
+			# Keep the print shop and its choice. Jiyeon did not take a morning
+			# train to Seoul, and a signed name is not a second application.
+			var echo := {"lead":"", "result":"", "later":""}
+			match preload("res://systems/YearFiveChoices.gd").paths_paper(receipt):
+				"filed":
+					echo.result = "borrow1"
+					echo.later = "fine_offer"
+				"review": echo.later = "fine_copy"
+				"declined": echo.later = "fine_closed"
+				"signed": echo.lead = "borrow_daeun"
+				"requested", "asked": pass
+				_: return {}
+			return echo
 		var choices: Array = DataRegistry.find_event(id).get("choices", [])
 		var ix := LATE._read(id, 177, 177, choices.size())
 		if ix < 0: continue
@@ -282,12 +311,26 @@ static func _kept_promise() -> String:
 	var clinic := LATE._read(PROMISE + "_deal_only", 153, 153, 3)
 	var date := LATE._read(PROMISE, 153, 153, 3)
 	if (clinic < 0) == (date < 0): return ""
+	var row := FILM.choice_receipt(PROMISE if date >= 0 else PROMISE + "_deal_only")
+	if row.has("three_paths"):
+		var m: Variant = row.three_paths
+		if not m is Dictionary or m.get("part") != "sat" or m.get("partner") not in ["","daeun","jiyeon"]: return ""
+		var person := "path_clinic" if m.partner == "" else "path_" + str(m.partner)
+		return ["path_father",person,"path_deal"][maxi(clinic, date)]
 	return ["ward", "clinic" if clinic >= 0 else "date", "deal"][maxi(clinic, date)]
+
+
+static func saturday_memory() -> Dictionary:
+	var key := _kept_promise()
+	if not SATURDAY_LINES.has(key): return {}
+	var source: Array = SATURDAY_LINES[key]
+	return {"title":PATH_PAGES.line(source[0], LocaleManager.language), "line":_passage(key), "place":source[2]}
 
 
 static func _rescheduled_appointment() -> String:
 	var kept := _kept_promise()
-	if kept.is_empty(): return ""
+	# The new Monday shows the actual visit, not a booking for a different day.
+	if kept.is_empty() or SATURDAY_LINES.has(kept): return ""
 	var missed := "saturday_date" if LATE._read(PROMISE, 153, 153, 3) >= 0 else "saturday_clinic"
 	var memory := ""
 	for suffix in ["_person_deal", "_father_deal", ""]:
@@ -434,6 +477,9 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 					"hold_end"], "sinchon_bus_stop_distant_bus_night")
 		154:
 			var memory := _kept_promise()
+			if SATURDAY_LINES.has(memory):
+				return _scene("saturday", ["saturday", memory, "saturday_end"], "street_day",
+					{memory:SATURDAY_LINES[memory][2]})
 			if memory != "":
 				return _scene("saturday", ["saturday", memory, "saturday_end"], "street_day", {
 					"clinic": "hospital_night_intake_w164", "date": "convenience_afternoon_exterior",
@@ -601,7 +647,8 @@ static func _stairs() -> Dictionary:
 	if key == "pass" and contact in [0, 1, 2]:
 		var suffix: String = ["present", "called", "missed"][contact]
 		var follow := pick("arc_y4_father_final_contact_" + suffix)
-		if follow >= 0 and follow <= (3 if contact == 2 else 2):
+		var ward := FILM.choice_receipt("arc_y4_father_crisis_contact")
+		if (ward.get("turn") == 185 and ward.has("changwon")) or (follow >= 0 and follow <= (3 if contact == 2 else 2)):
 			var memory: String = ["visit", "call", "later"][contact]
 			parts.append(memory)
 			places[memory] = "changwon_hospital_room_empty" if contact == 0 else HOME
