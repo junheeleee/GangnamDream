@@ -2553,6 +2553,14 @@
     {
       "kind": "cg",
       "ids": [
+        "y5_tuna"
+      ],
+      "relative_path": "cg/story/y5_tuna.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "yoon_landing"
       ],
       "relative_path": "cg/story/yoon_landing.png",

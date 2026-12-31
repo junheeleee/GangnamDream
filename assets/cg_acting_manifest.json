@@ -3,6 +3,15 @@
   "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
+    "y5_tuna": {
+      "path": "assets/cg/story/y5_tuna.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "On Hajin's first night in Seoul, the two eat tuna rice triangles at the convenience store window.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "The open wrapper in his hand", "pose_support": "His shoulders curve forward over the counter on the left."},
+        {"id": "hajin", "gaze_target": "His rice triangle just below his glasses", "pose_support": "He sits at the right beside his suitcase and leans forward at the same angle as Minjun."}
+      ]
+    },
     "y4_shoelace": {
       "path": "assets/cg/story/y4_shoelace.png",
       "camera_role": "player_pov",

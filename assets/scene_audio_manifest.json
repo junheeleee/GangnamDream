@@ -684,6 +684,7 @@
     "intentional_silence": []
   },
   "cg": {
+    "y5_tuna": {"ambience": "convenience"},
     "y4_shoelace": {"ambience": "hospital"},
     "y3_slipping_hand": {"ambience": "oneroom"},
     "y3_six_bowls": {"ambience": "oneroom"},

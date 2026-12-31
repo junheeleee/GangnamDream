@@ -635,6 +635,7 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `y3_six_bowls` | `cg/story/y3_six_bowls_v1.png` | 1585x992 |
 | cg | `y3_slipping_hand` | `cg/story/y3_slipping_hand.png` | 1586x992 |
 | cg | `y4_shoelace` | `cg/story/y4_shoelace.png` | 1586x992 |
+| cg | `y5_tuna` | `cg/story/y5_tuna.png` | 1586x992 |
 | cg | `yoon_landing` | `cg/story/yoon_landing.png` | 1586x992 |
 | cg | `cg_y5_three_in_room` | `cg/y5_three_in_room_v2.png` | 1280x800 |
 | portrait | `jiyeon_offer_umbrella` | `characters/jiyeon_offer_umbrella.png` | 768x1024 |

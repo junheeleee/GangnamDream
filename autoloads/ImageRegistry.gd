@@ -9,7 +9,7 @@ const CAST_VISUAL_YEARS_PATH := "res://content/meta/cast_visual_years.json"
 # In-scene inserts and alternate ending frames are excluded from gallery totals.
 const NARRATIVE_ONLY_CG_IDS := [
 	"autumn_lunch", "autumn_hill", "autumn_noodles",
-	"y3_six_bowls", "y3_slipping_hand", "y4_shoelace",
+	"y3_six_bowls", "y3_slipping_hand", "y4_shoelace", "y5_tuna",
 	"y2_door_room", "y2_door_home", "y2_door_ward",
 	"cg_cast_station", "cg_cast_supper", "cg_cast_gate",
 	"cg_cast_room", "cg_cast_flat", "cg_cast_skyline",
@@ -558,6 +558,7 @@ const LIFE_PRINTS = {
 
 const CG = {
 	"y3_six_bowls": "res://assets/cg/story/y3_six_bowls_v1.png",
+	"y5_tuna": "res://assets/cg/story/y5_tuna.png",
 	"y4_shoelace": "res://assets/cg/story/y4_shoelace.png",
 	"y3_slipping_hand": "res://assets/cg/story/y3_slipping_hand.png",
 	"y2_door_room": "res://assets/cg/story/y2_door_room_v1.png",
