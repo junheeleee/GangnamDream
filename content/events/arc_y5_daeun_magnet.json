@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arc_y5_daeun_magnet",
+    "title": "자석",
+    "description": "냉장고 문에 근무표가 붙어 있었다. 종이가 많이 얇아졌다. 세 줄 가운데 마지막 줄은 자석에 가려져 있었다.\n\n다은이 자석을 옮겼다.\n\n‘3. 안 괜찮으면 안 괜찮다고 하기.’",
+    "choices": [
+      {
+        "text": "다 말하고 되돌린다",
+        "result_text": "바닥에 앉아서 처음부터 말했다. 얼마였는지, 어디에 두었는지, 언제 말하려고 했는지, 왜 안 했는지. 마지막 것이 제일 오래 걸렸다. 이유가 없어서였다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "“조금만 더 있다가요.”",
+        "result_text": "다은은 볼펜을 꺼내 세 번째 줄 위에 줄을 하나 그었다. 천천히, 자를 댄 것처럼 반듯하게.\n\n“그럼 이건 지울게요. 지키지도 않는데 있으면 볼 때마다 물어보고 싶으니까.”",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 197,
+      "max_turn": 197
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "daeun"
+    ],
+    "cooldown": 9999
+  }
+]

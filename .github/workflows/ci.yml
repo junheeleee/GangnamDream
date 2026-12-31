@@ -94,9 +94,11 @@ jobs:
                tools/story_order_arrival.json tools/story_order_arrival.py \
                tools/ThreePaths*Check.* systems/ThreePaths*.gd locale/three_paths.json \
                tools/story_order_three.json tools/story_order_three.py \
+               tools/story_order_last_coin.json tools/story_order_last_coin.py \
                tools/story_order_first_day.json tools/story_order_first_day.py \
                tools/story_order_changwon.json tools/story_order_changwon.py \
                tools/story_order_door212.json tools/story_order_door212.py \
+               systems/LastCoin*.gd tools/LastCoinCheck.* locale/last_coin.json \
                systems/FirstDay.gd tools/FirstDayCheck.* locale/first_day.json \
                systems/Changwon*.gd tools/ChangwonCheck.* locale/changwon.json \
                systems/Door212*.gd tools/Door212Check.* locale/door212*.json \

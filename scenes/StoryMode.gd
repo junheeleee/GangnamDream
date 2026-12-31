@@ -476,6 +476,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 
 static var _auto_enabled_session: bool = false
 
+const LAST_COIN := preload("res://systems/LastCoin.gd")
 const FIRST_DAY := preload("res://systems/FirstDay.gd")
 const CHANGWON := preload("res://systems/Changwon.gd")
 const NIGHT_DOOR := preload("res://systems/Door212.gd")
@@ -3050,6 +3051,8 @@ func build_save_resume_context() -> Dictionary:
 		resume_context.weekend = _current.weekend.duplicate()
 	if _current.has("picnic"):
 		resume_context.picnic = _current.picnic.duplicate()
+	if _current.has("last_coin"):
+		resume_context.last_coin = _current.last_coin.duplicate()
 	if _current.has("first_day"):
 		resume_context.first_day = _current.first_day.duplicate()
 	if _current.has("changwon"):
@@ -4287,6 +4290,8 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
+	if not _read_only_replay and LAST_COIN.owns(id):
+		return LAST_COIN.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and FIRST_DAY.owns(id):
 		return FIRST_DAY.resume(source,_pending_restore_context,result_page,LocaleManager.language)
 	if not _read_only_replay and CHANGWON.owns(id):
@@ -4352,6 +4357,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if _current.has("last_coin") and not _read_only_replay:
+		var saved := _current.duplicate()
+		saved.pending_result_choice_index = _pending_result_choice_index
+		return LAST_COIN.resume(localized,saved,_pending_after_result,LocaleManager.language)
 	if _current.has("first_day") and not _read_only_replay:
 		var saved := _current.duplicate()
 		saved.pending_result_choice_index = _pending_result_choice_index
@@ -5197,7 +5206,7 @@ func _refresh_continue_hint_text() -> void:
 func _direct_continue_choice_index() -> int:
 	# Even when lending is unavailable, the number has not been offered
 	# in the prose. Show that line and let the player say it explicitly.
-	if _current.has("first_day"):
+	if _current.has("first_day") or _current.has("last_coin"):
 		return -1
 	if _current.has("door212") and NIGHT_DOOR.P.tapping(_current.door212):
 		return -1
@@ -12040,6 +12049,8 @@ func _stop_story_choice_countdown() -> void:
 ## 선택지 노출 게이트 — requires_item 보유 시에만 표시(유물 제시 메커니즘).
 ## 향후 requires_flag/requires_not_flag 확장 여지. 없으면 항상 표시.
 func _choice_visible(ch: Dictionary, choice_index: int = -1) -> bool:
+	if not _read_only_replay and _current.has("last_coin") and choice_index >= 0:
+		return LAST_COIN.available(_current.last_coin,choice_index)
 	if not _read_only_replay and _current.get("id") == DECISION_PHONE.TABLE and choice_index == 0 and DECISION_PHONE.missed_table():
 		return false
 	if ch.get("october_cart_appointment", false) and not _read_only_replay:
@@ -12522,14 +12533,15 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
-	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths") or _current.has("door212") or _current.has("changwon") or _current.has("first_day"):
+	if _current.has("guarantor") or _current.has("arrival") or _current.has("three_paths") or _current.has("door212") or _current.has("changwon") or _current.has("first_day") or _current.has("last_coin"):
 		if _read_only_replay or (choice.has("scene_prompt") and not _showing_choices):
 			return
 		var kind := "three_paths" if _current.has("three_paths") else ("arrival" if _current.has("arrival") else "guarantor")
+		if _current.has("last_coin"): kind = "last_coin"
 		if _current.has("first_day"): kind = "first_day"
 		if _current.has("changwon"): kind = "changwon"
 		if _current.has("door212"): kind = "door212"
-		var episode: GDScript = {"first_day":FIRST_DAY, "changwon":CHANGWON, "door212":NIGHT_DOOR, "three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
+		var episode: GDScript = {"last_coin":LAST_COIN, "first_day":FIRST_DAY, "changwon":CHANGWON, "door212":NIGHT_DOOR, "three_paths":THREE, "arrival":ARRIVAL, "guarantor":GUARANTOR}[kind]
 		var key := kind + "_choice"
 		var next: Dictionary = episode.advance(_current,idx,LocaleManager.language)
 		if next.is_empty():

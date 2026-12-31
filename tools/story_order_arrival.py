@@ -211,7 +211,7 @@ class ArrivalTrace:
             require(before.get("arc_intro_hyunsu_seen") and stamps[ALONE]["friend"] is stayed,
                     f"{name}: unearned housewarming or text from Daeun")
 
-    def check_family(self, choices):
+    def check_family(self, choices, final):
         # Engagement and the return to Seoul change the bill-night version.
         # The actual coordination decision, never the partner, must supply the
         # third piece of medical evidence for the hospital scene and wedding.
@@ -230,7 +230,13 @@ class ArrivalTrace:
         require(any(w == 188 and k == hospital for w, k, _ in choices),
                 f"{self.name}: father outcome disagrees with care")
         aisle = "arc_daeun_wedding_groom_side"
-        if any(k == "arc_daeun_wedding_day" for _, k, _ in choices):
+        wedding = [r["last_coin"] for page in final["flags"]["full_story_flow_preview"]["read_receipts"].values()
+                   for r in page if r["event_id"] == "arc_daeun_wedding_day" and "last_coin" in r]
+        if wedding:
+            require(len(wedding) == 1 and wedding[0]["alive"] is alive
+                    and not any(k.startswith(aisle) for _, k, _ in choices),
+                    f"{self.name}: wrong or duplicate walk down the aisle")
+        elif any(k == "arc_daeun_wedding_day" for _, k, _ in choices):
             require([k for _, k, _ in choices if k.startswith(aisle)]
                     == [aisle if alive else aisle + "_father_passed"],
                     f"{self.name}: wrong groom's seat after the hospital")
@@ -238,7 +244,7 @@ class ArrivalTrace:
     def compare(self, final, choices, expected, fingerprint):
         first, prior, patch = expected
         self.verify(final, choices, first)
-        self.check_family(choices)
+        self.check_family(choices, final)
         if final["ending_id"] == "jiyeon_man":
             flags = final["flags"]
             require(first == CALL and flags.get("jiyeon_romance_started")

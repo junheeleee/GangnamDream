@@ -253,7 +253,8 @@ class ThreeTrace:
         wedding = any(k == "arc_daeun_wedding_day" for _, k, _ in choices)
         later = [w for w, k, _ in choices if k == "arc_daeun_final_choice_decision"]
         signed = self.flags.get(177, {}).get("three_paths_daeun_signed")
-        require(later == ([228] if signed and wedding else []),
+        released = flags.get("daeun_name_released")
+        require(later == ([228] if signed and wedding and not released else []),
                 f"{self.name}: missing or unexpected second signature decision")
 
         # Check each intermediate campaign exactly. Fold the two reviewed

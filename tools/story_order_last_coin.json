@@ -1,0 +1,462 @@
+{
+ "parent": "2c1343aece2ade1f23ee3c4697ac42fc8a2df7c3fdfaffd7c17c1bbc287a444b",
+ "routes": {
+  "care_s01": {
+   "weeks": {
+    "175": [],
+    "197": [
+     "arc_y5_daeun_magnet",
+     "callback_rushed_to_father_moment",
+     "story_month_cash_note"
+    ],
+    "199": [
+     "arc_daeun_wedding_prep"
+    ],
+    "200": [
+     "hyunsu_year5_call"
+    ],
+    "201": [
+     "arc_minseo_03b_not_arrived"
+    ],
+    "202": [
+     "story_month_cash_note"
+    ],
+    "203": [
+     "arc_daeun_wedding_day"
+    ],
+    "228": []
+   },
+   "undo": {
+    "175": [
+     2
+    ],
+    "192": [
+     0,
+     3
+    ],
+    "197": [
+     0,
+     0
+    ],
+    "199": [],
+    "200": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "201": [
+     0
+    ],
+    "202": [
+     0
+    ],
+    "203": [],
+    "228": [
+     0,
+     0,
+     0
+    ]
+   },
+   "stamp": "549bac2e79fcf24cbff6f2bb0431f947a4f9d47432d9513b49e9f4f3453de81a",
+   "decisions": "8f7a283e8af209f87f8e870409787a95008528bc332902d3ad8a771c50f5f0c2",
+   "ending": "with_daeun"
+  },
+  "days_off": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "1b2093207f76d3b1b1b8f632fe82dae0bd5ad43e6de3211abfa68ab27dd8a1a1",
+   "ending": "sangchul_reckoning"
+  },
+  "diligent_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "fdf7867b035ef13e2cb7cc78f11750725246466b6e53eca3f3774ed8fe6a56b5",
+   "ending": "late_call"
+  },
+  "firm_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "7d08fbaa0966f0583a32e50ad8165973568af004ba38bf580b6fec3b4331957b",
+   "ending": "burnout"
+  },
+  "firm_notes": {
+   "weeks": {
+    "175": [],
+    "197": [
+     "arc_y5_daeun_magnet",
+     "callback_daeun_year3_stable_echo",
+     "story_month_cash_note"
+    ],
+    "199": [
+     "arc_daeun_wedding_prep"
+    ],
+    "200": [
+     "hyunsu_year5_call"
+    ],
+    "201": [
+     "arc_minseo_03b_not_arrived"
+    ],
+    "202": [],
+    "203": [
+     "arc_daeun_wedding_day"
+    ],
+    "230": [
+     "arc_y5_october_sound"
+    ]
+   },
+   "undo": {
+    "175": [
+     2
+    ],
+    "180": [
+     0
+    ],
+    "192": [
+     0,
+     3
+    ],
+    "193": [
+     2,
+     0
+    ],
+    "197": [
+     0,
+     0
+    ],
+    "199": [],
+    "200": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "201": [
+     0
+    ],
+    "202": [
+     0
+    ],
+    "203": [],
+    "217": [
+     0
+    ],
+    "228": [
+     1,
+     0,
+     1
+    ],
+    "230": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     0
+    ],
+    "237": [
+     0
+    ]
+   },
+   "stamp": "1398676b5bec63d15b2bd6f9411497dd6f8a48a9d238b903d067ad137ad18eec",
+   "decisions": "f649e28d343d30a26652f903ddc8fe21a78cacd92608946b897d1d8452ce4267",
+   "ending": "with_daeun"
+  },
+  "firm_walk": {
+   "weeks": {
+    "175": [],
+    "197": [
+     "arc_y5_daeun_magnet",
+     "callback_birthday_work_echo",
+     "story_month_cash_note"
+    ],
+    "199": [
+     "arc_daeun_wedding_prep"
+    ],
+    "200": [
+     "hyunsu_year5_call"
+    ],
+    "201": [
+     "arc_minseo_03b_not_arrived"
+    ],
+    "202": [],
+    "203": [
+     "arc_daeun_wedding_day"
+    ]
+   },
+   "undo": {
+    "175": [
+     2
+    ],
+    "192": [
+     0,
+     2
+    ],
+    "197": [
+     0,
+     0
+    ],
+    "199": [],
+    "200": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "201": [
+     0
+    ],
+    "202": [
+     0
+    ],
+    "203": [],
+    "229": [
+     0
+    ],
+    "236": [
+     1
+    ],
+    "240": [
+     0,
+     0
+    ]
+   },
+   "stamp": "020d217e77235054f80e7c53b79ac4a730f4d0d6b9fec17f969ea126284bf580",
+   "decisions": "29b019836564543b08b487467c19d276fbfa08e4a00bd09e6b45d04bffeb61c9",
+   "ending": "with_daeun"
+  },
+  "firm_water": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8af3157620cfb29511a39df502a73d1a659d0de7d9a2077928eadbaba805aa66",
+   "ending": "burnout"
+  },
+  "founder_s01": {
+   "weeks": {
+    "175": [],
+    "197": [
+     "arc_y5_daeun_magnet",
+     "callback_daeun_year3_stable_echo",
+     "story_month_cash_note"
+    ],
+    "199": [
+     "arc_daeun_wedding_prep"
+    ],
+    "200": [
+     "hyunsu_year5_call"
+    ],
+    "201": [
+     "arc_minseo_03b_not_arrived"
+    ],
+    "202": [],
+    "203": [
+     "arc_daeun_wedding_day"
+    ]
+   },
+   "undo": {
+    "175": [
+     2
+    ],
+    "192": [
+     0,
+     0
+    ],
+    "197": [
+     0,
+     0
+    ],
+    "199": [],
+    "200": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "201": [
+     0
+    ],
+    "202": [
+     0
+    ],
+    "203": [],
+    "229": [
+     1
+    ],
+    "236": [
+     0
+    ]
+   },
+   "stamp": "8b630fc813e4a49e5b3d887d2a42c79a770d1bcbada097725b91a395c1989625",
+   "decisions": "9819dbbab43315d072c794e231e12e7a3c7ec45313987ddff022c7819eb3e50e",
+   "ending": "with_daeun"
+  },
+  "gamble_chase_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "1f564c5030cc0fdc984c3db07bfd9a1f1fb7205fe65c401c7c994c7bccfcbd04",
+   "ending": "jiyeon_man"
+  },
+  "gamble_small_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "e42624785a29c953545fbc6e1b2ad91654bba977112ee35c4c0561527fa3b702",
+   "ending": "late_call"
+  },
+  "loss_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "d2900f59b1b5cb72f6ec4f1c3026f9017e40e5147b3602b481d8709a05dbab83",
+   "ending": "ordinary_life"
+  },
+  "overtime": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "1b2093207f76d3b1b1b8f632fe82dae0bd5ad43e6de3211abfa68ab27dd8a1a1",
+   "ending": "sangchul_reckoning"
+  },
+  "people_s03": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "9915a4afda785d59fccd3b15e6b8056ab449fdccaa9ab381d5c8a5a8ca57c52f",
+   "ending": "sangchul_reckoning"
+  },
+  "pressure": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "87465c7c33ed6d75f807fca4f711c514ec687e03bea5597d55df3866a7d3d463",
+   "ending": "ordinary_life"
+  },
+  "rest": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "1f564c5030cc0fdc984c3db07bfd9a1f1fb7205fe65c401c7c994c7bccfcbd04",
+   "ending": "jiyeon_man"
+  },
+  "rested": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "87465c7c33ed6d75f807fca4f711c514ec687e03bea5597d55df3866a7d3d463",
+   "ending": "ordinary_life"
+  },
+  "romance_daeun_s01": {
+   "weeks": {
+    "175": [],
+    "197": [
+     "arc_y5_daeun_magnet",
+     "callback_daeun_year3_stable_echo",
+     "story_month_cash_note"
+    ],
+    "199": [
+     "arc_daeun_wedding_prep"
+    ],
+    "200": [
+     "hyunsu_year5_call"
+    ],
+    "201": [
+     "arc_minseo_03b_not_arrived"
+    ],
+    "202": [],
+    "203": [
+     "arc_daeun_wedding_day"
+    ],
+    "228": [
+     "arc_daeun_final_choice",
+     "arc_daeun_final_choice_name",
+     "arc_daeun_final_choice_decision"
+    ]
+   },
+   "undo": {
+    "175": [
+     2
+    ],
+    "190": [
+     0
+    ],
+    "197": [
+     0,
+     0
+    ],
+    "199": [],
+    "200": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "201": [
+     0
+    ],
+    "202": [
+     0
+    ],
+    "203": [],
+    "213": [
+     0
+    ],
+    "225": [
+     0
+    ],
+    "228": [
+     0,
+     0,
+     0
+    ],
+    "229": [
+     0
+    ]
+   },
+   "stamp": "d2cc549f860d9385d628a87776ce78524de87ba1f707b0e8acf46893fda7d77c",
+   "decisions": "0368ce324d77aa33f06f80460b874361cff7c6c840d83fa72c8c47b39eb81d56",
+   "ending": "with_daeun"
+  },
+  "romance_jiyeon_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "bfe9757beaffe900034b6d58c8ff7637058639954fa89909a23849bf66996d9c",
+   "ending": "ordinary_life"
+  },
+  "trade_cycle_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "0fdf3d361ee8788d50ece878f1d8039eee50877007cf0b316bd747a934bc4644",
+   "ending": "late_call"
+  },
+  "trade_index_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "afe77cf84c6534c5983f65707856e264b45c70c0a3d062e007157078e9247aee",
+   "ending": "late_call"
+  }
+ }
+}
