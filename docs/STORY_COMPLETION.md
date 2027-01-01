@@ -36,7 +36,7 @@
 | [x] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
 | [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
 | [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
-| [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
+| [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_jiyeon.json)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_alone.json)의 실제 동료. | 841·842 |
 | [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
 | [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
@@ -410,7 +410,7 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 
 ## 197~203주 맨 나중에
 
-다은과 연인이고 150주 청혼의 두 답 중 하나를 남긴 판에서 읽는다. 진행 중인 옛 예식은 원래 경로를 따른다. 번호는 670aef3de의 다섯 언어 원고와 `locale/last_coin.json`의 `y5_1d_` 뒤 세 자리다. 지연과 혼자 지낸 판은 각각 이어서 연결하므로 194~208주 전체 행은 열어 둔다.
+다은과 연인이고 150주 청혼의 두 답 중 하나를 남긴 판에서 읽는다. 진행 중인 옛 예식은 원래 경로를 따른다. 번호는 670aef3de의 다섯 언어 원고와 `locale/last_coin.json`의 `y5_1d_` 뒤 세 자리다. 혼자 지낸 판이 남아 있어 194~208주 전체 행은 열어 둔다.
 
 | 원고 | 본편 위치 | 조건과 결과 |
 |---|---|---|
@@ -426,6 +426,29 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 - `LastCoinCheck`와 실제 입력에서 다섯 언어의 155칸을 모두 확인했다. 큰 글자 960×600, 1280×720, 1280×800에서 키보드와 패드로 70건을 진행해 본문·선택·결과 2,310건과 저장 복원 240건을 대조했다.
 - `c5b91ec8c`의 20경로에서 174주까지 장면·답·체력·멘탈이 같았다. 다은과 예식에 간 다섯 판 중 한 판은 197주에 이름을 빼 228주에 다시 묻지 않았고 네 판은 뒤에 다시 물었다. 나머지 15판은 결말까지 사건과 답이 같다. `firm_notes`는 228주에 답이 달라져 결말이 `ordinary_life`에서 `with_daeun`으로 바뀌었다.
 - 기존 예식 입장과 근접 그림, 양가 부모 반응, 식당과 집을 썼다. 새 그림 제작은 따로 남긴다. 최신 133~137은 점심을 먹는 장면이어서 초안의 잠든 다은은 쓰지 않는다.
+
+## 197~203주 첫 손님
+
+시험 날 지연을 받아들이고 150주 서울역에서 기다리겠다고 답한 판만 197주에 집을 보러 간다. 시험 날을 지나 따로 만난 판과 이미 귀환이나 결혼식을 읽은 저장은 원래 장면을 따른다. 원고 번호는 670aef3de의 다섯 언어와 `locale/first_guest.json`의 `y5_1j_` 뒤 세 자리다.
+
+| 원고 | 본편 위치 | 조건과 결과 |
+|---|---|---|
+| 1 찾으시던 집 000~033 | 197주 `arc_jiyeon_year5_return` | 85주에 말한 창문과 벽을 먼저 기억한다. 이번에 직접 해 보는 일과 전입신고서에 이름을 쓰는 답을 따로 받는다. 177주에 서류를 내민 판만 021을 읽는다. 이름을 쓰지 않으면 예식은 열리지 않는다. |
+| 2-가 건물 034~065 | 199주 `arc_jiyeon_wedding_gap_decision` | 아버지가 계실 때만 한식당에서 만난다. 신발을 산 일과 기사를 말함·읽고 침묵함·처음 들음 세 경우를 확인한다. |
+| 2-나 명단 066~080 | 같은 주 명단 | 아버지가 돌아가셨으면 현수를 아는지에 따라 명단이 달라진다. 명단을 접을지 고르는 동안에는 돈이 나가지 않는다. |
+| 3-가·나·다 그 정도 081~098 | 식당 앞 또는 다음 날 스피커폰 | 083 또는 086에서 088로 잇는다. 같은 제목 087은 앞의 081 또는 084로 한 번만 보인다. 예식장을 정하면 호텔 2천만 원 또는 국수 24그릇 16만 8천 원을 한 번 낸다. |
+| 4-가 스물네 명 099~133 | 203주 `arc_jiyeon_wedding_night_choice` 국숫집 | 3년 차에 상철을 이용했다면 주인이 퇴거 안내문에서 본 이름을 알아본다. 아버지의 자리, 현수와 하진, 재혁의 경찰서 동행을 따로 확인한다. |
+| 4-나 이백 명 134~142 | 같은 주 호텔 | 직원들이 신랑석을 채운다. 국숫집 예식과 겹치지 않는다. |
+| 5 구슬 143~154 | 같은 날 밤 언덕 위 집 | 146은 안내문을 보낸 국숫집 판만 읽는다. 154는 호텔 예식에서만 두 답 뒤에 붙는다. |
+
+`FirstGuestCheck`에서 원고 조건과 다섯 언어의 본문·선택·결과를 확인하고 저장 전후와 중복 결제를 대조한다. 5년 차 마지막에 `jiyeon_man`을 고를 때는 이 경로의 호텔 선택과 지연 아버지 회사 입사를 함께 확인할 것. 지연의 집은 언덕 위에 있고 민준의 자산에 더하지 않는다.
+
+- `build/schedule731/freeze28/y5spring`의 `payment/out`에서 지연 85건, `verifyDaeun/out`에서 다은 95건을 확인했다. `ui/check.log`는 실제 대화 화면 55회에서 다섯 언어 본문·선택·결과 1,540건과 저장 복원 150건을 확인했다. 087을 제외하고 언어별로 154칸이 모두 나왔다.
+- 옛 예단 금액 문구가 명단 선택과 호텔 대사를 덮던 오류를 고쳤다. 비용은 대사 옆에 표시한다. 호텔은 기존 대출 심사를 유지한다. 국숫값은 일반 지출로 잔액에서 빼며 잔액이 모자라도 자동 대출하지 않는다.
+- 기존 빌라·식당·시장·호텔·신혼집 그림을 썼다. 파란 슬리퍼와 지연 아버지의 쫄면, 마루의 구슬 전용 그림은 완성 뒤 그림 목록에 남긴다.
+
+- `y5spring/order/test.log`에서 20판의 초벌 기록을 대조했다. 18판은 240주까지 갔고 2판은 이전처럼 173주를 마친 뒤 과로로 끝났다. 지연과 기다리기로 한 7판에서만 순서가 달라졌다. 한 판은 호텔에서 예식을 올렸고 여섯 판은 집을 보고 서명을 미뤘다. 네 판은 이전과 다른 결말로 갔다. 나머지 13판은 사건·답·결말이 모두 같았다.
+- 이전 노출 목록과 비교해 199주와 203주에 직접 시작할 수 있는 사건이 두 개 늘었다. 첫날밤 선택은 아버지 생사·장소·관계에 따라 달라지므로 검사에 추가했다.
 
 ## 완성 뒤
 
