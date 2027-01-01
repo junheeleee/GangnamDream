@@ -432,6 +432,11 @@ def validate(table, main):
                 (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
                 (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
     calls.append((None, "last_coin"))
+    referral = (ROOT / "systems/HouseReferral.gd").read_text(encoding="utf-8")
+    require('.pick("house_referral",' in referral and "REFERRAL.due()" in spring
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("house_referral", [])]
+            == [("arc_y5_house_referral", [209,209], {"full_run": True})], "unwired May referral")
+    calls.append((None, "house_referral"))
     birthday = (ROOT / "systems/LateBirthday.gd").read_text(encoding="utf-8")
     require('.pick("late_birthday",' in birthday and "SOUP.due()" in spring
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("late_birthday", [])]

@@ -9,6 +9,7 @@ const EVENT_PATHS = [
 	"res://content/events/arc_hyunsu.json",
 	"res://content/events/arc_pre_ending.json",
 	"res://content/events/arc_y5_daeun_magnet.json",
+	"res://content/events/arc_y5_house_referral.json",
 	"res://content/events/arc_y5_late_birthday.json",
 	"res://content/events/easter_eggs.json",
 	"res://content/events/viral_events.json",

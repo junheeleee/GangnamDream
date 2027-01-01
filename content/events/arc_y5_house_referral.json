@@ -1,0 +1,43 @@
+[
+  {
+    "id": "arc_y5_house_referral",
+    "title": "밥값",
+    "description": "오월 저녁 · 신촌 김밥집\n\n“밥 산다고 했잖아요. 비싼 건 말고요.”",
+    "choices": [
+      {
+        "text": "“그런 거 안 해요.”",
+        "result_text": "“네, 알겠습니다.” 조 이사가 먼저 끊었다. 붙잡지 않았다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "“들어가 사는데 왜 빚이 없어야 돼요?”",
+        "result_text": "수화기 너머가 잠깐 조용해졌다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "“조건 좋은 데가 있긴 한데요.” 하고 하진에게 말한다",
+        "result_text": "하진의 얼굴이 환해졌다.",
+        "choice_kind": "decision",
+        "effects": {
+          "money": 6000000
+        }
+      }
+    ],
+    "background": "restaurant",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 209,
+      "max_turn": 209
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "hajin"
+    ],
+    "cooldown": 9999
+  }
+]

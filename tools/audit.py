@@ -2256,6 +2256,13 @@ def _last_coin_direct_receipt_owned_ids(*, state=None):
             for row in schedule["slots"].get("late_birthday", []))
             and '.pick("late_birthday",' in birthday_code and 'SOUP.due()' in spring
             and 'SOUP.settle(m,option)' in spring and 'SOUP.valid(m)' in spring):
+        referral = "arc_y5_house_referral"
+        owner_code = (root / "systems/HouseReferral.gd").read_text()
+        if (any(row["id"] == referral and row["weeks"] == [209,209]
+                for row in schedule["slots"].get("house_referral", []))
+                and '.pick("house_referral",' in owner_code and 'REFERRAL.due()' in spring
+                and 'REFERRAL.settle(m,i,option)' in spring and 'REFERRAL.valid(m)' in spring):
+            return {magnet, birthday, referral}
         return {magnet, birthday}
     return {magnet}
 
@@ -2343,8 +2350,8 @@ def _self_test_chapter5_direct_wiring():
         raise AssertionError("expected all four late founder stages")
     dedicated = r3_wired | jiyeon_wired | career_wired | founder_wired
     coin_wired = _last_coin_direct_receipt_owned_ids()
-    if coin_wired != {"arc_y5_daeun_magnet", "arc_y5_late_birthday"} or coin_wired & dedicated:
-        raise AssertionError("expected the W197 magnet and W203 birthday receipt owners")
+    if coin_wired != {"arc_y5_daeun_magnet", "arc_y5_late_birthday", "arc_y5_house_referral"} or coin_wired & dedicated:
+        raise AssertionError("expected the W197, W203 and W209 receipt owners")
     dedicated |= coin_wired
     if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")

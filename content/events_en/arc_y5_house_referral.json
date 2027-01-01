@@ -1,0 +1,21 @@
+[
+  {
+    "id": "arc_y5_house_referral",
+    "title": "Dinner’s on Me",
+    "description": "An evening in May · A gimbap place in Sinchon\n\n“I said I’d buy you dinner, didn’t I? Somewhere cheap.”",
+    "choices": [
+      {
+        "text": "“I don’t do that kind of thing.”",
+        "result_text": "“All right, I understand.” Jo hung up first. He didn’t try to talk him into it."
+      },
+      {
+        "text": "“If they’re just living there, why can’t they have debts?”",
+        "result_text": "The line went quiet for a moment."
+      },
+      {
+        "text": "“There is one place with good terms,” he tells Hajin",
+        "result_text": "Hajin’s face lit up."
+      }
+    ]
+  }
+]

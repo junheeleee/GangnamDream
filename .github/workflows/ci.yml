@@ -100,6 +100,7 @@ jobs:
                tools/story_order_first_day.json tools/story_order_first_day.py \
                tools/story_order_changwon.json tools/story_order_changwon.py \
                tools/story_order_door212.json tools/story_order_door212.py \
+               systems/HouseReferral.gd tools/HouseReferralCheck.* locale/house_referral.json \
                systems/LateBirthday.gd tools/LateBirthdayCheck.* locale/late_birthday.json \
                systems/FirstGuest.gd tools/FirstGuestCheck.* locale/first_guest.json \
                systems/LastCoin*.gd tools/LastCoinCheck.* locale/last_coin.json \

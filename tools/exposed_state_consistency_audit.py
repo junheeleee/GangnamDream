@@ -35,9 +35,9 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # Continue checking the room, relationships and guards in old save scenes,
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
-# W203 also opens the birthday supper for the solo route.
-EXPECTED_ROOT_COUNT = 451
-EXPECTED_EXPOSED_COUNT = 618
+# W209 opens the referral and optional receipt as a single root.
+EXPECTED_ROOT_COUNT = 452
+EXPECTED_EXPOSED_COUNT = 619
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

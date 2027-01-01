@@ -21,7 +21,7 @@ func _prepare() -> bool:
 	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
 	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
 	var snapshot: Dictionary = GameState.serialize().duplicate(true)
-	for w in [175,197,199,203]:
+	for w in [175,197,199,203,209]:
 		fixture._production_prepared_owner(snapshot,w)
 		prefixes[w] = GameState.serialize().duplicate(true)
 	var ok: bool = fixture._failures.is_empty()
@@ -54,7 +54,7 @@ func _answer(id: String, path: Array, expected: int, includes := "", excludes :=
 				if A.P.cut(row,current.last_coin).detail == "coin": sounds.append(row[1])
 			var handover: bool = current.last_coin.path != "" and current.last_coin.coin > 0
 			if sounds != ([107] if handover else []): return false
-		var book: GDScript = A.SOUP if id == A.SOUP.ID else (A.GUEST if id in A.GUEST.WEEK else A.P)
+		var book: GDScript = A.book_for(id)
 		var page: Dictionary = book.page(current.last_coin)
 		var number: int = page.options[step]
 		if current.choices[step].text != book.line(number,lang): return false
