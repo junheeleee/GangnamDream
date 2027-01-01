@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
   "slots": {
+    "late_birthday": [
+      {"id":"arc_y5_late_birthday","weeks":[203,203],"priority":10,"when":{"full_run":true}}
+    ],
     "first_guest": [
       {"id":"arc_jiyeon_year5_return","weeks":[197,197],"priority":10,"when":{"full_run":true}},
       {"id":"arc_jiyeon_wedding_gap_decision","weeks":[199,199],"priority":20,"when":{"full_run":true}},

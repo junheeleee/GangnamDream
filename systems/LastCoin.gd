@@ -1,6 +1,7 @@
 extends RefCounted
 ## The drawer and the magnet share an evening, not a decision. Freeze each
 ## prompt on entry and settle only after the last reply on that date.
+const SOUP := preload("res://systems/LateBirthday.gd")
 const GUEST := preload("res://systems/FirstGuest.gd")
 const P := preload("res://systems/LastCoinPages.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -27,6 +28,7 @@ static func reserved() -> bool:
 
 
 static func due() -> String:
+	if SOUP.due(): return SOUP.ID
 	var guest := GUEST.due()
 	if guest != "": return guest
 	if GameState.turn not in WEEK.values() or not reserved(): return ""
@@ -41,7 +43,7 @@ static func due() -> String:
 
 
 static func owns(id: String) -> bool:
-	if id not in WEEK and id not in GUEST.WEEK: return false
+	if id not in WEEK and id not in GUEST.WEEK and id != SOUP.ID: return false
 	var chain: Dictionary = GameState.flags.get(FLOW.STATE_KEY,{}).get("chain",{})
 	return chain.get("turn") == GameState.turn and chain.get("last_coin") == id
 
@@ -54,6 +56,7 @@ static func _coin() -> int:
 
 
 static func _stamp(id: String) -> Dictionary:
+	if id == SOUP.ID: return SOUP.stamp()
 	if id in GUEST.WEEK: return GUEST.stamp(id)
 	var f := GameState.flags
 	var m := {"id":id,"home":ImageRegistry._housing_background_id(GameState.housing),"path":"","reply":""}
@@ -83,6 +86,7 @@ static func _stamp(id: String) -> Dictionary:
 
 static func _valid(m: Dictionary) -> bool:
 	var id: String = str(m.get("id",""))
+	if id == SOUP.ID: return SOUP.valid(m)
 	if id in GUEST.WEEK: return GUEST.valid(m)
 	if id not in WEEK or m.get("home") not in CHANGWON.HOME.H.HOMES: return false
 	for k in BITS[id]:
@@ -107,13 +111,13 @@ static func available(m: Dictionary, index: int) -> bool:
 
 
 static func _index(m: Dictionary) -> int:
-	if m.id in GUEST.WEEK: return int(m.reply)
+	if m.id in GUEST.WEEK or m.id == SOUP.ID: return int(m.reply)
 	if m.id == P.DAY: return 0
 	return int(m.path[0] if m.path != "" else m.reply)
 
 
 static func valid_record(id: String, week: int, index: int, m: Variant) -> bool:
-	return WEEK.get(id,GUEST.WEEK.get(id)) == week and m is Dictionary and m.get("id") == id and _valid(m) and m.reply != "" and _index(m) == index
+	return WEEK.get(id,GUEST.WEEK.get(id,SOUP.WEEK if id == SOUP.ID else null)) == week and m is Dictionary and m.get("id") == id and _valid(m) and m.reply != "" and _index(m) == index
 
 
 static func catalog(event: Dictionary) -> Array:
@@ -145,12 +149,13 @@ static func _settle(m: Dictionary, option: Dictionary) -> void:
 static func _menu(m: Dictionary, lang: String) -> Dictionary:
 	if not _valid(m): return {}
 	var guest: bool = m.id in GUEST.WEEK
-	var book: GDScript = GUEST if guest else P
+	var book: GDScript = SOUP if m.id == SOUP.ID else (GUEST if guest else P)
 	var view: Dictionary = book.page(m)
 	var body: Dictionary = book.passage(view.body,lang)
 	var title: int = view.body[0] if view.body[0] in [0,22,52,70] else 139
 	if guest:
 		title = 0 if m.id == GUEST.HOUSE else (66 if view.body[0] in [76,78] else view.body[0])
+	if m.id == SOUP.ID: title = 0 if m.path == "" else 52
 	var event := {"id":m.id,"title":book.line(title,lang),
 		"description":body.text,"family_pages":body.pages,"last_coin":m.duplicate(),
 		"choices":[],"background":book.cut(body.pages.front(),m).background}
@@ -169,6 +174,7 @@ static func _menu(m: Dictionary, lang: String) -> Dictionary:
 			option.scene_prompt = true
 		else:
 			var result: Dictionary = book.passage(view.results[i],lang)
+			if m.id == SOUP.ID: SOUP.settle(m,option)
 			option.result_text = result.text
 			if m.reply == str(i):
 				if not guest: _settle(m,option)

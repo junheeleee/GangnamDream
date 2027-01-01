@@ -2249,6 +2249,14 @@ def _last_coin_direct_receipt_owned_ids(*, state=None):
         owner = state if path == "autoloads/GameState.gd" and state is not None else (root / path).read_text()
         if not all(link in owner for link in links):
             return set()
+    birthday = "arc_y5_late_birthday"
+    birthday_code = (root / "systems/LateBirthday.gd").read_text()
+    spring = (root / "systems/LastCoin.gd").read_text()
+    if (any(row["id"] == birthday and row["weeks"] == [203,203]
+            for row in schedule["slots"].get("late_birthday", []))
+            and '.pick("late_birthday",' in birthday_code and 'SOUP.due()' in spring
+            and 'SOUP.settle(m,option)' in spring and 'SOUP.valid(m)' in spring):
+        return {magnet, birthday}
     return {magnet}
 
 
@@ -2335,8 +2343,8 @@ def _self_test_chapter5_direct_wiring():
         raise AssertionError("expected all four late founder stages")
     dedicated = r3_wired | jiyeon_wired | career_wired | founder_wired
     coin_wired = _last_coin_direct_receipt_owned_ids()
-    if coin_wired != {"arc_y5_daeun_magnet"} or coin_wired & dedicated:
-        raise AssertionError("expected a distinct W197 magnet receipt owner")
+    if coin_wired != {"arc_y5_daeun_magnet", "arc_y5_late_birthday"} or coin_wired & dedicated:
+        raise AssertionError("expected the W197 magnet and W203 birthday receipt owners")
     dedicated |= coin_wired
     if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")

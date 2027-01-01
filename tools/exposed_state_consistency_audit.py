@@ -35,9 +35,9 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # Continue checking the room, relationships and guards in old save scenes,
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
-# W199 and W203 also open the Jiyeon venue and night decisions directly.
-EXPECTED_ROOT_COUNT = 450
-EXPECTED_EXPOSED_COUNT = 617
+# W203 also opens the birthday supper for the solo route.
+EXPECTED_ROOT_COUNT = 451
+EXPECTED_EXPOSED_COUNT = 618
 ALLOWED_DOMAINS = {
     "employment",
     "housing",
@@ -314,6 +314,8 @@ def detected_domains(
         ]
     )
     domains: set[str] = set()
+    if event.get("id") == "arc_y5_late_birthday":
+        domains.update(("father_life", "employment"))
     if (
         {"has_job", "no_job", "job_id", "job_category", "min_job_tier", "max_job_tier"}
         & set(conditions)

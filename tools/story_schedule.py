@@ -432,6 +432,11 @@ def validate(table, main):
                 (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
                 (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
     calls.append((None, "last_coin"))
+    birthday = (ROOT / "systems/LateBirthday.gd").read_text(encoding="utf-8")
+    require('.pick("late_birthday",' in birthday and "SOUP.due()" in spring
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("late_birthday", [])]
+            == [("arc_y5_late_birthday", [203,203], {"full_run": True})], "unwired March birthday dinner")
+    calls.append((None, "late_birthday"))
     guest = (ROOT / "systems/FirstGuest.gd").read_text(encoding="utf-8")
     require('.pick("first_guest",' in guest and "GUEST.due()" in spring
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_guest", [])]

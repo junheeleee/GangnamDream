@@ -1,0 +1,40 @@
+[
+  {
+    "id": "arc_y5_late_birthday",
+    "title": "한 봉지",
+    "description": "“형, 이거 원래 이렇게 돼요?”\n\n현수가 냄비를 보고 있었다. 미역이었다. 물에 담글 때는 한 줌이었는데 지금은 냄비 위로 올라오고 있었다. 뚜껑을 덮으니까 뚜껑이 들렸다.\n\n“얼마나 넣었어?”\n\n“한 봉지요.”\n\n“한 봉지가 몇 인분인데?”\n\n현수가 봉지를 뒤집었다. 안경을 벗었다가 다시 썼다.\n\n“…스무 명이요.”",
+    "choices": [
+      {
+        "text": "두 숫자를 다 말한다",
+        "result_text": "끝자리까지 말했다. 말하고 나니까 방이 조용했다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "“거의 다 왔어.”",
+        "result_text": "“역시 형.” 현수의 얼굴이 환해졌다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "“아직 찾는 중이야.”",
+        "result_text": "“형, 그거 4년 전이랑 답이 똑같은데요.” 현수가 국을 더 떠 줬다. 넘쳤다.",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 203,
+      "max_turn": 203
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "hyunsu"
+    ],
+    "cooldown": 9999
+  }
+]

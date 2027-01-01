@@ -8,6 +8,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	if source < 0 or source >= pages.size():
 		return {}
 	if event.has("last_coin"):
+		if pages[source][0] == "late_birthday":
+			return preload("res://systems/LateBirthday.gd").cut(pages[source],event.last_coin)
 		if pages[source][0] == "first_guest":
 			return preload("res://systems/FirstGuest.gd").cut(pages[source],event.last_coin)
 		return preload("res://systems/LastCoinPages.gd").cut(pages[source],event.last_coin)
@@ -105,9 +107,9 @@ static func caption(frame) -> bool:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 		elif speaker in ["mother","shop"]:
 			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word(speaker,LocaleManager.language)
-	if frame._current.has("last_coin") and speaker in ["daeun","jaehyuk","jiyeon"]:
+	if frame._current.has("last_coin") and speaker in ["daeun","jaehyuk","jiyeon","hyunsu"]:
 		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
-	if frame._current.has("first_day") and speaker == "hajin":
+	if (frame._current.has("first_day") or frame._current.has("last_coin")) and speaker == "hajin":
 		frame._name_tag.text = preload("res://systems/FirstDay.gd").line(101,LocaleManager.language)
 	frame._name_panel.visible = not frame._name_tag.text.is_empty()
 	frame._update_communication_badge("" if frame._showing_choices else view.get("channel",""), view.get("state",""))
