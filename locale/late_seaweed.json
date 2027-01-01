@@ -1,0 +1,541 @@
+{
+  "y5_1a_000": {
+    "ko": "한 봉지",
+    "en": "One Bag",
+    "ja": "一袋",
+    "zh-CN": "一袋",
+    "zh-TW": "一袋"
+  },
+  "y5_1a_001": {
+    "ko": "일요일 오후 다섯 시 · 지금 사는 방",
+    "en": "Sunday, 5 p.m. · His room",
+    "ja": "日曜の午後五時・今住んでいる部屋",
+    "zh-CN": "周日下午五点 · 现在住的地方",
+    "zh-TW": "週日下午五點 · 現在住的地方"
+  },
+  "y5_1a_002": {
+    "ko": "“형, 이거 원래 이렇게 돼요?”",
+    "en": "“Hyung, is it supposed to do this?”",
+    "ja": "「兄さん、これ、もともとこうなるんですか？」",
+    "zh-CN": "“哥，这东西本来就会这样吗？”",
+    "zh-TW": "「哥，這東西本來就會這樣嗎？」"
+  },
+  "y5_1a_003": {
+    "ko": "현수가 냄비를 보고 있었다. 미역이었다. 물에 담글 때는 한 줌이었는데 지금은 냄비 위로 올라오고 있었다. 뚜껑을 덮으니까 뚜껑이 들렸다.",
+    "en": "Hyunsu was looking into the pot. It was seaweed. It had been a handful when he put it in to soak. Now it was climbing out of the pot. When he put the lid on, the lid rose.",
+    "ja": "ヒョンスが鍋をのぞき込んでいた。ワカメだった。水に漬けるときは一つかみだったのに、今は鍋の上まで盛り上がっていた。ふたをすると、ふたが持ち上がった。",
+    "zh-CN": "贤秀盯着锅。是裙带菜。泡进水里的时候只有一把，现在已经冒出锅沿了。盖上盖子，盖子就被顶了起来。",
+    "zh-TW": "賢秀盯著鍋子。是海帶芽。泡進水裡的時候只有一把，現在已經冒出鍋沿了。蓋上蓋子，蓋子就被頂了起來。"
+  },
+  "y5_1a_004": {
+    "ko": "“얼마나 넣었어?”",
+    "en": "“How much did you put in?”",
+    "ja": "「どれだけ入れたんだ？」",
+    "zh-CN": "“你放了多少？”",
+    "zh-TW": "「你放了多少？」"
+  },
+  "y5_1a_005": {
+    "ko": "“한 봉지요.”",
+    "en": "“One bag.”",
+    "ja": "「一袋です」",
+    "zh-CN": "“一袋。”",
+    "zh-TW": "「一袋。」"
+  },
+  "y5_1a_006": {
+    "ko": "“한 봉지가 몇 인분인데?”",
+    "en": "“How many does one bag serve?”",
+    "ja": "「一袋って何人分だよ」",
+    "zh-CN": "“一袋是几人份的？”",
+    "zh-TW": "「一袋是幾人份的？」"
+  },
+  "y5_1a_007": {
+    "ko": "현수가 봉지를 뒤집었다. 안경을 벗었다가 다시 썼다.",
+    "en": "Hyunsu turned the bag over. He took off his glasses and put them back on.",
+    "ja": "ヒョンスが袋を裏返した。眼鏡を外して、またかけた。",
+    "zh-CN": "贤秀把袋子翻过来。他摘下眼镜，又戴上。",
+    "zh-TW": "賢秀把袋子翻過來。他摘下眼鏡，又戴上。"
+  },
+  "y5_1a_008": {
+    "ko": "“…스무 명이요.”",
+    "en": "“…Twenty.”",
+    "ja": "「……二十人です」",
+    "zh-CN": "“……二十人。”",
+    "zh-TW": "「……二十人。」"
+  },
+  "y5_1a_009": {
+    "ko": "{name}의 생일은 1월이었다. 두 달 전이었다. 현수는 작년 새벽에 쓴 병원 접수증을 정리하다가 날짜를 봤다고 했다.",
+    "en": "{name}’s birthday was in January. That was two months ago. Hyunsu said he’d been filing the hospital form from that night last year when he saw the date.",
+    "ja": "{name}の誕生日は1月だった。二か月前だ。ヒョンスは、去年のあの明け方に書いた病院の受付票を整理していて、日付を見たという。",
+    "zh-CN": "{name}的生日在1月，已经过了两个月。贤秀说，他在整理去年那天凌晨填的医院登记表时，看到了日期。",
+    "zh-TW": "{name}的生日在1月，已經過了兩個月。賢秀說，他在整理去年那天凌晨填的醫院掛號單時，看到了日期。"
+  },
+  "y5_1a_010": {
+    "ko": "{name}의 생일은 1월이었다. 두 달 전이었다. 현수는 고시원 명부를 옮겨 적어 준 적이 있는데 이제야 생각났다고 했다.",
+    "en": "{name}’s birthday was in January. That was two months ago. Hyunsu said he’d once copied out the list of residents at the goshiwon, and he’d only just remembered.",
+    "ja": "{name}の誕生日は1月だった。二か月前だ。ヒョンスは、コシウォンの入居者名簿を書き写したことがあって、今になって思い出したという。",
+    "zh-CN": "{name}的生日在1月，已经过了两个月。贤秀说，他以前帮考试院抄过住客名册，这会儿才想起来。",
+    "zh-TW": "{name}的生日在1月，已經過了兩個月。賢秀說，他以前幫考試院抄過住客名冊，現在才想起來。"
+  },
+  "y5_1a_011": {
+    "ko": "“왜 말 안 했어요?” 현수가 미역을 건졌다. “그래서 늦은 만큼 다 넣었어요.”",
+    "en": "“Why didn’t you say anything?” Hyunsu lifted out some seaweed. “So I put it all in. To make up for being late.”",
+    "ja": "「なんで言わなかったんですか？」ヒョンスがワカメをすくい上げた。「だから、遅れた分だけ全部入れたんです」",
+    "zh-CN": "“你怎么不说啊？”贤秀捞着裙带菜。“所以晚了多少，我就补了多少，全放进去了。”",
+    "zh-TW": "「你怎麼不說啊？」賢秀撈著海帶芽。「所以晚了多少，我就補了多少，全放進去了。」"
+  },
+  "y5_1a_012": {
+    "ko": "세면대에도 미역을 덜고 바가지에도 덜었다. 방에서 바다 냄새가 났다.",
+    "en": "They put some of the seaweed in the sink and some in a wash bowl. The room smelled like the sea.",
+    "ja": "洗面台にもワカメを移し、洗面器にも移した。部屋が海の匂いになった。",
+    "zh-CN": "洗手池里捞一些，水瓢里也捞一些。屋子里一股海的味道。",
+    "zh-TW": "洗手台裡撈一些，水瓢裡也撈一些。屋子裡一股海的味道。"
+  },
+  "y5_1a_013": {
+    "ko": "벽의 사진 속에서는 두 남자가 컵라면을 들고 있었다.",
+    "en": "In the photo on the wall, two men were holding cups of ramyeon.",
+    "ja": "壁の写真の中では、男が二人、カップ麺を持っていた。",
+    "zh-CN": "墙上的照片里，两个男人举着杯面。",
+    "zh-TW": "牆上的照片裡，兩個男人舉著杯麵。"
+  },
+  "y5_1a_014": {
+    "ko": "“물은 얼마나 넣어?”",
+    "en": "“How much water does it need?”",
+    "ja": "「水はどれだけ入れるんだ？」",
+    "zh-CN": "“水放多少？”",
+    "zh-TW": "「水要放多少？」"
+  },
+  "y5_1a_015": {
+    "ko": "“그게요.” 현수가 눈금 컵을 들고 진지하게 말했다. “미역이 물을 얼마나 먹는지를 모르겠어요. 변수가 너무 많아요.”",
+    "en": "“That’s the thing.” Hyunsu held up the measuring cup, very serious. “I don’t know how much water the seaweed drinks. There are too many variables.”",
+    "ja": "「それがですね」ヒョンスが計量カップを持って、真剣な顔で言った。「ワカメが水をどれだけ吸うのかわからないんです。変数が多すぎます」",
+    "zh-CN": "“这个嘛。”贤秀举着量杯，一脸认真。“我不知道裙带菜能吸多少水。变数太多了。”",
+    "zh-TW": "「這個嘛。」賢秀舉著量杯，一臉認真。「我不知道海帶芽會吸多少水。變數太多了。」"
+  },
+  "y5_1a_016": {
+    "ko": "“스무 명을 부르자.”",
+    "en": "“Let’s invite twenty people.”",
+    "ja": "「二十人呼ぼう」",
+    "zh-CN": "“那就叫二十个人来。”",
+    "zh-TW": "「那就叫二十個人來。」"
+  },
+  "y5_1a_017": {
+    "ko": "“형 아는 사람 스무 명 있어요?”",
+    "en": "“Do you know twenty people, Hyung?”",
+    "ja": "「兄さん、知り合い二十人もいます？」",
+    "zh-CN": "“哥，你认识二十个人吗？”",
+    "zh-TW": "「哥，你認識二十個人嗎？」"
+  },
+  "y5_1a_018": {
+    "ko": "생각해 봤다. 있긴 있었다. 전화를 안 한 지 오래된 사람들이었다.",
+    "en": "He thought about it. He did, actually. They were people he hadn’t called in a long time.",
+    "ja": "考えてみた。いることはいた。長いこと電話していない人たちだった。",
+    "zh-CN": "他想了想。倒也有。都是很久没打过电话的人。",
+    "zh-TW": "他想了想。倒也有。都是很久沒打過電話的人。"
+  },
+  "y5_1a_019": {
+    "ko": "숨",
+    "en": "A Breath",
+    "ja": "息",
+    "zh-CN": "吸气",
+    "zh-TW": "吸氣"
+  },
+  "y5_1a_020": {
+    "ko": "여섯 시 · 지금 사는 방",
+    "en": "Six o’clock · His room",
+    "ja": "六時・今住んでいる部屋",
+    "zh-CN": "六点 · 现在住的地方",
+    "zh-TW": "六點 · 現在住的地方"
+  },
+  "y5_1a_021": {
+    "ko": "휴대폰이 울렸다. 모르는 번호였다. {name}은 받자마자 흡, 하고 숨부터 들이마셨다.",
+    "en": "The phone rang. He didn’t know the number. {name} picked up and drew in a sharp breath before he said anything.",
+    "ja": "スマホが鳴った。知らない番号だった。{name}は出るなり、すっと先に息を吸った。",
+    "zh-CN": "手机响了。是个陌生号码。{name}一接起来，先“嘶”地吸了口气。",
+    "zh-TW": "手機響了。是個陌生號碼。{name}一接起來，先「嘶」地吸了口氣。"
+  },
+  "y5_1a_022": {
+    "ko": "“너 아직도 그러냐. 흡, 하고.”",
+    "en": "“You still do that? That breath.”",
+    "ja": "「お前、まだそれやってんのか。すっ、て」",
+    "zh-CN": "“你还那样啊。先‘嘶’一口。”",
+    "zh-TW": "「你還是那樣啊。先『嘶』一口。」"
+  },
+  "y5_1a_023": {
+    "ko": "{name}은 국자를 든 채로 서 있었다. 거의 2년 만이었다.",
+    "en": "{name} stood there with the ladle in his hand. It had been almost two years.",
+    "ja": "{name}はおたまを持ったまま立っていた。ほとんど2年ぶりだった。",
+    "zh-CN": "{name}拿着汤勺，愣在那里。差不多2年了。",
+    "zh-TW": "{name}拿著湯勺，愣在那裡。差不多2年了。"
+  },
+  "y5_1a_024": {
+    "ko": "“…어디야.”",
+    "en": "“…Where are you?”",
+    "ja": "「……どこだ」",
+    "zh-CN": "“……你在哪儿？”",
+    "zh-TW": "「……你在哪裡？」"
+  },
+  "y5_1a_025": {
+    "ko": "“나왔어. 지난주에.” 뒤에서 버스가 지나갔다. “끊을까 봐 번호만 네 번 눌렀다 지웠어. 끊어도 되고.”",
+    "en": "“I’m out. Since last week.” A bus went by behind him. “I dialed your number four times and deleted it. Thought you’d hang up. You can hang up.”",
+    "ja": "「出たよ。先週」後ろをバスが通った。「切られると思って、番号だけ四回押して消した。切ってもいいぞ」",
+    "zh-CN": "“出来了。上星期。”那边有公交车开过。“怕你挂，号码按了四遍又删了四遍。你要挂也行。”",
+    "zh-TW": "「出來了。上禮拜。」那邊有公車開過。「怕你掛，號碼按了四遍又刪了四遍。你要掛也可以。」"
+  },
+  "y5_1a_026": {
+    "ko": "“생일 축하한다는 말은 왜 안 하냐, 새끼야.”",
+    "en": "“Why aren’t you wishing me a happy birthday, asshole?”",
+    "ja": "「誕生日おめでとうは、なんで言わないんだよ、バカ野郎」",
+    "zh-CN": "“怎么不祝我生日快乐啊，混蛋。”",
+    "zh-TW": "「怎麼不祝我生日快樂啊，混蛋。」"
+  },
+  "y5_1a_027": {
+    "ko": "“너 생일 1월이잖아.”",
+    "en": "“Your birthday’s in January.”",
+    "ja": "「お前の誕生日、1月だろ」",
+    "zh-CN": "“你生日不是1月吗？”",
+    "zh-TW": "「你生日不是1月嗎？」"
+  },
+  "y5_1a_028": {
+    "ko": "“오늘 해.”",
+    "en": "“We’re doing it today.”",
+    "ja": "「今日やるんだよ」",
+    "zh-CN": "“今天过。”",
+    "zh-TW": "「今天過。」"
+  },
+  "y5_1a_029": {
+    "ko": "대답이 없었다. 코를 훌쩍이는 소리가 났다. “…축하한다, 인마.” 재혁의 목소리가 갈라졌다.",
+    "en": "There was no answer. He heard a sniff. “…Happy birthday, man.” Jaehyuk’s voice cracked.",
+    "ja": "返事がなかった。鼻をすする音がした。「……おめでとう、お前」ジェヒョクの声がかすれた。",
+    "zh-CN": "没有回答。那边传来吸鼻子的声音。“……生日快乐，兄弟。”宰赫的声音哑了。",
+    "zh-TW": "沒有回答。那邊傳來吸鼻子的聲音。「……生日快樂，兄弟。」宰赫的聲音啞了。"
+  },
+  "y5_1a_030": {
+    "ko": "“와. 미역국 스무 명분 있어.”",
+    "en": "“Come over. We’ve got seaweed soup for twenty.”",
+    "ja": "「来いよ。ワカメスープが二十人分ある」",
+    "zh-CN": "“过来吧。有二十人份的海带汤。”",
+    "zh-TW": "「過來吧。有二十人份的海帶湯。」"
+  },
+  "y5_1a_031": {
+    "ko": "“스무 명분을 왜 끓여, 등신들아.”",
+    "en": "“Why would you make it for twenty, you dumbasses?”",
+    "ja": "「なんで二十人分も作るんだよ、アホども」",
+    "zh-CN": "“干吗煮二十人份啊，你们这俩傻子。”",
+    "zh-TW": "「幹嘛煮二十人份啊，你們這兩個白癡。」"
+  },
+  "y5_1a_032": {
+    "ko": "30분 뒤에 문 두드리는 소리가 났다. 재혁은 문턱을 못 넘고 서 있었다. 두루마리 휴지를 한 묶음 안고 있었다. 집들이인 줄 알았다고 했다.",
+    "en": "Thirty minutes later there was a knock. Jaehyuk stood there, unable to step over the threshold. He was hugging a pack of toilet paper. He’d thought it was a housewarming, he said.",
+    "ja": "30分後、ドアをたたく音がした。ジェヒョクは敷居をまたげずに立っていた。トイレットペーパーを一パック抱えていた。引っ越し祝いだと思ったという。",
+    "zh-CN": "30分钟后，有人敲门。宰赫站在门口，跨不过那道门槛。怀里抱着一提卷纸。他说，还以为是乔迁请客呢。",
+    "zh-TW": "30分鐘後，有人敲門。宰赫站在門口，跨不過那道門檻。懷裡抱著一串捲筒衛生紙。他說，還以為是搬家請客呢。"
+  },
+  "y5_1a_033": {
+    "ko": "현수가 일어나서 안경을 고쳐 썼다. 두 사람은 처음 만나는 사이였다. 한 명은 표에서, 한 명은 명단에서 서로의 이름을 봤다.",
+    "en": "Hyunsu got up and straightened his glasses. The two of them had never met. One had seen the other’s name in a table, and the other had seen his on a list.",
+    "ja": "ヒョンスが立ち上がって眼鏡を直した。二人は初対面だった。一人は表で、一人は名簿で、互いの名前を見ていた。",
+    "zh-CN": "贤秀站起来，扶了扶眼镜。两个人是头一回见面。一个在表格上，一个在名单上，见过对方的名字。",
+    "zh-TW": "賢秀站起來，扶了扶眼鏡。兩個人是第一次見面。一個在表格上，一個在名單上，看過對方的名字。"
+  },
+  "y5_1a_034": {
+    "ko": "“저 현수예요.” 현수가 말했다. “그 표 만든 사람이요.”",
+    "en": "“I’m Hyunsu,” he said. “I made that table.”",
+    "ja": "「ヒョンスです」とヒョンスが言った。「あの表を作った」",
+    "zh-CN": "“我是贤秀。”贤秀说。“那张表是我做的。”",
+    "zh-TW": "「我是賢秀。」賢秀說。「那張表是我做的。」"
+  },
+  "y5_1a_035": {
+    "ko": "재혁은 고개를 숙였다. 오래 숙이고 있었다.",
+    "en": "Jaehyuk bowed his head. He kept it down for a long time.",
+    "ja": "ジェヒョクは頭を下げた。長いこと下げていた。",
+    "zh-CN": "宰赫低下了头。低了很久。",
+    "zh-TW": "宰赫低下了頭。低了很久。"
+  },
+  "y5_1a_036": {
+    "ko": "“할머니한테 다달이 보내기로 했어요. 신발 가게.” 재혁이 바닥을 보고 말했다. “17년 걸려요.”",
+    "en": "“I’m going to send the old lady something every month. The one with the shoe shop.” Jaehyuk said it to the floor. “It’ll take seventeen years.”",
+    "ja": "「おばあさんに毎月送ることにしました。靴屋の」ジェヒョクが床を見て言った。「17年かかります」",
+    "zh-CN": "“我说好了每个月给老奶奶寄钱。鞋店那位。”宰赫看着地板说。“要17年。”",
+    "zh-TW": "「我說好了每個月寄錢給老奶奶。鞋店那位。」宰赫看著地板說。「要17年。」"
+  },
+  "y5_1a_037": {
+    "ko": "“이자는요?” 현수가 물었다.",
+    "en": "“And the interest?” Hyunsu asked.",
+    "ja": "「利息は？」とヒョンスが聞いた。",
+    "zh-CN": "“利息呢？”贤秀问。",
+    "zh-TW": "「利息呢？」賢秀問。"
+  },
+  "y5_1a_038": {
+    "ko": "“…네?”",
+    "en": "“…What?”",
+    "ja": "「……え？」",
+    "zh-CN": "“……啊？”",
+    "zh-TW": "「……啊？」"
+  },
+  "y5_1a_039": {
+    "ko": "“이자 붙여야 돼요. 제가 표 만들어 드릴게요.” 현수가 냄비를 가리켰다. “일단 이거부터 드세요. 많아요.”",
+    "en": "“You have to add interest. I’ll make you a table.” Hyunsu pointed at the pot. “Eat this first, though. There’s a lot.”",
+    "ja": "「利息をつけないと。僕が表を作ります」ヒョンスが鍋を指した。「とりあえず、これ食べてください。たくさんあるので」",
+    "zh-CN": "“得算利息。我来给您做张表。”贤秀指了指锅。“先把这个吃了吧。多着呢。”",
+    "zh-TW": "「要算利息。我來幫您做張表。」賢秀指了指鍋子。「先把這個吃了吧。多得很。」"
+  },
+  "y5_1a_040": {
+    "ko": "택배",
+    "en": "The Delivery",
+    "ja": "宅配便",
+    "zh-CN": "快递",
+    "zh-TW": "宅配"
+  },
+  "y5_1a_041": {
+    "ko": "여섯 시 · 지금 사는 방",
+    "en": "Six o’clock · His room",
+    "ja": "六時・今住んでいる部屋",
+    "zh-CN": "六点 · 现在住的地方",
+    "zh-TW": "六點 · 現在住的地方"
+  },
+  "y5_1a_042": {
+    "ko": "휴대폰이 울렸다. 모르는 번호였다. 택배 기사였다.",
+    "en": "The phone rang. He didn’t know the number. It was a delivery driver.",
+    "ja": "スマホが鳴った。知らない番号だった。宅配の運転手だった。",
+    "zh-CN": "手机响了。是个陌生号码。是快递员。",
+    "zh-TW": "手機響了。是個陌生號碼。是宅配司機。"
+  },
+  "y5_1a_043": {
+    "ko": "상자가 하나 와 있었다. 보낸 사람은 어머니였다. 반찬통 여섯 개와 봉투가 있었다. 안에 삼만 원과 종이가 한 장 있었다. ‘생일에 못 챙겨 줘서 인자 보낸다. 미역국 끓여 묵어라’",
+    "en": "A box had come. It was from his mother. Inside were six food containers and an envelope. In the envelope were 30,000 won and a note. ‘I couldn’t do anything for your birthday, so I’m sending this now. Make yourself some seaweed soup.’",
+    "ja": "箱が一つ届いていた。送り主は母だった。おかずの容器が六つと封筒があった。中に3万ウォンと紙が一枚入っていた。『誕生日に何もしてやれなかったから、今送るね。ワカメスープを作って食べなさい』",
+    "zh-CN": "送来了一个箱子，是母亲寄的。里面有六盒小菜和一个信封。信封里装着3万韩元和一张纸条。“生日没给你过，现在补寄。煮点海带汤喝。”",
+    "zh-TW": "送來了一個箱子，是母親寄的。裡面有六盒小菜和一個信封。信封裡裝著3萬韓元和一張紙條。「生日沒幫你過，現在補寄。煮點海帶湯喝。」"
+  },
+  "y5_1a_044": {
+    "ko": "상자가 하나 와 있었다. 보낸 사람은 어머니였다. 반찬통 여섯 개와 봉투가 있었다. 안에 삼만 원과 종이가 한 장 있었다. ‘1월에는 정신이 없었다. 늦었어도 미역국 끓여 묵어라’",
+    "en": "A box had come. It was from his mother. Inside were six food containers and an envelope. In the envelope were 30,000 won and a note. ‘I wasn’t myself in January. It’s late, but make yourself some seaweed soup.’",
+    "ja": "箱が一つ届いていた。送り主は母だった。おかずの容器が六つと封筒があった。中に3万ウォンと紙が一枚入っていた。『1月はそれどころじゃなかった。遅くなったけど、ワカメスープを作って食べなさい』",
+    "zh-CN": "送来了一个箱子，是母亲寄的。里面有六盒小菜和一个信封。信封里装着3万韩元和一张纸条。“1月那会儿顾不上。虽然晚了，还是煮点海带汤喝。”",
+    "zh-TW": "送來了一個箱子，是母親寄的。裡面有六盒小菜和一個信封。信封裡裝著3萬韓元和一張紙條。「1月那時候顧不上。雖然晚了，還是煮點海帶湯喝。」"
+  },
+  "y5_1a_045": {
+    "ko": "{name}은 냄비를 봤다. 휴대폰을 들었다. 고시원 총무 형, 첫해에 같이 일하던 형, 면접장에서 볼펜을 빌려줬던 사람. 세 명에게 문자를 보냈다. ‘미역국이 많은데 먹으러 올래요?’",
+    "en": "{name} looked at the pot. He picked up his phone. The manager at the goshiwon, a guy he’d worked with that first year, the man who’d lent him a pen at an interview. He texted three people. ‘I’ve got a lot of seaweed soup. Want to come and eat?’",
+    "ja": "{name}は鍋を見た。スマホを手に取った。コシウォンの管理人の兄さん、一年目に一緒に働いた兄さん、面接会場でペンを貸してくれた人。三人にメッセージを送った。『ワカメスープがたくさんあるんですけど、食べに来ませんか』",
+    "zh-CN": "{name}看了看锅，拿起手机。考试院的总务大哥，头一年一起干活的大哥，面试时借给他圆珠笔的人。他给三个人发了短信。“海带汤煮多了，要不要过来喝？”",
+    "zh-TW": "{name}看了看鍋子，拿起手機。考試院的總務大哥，頭一年一起工作的大哥，面試時借給他原子筆的人。他傳了簡訊給三個人。「海帶湯煮太多了，要不要過來喝？」"
+  },
+  "y5_1a_046": {
+    "ko": "한 명이 왔다.",
+    "en": "One of them came.",
+    "ja": "一人が来た。",
+    "zh-CN": "来了一个人。",
+    "zh-TW": "來了一個人。"
+  },
+  "y5_1a_047": {
+    "ko": "물류센터에서 같이 상자를 나르던 형이었다.",
+    "en": "It was the guy who used to carry boxes with him at the distribution center.",
+    "ja": "物流センターで一緒に箱を運んだ兄さんだった。",
+    "zh-CN": "是在物流中心跟他一起搬箱子的大哥。",
+    "zh-TW": "是在物流中心跟他一起搬箱子的大哥。"
+  },
+  "y5_1a_048": {
+    "ko": "가게 앞에서 같이 콜을 기다리던 형이었다.",
+    "en": "It was the guy who used to wait for orders with him outside the restaurants.",
+    "ja": "店の前で一緒に注文を待っていた兄さんだった。",
+    "zh-CN": "是以前跟他一起在店门口等单的大哥。",
+    "zh-TW": "是以前跟他一起在店門口等單的大哥。"
+  },
+  "y5_1a_049": {
+    "ko": "옆자리에서 같이 야근하던 선배였다.",
+    "en": "It was the guy from the next desk who used to work late with him.",
+    "ja": "隣の席で一緒に残業していた先輩だった。",
+    "zh-CN": "是以前坐在旁边、跟他一起加班的前辈。",
+    "zh-TW": "是以前坐在旁邊、跟他一起加班的前輩。"
+  },
+  "y5_1a_050": {
+    "ko": "고시원 총무 형이었다.",
+    "en": "It was the manager from the goshiwon.",
+    "ja": "コシウォンの管理人の兄さんだった。",
+    "zh-CN": "是考试院的总务大哥。",
+    "zh-TW": "是考試院的總務大哥。"
+  },
+  "y5_1a_051": {
+    "ko": "손에 막걸리를 들고 있었다. “나 3년 만에 연락받고 보이스피싱인 줄 알았어.”",
+    "en": "He had a bottle of makgeolli in his hand. “First I hear from you in three years. I thought it was a phone scam.”",
+    "ja": "手にマッコリを持っていた。「3年ぶりに連絡が来たから、振り込め詐欺かと思ったよ」",
+    "zh-CN": "他手里拎着一瓶马格利酒。“3年没联系，突然来消息，我还以为是电信诈骗呢。”",
+    "zh-TW": "他手裡拎著一瓶馬格利酒。「3年沒聯絡，突然傳訊息來，我還以為是詐騙集團呢。」"
+  },
+  "y5_1a_052": {
+    "ko": "두 숫자",
+    "en": "Two Numbers",
+    "ja": "二つの数字",
+    "zh-CN": "两个数字",
+    "zh-TW": "兩個數字"
+  },
+  "y5_1a_053": {
+    "ko": "일곱 시 · 지금 사는 방",
+    "en": "Seven o’clock · His room",
+    "ja": "七時・今住んでいる部屋",
+    "zh-CN": "七点 · 现在住的地方",
+    "zh-TW": "七點 · 現在住的地方"
+  },
+  "y5_1a_054": {
+    "ko": "상이 좁아서 무릎이 닿았다. 간이 안 맞았다. 너무 싱거웠다. 다들 아무 말 안 하고 두 그릇째 펐다.",
+    "en": "The table was so small their knees touched. The soup needed salt. It had almost no taste. Nobody said a word, and they all went back for a second bowl.",
+    "ja": "ちゃぶ台が狭くて、膝が当たった。味が決まっていなかった。薄すぎた。みんな何も言わずに二杯目をよそった。",
+    "zh-CN": "桌子太小，膝盖碰着膝盖。咸淡不对，太淡了。谁也没说什么，都盛了第二碗。",
+    "zh-TW": "桌子太小，膝蓋碰著膝蓋。味道不對，太淡了。誰也沒說什麼，都盛了第二碗。"
+  },
+  "y5_1a_055": {
+    "ko": "“형. 처음 라면 끓일 때요.” 현수가 말했다. “형은 뭐 하냐고 물었더니 찾는 중이라고 했잖아요. 이제 찾았어요?”",
+    "en": "“Hyung. When we first cooked ramyeon together,” Hyunsu said. “I asked what you did, and you said you were still looking. Did you find it?”",
+    "ja": "「兄さん。最初に一緒にラーメン作ったときですけど」とヒョンスが言った。「何してる人なのか聞いたら、まだ探してるって言ってたじゃないですか。もう見つかりました？」",
+    "zh-CN": "“哥，头一回一起煮面的时候。”贤秀说。“我问你是做什么的，你说还在找。现在找到了吗？”",
+    "zh-TW": "「哥，第一次一起煮麵的時候。」賢秀說。「我問你是做什麼的，你說還在找。現在找到了嗎？」"
+  },
+  "y5_1a_056": {
+    "ko": "“형. 처음 라면 끓일 때요.” 현수가 말했다. “형은 뭐 하냐고 물었더니 강남 간다고 했잖아요. 5년 안에. 제가 어느 역이냐고 했는데, 역은 정했어요?”",
+    "en": "“Hyung. When we first cooked ramyeon together,” Hyunsu said. “I asked what you did, and you said you were going to Gangnam. In five years. I asked which station. Did you decide?”",
+    "ja": "「兄さん。最初に一緒にラーメン作ったときですけど」とヒョンスが言った。「何してる人なのか聞いたら、江南に行くって言ってたじゃないですか。5年以内にって。僕、どの駅ですかって聞きましたよね。駅、決まりました？」",
+    "zh-CN": "“哥，头一回一起煮面的时候。”贤秀说。“我问你是做什么的，你说要去江南，5年之内。我还问是哪一站。站定下来了吗？”",
+    "zh-TW": "「哥，第一次一起煮麵的時候。」賢秀說。「我問你是做什麼的，你說要去江南，5年之內。我還問是哪一站。站決定好了嗎？」"
+  },
+  "y5_1a_057": {
+    "ko": "{name}은 숟가락을 봤다. 수첩 첫 장에 적은 숫자가 있었고, 오늘 아침에 본 숫자가 있었다. 두 개를 한 문장에 넣어서 소리 내 본 적은 없었다.",
+    "en": "{name} looked at his spoon. There was the number on the first page of his notebook, and there was the number he had seen this morning. He had never said the two of them out loud in one sentence.",
+    "ja": "{name}はスプーンを見た。手帳の最初のページに書いた数字があり、今朝見た数字があった。二つを一つの文に入れて口に出したことはなかった。",
+    "zh-CN": "{name}看着勺子。记事本第一页上有一个数字，今天早上看到的又是一个数字。他从没把这两个数字放在一句话里说出来过。",
+    "zh-TW": "{name}看著湯匙。記事本第一頁上有一個數字，今天早上看到的又是一個數字。他從沒把這兩個數字放在一句話裡說出來過。"
+  },
+  "y5_1a_058": {
+    "ko": "두 숫자를 다 말한다",
+    "en": "Tell them both numbers",
+    "ja": "二つの数字を両方言う",
+    "zh-CN": "把两个数字都说出来",
+    "zh-TW": "把兩個數字都說出來"
+  },
+  "y5_1a_059": {
+    "ko": "끝자리까지 말했다. 말하고 나니까 방이 조용했다.",
+    "en": "He said them down to the last digit. When he had said it, the room was quiet.",
+    "ja": "最後の桁まで言った。言ってしまうと、部屋が静かになった。",
+    "zh-CN": "他一直说到个位数。说完，屋子里静了下来。",
+    "zh-TW": "他一直說到個位數。說完，屋子裡靜了下來。"
+  },
+  "y5_1a_060": {
+    "ko": "“나보다 낫네.” 재혁이 말했다.",
+    "en": "“That beats mine,” Jaehyuk said.",
+    "ja": "「俺よりましだな」とジェヒョクが言った。",
+    "zh-CN": "“比我强。”宰赫说。",
+    "zh-TW": "「比我強。」宰赫說。"
+  },
+  "y5_1a_061": {
+    "ko": "“야, 나보다 낫다.” 막걸리를 들고 온 사람이 말했다.",
+    "en": "“Hey, that beats mine,” said the man who had brought the makgeolli.",
+    "ja": "「おい、俺よりましだぞ」マッコリを持ってきた人が言った。",
+    "zh-CN": "“嘿，比我强。”带马格利酒来的人说。",
+    "zh-TW": "「嘿，比我強。」帶馬格利酒來的人說。"
+  },
+  "y5_1a_062": {
+    "ko": "“저도 4년 해 봤잖아요. 시험.” 현수가 말했다. “떨어진 다음 날에요, 알람도 안 맞췄는데 여섯 시에 눈이 떠지는 거예요. 와, 억울해서. 그래서 그냥 다시 잤거든요.” 현수가 국을 휘저었다. “점심때까지 잤어요. 4년 만에. 솔직히 너무 좋았어요.”",
+    "en": "“I did four years, too. Of the exam,” Hyunsu said. “The day after I failed, I hadn’t even set an alarm, and I woke up at six anyway. I was so mad. So I just went back to sleep.” He stirred the soup. “I slept till lunch. First time in four years. Honestly, it was great.”",
+    "ja": "「僕だって4年やったじゃないですか。試験」とヒョンスが言った。「落ちた次の日ですね、目覚ましもかけてないのに、六時に目が覚めたんですよ。もう、悔しくて。だから、そのまま二度寝したんです」ヒョンスがスープをかき混ぜた。「昼まで寝ました。4年ぶりに。正直、最高でした」",
+    "zh-CN": "“我也熬过4年啊，考试。”贤秀说。“落榜第二天，闹钟都没定，六点就醒了。哎，气得我。干脆又睡了。”贤秀搅了搅汤。“睡到了中午。4年来头一回。说真的，太舒服了。”",
+    "zh-TW": "「我也熬過4年啊，考試。」賢秀說。「落榜隔天，鬧鐘都沒設，六點就醒了。唉，氣死我了。乾脆又睡了。」賢秀攪了攪湯。「睡到了中午。4年來第一次。說真的，太舒服了。」"
+  },
+  "y5_1a_063": {
+    "ko": "{name}은 미역을 한 젓가락 집었다. 끝없이 딸려 올라왔다. 셋이 다 그걸 봤다. 셋이 다 웃었다.",
+    "en": "{name} picked up some seaweed with his chopsticks. It kept coming and coming. All three of them watched it. All three of them laughed.",
+    "ja": "{name}がワカメを箸でつまんだ。どこまでもつながって上がってきた。三人ともそれを見ていた。三人とも笑った。",
+    "zh-CN": "{name}夹起一筷子裙带菜。怎么拉都拉不完。三个人都看着它。三个人都笑了。",
+    "zh-TW": "{name}夾起一筷子海帶芽。怎麼拉都拉不完。三個人都看著它。三個人都笑了。"
+  },
+  "y5_1a_064": {
+    "ko": "“거의 다 왔어.”",
+    "en": "“I’m almost there.”",
+    "ja": "「もうすぐだよ」",
+    "zh-CN": "“快到了。”",
+    "zh-TW": "「快到了。」"
+  },
+  "y5_1a_065": {
+    "ko": "“역시 형.” 현수의 얼굴이 환해졌다.",
+    "en": "“That’s my hyung.” Hyunsu’s face lit up.",
+    "ja": "「さすが兄さん」ヒョンスの顔が明るくなった。",
+    "zh-CN": "“不愧是我哥。”贤秀的脸亮了起来。",
+    "zh-TW": "「不愧是我哥。」賢秀的臉亮了起來。"
+  },
+  "y5_1a_066": {
+    "ko": "재혁은 웃지 않고 {name}을 봤다. ‘거의’라는 말을 많이 해 본 사람의 눈이었다. 아무 말도 하지 않고 물컵을 밀어 줬다.",
+    "en": "Jaehyuk didn’t smile. He looked at {name}. They were the eyes of a man who had said ‘almost’ many times himself. He pushed a glass of water toward him without a word.",
+    "ja": "ジェヒョクは笑わずに{name}を見た。『もうすぐ』という言葉を何度も使ってきた人の目だった。何も言わずに水のコップを押してよこした。",
+    "zh-CN": "宰赫没有笑，看着{name}。那是个说过太多次“快了”的人的眼神。他什么也没说，把水杯推了过来。",
+    "zh-TW": "宰赫沒有笑，看著{name}。那是個說過太多次「快了」的人的眼神。他什麼也沒說，把水杯推了過來。"
+  },
+  "y5_1a_067": {
+    "ko": "막걸리를 따르던 손이 잠깐 멈췄다. 아무 말도 하지 않고 {name}의 잔을 채워 줬다.",
+    "en": "The hand pouring the makgeolli stopped for a second. Then, without a word, it filled {name}’s cup.",
+    "ja": "マッコリを注ぐ手が少し止まった。何も言わずに{name}の器を満たしてくれた。",
+    "zh-CN": "倒马格利酒的手停了一下。那人什么也没说，给{name}的碗倒满了。",
+    "zh-TW": "倒馬格利酒的手停了一下。那人什麼也沒說，把{name}的碗倒滿了。"
+  },
+  "y5_1a_068": {
+    "ko": "“아직 찾는 중이야.”",
+    "en": "“I’m still looking.”",
+    "ja": "「まだ探してるところだ」",
+    "zh-CN": "“还在找。”",
+    "zh-TW": "「還在找。」"
+  },
+  "y5_1a_069": {
+    "ko": "“형, 그거 4년 전이랑 답이 똑같은데요.” 현수가 국을 더 떠 줬다. 넘쳤다.",
+    "en": "“Hyung, that’s the same answer you gave me four years ago.” Hyunsu gave him more soup. It ran over.",
+    "ja": "「兄さん、それ、4年前と答えが同じですよ」ヒョンスがスープをよそい足した。あふれた。",
+    "zh-CN": "“哥，这跟4年前的回答一模一样啊。”贤秀又给他添了一勺汤。溢出来了。",
+    "zh-TW": "「哥，這跟4年前的回答一模一樣啊。」賢秀又幫他添了一勺湯。滿出來了。"
+  },
+  "y5_1a_070": {
+    "ko": "“역은 아직 못 정했어.”",
+    "en": "“I still haven’t decided on the station.”",
+    "ja": "「駅はまだ決まってない」",
+    "zh-CN": "“哪一站还没定。”",
+    "zh-TW": "「哪一站還沒決定。」"
+  },
+  "y5_1a_071": {
+    "ko": "“그럴 줄 알았어요.” 현수가 국을 더 떠 줬다. 넘쳤다.",
+    "en": "“I figured.” Hyunsu gave him more soup. It ran over.",
+    "ja": "「そうだと思いました」ヒョンスがスープをよそい足した。あふれた。",
+    "zh-CN": "“我就知道。”贤秀又给他添了一勺汤。溢出来了。",
+    "zh-TW": "「我就知道。」賢秀又幫他添了一勺湯。滿出來了。"
+  },
+  "y5_1a_072": {
+    "ko": "그릇을 세어 보니 여섯 개였다. 셋이서 두 그릇씩이었다. 냄비에는 아직 열네 명분이 있었다.",
+    "en": "He counted the bowls. Six. Two each for the three of them. There was still enough in the pot for fourteen.",
+    "ja": "器を数えると六杯だった。三人で二杯ずつだった。鍋にはまだ十四人分あった。",
+    "zh-CN": "数了数碗，一共六碗。三个人，一人两碗。锅里还有十四人份。",
+    "zh-TW": "數了數碗，一共六碗。三個人，一人兩碗。鍋裡還有十四人份。"
+  },
+  "y5_1a_073": {
+    "ko": "“내일도 와.” {name}이 말했다.",
+    "en": "“Come back tomorrow,” said {name}.",
+    "ja": "「明日も来いよ」と{name}が言った。",
+    "zh-CN": "“明天也来。”{name}说。",
+    "zh-TW": "「明天也來。」{name}說。"
+  },
+  "y5_1a_074": {
+    "ko": "“모레도 와야 돼요, 이건.” 현수가 말했다.",
+    "en": "“We’ll have to come the day after, too, with this much,” Hyunsu said.",
+    "ja": "「あさっても来ないと駄目ですね、これは」とヒョンスが言った。",
+    "zh-CN": "“后天也得来，就这个量。”贤秀说。",
+    "zh-TW": "「後天也得來，就這個量。」賢秀說。"
+  },
+  "y5_1a_075": {
+    "ko": "휴대폰이 떨렸다. 하진이었다. ‘야간이라 못 가요ㅠㅠ 저도 먹어도 돼요?’",
+    "en": "The phone buzzed. It was Hajin. ‘I’m on nights, I can’t come TT Can I still have some?’",
+    "ja": "スマホが震えた。ハジンだった。『夜勤で行けないです泣　僕も食べていいですか？』",
+    "zh-CN": "手机震了一下。是河镇。“我上夜班去不了，呜呜。我也能喝吗？”",
+    "zh-TW": "手機震了一下。是河鎮。「我上夜班去不了，嗚嗚。我也可以喝嗎？」"
+  },
+  "y5_1a_076": {
+    "ko": "{name}은 답을 쓰다가 냄비를 봤다. ‘열네 그릇까지 돼요’라고 보냈다.",
+    "en": "{name} started to answer, then looked at the pot. ‘Up to fourteen bowls,’ he wrote.",
+    "ja": "{name}は返事を打ちかけて、鍋を見た。『十四杯まで大丈夫です』と送った。",
+    "zh-CN": "{name}正要回，看了看锅。他回道：“十四碗以内都行。”",
+    "zh-TW": "{name}正要回，看了看鍋子。他回道：「十四碗以內都可以。」"
+  }
+}

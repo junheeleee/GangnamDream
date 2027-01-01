@@ -52,7 +52,7 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 		if FILM.choice_receipt(id).has("three_paths"): return ""
 		return "copy"
 	elif week >= 200 and week <= 216 and finished and Y5.far_from_goal():
-		if week <= 208 and (id == "hyunsu_year5_call" or free_evening) and Y5.hyunsu_ready(GameState.flags) and stage("soup") < 2:
+		if week <= 208 and not preload("res://systems/LateStory.gd").retired(Y5.GUKBAP) and (id == "hyunsu_year5_call" or free_evening) and Y5.hyunsu_ready(GameState.flags) and stage("soup") < 2:
 			return "soup"
 		if week >= 209 and free_evening and GameState.flags.get("father_crisis_stabilized", false) and VISITS.channel("father",week)!="" and stage("ward") < 2:
 			return "ward"

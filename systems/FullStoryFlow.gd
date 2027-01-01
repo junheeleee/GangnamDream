@@ -18,6 +18,7 @@ const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
 const CASINO_CLOCKS := "casino_no_clocks"
+const LATE_STORY := preload("res://systems/LateStory.gd")
 const LAST_COIN := preload("res://systems/LastCoin.gd")
 const FIRST_DAY := preload("res://systems/FirstDay.gd")
 const CHANGWON := preload("res://systems/Changwon.gd")
@@ -278,6 +279,8 @@ static func begin_chain(event_ids: Array) -> bool:
 	if not weekend and PICNIC.due() and not roots.has(PICNIC.ID):
 		roots.push_front(PICNIC.ID)
 		extended = true
+	var late := LATE_STORY.due()
+	if LATE_STORY.prepend(roots,late): extended = true
 	var last_coin := LAST_COIN.due()
 	if last_coin != "" and not roots.has(last_coin):
 		# A migrated save may already have locked the contract opening.
@@ -331,6 +334,7 @@ static func begin_chain(event_ids: Array) -> bool:
 		"closed": false,
 	}
 	const DOOR := preload("res://systems/FamilyDoor.gd")
+	if late != "": state.chain.late_story = late
 	if last_coin != "": state.chain.last_coin = last_coin
 	if first_day != "": state.chain.first_day = first_day
 	if changwon != "": state.chain.changwon = changwon
@@ -515,7 +519,7 @@ static func close_result(
 	elif pending_id != event_id:
 		return false
 	var event: Dictionary = DataRegistry.find_event(event_id)
-	var choices: Variant = _event_choices(event,THREE.owns(event_id),CHANGWON.owns(event_id),LAST_COIN.owns(event_id))
+	var choices: Variant = _event_choices(event,THREE.owns(event_id),CHANGWON.owns(event_id),LAST_COIN.owns(event_id),LATE_STORY.owns(event_id))
 	if not choices is Array or choice_index < 0 \
 			or choice_index >= (choices as Array).size():
 		return false
@@ -558,6 +562,11 @@ static func close_result(
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
 	if applied.get("december_call",false):
 		receipt.december_call = true
+	if LATE_STORY.owns(event_id):
+		var saved_paths: Variant = applied.get("late_story")
+		if not LATE_STORY.valid_record(event_id,GameState.turn,choice_index,saved_paths):
+			return false
+		receipt.late_story = saved_paths.duplicate(true)
 	if LAST_COIN.owns(event_id):
 		var saved_paths: Variant = applied.get("last_coin")
 		if not LAST_COIN.valid_record(event_id,GameState.turn,choice_index,saved_paths):
@@ -1054,6 +1063,8 @@ static func _applied_choice_witness(
 			"tuple": {"turn": at_turn, "event_id": event_id, "choice_index": choice_index},
 			"sequence": GameState.events_seen - log_size + log_index + 1,
 		}
+		if record.has("late_story"):
+			witness.late_story = record.late_story
 		if record.has("last_coin"):
 			witness.last_coin = record.last_coin
 		if record.has("first_day"):
@@ -1092,6 +1103,7 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 		return false
 	var witness := _applied_choice_witness(event_id, choice_index, at_turn)
 	if not witness.is_empty():
+		if record.get("late_story") != witness.get("late_story"): return false
 		if record.get("last_coin") != witness.get("last_coin"): return false
 		if record.get("first_day") != witness.get("first_day"): return false
 		if record.get("changwon") != witness.get("changwon"): return false
@@ -1215,12 +1227,13 @@ static func _pending_authored_follow_up(chain: Dictionary) -> String:
 		return ""
 	var last: Dictionary = closed_results.back()
 	var previous: Dictionary = DataRegistry.find_event(last["event_id"])
-	var choices := _event_choices(previous,last.has("three_paths"),last.has("changwon"),last.has("last_coin"))
+	var choices := _event_choices(previous,last.has("three_paths"),last.has("changwon"),last.has("last_coin"),last.has("late_story"))
 	var index := int(last["choice_index"])
 	return _follow_up_id(choices[index]) if index >= 0 and index < choices.size() else ""
 
 
-static func _event_choices(event: Dictionary, three_paths := false, changwon := false, last_coin := false) -> Array:
+static func _event_choices(event: Dictionary, three_paths := false, changwon := false, last_coin := false, late := false) -> Array:
+	if late and not event.is_empty(): return LATE_STORY.catalog(event)
 	if last_coin and not event.is_empty(): return LAST_COIN.catalog(event)
 	if changwon: return CHANGWON.catalog(event)
 	if three_paths and not event.is_empty(): return THREE.catalog(event)
@@ -1598,7 +1611,7 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			or not record.get("expression", null) is bool:
 		return false
 	var event: Dictionary = DataRegistry.find_event(record["event_id"])
-	var choices: Variant = _event_choices(event,record.has("three_paths"),record.has("changwon"),record.has("last_coin"))
+	var choices: Variant = _event_choices(event,record.has("three_paths"),record.has("changwon"),record.has("last_coin"),record.has("late_story"))
 	if not choices is Array or not _bounded_integer(
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
@@ -1608,6 +1621,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 		if not WEEKEND.valid_record(record.event_id,at_turn,choice_index,record.weekend):
 			return false
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	if record.has("late_story") and not LATE_STORY.valid_record(record.event_id,at_turn,choice_index,record.late_story):
+		return false
 	if record.has("last_coin") and not LAST_COIN.valid_record(record.event_id,at_turn,choice_index,record.last_coin):
 		return false
 	if record.has("first_day") and not FIRST_DAY.valid_record(record.event_id,at_turn,choice_index,record.first_day):
@@ -1699,7 +1714,7 @@ static func _valid_chain(chain: Dictionary, state: Dictionary, at_turn: int) -> 
 				or _read_record(state, at_turn, actual) != record:
 			return false
 		var event: Dictionary = DataRegistry.find_event(record["event_id"])
-		var choice: Dictionary = _event_choices(event,record.has("three_paths"),record.has("changwon"),record.has("last_coin"))[int(record["choice_index"])]
+		var choice: Dictionary = _event_choices(event,record.has("three_paths"),record.has("changwon"),record.has("last_coin"),record.has("late_story"))[int(record["choice_index"])]
 		authored_follow_up = _follow_up_id(choice)
 		if not authored_follow_up.is_empty():
 			pending.push_front(authored_follow_up)

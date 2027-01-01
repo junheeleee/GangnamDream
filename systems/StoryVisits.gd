@@ -139,6 +139,9 @@ static func daeun_live() -> bool:
 	return any_flag(["daeun_romance_started","daeun_married"]) and not daeun_ended()
 
 
+const HILL := "jiyeon_hill_home"
+
+
 static func jiyeon_status() -> String:
 	# A witnessed verdict overrides stale flags. A brief Seoul visit is not
 	# the fifth-year decision, even when her cast stage says honest_together.
@@ -151,7 +154,8 @@ static func jiyeon_status() -> String:
 	if any_flag(J_END) or when(NEWS)>0: return "apart"
 	for id in [RETURN,FEELINGS]:
 		var idx := chose(id)
-		if idx >= 0: return "together" if idx==0 else "apart"
+		# “I’ll keep being your customer” leaves the door on the hill open.
+		if idx >= 0: return "together" if idx==0 or GameState.flags.get(HILL,false) else "apart"
 	if chose(SEOUL)==1 or chose("arc_jiyeon_year4_seoul_daeun")==0: return "apart"
 	if GameState.flags.get("jiyeon_romance_started",false): return "together"
 	return ""
@@ -182,6 +186,8 @@ static func partner() -> String:
 
 static func busan(week: int) -> bool:
 	var opened := when(RETURN)
+	# Her own office and flat are already in Seoul in the newer spring.
+	if GameState.flags.get(HILL,false): return opened > 0 and week < opened
 	if opened > 0: return month(week) <= month(opened)
 	if GameState.flags.get("arc_jiyeon_year5_return_seen", false):
 		# Old saves have no week on the event. Month 49 is the earliest

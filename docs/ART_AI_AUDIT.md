@@ -629,7 +629,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 195 CG / 116 portraits / 190 backgrounds / 501 total.
+Inventory: 195 CG / 116 portraits / 191 backgrounds / 502 total.
 
 ## 4년 차 창원 병실
 
@@ -873,3 +873,11 @@ Inventory: 195 CG / 116 portraits / 190 backgrounds / 501 total.
 | 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
 |---|---|---|---|---|---|---|---|
 | CG | `assets/cg/story/y5_tuna.png` | `y5_tuna` | 1586x992 | no | `bbf9c6678af9` | PASS-B | 두 사람의 등이 나란히 굽고 유리에는 각자의 얼굴이 비친다. 두 손에 든 삼각김밥과 하진 옆 캐리어의 크기를 확인했다. |
+
+## 5년 차 언덕 위 집의 밤 (임시)
+
+낮 그림 `rental_viewing.png`를 어둡게 바꾼 파일이다. 새로 그린 밤 그림이 아니며 [교체 목록](LATE_STORY_ASSETS.md)에 남아 있다. 같은 이름으로 바꾸면 이 행도 새 그림으로 다시 판정한다.
+
+| 종류 | 파일 | 등록 이름 | 크기 | 투명 | Hash | 판정 | 확인한 부분 |
+|---|---|---|---|---|---|---|---|
+| Background | `assets/backgrounds/hill_house_night.png` | `hill_house_night` | 1536x960 | no | `d574e908bb30` | PASS-B | 임시. 창과 마루의 위치가 낮 그림과 같고 밤 장면으로 읽힌다. 새 원화 교체 대상이다. |

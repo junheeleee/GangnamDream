@@ -139,6 +139,7 @@
   "changwon_hospital_room_empty": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "police_evidence_reception": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "rental_viewing": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "hill_house_night": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "broker_source_table": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "redevelopment_site_office": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "showhome_reception": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

@@ -547,6 +547,12 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if family.has("family_choice"):
 			family_index = int(family.family_choice)
 			authored_choice = family.choices[family_index]
+	var late_story := {}
+	if current.has("late_story"):
+		late_story = preload("res://systems/LateStory.gd").advance(current, requested_index, LocaleManager.language)
+		if late_story.is_empty():
+			_fail("invalid late_story reply: %s[%d]" % [event_id, requested_index])
+			return
 	var last_coin := {}
 	if current.has("last_coin"):
 		last_coin = preload("res://systems/LastCoin.gd").advance(current, requested_index, LocaleManager.language)
@@ -607,6 +613,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
 				or (current.has("autumn_answers") and story.get("_current").get("autumn_answers") != answers) \
 				or (current.has("family_door") and story.get("_current").get("family_ward") != requested_index) \
+				or (current.has("late_story") and story._current.get("late_story") != late_story.late_story) \
 				or (current.has("last_coin") and story._current.get("last_coin") != last_coin.last_coin) \
 				or (current.has("first_day") and story._current.get("first_day") != first_day.first_day) \
 				or (current.has("changwon") and story._current.get("changwon") != changwon.changwon) \
@@ -656,6 +663,8 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		var committed := 0 if authored_choice.has("locker_amount") or trip_commit or autumn_commit else requested_index
 		if family_index >= 0:
 			committed = family_index
+		if current.has("late_story"):
+			committed = int(late_story.get("late_story_choice", -1))
 		if current.has("last_coin"):
 			committed = int(last_coin.get("last_coin_choice", -1))
 		if current.has("first_day"):
@@ -671,6 +680,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if current.has("guarantor"):
 			committed = int(guarantor.get("guarantor_choice", -1))
 		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (current.has("late_story") and receipts[0].get("late_story") != late_story.late_story) \
 				or (current.has("last_coin") and receipts[0].get("last_coin") != last_coin.last_coin) \
 				or (current.has("first_day") and receipts[0].get("first_day") != first_day.first_day) \
 				or (current.has("changwon") and receipts[0].get("changwon") != changwon.changwon) \
@@ -697,6 +707,9 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if family_index >= 0:
 		answer.family_choice = family_index
 		answer.family_door = family.family_door
+	if current.has("late_story"):
+		answer.late_story_choice = late_story.late_story_choice
+		answer.late_story = late_story.late_story
 	if current.has("last_coin"):
 		answer.last_coin_choice = last_coin.last_coin_choice
 		answer.last_coin = last_coin.last_coin

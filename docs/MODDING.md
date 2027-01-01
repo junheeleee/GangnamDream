@@ -394,6 +394,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `hangang_riverside` | `backgrounds/hangang_riverside_walk.png` | 1280x800 |
 | background | `hanjeongsik_restaurant_day` | `backgrounds/hanjeongsik_restaurant_day.png` | 1280x800 |
 | background | `heatwave_city` | `backgrounds/heatwave_city.png` | 1672x941 |
+| background | `hill_house_night` | `backgrounds/hill_house_night.png` | 1536x960 |
 | background | `holdem_club` | `backgrounds/holdem_club_interior.png` | 1280x800 |
 | background | `hometown_train_station` | `backgrounds/hometown_train_station.png` | 1280x800 |
 | background | `hospital_clinic` | `backgrounds/hospital_clinic.png` | 1280x800 |

@@ -1,0 +1,581 @@
+{
+ "schema_version": 1,
+ "names": {
+  "j_father": {
+   "ko": "지연의 아버지",
+   "en": "Jiyeon’s father",
+   "ja": "ジヨンの父",
+   "zh-CN": "智妍的父亲",
+   "zh-TW": "智妍的父親"
+  }
+ },
+ "replaces": {
+  "arc_jiyeon_year5_return": [
+   "jiyeon"
+  ],
+  "arc_y4_marriage_talk": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_gap": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_gap_father_passed": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_guest_list": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_guest_list_father_passed": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_gap_decision": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_night": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_night_window": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_night_glass": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_wedding_night_choice": [
+   "jiyeon"
+  ],
+  "arc_jiyeon_y5_feelings": [
+   "jiyeon"
+  ],
+  "jiyeon_mother": [
+   "jiyeon"
+  ],
+  "hyunsu_year5_call": [
+   "alone"
+  ],
+  "hyunsu_year5_call_father_passed": [
+   "alone"
+  ],
+  "arc_y5_gukbap_hyunsu": [
+   "alone"
+  ]
+ },
+ "books": {
+  "first_house": {
+   "prefix": "y5_1j_",
+   "unused": [87],
+   "say": {
+    "player": "15 23 28 40 51 79 107 113 131 140",
+    "jiyeon": "2 6 8 11 14 16 18 20 21 24 27 29 32 46 50 52 55 56 71 74 76 78 95 97 108 111 125 128 138 141 148 151",
+    "j_father": "39 41 88 96 124 127 132",
+    "father": "44 48 54 57 59",
+    "owner": "110 112 114"
+   },
+   "stage": [
+    {
+     "rows": "0-33 84-86 !alive:88-98",
+     "place": "rental_viewing",
+     "sound": "oneroom",
+     "with": [
+      "jiyeon"
+     ],
+     "look": "jiyeon_warm_y5",
+     "faces": {
+      "jiyeon": "jiyeon_warm_y5",
+      "player": ""
+     }
+    },
+    {
+     "rows": "34-64",
+     "place": "hanjeongsik_restaurant_day",
+     "sound": "cafe",
+     "with": [
+      "jiyeon",
+      "father"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_normal_y5",
+      "father": "father_home"
+     }
+    },
+    {
+     "rows": "64-65 81-83 alive:88-98",
+     "place": "street_day",
+     "sound": "street",
+     "with": [
+      "jiyeon"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_normal_y5"
+     }
+    },
+    {
+     "rows": "66-80 143-146",
+     "place": "hill_house_night",
+     "sound": "oneroom",
+     "with": [
+      "jiyeon"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_warm_y5"
+     }
+    },
+    {
+     "rows": "147-154",
+     "place": "hill_house_night",
+     "sound": "oneroom",
+     "with": [
+      "jiyeon"
+     ]
+    },
+    {
+     "rows": "99-108",
+     "place": "street_day",
+     "sound": "street",
+     "with": [
+      "jiyeon"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_warm_y5"
+     }
+    },
+    {
+     "rows": "109-133",
+     "place": "family_soup_restaurant_w167",
+     "sound": "cafe",
+     "with": [
+      "jiyeon"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_warm_y5"
+     }
+    },
+    {
+     "rows": "134-142",
+     "place": "hotel_lounge_night",
+     "sound": "cafe",
+     "with": [
+      "jiyeon"
+     ],
+     "faces": {
+      "jiyeon": "jiyeon_cold_y5"
+     }
+    }
+   ]
+  },
+  "seaweed": {
+   "prefix": "y5_1a_",
+   "say": {
+    "player": "4 6 24 26 28 30 73",
+    "hyunsu": "2 5 8 11 15 17 34 37 39 55 56 62 65 69 71 74",
+    "jaehyuk": "22 25 27 29 31 36 38 60"
+   },
+   "stage": [
+    {
+     "rows": "2-76",
+     "with": [
+      "hyunsu"
+     ],
+     "faces": {
+      "hyunsu": "hyunsu_normal_y5"
+     }
+    },
+    {
+     "rows": "22-31",
+     "call": "jaehyuk"
+    },
+    {
+     "rows": "32-39 jaehyuk:52-76",
+     "with": [
+      "hyunsu",
+      "jaehyuk"
+     ],
+     "faces": {
+      "hyunsu": "hyunsu_normal_y5",
+      "jaehyuk": "jaehyuk_normal_y5"
+     }
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "arc_jiyeon_year5_return": {
+   "words": "first_house",
+   "route": "jiyeon",
+   "answers": 2,
+   "facts": [
+    "window",
+    "wall",
+    "asked"
+   ],
+   "start": "door",
+   "nodes": {
+    "door": {
+     "title": "0",
+     "rows": "0-3 window:4 wall:5 6-8",
+     "options": [
+      {
+       "row": 9,
+       "rows": "10-11",
+       "go": "form"
+      },
+      {
+       "row": 12,
+       "rows": "13-14",
+       "go": "form"
+      }
+     ]
+    },
+    "form": {
+     "rows": "15-20 asked:21 22-24",
+     "options": [
+      {
+       "row": 25,
+       "rows": "26-29",
+       "end": 0,
+       "flags": [
+        "arc_jiyeon_year5_return_seen",
+        "jiyeon_hill_home",
+        "jiyeon_romance_started"
+       ],
+       "effects": {
+        "mental": 10,
+        "tint": 3
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 15,
+         "stage": "lover"
+        }
+       }
+      },
+      {
+       "row": 30,
+       "rows": "31-33",
+       "end": 1,
+       "flags": [
+        "arc_jiyeon_year5_return_seen",
+        "jiyeon_hill_home",
+        "jiyeon_romance_started"
+       ],
+       "effects": {
+        "mental": 5,
+        "tint": 5
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 5
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "arc_jiyeon_wedding_gap_decision": {
+   "words": "first_house",
+   "route": "jiyeon",
+   "after": [
+    "arc_jiyeon_year5_return",
+    2,
+    [
+     0
+    ]
+   ],
+   "answers": 2,
+   "facts": [
+    "alive",
+    "friend",
+    "shoes",
+    "article",
+    "told",
+    "leveraged"
+   ],
+   "start": "alive:table list",
+   "nodes": {
+    "list": {
+     "title": "66",
+     "rows": "66-71 friend:72 !friend:73 74",
+     "options": [
+      {
+       "row": 75,
+       "rows": "76",
+       "go": "phone"
+      },
+      {
+       "row": 77,
+       "rows": "78-80",
+       "go": "phone"
+      }
+     ]
+    },
+    "phone": {
+     "title": "84",
+     "rows": "84-86 88-89",
+     "options": [
+      {
+       "row": 90,
+       "rows": "91",
+       "end": 0,
+       "flags": [
+        "arc_jiyeon_wedding_gap_seen"
+       ],
+       "pay": "-20000000",
+       "effects": {
+        "mental": -8,
+        "tint": -4
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 4
+        }
+       }
+      },
+      {
+       "row": 92,
+       "rows": "93-97 leveraged:98",
+       "end": 1,
+       "flags": [
+        "arc_jiyeon_wedding_gap_seen"
+       ],
+       "effects": {
+        "mental": 6,
+        "tint": 5
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 8
+        }
+       }
+      }
+     ]
+    },
+    "table": {
+     "title": "34",
+     "rows": "34-37 shoes:38 39-41 article:42 !article:43 44-45 told:46-49 article&!told:50-55 !article:56-60 61-63 shoes:64 !shoes:65 81-83 88-89",
+     "options": [
+      {
+       "row": 90,
+       "rows": "91",
+       "end": 0,
+       "flags": [
+        "arc_jiyeon_wedding_gap_seen"
+       ],
+       "pay": "-20000000",
+       "effects": {
+        "mental": -8,
+        "tint": -4
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 4
+        }
+       }
+      },
+      {
+       "row": 92,
+       "rows": "93-97 leveraged:98",
+       "end": 1,
+       "flags": [
+        "arc_jiyeon_wedding_gap_seen"
+       ],
+       "effects": {
+        "mental": 6,
+        "tint": 5
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 8
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "arc_jiyeon_wedding_night_choice": {
+   "words": "first_house",
+   "route": "jiyeon",
+   "after": [
+    "arc_jiyeon_wedding_gap_decision",
+    4
+   ],
+   "answers": 2,
+   "facts": [
+    "alive",
+    "friend",
+    "jaehyuk",
+    "hajin",
+    "leveraged",
+    "hotel"
+   ],
+   "start": "hotel:hall noodles",
+   "nodes": {
+    "noodles": {
+     "title": "99",
+     "rows": "99-101 leveraged:102 103-104 !leveraged:105 106-109 leveraged:110-111 112-116 alive:117 !alive:118 friend:119 hajin:120 jaehyuk:121 122-133 143-145 leveraged:146 147-149",
+     "options": [
+      {
+       "row": 150,
+       "rows": "151 hotel:154",
+       "end": 0,
+       "flags": [
+        "arc_jiyeon_wedding_night_seen"
+       ],
+       "pay": "!hotel:-168000",
+       "effects": {
+        "mental": 8,
+        "tint": 4
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 8
+        }
+       }
+      },
+      {
+       "row": 152,
+       "rows": "153 hotel:154",
+       "end": 1,
+       "flags": [
+        "arc_jiyeon_wedding_night_seen"
+       ],
+       "pay": "!hotel:-168000",
+       "effects": {
+        "mental": 6,
+        "tint": 3
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 6
+        }
+       }
+      }
+     ]
+    },
+    "hall": {
+     "title": "134",
+     "rows": "134-145 147-149",
+     "options": [
+      {
+       "row": 150,
+       "rows": "151 hotel:154",
+       "end": 0,
+       "flags": [
+        "arc_jiyeon_wedding_night_seen"
+       ],
+       "pay": "!hotel:-168000",
+       "effects": {
+        "mental": 8,
+        "tint": 4
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 8
+        }
+       }
+      },
+      {
+       "row": 152,
+       "rows": "153 hotel:154",
+       "end": 1,
+       "flags": [
+        "arc_jiyeon_wedding_night_seen"
+       ],
+       "pay": "!hotel:-168000",
+       "effects": {
+        "mental": 6,
+        "tint": 3
+       },
+       "cast": {
+        "jiyeon": {
+         "affinity": 6
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "arc_y5_gukbap_hyunsu": {
+   "words": "seaweed",
+   "route": "alone",
+   "answers": 3,
+   "facts": [
+    "alive",
+    "clinic",
+    "photo",
+    "jaehyuk",
+    "boxes",
+    "rider",
+    "office",
+    "hajin",
+    "declared"
+   ],
+   "start": "pot",
+   "nodes": {
+    "pot": {
+     "title": "0",
+     "rows": "0-8 clinic:9 !clinic:10 11-12 photo:13",
+     "options": [
+      {
+       "row": 14,
+       "rows": "15",
+       "go": "bowls"
+      },
+      {
+       "row": 16,
+       "rows": "17-18",
+       "go": "bowls"
+      }
+     ]
+    },
+    "bowls": {
+     "title": "jaehyuk:19 40",
+     "rows": "jaehyuk:19-39 !jaehyuk:40-42 !jaehyuk&alive:43 !jaehyuk&!alive:44 !jaehyuk:45-46 !jaehyuk&boxes:47 !jaehyuk&!boxes&rider:48 !jaehyuk&!boxes&!rider&office:49 !jaehyuk&!boxes&!rider&!office:50 !jaehyuk:51 52-54 !declared:55 declared:56 57",
+     "options": [
+      {
+       "row": 58,
+       "rows": "59 jaehyuk:60 !jaehyuk:61 62-63 72-74 hajin:75-76",
+       "end": 0,
+       "flags": [
+        "y5_far_hyunsu_told"
+       ],
+       "effects": {
+        "mental": 4
+       }
+      },
+      {
+       "row": 64,
+       "rows": "65 jaehyuk:66 !jaehyuk:67 72-74 hajin:75-76",
+       "end": 1,
+       "flags": [
+        "y5_far_hyunsu_front"
+       ],
+       "effects": {
+        "mental": 1
+       }
+      },
+      {
+       "row": 68,
+       "if": "!declared",
+       "rows": "69 72-74 hajin:75-76",
+       "end": 2,
+       "effects": {
+        "mental": 2
+       }
+      },
+      {
+       "row": 70,
+       "if": "declared",
+       "rows": "71-74 hajin:75-76",
+       "end": 2,
+       "effects": {
+        "mental": 2
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -138,6 +138,7 @@ INDOOR_BACKGROUNDS = {
     "seoul_station_visitor_sticker",
     "police_evidence_reception",
     "rental_viewing",
+    "hill_house_night",
     "broker_source_table",
     "redevelopment_site_office",
     "showhome_reception",

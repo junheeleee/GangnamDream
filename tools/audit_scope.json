@@ -5275,6 +5275,31 @@
       ]
     },
     {
+      "tool": "tools/late_story_assets.py",
+      "why": "5년 차 남은 편에서 임시로 쓰는 장소와 얼굴이 교체 목록에 모두 적혀 있는지 본다.",
+      "paths": ["tools/late_story_assets.py", "docs/late_story_assets.json", "docs/LATE_STORY_ASSETS.md", "content/meta/late_story.json", "locale/late_*.json"]
+    },
+    {
+      "tool": "tools/LateStoryCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "quit_after_frames": 3600,
+      "success_marker": "LATE_STORY_OK",
+      "why": "5년 차 남은 편의 모든 조건과 대답을 끝까지 걷고, 돈과 저장 전후 표시를 다섯 언어로 대조한다.",
+      "paths": [
+        "tools/LateStoryCheck.*",
+        "systems/LateStory*.gd",
+        "content/meta/late_story.json",
+        "locale/late_*.json",
+        "systems/FirstArrival.gd",
+        "systems/StoryVisits.gd",
+        "systems/FullStoryFlow.gd",
+        "systems/StoryScheduler.gd",
+        "systems/FamilyDoorPlayback.gd",
+        "content/meta/story_schedule.json"
+      ]
+    },
+    {
       "tool": "tools/LastCoinCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
@@ -5721,6 +5746,10 @@
         "tools/story_order_spring.py",
         "tools/story_order_spring.json",
         "systems/Changwon*.gd",
+        "tools/LateStoryCheck.*",
+        "systems/LateStory*.gd",
+        "content/meta/late_story.json",
+        "locale/late_*.json",
         "tools/LastCoinCheck.*",
         "systems/LastCoin*.gd",
         "locale/last_coin.json",

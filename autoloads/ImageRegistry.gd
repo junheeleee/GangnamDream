@@ -409,6 +409,7 @@ const BACKGROUNDS = {
 	"police_evidence_reception": "res://assets/backgrounds/police_evidence_reception.png",
 	# 전용 배경이 아직 없는 새 장면의 임시 화면. 교체 목록: content/meta/scene_asset_requests.json
 	"rental_viewing": "res://assets/backgrounds/rental_viewing.png",
+	"hill_house_night": "res://assets/backgrounds/hill_house_night.png",
 	"broker_source_table": "res://assets/backgrounds/broker_source_table.png",
 	"redevelopment_site_office": "res://assets/backgrounds/redevelopment_site_office.png",
 	"showhome_reception": "res://assets/backgrounds/showhome_reception.png",
