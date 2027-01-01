@@ -432,6 +432,15 @@ def validate(table, main):
                 (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
                 (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
     calls.append((None, "last_coin"))
+    late = (ROOT / "systems/LateStory.gd").read_text(encoding="utf-8")
+    book = json.loads((ROOT / "content/meta/late_story.json").read_text(encoding="utf-8"))
+    dates = slots.get("late_story", [])
+    require("CALENDAR.data.slots.late_story" in late and "LATE_STORY.due()" in flow
+            and [r["id"] for r in dates if r["when"] != {"full_run": True}] == []
+            and sorted(r["id"] for r in dates) == sorted(book["scenes"])
+            and all(193 <= r["weeks"][0] <= r["weeks"][1] <= 240 for r in dates),
+            "unwired late fifth-year scenes")
+    calls.append((None, "late_story"))
     first_day = (ROOT / "systems/FirstDay.gd").read_text(encoding="utf-8")
     require('SCHEDULE.pick("first_day",' in first_day and "FIRST_DAY.due()" in flow
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_day", [])]

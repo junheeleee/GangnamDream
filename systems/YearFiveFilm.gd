@@ -66,7 +66,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	if FILM.week_has_choice(week):
 		return ""
 	var flags: Dictionary = GameState.flags
-	if week in GUKBAP_WEEKS and not FILM.read(GUKBAP) and hyunsu_ready(flags) and booked("soup"):
+	if week in GUKBAP_WEEKS and not preload("res://systems/LateStory.gd").retired(GUKBAP) and not FILM.read(GUKBAP) and hyunsu_ready(flags) and booked("soup"):
 		return GUKBAP
 	# 4년차 위기 뒤 아버지는 계속 입원 중이다(정본 father.life: hospitalized). 그 판만 병실로 간다.
 	if week in TRAY_WEEKS and not FILM.read(TRAY) and not father_passed \

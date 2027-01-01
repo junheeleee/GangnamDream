@@ -1,0 +1,1740 @@
+{
+ "source": "CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md",
+ "lines": [
+  {
+   "id": "y3_1_000",
+   "scene": "1",
+   "kind": "title",
+   "ko": "여섯 그릇",
+   "en": "Six Bowls",
+   "ja": "ご飯六杯",
+   "zh-CN": "六碗饭",
+   "zh-TW": "六碗飯"
+  },
+  {
+   "id": "y3_1_001",
+   "scene": "1",
+   "kind": "place",
+   "ko": "설 다음 날 낮 · 재혁의 고향 집",
+   "en": "The day after Seollal, midday · Jaehyuk’s family home",
+   "ja": "旧正月の翌日、昼・ジェヒョクの実家",
+   "zh-CN": "春节第二天中午 · 宰赫老家",
+   "zh-TW": "春節隔天中午 · 宰赫老家"
+  },
+  {
+   "id": "y3_1_002",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“어머니, 저 왔어요!”",
+   "en": "“I’m here, ma’am!”",
+   "ja": "「お母さん、来ましたよ！」",
+   "zh-CN": "“阿姨，我来啦！”",
+   "zh-TW": "「阿姨，我來了！」"
+  },
+  {
+   "id": "y3_1_003",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“다섯 그릇 왔네!”",
+   "en": "“Five Bowls is here!”",
+   "ja": "「ご飯五杯が来た！」",
+   "zh-CN": "“五碗饭来啦！”",
+   "zh-TW": "「五碗飯來了！」"
+  },
+  {
+   "id": "y3_1_004",
+   "scene": "1",
+   "kind": "line",
+   "ko": "재혁의 어머니는 {name}을 재혁보다 먼저 안았다. 재혁이 뒤에서 신발을 벗으며 투덜거렸다. “아들은 이쪽인데.”",
+   "en": "Jaehyuk’s mother hugged {name} before she hugged her own son. Behind them, Jaehyuk grumbled as he pulled off his shoes. “Your son’s over here, you know.”",
+   "ja": "ジェヒョクの母は、息子より先に{name}を抱きしめた。後ろで靴を脱ぎながら、ジェヒョクがぼやいた。「息子はこっちなんだけど」",
+   "zh-CN": "宰赫的母亲先抱了{name}，才轮到自己儿子。宰赫在后面一边脱鞋一边嘟囔：“你儿子在这边呢。”",
+   "zh-TW": "宰赫的母親先抱了{name}，才輪到自己兒子。宰赫在後面一邊脫鞋一邊碎念：「妳兒子在這邊啦。」"
+  },
+  {
+   "id": "y3_1_005",
+   "scene": "1",
+   "kind": "line",
+   "ko": "상에는 떡국, 갈비, 전이 세 가지 있었다. 밥통이 상 옆에 통째로 나와 있었다. 앉기 전에 허리띠부터 한 칸 풀었다.",
+   "en": "There was rice-cake soup, braised ribs, and three kinds of savory pancakes. The whole rice cooker sat on the floor beside the table. Before sitting down, he let his belt out a notch.",
+   "ja": "食卓には雑煮、カルビの煮込み、チヂミが三種類。炊飯器がまるごと食卓の横に置いてあった。座る前にベルトの穴を一つ緩めた。",
+   "zh-CN": "桌上有年糕汤、炖排骨，还有三种煎饼。电饭锅整个搬到了桌边。坐下之前，他先把皮带松了一格。",
+   "zh-TW": "桌上有年糕湯、燉排骨，還有三種煎餅。電鍋整個搬到了桌邊。坐下前，他先把皮帶鬆了一格。"
+  },
+  {
+   "id": "y3_1_006",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“{name}이 너, 그때 다섯 그릇 먹고 우리 집 쌀 떨어졌잖아.”",
+   "en": "“You ate five bowls that time, {name}. Cleaned us right out of rice.”",
+   "ja": "「{name}くん、あの時五杯も食べて、うちのお米、空っぽにしたでしょ」",
+   "zh-CN": "“{name}啊，那回你吃了五碗，把我们家米都吃光了。”",
+   "zh-TW": "「{name}啊，那次你吃了五碗，把我們家的米都吃光了。」"
+  },
+  {
+   "id": "y3_1_007",
+   "scene": "1",
+   "kind": "line",
+   "when": "포장마차에서 어머니 전화를 대신 받은 판",
+   "ko": "“오늘은 여섯 그릇 해 주신다면서요.”",
+   "en": "“You promised me six today.”",
+   "ja": "「今日は六杯いただけるんですよね」",
+   "zh-CN": "“今天不是说给我盛六碗嘛。”",
+   "zh-TW": "「今天不是說要給我盛六碗嗎？」"
+  },
+  {
+   "id": "y3_1_007b",
+   "scene": "1",
+   "kind": "line",
+   "when": "전화를 재혁의 귀에 대 준 판",
+   "ko": "“오늘은 여섯 그릇 먹을 거예요.”",
+   "en": "“I’m having six today.”",
+   "ja": "「今日は六杯いきますよ」",
+   "zh-CN": "“今天我要吃六碗。”",
+   "zh-TW": "「今天我要吃六碗。」"
+  },
+  {
+   "id": "y3_1_008",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“저 새, 아니, 저 친구 진짜 먹어, 엄마.” 재혁이 어머니 눈치를 보면서 말했다. 어머니 앞에서는 욕을 못 했다. 탁자 밑으로 {name}의 정강이를 찼다. {name}도 찼다.",
+   "en": "“That ass— I mean, my friend here really can put it away, Mom.” Jaehyuk kept an eye on his mother. He couldn’t swear in front of her. Instead he kicked {name} in the shin under the table. {name} kicked him back.",
+   "ja": "「このバ、いや、こいつ本当に食うんだって、母さん」ジェヒョクは母の顔をうかがった。母の前では口汚くできなかった。代わりに食卓の下で{name}のすねを蹴った。{name}も蹴り返した。",
+   "zh-CN": "“这混……不是，这朋友是真能吃，妈。”宰赫看着母亲的脸色说。在母亲面前他骂不了人，只好在桌子底下踢了{name}小腿一脚。{name}也踢了回去。",
+   "zh-TW": "「這混……不是，我這朋友是真的很會吃，媽。」宰赫看著母親的臉色說。在母親面前他不能罵髒話，只好在桌子底下踢了{name}小腿一腳。{name}也踢了回去。"
+  },
+  {
+   "id": "y3_1_009",
+   "scene": "1",
+   "kind": "line",
+   "ko": "네 그릇째에 {name}은 후회했다. 다섯 그릇째에는 말이 없어졌다. 재혁이 옆에서 젓가락으로 박자를 맞췄다.",
+   "en": "By the fourth bowl, {name} was sorry he’d said anything. By the fifth, he had stopped talking. Beside him, Jaehyuk tapped out a beat with his chopsticks.",
+   "ja": "四杯目で{name}は後悔した。五杯目には口数がなくなった。隣でジェヒョクが箸で拍子を取っていた。",
+   "zh-CN": "吃到第四碗，{name}后悔了。第五碗时已经说不出话。宰赫在旁边拿筷子给他打拍子。",
+   "zh-TW": "吃到第四碗，{name}後悔了。第五碗時已經說不出話。宰赫在旁邊拿筷子幫他打拍子。"
+  },
+  {
+   "id": "y3_1_010",
+   "scene": "1",
+   "kind": "choice",
+   "ko": "여섯 그릇째를 받는다",
+   "en": "Take the sixth bowl",
+   "ja": "六杯目を受け取る",
+   "zh-CN": "接过第六碗",
+   "zh-TW": "接過第六碗"
+  },
+  {
+   "id": "y3_1_011",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“이거 먹으면 구급차 불러 줘.”",
+   "en": "“If I finish this, call me an ambulance.”",
+   "ja": "「これ食べたら救急車呼んでくれ」",
+   "zh-CN": "“吃完这碗，帮我叫救护车。”",
+   "zh-TW": "「吃完這碗，幫我叫救護車。」"
+  },
+  {
+   "id": "y3_1_012",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“묘비에 뭐라고 써 줄까.”",
+   "en": "“What do you want on the headstone?”",
+   "ja": "「墓石になんて彫る？」",
+   "zh-CN": "“墓碑上写点什么？”",
+   "zh-TW": "「墓碑上要寫什麼？」"
+  },
+  {
+   "id": "y3_1_013",
+   "scene": "1",
+   "kind": "line",
+   "ko": "어머니가 재혁의 등짝을 때렸다. 여섯 그릇째는 반이 떡이었다. 다 먹고 뒤로 넘어갔다. 천장에 형광등이 두 개로 보였다. 재혁이 사진을 찍으면서 숨이 넘어가게 웃었다.",
+   "en": "His mother smacked Jaehyuk on the back. The sixth bowl was half rice cakes. He got it all down and fell over backward. The ceiling light had turned into two. Jaehyuk laughed so hard he could barely hold the phone steady for a picture.",
+   "ja": "母がジェヒョクの背中をひっぱたいた。六杯目は半分が餅だった。食べきって後ろにひっくり返った。天井の蛍光灯が二つに見えた。ジェヒョクは写真を撮りながら、息ができないほど笑っていた。",
+   "zh-CN": "母亲在宰赫背上拍了一巴掌。第六碗有一半是年糕。吃完他就往后一倒，天花板上的日光灯重了影。宰赫一边拍照，一边笑得喘不上气。",
+   "zh-TW": "母親往宰赫背上拍了一掌。第六碗有一半是年糕。吃完他就往後一倒，天花板上的日光燈疊了影。宰赫一邊拍照，一邊笑到喘不過氣。"
+  },
+  {
+   "id": "y3_1_014",
+   "scene": "1",
+   "kind": "choice",
+   "ko": "재혁의 그릇에 몰래 덜어 놓는다",
+   "en": "Sneak some onto Jaehyuk’s plate",
+   "ja": "こっそりジェヒョクの器に移す",
+   "zh-CN": "偷偷拨一些到宰赫碗里",
+   "zh-TW": "偷偷撥一些到宰赫碗裡"
+  },
+  {
+   "id": "y3_1_015",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“어머니, 얘가 자기 밥 저한테 줘요.” {name}이 먼저 일렀다.",
+   "en": "“Ma’am, he keeps giving me his rice.” {name} told on him first.",
+   "ja": "「お母さん、こいつ自分の飯を僕によこすんですけど」{name}が先に言いつけた。",
+   "zh-CN": "“阿姨，他老把自己的饭往我碗里拨。”{name}抢先告了状。",
+   "zh-TW": "「阿姨，他一直把自己的飯撥給我啦。」{name}搶先告狀。"
+  },
+  {
+   "id": "y3_1_016",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“이 배신자 새.” 재혁이 입을 틀어막았다. 어머니가 두 사람 그릇을 보더니 주걱으로 똑같이 한 덩어리씩 더 얹었다.",
+   "en": "“You traitorous son of a—” Jaehyuk clapped a hand over his mouth. His mother looked from one bowl to the other and dropped an equal scoop on top of each.",
+   "ja": "「この裏切り者のク……」ジェヒョクは慌てて自分の口をふさいだ。母は二人の器を見比べると、しゃもじで同じだけ、どっちにもよそった。",
+   "zh-CN": "“你这叛徒，混……”宰赫赶紧捂住了嘴。母亲看了看两人的碗，拿饭勺一人又添了一坨，不多不少。",
+   "zh-TW": "「你這叛徒，混……」宰赫趕緊摀住嘴。母親看了看兩人的碗，用飯匙一人又添了一坨，不多不少。"
+  },
+  {
+   "id": "y3_1_017",
+   "scene": "1",
+   "kind": "line",
+   "ko": "어머니는 과일을 깎으면서 {name}에게만 작게 말했다.",
+   "en": "Peeling fruit, his mother spoke in a low voice meant only for {name}.",
+   "ja": "果物をむきながら、母は{name}にだけ小声で言った。",
+   "zh-CN": "母亲削着水果，小声对{name}一个人说：",
+   "zh-TW": "母親削著水果，小聲地只對{name}說："
+  },
+  {
+   "id": "y3_1_018",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“재혁이가 나 돈 불려 주잖아. 적금 깨서 줬는데 벌써 두 배래. 자식 잘 뒀지?”",
+   "en": "“Jaehyuk’s investing my money for me. I broke into my savings, and he’s already doubled it. Didn’t I raise a good one?”",
+   "ja": "「ジェヒョクがね、私のお金を増やしてくれてるの。積立を崩して預けたら、もう倍だって。いい息子でしょう？」",
+   "zh-CN": "“宰赫在帮我理财呢。我把定期取出来交给他，说是已经翻倍了。这儿子没白养吧？”",
+   "zh-TW": "「宰赫在幫我理財呢。我把定存解約交給他，說是已經翻倍了。這兒子沒白養吧？」"
+  },
+  {
+   "id": "y3_1_019",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“대단하네요.”",
+   "en": "“That’s impressive.”",
+   "ja": "「すごいですね」",
+   "zh-CN": "“真厉害。”",
+   "zh-TW": "「好厲害喔。」"
+  },
+  {
+   "id": "y3_1_020",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“아이, 엄마.” 재혁이 말했다. 사과를 집던 손이 잠깐 섰다가 움직였다. “그런 얘기를 왜 해.”",
+   "en": "“Mom, come on.” Jaehyuk had been reaching for a slice of apple. His hand stopped, then moved again. “Why bring that up?”",
+   "ja": "「もう、母さん」リンゴに伸ばしたジェヒョクの手が一瞬止まって、また動いた。「なんでそんな話するんだよ」",
+   "zh-CN": "“哎呀，妈。”宰赫正伸手拿苹果，手停了一下，又动了。“说这个干吗。”",
+   "zh-TW": "「唉唷，媽。」宰赫正伸手拿蘋果，手停了一下，又動了。「講這個幹嘛啦。」"
+  },
+  {
+   "id": "y3_1_021",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“자랑도 못 하니?”",
+   "en": "“Can’t I brag a little?”",
+   "ja": "「自慢くらいさせてよ」",
+   "zh-CN": "“还不许我夸夸儿子啊？”",
+   "zh-TW": "「還不准我炫耀一下喔？」"
+  },
+  {
+   "id": "y3_1_022",
+   "scene": "1",
+   "kind": "line",
+   "ko": "재혁은 웃었다. 사과를 한 입에 넣고 오래 씹었다.",
+   "en": "Jaehyuk smiled. He put the whole slice in his mouth and chewed for a long time.",
+   "ja": "ジェヒョクは笑った。リンゴを一口で頬張って、長いこと噛んでいた。",
+   "zh-CN": "宰赫笑了笑，把苹果整块塞进嘴里，嚼了很久。",
+   "zh-TW": "宰赫笑了笑，把蘋果整塊塞進嘴裡，嚼了很久。"
+  },
+  {
+   "id": "y3_1_023",
+   "scene": "1",
+   "kind": "line",
+   "ko": "나올 때 어머니가 봉투 두 개를 쥐여 줬다. 재혁 것과 {name} 것이었다. 두께가 똑같았다.",
+   "en": "As they left, she pressed an envelope into each of their hands, one for Jaehyuk and one for {name}. They were exactly the same thickness.",
+   "ja": "帰り際、母は封筒を二つ握らせてくれた。ジェヒョクの分と{name}の分。厚みはまったく同じだった。",
+   "zh-CN": "临走时，母亲塞过来两个红包，宰赫一个，{name}一个。一样厚。",
+   "zh-TW": "臨走時，母親塞來兩個紅包，宰赫一個，{name}一個。一樣厚。"
+  },
+  {
+   "id": "y3_1_024",
+   "scene": "2",
+   "kind": "title",
+   "ko": "올라가는 길",
+   "en": "The Ride Back",
+   "ja": "帰り道",
+   "zh-CN": "回去的路上",
+   "zh-TW": "回去的路上"
+  },
+  {
+   "id": "y3_1_025",
+   "scene": "2",
+   "kind": "place",
+   "ko": "같은 날 저녁 · 고속버스",
+   "en": "That evening · Express bus",
+   "ja": "同じ日の夕方・高速バス",
+   "zh-CN": "当天傍晚 · 高速大巴",
+   "zh-TW": "當天傍晚 · 高速巴士"
+  },
+  {
+   "id": "y3_1_026",
+   "scene": "2",
+   "kind": "line",
+   "ko": "재혁이 창가에 앉아서 말없이 밖을 봤다. {name}은 배가 불러서 허리를 못 굽혔다.",
+   "en": "Jaehyuk took the window seat and watched the road without a word. {name} was too full to bend at the waist.",
+   "ja": "ジェヒョクは窓側に座り、黙って外を見ていた。{name}は腹がいっぱいで腰を曲げられなかった。",
+   "zh-CN": "宰赫坐在靠窗的位子，一声不吭地看着外面。{name}撑得弯不下腰。",
+   "zh-TW": "宰赫坐在靠窗的位子，一聲不吭地看著外面。{name}撐得彎不下腰。"
+  },
+  {
+   "id": "y3_1_027",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“어머니 좋으시다.”",
+   "en": "“Your mom’s great.”",
+   "ja": "「お母さん、いい人だな」",
+   "zh-CN": "“阿姨人真好。”",
+   "zh-TW": "「阿姨人真好。」"
+  },
+  {
+   "id": "y3_1_028",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“응.”",
+   "en": "“Yeah.”",
+   "ja": "「うん」",
+   "zh-CN": "“嗯。”",
+   "zh-TW": "「嗯。」"
+  },
+  {
+   "id": "y3_1_029",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“봉투는 내가 도로 드리려고 했는데 뺏겼어. 어떻게 갚지.”",
+   "en": "“I tried to give the envelope back, but she got the better of me. How do I repay that?”",
+   "ja": "「封筒、返そうとしたんだけど負けた。どうやって返せばいいんだ、これ」",
+   "zh-CN": "“红包我想还给她，没争过。这怎么还啊？”",
+   "zh-TW": "「紅包我想還她，結果沒搶贏。這要怎麼還啊？」"
+  },
+  {
+   "id": "y3_1_030",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“갚지 마.” 재혁이 말했다. “그냥 가끔 전화나 해 드려. 너 좋아해.”",
+   "en": "“Don’t,” Jaehyuk said. “Just call her once in a while. She likes you.”",
+   "ja": "「返すなよ」ジェヒョクが言った。「たまに電話してやってくれればいい。お前のこと気に入ってるから」",
+   "zh-CN": "“别还。”宰赫说，“有空给她打个电话就行。她喜欢你。”",
+   "zh-TW": "「不用還。」宰赫說，「偶爾打個電話給她就好。她喜歡你。」"
+  },
+  {
+   "id": "y3_1_031",
+   "scene": "2",
+   "kind": "line",
+   "ko": "휴게소에서 {name}은 아버지에게 전화했다. 약은 드셨는지, 다음 검사가 언제인지 물었다. 검사비가 얼마냐고 물으니 아버지는 “니가 알아서 뭐 하게” 했다. 끊고 나서 {name}은 수첩에 물음표를 적었다.",
+   "en": "At the rest stop, {name} called his father. Had he taken his pills? When was the next checkup? When he asked what the tests cost, his father said, “What do you need to know that for?” After they hung up, {name} put a question mark in his notebook.",
+   "ja": "サービスエリアで{name}は父に電話した。薬は飲んだか、次の検査はいつかと尋ねた。検査代はいくらかと聞くと、父は「お前が知ってどうする」と言った。電話を切って、{name}は手帳にクエスチョンマークを書いた。",
+   "zh-CN": "在服务区，{name}给父亲打了个电话，问他药吃了没有，下次检查是哪天。问到检查费多少钱，父亲说：“你知道这个干什么。”挂了电话，{name}在本子上画了个问号。",
+   "zh-TW": "在休息站，{name}打了通電話給父親，問他藥吃了沒，下次檢查是哪天。問到檢查費多少錢，父親說：「你知道這個要做什麼。」掛了電話，{name}在本子上畫了個問號。"
+  },
+  {
+   "id": "y3_1_032",
+   "scene": "2",
+   "kind": "line",
+   "ko": "재혁이 옆에서 다 듣고 있었다.",
+   "en": "Jaehyuk heard all of it from the next seat.",
+   "ja": "ジェヒョクは隣で全部聞いていた。",
+   "zh-CN": "宰赫在旁边全听见了。",
+   "zh-TW": "宰赫在旁邊全聽見了。"
+  },
+  {
+   "id": "y3_1_033",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“많이 들어?”",
+   "en": "“Is it a lot?”",
+   "ja": "「けっこうかかるのか？」",
+   "zh-CN": "“要花很多钱？”",
+   "zh-TW": "「要花很多錢？」"
+  },
+  {
+   "id": "y3_1_034",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“모르겠어. 말을 안 해 주셔.”",
+   "en": "“I don’t know. He won’t tell me.”",
+   "ja": "「わからない。教えてくれないんだ」",
+   "zh-CN": "“不知道。他不肯说。”",
+   "zh-TW": "「不知道。他不肯說。」"
+  },
+  {
+   "id": "y3_1_035",
+   "scene": "2",
+   "kind": "line",
+   "ko": "재혁은 호두과자를 봉지째 {name}의 무릎에 놓았다. 뭔가 말하려다가 창에 이마를 댔다. 버스가 서울에 들어올 때까지 그러고 있었다.",
+   "en": "Jaehyuk set his whole bag of walnut cakes in {name}’s lap. He started to say something, then leaned his forehead against the window. He stayed like that until the bus reached Seoul.",
+   "ja": "ジェヒョクはくるみ饅頭を袋ごと{name}の膝に置いた。何か言いかけて、窓に額をつけた。バスがソウルに入るまで、ずっとそうしていた。",
+   "zh-CN": "宰赫把一整袋核桃饼放到{name}腿上。他像是要说什么，又把额头抵在了车窗上。一直到大巴开进首尔，他都没动。",
+   "zh-TW": "宰赫把一整袋核桃餅放到{name}腿上。他像是要說什麼，又把額頭抵在車窗上。一直到巴士開進首爾，他都沒動。"
+  },
+  {
+   "id": "y3_1_036",
+   "scene": "3",
+   "kind": "title",
+   "ko": "라운지",
+   "en": "The Lounge",
+   "ja": "ラウンジ",
+   "zh-CN": "酒廊",
+   "zh-TW": "酒廊"
+  },
+  {
+   "id": "y3_1_037",
+   "scene": "3",
+   "kind": "place",
+   "ko": "화요일 저녁 여덟 시 · 호텔 라운지",
+   "en": "Tuesday, 8 p.m. · Hotel lounge",
+   "ja": "火曜の夜八時・ホテルのラウンジ",
+   "zh-CN": "周二晚上八点 · 酒店酒廊",
+   "zh-TW": "週二晚上八點 · 飯店酒廊"
+  },
+  {
+   "id": "y3_1_038",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“왔어?”",
+   "en": "“You’re here.”",
+   "ja": "「来たか」",
+   "zh-CN": "“来了？”",
+   "zh-TW": "「你來了。」"
+  },
+  {
+   "id": "y3_1_039",
+   "scene": "3",
+   "kind": "line",
+   "ko": "재혁은 밝은 회색 정장을 입고 있었다. 머리도 새로 했다. {name}이 앉자 물컵부터 밀어 줬다. 그건 늘 하던 대로였다.",
+   "en": "Jaehyuk was in a light gray suit. He’d had his hair done, too. As {name} sat down, Jaehyuk slid a glass of water across to him. That much was the same as always.",
+   "ja": "ジェヒョクは明るいグレーのスーツを着ていた。髪も整えたばかりだった。{name}が座ると、まず水のグラスを押してよこした。それはいつもどおりだった。",
+   "zh-CN": "宰赫穿着一身浅灰色西装，头发也新做过。{name}一坐下，他先推了杯水过来。这一点倒是跟平时一样。",
+   "zh-TW": "宰赫穿著一身淺灰色西裝，頭髮也剛整理過。{name}一坐下，他就先推了杯水過來。這點倒是跟平常一樣。"
+  },
+  {
+   "id": "y3_1_040",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“뭐야. 선보냐?”",
+   "en": "“What’s with you? Blind date?”",
+   "ja": "「なんだよ。見合いか？」",
+   "zh-CN": "“干吗？相亲啊？”",
+   "zh-TW": "「幹嘛？要相親喔？」"
+  },
+  {
+   "id": "y3_1_041",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“앉아. 여기 커피 괜찮아.”",
+   "en": "“Have a seat. The coffee here is good.”",
+   "ja": "「座ってくれ。ここのコーヒー、うまいんだ」",
+   "zh-CN": "“坐吧。这儿的咖啡不错。”",
+   "zh-TW": "「坐吧。這裡的咖啡不錯。」"
+  },
+  {
+   "id": "y3_1_042",
+   "scene": "3",
+   "kind": "line",
+   "ko": "재혁은 웃지 않고 메뉴판을 펴 줬다. 커피가 18,000원이었다. {name}은 물을 마셨다.",
+   "en": "Jaehyuk opened the menu for him without cracking a smile. Coffee was 18,000 won. {name} drank his water.",
+   "ja": "ジェヒョクは笑いもせずにメニューを開いてくれた。コーヒーは18,000ウォンだった。{name}は水を飲んだ。",
+   "zh-CN": "宰赫没笑，替他翻开了菜单。一杯咖啡18,000韩元。{name}喝了口水。",
+   "zh-TW": "宰赫沒笑，替他翻開了菜單。一杯咖啡18,000韓元。{name}喝了口水。"
+  },
+  {
+   "id": "y3_1_043",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“아버님 검사비 말이야.” 재혁이 말했다. “내가 며칠 생각해 봤는데. 네가 남한테 돈 받을 사람은 아니잖아. 내가 준다고 해도 안 받을 거고.”",
+   "en": "“About your father’s tests,” Jaehyuk said. “I’ve been thinking about it for a few days. You are not someone who takes money from people. Even if I offered, you would not accept it.”",
+   "ja": "「お父さんの検査代のことだけど」ジェヒョクが言った。「何日か考えたんだ。お前は人から金をもらうやつじゃない。俺が出すと言っても、受け取らないだろう」",
+   "zh-CN": "“叔叔的检查费，”宰赫说，“我想了几天。你不是会收别人钱的人。我说我来出，你也不会要。”",
+   "zh-TW": "「叔叔的檢查費，」宰赫說，「我想了幾天。你不是會收別人錢的人。我說我來出，你也不會收。」"
+  },
+  {
+   "id": "y3_1_044",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“안 받지.”",
+   "en": "“No, I wouldn’t.”",
+   "ja": "「受け取らないな」",
+   "zh-CN": "“不要。”",
+   "zh-TW": "「不會收。」"
+  },
+  {
+   "id": "y3_1_045",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“그래서 자리를 하나 뺐어. 우리 회사에서 하는 건데, 원래 이 금액으로는 안 돼. 이번 주까지만 넣을 수 있어.”",
+   "en": "“So I set aside a place for you. It is something our company runs, and normally this amount would not get you in. You can only join until the end of this week.”",
+   "ja": "「だから枠を一つ取っておいた。うちの会社でやっているもので、普通はこの金額では入れない。入れるのは今週までだ」",
+   "zh-CN": "“所以我给你留了个名额。是我们公司在做的，按说这个金额进不来。只能到这周为止。”",
+   "zh-TW": "「所以我幫你留了一個名額。是我們公司在做的，照理說這個金額進不來。只到這個禮拜為止。」"
+  },
+  {
+   "id": "y3_1_046",
+   "scene": "3",
+   "kind": "line",
+   "ko": "종이 네 장이 나왔다. 재혁은 한 장씩 가지런히 놓았다. 손톱이 깨끗했다. 신청서 맨 위에 회사 이름이 크게 찍혀 있었다. 네 글자였다. 예상 수익표에는 줄이 오른쪽 위로 곧게 올라가 있었다. 입금 계좌 사본에도 이름이 있었다. 여섯 글자였다.",
+   "en": "Out came four sheets of paper. Jaehyuk lined them up one at a time. His fingernails were spotless. The company’s name was printed large across the top of the application. It was two words long. On the projection sheet, a line climbed straight up to the right. The copy of the deposit account had a name on it, too. That one was three words long.",
+   "ja": "紙が四枚出てきた。ジェヒョクは一枚ずつきちんと並べた。爪がきれいだった。申込書のいちばん上に、会社の名前が大きく印刷されていた。四文字だった。予想収益表の線は、右上へまっすぐ伸びていた。入金口座の写しにも名前があった。六文字だった。",
+   "zh-CN": "他拿出四张纸，一张一张摆整齐。宰赫的指甲很干净。申请表最上面印着公司的名字，很大。四个字。预期收益表上，一条线笔直地往右上方走。收款账户的复印件上也有名字。六个字。",
+   "zh-TW": "他拿出四張紙，一張一張擺整齊。宰赫的指甲很乾淨。申請書最上面印著公司的名字，很大。四個字。預期收益表上，一條線筆直地往右上方走。收款帳戶的影本上也有名字。六個字。"
+  },
+  {
+   "id": "y3_1_047",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“석 달이면 세 배야. 매달 일부씩 들어오고.”",
+   "en": "“Three times the money in three months. A portion is paid out every month.”",
+   "ja": "「三か月で三倍になる。毎月、一部ずつ入ってくる」",
+   "zh-CN": "“三个月翻三倍。每个月会先返一部分。”",
+   "zh-TW": "「三個月翻三倍。每個月會先發一部分。」"
+  },
+  {
+   "id": "y3_1_048",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“세 배?”",
+   "en": "“Three times?”",
+   "ja": "「三倍？」",
+   "zh-CN": "“三倍？”",
+   "zh-TW": "「三倍？」"
+  },
+  {
+   "id": "y3_1_049",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“무리하지 않아도 돼. 진짜로. 안 해도 우리 사이는 똑같아.” 재혁이 {name}을 똑바로 봤다. “근데 나는, 네가 아버님 병원비 때문에 밤에 전화 끊고 한참 서 있는 거, 그거 그만 보고 싶어.”",
+   "en": "“You don’t have to push yourself. Really. If you say no, nothing changes between us.” Jaehyuk looked straight at {name}. “But I know how you stand there after you hang up at night, because of your father’s hospital bills. I would like to stop seeing that.”",
+   "ja": "「無理しなくていい。本当に。やらなくても、俺たちの仲は変わらない」ジェヒョクは{name}をまっすぐ見た。「ただ俺は、お前がお父さんの病院代のことで、夜、電話を切ったあとしばらく立っている、あれをもう見たくないんだ」",
+   "zh-CN": "“不用勉强。真的。你不做，我们之间也还是一样。”宰赫直直地看着{name}。“只是你为了叔叔的医药费，晚上挂了电话还在那儿站半天，那个样子，我不想再看见了。”",
+   "zh-TW": "「不用勉強。真的。你不做，我們之間也還是一樣。」宰赫直直看著{name}。「只是你為了叔叔的醫藥費，晚上掛了電話還在那裡站很久，那個樣子，我不想再看到了。」"
+  },
+  {
+   "id": "y3_1_050",
+   "scene": "3",
+   "kind": "line",
+   "ko": "종이를 내려다봤다. 신청서 맨 밑에 이름 쓰는 칸이 있었다. 그 옆에 작은 칸이 하나 더 있었다. ‘소개인’. 거기에는 벌써 ‘최재혁’이 찍혀 있었다.",
+   "en": "He looked down at the papers. At the bottom of the application was a space for his name. Beside it was a smaller box. ‘Referred by.’ Choi Jaehyuk’s name was already printed in it.",
+   "ja": "紙に目を落とした。申込書のいちばん下に名前を書く欄があった。その横に小さな欄がもう一つ。「紹介者」。そこにはもう「チェ・ジェヒョク」と印字されていた。",
+   "zh-CN": "他低头看那几张纸。申请表最下面有一栏是签名。旁边还有一个小格子，写着“介绍人”。里面已经印好了“崔宰赫”。",
+   "zh-TW": "他低頭看那幾張紙。申請書最下面有一欄是簽名。旁邊還有一個小格子，寫著「介紹人」。裡面已經印好了「崔宰赫」。"
+  },
+  {
+   "id": "y3_1_051",
+   "scene": "3",
+   "kind": "line",
+   "ko": "직원이 와서 아홉 시까지라고 말했다.",
+   "en": "A server came by to say they closed at nine.",
+   "ja": "店員が来て、九時までだと告げた。",
+   "zh-CN": "服务员过来说，营业到九点。",
+   "zh-TW": "服務生過來說，營業到九點。"
+  },
+  {
+   "id": "y3_1_052",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "“세 배가 어떻게 나와?”",
+   "en": "“How does it triple?”",
+   "ja": "「三倍って、どうやって出るんだ？」",
+   "zh-CN": "“三倍是怎么来的？”",
+   "zh-TW": "「三倍是怎麼來的？」"
+  },
+  {
+   "id": "y3_1_053",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“작년 실적 기준이야. 확정은 아니고 예상치. 그래서 계약서에는 안 적혀 있어.” 대답이 막힘이 없었다. 여러 번 한 말 같았다.",
+   "en": "“It is based on last year’s performance. It is an estimate, not a guarantee. That is why it is not written in the contract.” The answer came without a hitch. It sounded like something he had said many times.",
+   "ja": "「去年の実績が基準だ。確定じゃなくて予想の数字。だから契約書には書いてない」答えに詰まるところがなかった。何度も言ってきた言葉のようだった。",
+   "zh-CN": "“按去年的业绩算的。是预估，不是保证。所以合同里没有写。”他答得一点磕绊都没有，像是说过很多遍。",
+   "zh-TW": "「是按去年的業績算的。是預估，不是保證。所以合約裡沒有寫。」他答得一點也沒卡住，像是說過很多遍。"
+  },
+  {
+   "id": "y3_1_054",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "“돈은 어디로 보내는데?”",
+   "en": "“Where do I send the money?”",
+   "ja": "「金はどこに送るんだ？」",
+   "zh-CN": "“钱打到哪儿？”",
+   "zh-TW": "「錢要匯到哪裡？」"
+  },
+  {
+   "id": "y3_1_055",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“여기.” 재혁이 계좌 사본을 돌려서 보여 줬다. 여섯 글자짜리 이름 위에 손가락이 얹혀 있었다.",
+   "en": "“Here.” Jaehyuk turned the account copy around to show him. One finger rested on the three-word name.",
+   "ja": "「ここ」ジェヒョクは口座の写しを回して見せた。六文字の名前の上に指が乗っていた。",
+   "zh-CN": "“这儿。”宰赫把账户复印件转过来给他看。一根手指正按在那六个字上。",
+   "zh-TW": "「這裡。」宰赫把帳戶影本轉過來給他看。一根手指正按在那六個字上。"
+  },
+  {
+   "id": "y3_1_056",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“신청서랑 이름이 다른데.”",
+   "en": "“That’s not the name on the application.”",
+   "ja": "「申込書と名前が違うけど」",
+   "zh-CN": "“跟申请表上的名字不一样啊。”",
+   "zh-TW": "「跟申請書上的名字不一樣耶。」"
+  },
+  {
+   "id": "y3_1_057",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“수납만 맡긴 데라서 그래.” 대답은 바로 나왔다. 손가락은 조금 늦게 떨어졌다.",
+   "en": "“They only handle the payments.” The answer came right away. The finger took a little longer to move.",
+   "ja": "「入金だけ任せてる会社だから」答えはすぐに返ってきた。指が離れるのは、少し遅かった。",
+   "zh-CN": "“那边只负责代收款。”回答来得很快。手指挪开得慢了一点。",
+   "zh-TW": "「那邊只負責代收款項。」回答來得很快。手指移開得慢了一點。"
+  },
+  {
+   "id": "y3_1_058",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "“너도 넣었어?”",
+   "en": "“Did you put money in, too?”",
+   "ja": "「お前も入れたのか？」",
+   "zh-CN": "“你也投了？”",
+   "zh-TW": "「你也有投？」"
+  },
+  {
+   "id": "y3_1_059",
+   "scene": "3",
+   "kind": "line",
+   "ko": "재혁의 손이 물컵으로 갔다. 마시지는 않았다.",
+   "en": "Jaehyuk’s hand went to his water glass. He didn’t drink.",
+   "ja": "ジェヒョクの手が水のグラスに伸びた。飲みはしなかった。",
+   "zh-CN": "宰赫的手伸向水杯，却没喝。",
+   "zh-TW": "宰赫的手伸向水杯，卻沒喝。"
+  },
+  {
+   "id": "y3_1_060",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“응. 나도 넣고, 엄마도 넣었어.”",
+   "en": "“Yes. I did, and so did my mom.”",
+   "ja": "「ああ。俺も入れたし、母さんも入れた」",
+   "zh-CN": "“嗯。我投了，我妈也投了。”",
+   "zh-TW": "「嗯。我投了，我媽也投了。」"
+  },
+  {
+   "id": "y3_1_061",
+   "scene": "3",
+   "kind": "line",
+   "ko": "고개를 끄덕였다. 더 물어볼 게 없어졌다.",
+   "en": "He nodded. There was nothing left to ask.",
+   "ja": "うなずいた。もう聞くことがなくなった。",
+   "zh-CN": "他点了点头。没什么可再问的了。",
+   "zh-TW": "他點了點頭。沒什麼好再問的了。"
+  },
+  {
+   "id": "y3_1_069",
+   "scene": "3",
+   "kind": "line",
+   "ko": "“천천히 생각해.” 재혁이 일어나면서 계산서를 집었다. “금요일까지야.”",
+   "en": "“Take your time and think it over.” Jaehyuk picked up the bill as he stood. “You have until Friday.”",
+   "ja": "「ゆっくり考えてくれ」ジェヒョクは立ち上がりながら伝票を取った。「金曜までだ」",
+   "zh-CN": "“慢慢考虑。”宰赫起身时拿起了账单。“到周五为止。”",
+   "zh-TW": "「慢慢考慮。」宰赫起身時拿起了帳單。「到星期五為止。」"
+  },
+  {
+   "id": "y3_1_070",
+   "scene": "3",
+   "kind": "line",
+   "ko": "{name}이 계산서를 뺏으려고 했다. 늘 하던 대로였다. 재혁은 카드를 벌써 직원에게 주고 있었다. 몸싸움은 없었다.",
+   "en": "{name} made a grab for the bill, the way they always did. Jaehyuk was already handing the server his card. Nobody wrestled over it.",
+   "ja": "{name}は伝票を奪おうとした。いつもの調子だった。ジェヒョクはもう店員にカードを渡していた。取っ組み合いにはならなかった。",
+   "zh-CN": "{name}伸手去抢账单，平时他们都这样。宰赫已经把卡递给服务员了。这回没有抢起来。",
+   "zh-TW": "{name}伸手去搶帳單，平常他們都這樣。宰赫已經把卡遞給服務生了。這次沒有搶起來。"
+  },
+  {
+   "id": "y3_1_071",
+   "scene": "4",
+   "kind": "title",
+   "ko": "받는 사람",
+   "en": "Recipient",
+   "ja": "振込先",
+   "zh-CN": "收款人",
+   "zh-TW": "收款人"
+  },
+  {
+   "id": "y3_1_072",
+   "scene": "4",
+   "kind": "place",
+   "ko": "금요일 밤 열한 시 · 지금 사는 방",
+   "en": "Friday, 11 p.m. · At home",
+   "ja": "金曜の夜十一時・今住んでいる部屋",
+   "zh-CN": "周五晚上十一点 · 现在住的地方",
+   "zh-TW": "週五晚上十一點 · 現在住的地方"
+  },
+  {
+   "id": "y3_1_073",
+   "scene": "4",
+   "kind": "line",
+   "ko": "은행 앱을 열어 놓고 한 시간이 지났다. 받는 사람 칸에 회사 이름이 떠 있었다. 여섯 글자였다.",
+   "en": "The banking app had been open for an hour. The company’s name sat in the recipient field. Three words.",
+   "ja": "銀行アプリを開いてから一時間が過ぎた。振込先の欄に会社の名前が出ていた。六文字だった。",
+   "zh-CN": "银行App开了一个小时。收款人一栏显示着公司的名字。六个字。",
+   "zh-TW": "銀行App開了一個小時。收款人那欄顯示著公司的名字。六個字。"
+  },
+  {
+   "id": "y3_1_074",
+   "scene": "4",
+   "kind": "line",
+   "when": "첫차를 탄 판. 배 문장은 96주 전화를 받은 판",
+   "ko": "벽에는 목도리가 걸려 있었다. 재혁이 다리 위에서 감아 준 것이었다. 빨아서 돌려준다니까 ‘너 해. 목 시려 보이더라’라고 답이 왔다. 창원 집에 배를 한 상자 보낸 것도 재혁이었다.",
+   "en": "The scarf hung on the wall, the one Jaehyuk had wrapped around him on the bridge. When he offered to wash it and give it back, the reply had been, ‘Keep it. You looked cold.’ It was Jaehyuk who had sent a box of pears to Changwon, too.",
+   "ja": "壁にマフラーが掛かっていた。橋の上でジェヒョクが巻いてくれたものだった。洗って返すと言ったら、『やるよ。寒そうだったし』と返ってきた。昌原の実家に梨を一箱送ってくれたのもジェヒョクだった。",
+   "zh-CN": "墙上挂着那条围巾，是宰赫在桥上给他围上的。说洗好了要还，对方回了句“你留着吧。看你冻得够呛。”往昌原家里寄了一箱梨的，也是宰赫。",
+   "zh-TW": "牆上掛著那條圍巾，是宰赫在橋上幫他圍上的。說洗好了要還，對方回了句「送你啦。看你冷成那樣。」往昌原家裡寄了一箱梨的，也是宰赫。"
+  },
+  {
+   "id": "y3_1_074b",
+   "scene": "4",
+   "kind": "line",
+   "when": "80주에 명함을 받은 판",
+   "ko": "이력서를 넣어 보라고 한 것도 재혁이었다.",
+   "en": "And it was Jaehyuk who had told him where to send his résumé.",
+   "ja": "履歴書を出してみろと言ってくれたのもジェヒョクだった。",
+   "zh-CN": "叫他投简历试试的，也是宰赫。",
+   "zh-TW": "叫他投履歷試試看的，也是宰赫。"
+  },
+  {
+   "id": "y3_1_075",
+   "scene": "4",
+   "kind": "line",
+   "ko": "수첩 맨 뒷장에 ‘재혁’이라고 쓴 줄이 있었다. 그 옆에 금액을 못 적었다. 얼마인지 몰라서였다.",
+   "en": "On the last page of his notebook was a line that said ‘Jaehyuk.’ He had never filled in an amount beside it. He didn’t know how much it came to.",
+   "ja": "手帳のいちばん後ろに「ジェヒョク」と書いた行があった。その横に金額は書けていなかった。いくらになるのか、わからなかったからだ。",
+   "zh-CN": "本子最后一页有一行写着“宰赫”。旁边的金额一直空着，因为他不知道该算多少。",
+   "zh-TW": "本子最後一頁有一行寫著「宰赫」。旁邊的金額一直空著，因為他不知道該算多少。"
+  },
+  {
+   "id": "y3_1_076",
+   "scene": "4",
+   "kind": "line",
+   "ko": "문자가 왔다.",
+   "en": "A message came in.",
+   "ja": "メッセージが来た。",
+   "zh-CN": "来了条消息。",
+   "zh-TW": "來了則訊息。"
+  },
+  {
+   "id": "y3_1_077",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘부담 갖지 마. 안 해도 돼’",
+   "en": "‘Don’t feel pressured. You don’t have to do it.’",
+   "ja": "『気にしなくていい。やらなくても大丈夫だ』",
+   "zh-CN": "“不要有负担。不做也没关系。”",
+   "zh-TW": "「不要有壓力。不做也沒關係。」"
+  },
+  {
+   "id": "y3_1_078",
+   "scene": "4",
+   "kind": "choice",
+   "ko": "300만 원을 보낸다",
+   "en": "Send 3 million won",
+   "ja": "300万ウォンを送る",
+   "zh-CN": "汇300万韩元",
+   "zh-TW": "匯300萬韓元"
+  },
+  {
+   "id": "y3_1_079",
+   "scene": "4",
+   "kind": "line",
+   "ko": "다음 달 방값과 비상금을 빼고 남은 것 전부였다. 비밀번호를 누르고 나서 손가락이 화면에 붙은 것 같았다.",
+   "en": "It was everything he had left after next month’s rent and his emergency money. Once he’d tapped in the PIN, his finger seemed stuck to the glass.",
+   "ja": "来月の家賃と非常用の金を除いた、残り全部だった。暗証番号を押したあと、指が画面に張りついたようだった。",
+   "zh-CN": "除了下个月的房租和应急的钱，这就是全部了。输完密码，手指像粘在了屏幕上。",
+   "zh-TW": "扣掉下個月的房租和緊急備用金，這就是全部了。按完密碼，手指像黏在了螢幕上。"
+  },
+  {
+   "id": "y3_1_080",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘보냈다’",
+   "en": "‘Sent it.’",
+   "ja": "『送った』",
+   "zh-CN": "“转过去了。”",
+   "zh-TW": "「匯過去了。」"
+  },
+  {
+   "id": "y3_1_081",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘고마워 {name}아’",
+   "en": "‘Thank you, {name}.’",
+   "ja": "『ありがとう、{name}』",
+   "zh-CN": "“谢谢你，{name}。”",
+   "zh-TW": "「謝謝你，{name}。」"
+  },
+  {
+   "id": "y3_1_082",
+   "scene": "4",
+   "kind": "line",
+   "ko": "{name}은 그 답을 두 번 읽었다. 어디가 이상한지는 몰랐다.",
+   "en": "{name} read the reply twice. Something about it was off. He couldn’t say what.",
+   "ja": "{name}はその返事を二度読んだ。どこか変だった。どこなのかはわからなかった。",
+   "zh-CN": "{name}把这条回复看了两遍。总觉得哪里怪怪的，又说不上来。",
+   "zh-TW": "{name}把這則回覆看了兩遍。總覺得哪裡怪怪的，又說不上來。"
+  },
+  {
+   "id": "y3_1_083",
+   "scene": "4",
+   "kind": "choice",
+   "ko": "100만 원만 보낸다",
+   "en": "Send only 1 million won",
+   "ja": "100万ウォンだけ送る",
+   "zh-CN": "只汇100万韩元",
+   "zh-TW": "只匯100萬韓元"
+  },
+  {
+   "id": "y3_1_084",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘100만 보냈어. 나머지는 아버지 거라 못 건드려’",
+   "en": "‘Sent a million. The rest is for my dad. Can’t touch it.’",
+   "ja": "『100万だけ送った。残りは親父の分だから手つけられない』",
+   "zh-CN": "“转了100万韩元。剩下的是给我爸的，不能动。”",
+   "zh-TW": "「匯了100萬韓元。剩下的是要給我爸的，不能動。」"
+  },
+  {
+   "id": "y3_1_085",
+   "scene": "4",
+   "kind": "line",
+   "ko": "답이 조금 늦게 왔다.",
+   "en": "The answer took a little while.",
+   "ja": "返事は少し遅れて来た。",
+   "zh-CN": "过了一会儿才有回音。",
+   "zh-TW": "過了一會兒才有回音。"
+  },
+  {
+   "id": "y3_1_086",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘충분해. 고마워’",
+   "en": "‘That’s plenty. Thank you.’",
+   "ja": "『十分だ。ありがとう』",
+   "zh-CN": "“足够了。谢谢你。”",
+   "zh-TW": "「足夠了。謝謝你。」"
+  },
+  {
+   "id": "y3_1_087",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘고기 사 새끼야’ 하고 보냈다. 재혁은 웃는 그림을 하나 보냈다.",
+   "en": "He wrote back, ‘Then buy me barbecue, asshole.’ Jaehyuk sent a smiley.",
+   "ja": "『じゃあ肉おごれよ、バカ野郎』と送った。ジェヒョクからは笑顔のスタンプが一つ来た。",
+   "zh-CN": "他回了句“那你请吃肉啊，混蛋”。宰赫发来一个笑脸。",
+   "zh-TW": "他回了句「那你要請吃肉啊，混蛋」。宰赫傳來一個笑臉貼圖。"
+  },
+  {
+   "id": "y3_1_088",
+   "scene": "4",
+   "kind": "choice",
+   "ko": "앱을 끄고 두 이름을 검색한다",
+   "en": "Close the app and search both names",
+   "ja": "アプリを閉じて、二つの名前を検索する",
+   "zh-CN": "关掉App，搜索那两个名字",
+   "zh-TW": "關掉App，搜尋那兩個名字"
+  },
+  {
+   "id": "y3_1_089",
+   "scene": "4",
+   "kind": "line",
+   "ko": "신청서의 네 글자는 홈페이지가 바로 나왔다. 계좌의 여섯 글자는 그 홈페이지 어디에도 없었다. 아홉 번째 페이지에서 글을 하나 찾았다. 지워진 글이었다. 제목만 남아 있었다. ‘이 회사 정산 멈추신 분’.",
+   "en": "The two-word name on the application had a website. It came up right away. The three-word name on the account was nowhere on it. Nine pages into the results he found a post. It had been deleted. Only the title was left. ‘Has anyone else’s payout from this company stopped?’",
+   "ja": "申込書の四文字は、すぐにホームページが出てきた。口座の六文字は、そのどこにもなかった。検索結果の九ページ目で書き込みを一つ見つけた。削除されていて、タイトルだけが残っていた。『この会社、精算が止まってる方いますか』",
+   "zh-CN": "申请表上那四个字，一搜就有官网。账户上那六个字，官网哪儿都找不到。翻到第九页，他看见一个帖子。帖子已经删了，只剩标题。“这家公司，有人的结算停了吗？”",
+   "zh-TW": "申請書上那四個字，一搜就有官網。帳戶上那六個字，官網哪裡都找不到。翻到第九頁，他看到一篇文章。文章已經刪了，只剩標題。「這家公司，有人的款項停發了嗎？」"
+  },
+  {
+   "id": "y3_1_090",
+   "scene": "4",
+   "kind": "line",
+   "ko": "화면을 내렸다가 올렸다. 재혁한테 뭐라고 하지. 그 생각부터 났다.",
+   "en": "He scrolled down, then up again. What do I tell Jaehyuk? That was his first thought.",
+   "ja": "画面を下げて、また上げた。ジェヒョクになんて言おう。真っ先にそれが浮かんだ。",
+   "zh-CN": "他把页面往下划，又往上划。该怎么跟宰赫说？最先冒出来的是这个念头。",
+   "zh-TW": "他把頁面往下滑，又往上滑。該怎麼跟宰赫說？最先冒出來的是這個念頭。"
+  },
+  {
+   "id": "y3_1_091",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘이번엔 못 하겠다. 아버지 검사가 먼저라’",
+   "en": "‘Can’t do it this time. My dad’s tests come first.’",
+   "ja": "『今回はやめとく。親父の検査が先だから』",
+   "zh-CN": "“这次我就不参加了。先顾我爸的检查。”",
+   "zh-TW": "「這次我就不參加了。先顧我爸的檢查。」"
+  },
+  {
+   "id": "y3_1_092",
+   "scene": "4",
+   "kind": "line",
+   "ko": "‘그래. 잘했어’",
+   "en": "‘Of course. You did the right thing.’",
+   "ja": "『そうか。それでいい』",
+   "zh-CN": "“好。你做得对。”",
+   "zh-TW": "「好。你做得對。」"
+  },
+  {
+   "id": "y3_1_093",
+   "scene": "4",
+   "kind": "line",
+   "ko": "답이 너무 빨리 왔다. 안심한 사람 같았다.",
+   "en": "The answer came too fast. He sounded like someone who’d been let off the hook.",
+   "ja": "返事が早すぎた。ほっとした人のようだった。",
+   "zh-CN": "回得太快了。像是松了口气。",
+   "zh-TW": "回得太快了。像是鬆了一口氣。"
+  },
+  {
+   "id": "y3_1_094",
+   "scene": "5",
+   "kind": "title",
+   "ko": "30만 원",
+   "en": "300,000 Won",
+   "ja": "30万ウォン",
+   "zh-CN": "30万韩元",
+   "zh-TW": "30萬韓元"
+  },
+  {
+   "id": "y3_1_095",
+   "scene": "5",
+   "kind": "place",
+   "when": "돈을 보낸 판",
+   "ko": "한 달 뒤, 금요일 저녁 · 고깃집",
+   "en": "A month later, Friday evening · Barbecue restaurant",
+   "ja": "一か月後、金曜の夜・焼肉屋",
+   "zh-CN": "一个月后，周五傍晚 · 烤肉店",
+   "zh-TW": "一個月後，週五傍晚 · 烤肉店"
+  },
+  {
+   "id": "y3_1_096",
+   "scene": "5",
+   "kind": "line",
+   "when": "삼백만 원을 보낸 판",
+   "ko": "돈이 들어왔다. 30만 원. 보낸 사람 칸에 그 회사 이름이 찍혀 있었다. 화면을 껐다가 다시 켰다. 그대로 있었다.",
+   "en": "Money came in. 300,000 won. The sender’s name was the company’s. He turned the screen off and on again. It was still there.",
+   "ja": "金が入った。30万ウォン。送り主の欄に、あの会社の名前があった。画面を消して、もう一度つけた。まだそこにあった。",
+   "zh-CN": "钱到账了。30万韩元。付款人一栏是那家公司的名字。他把屏幕关掉，又点亮。还在。",
+   "zh-TW": "錢進來了。30萬韓元。匯款人那欄是那家公司的名字。他把螢幕關掉，又打開。還在。"
+  },
+  {
+   "id": "y3_1_096b",
+   "scene": "5",
+   "kind": "line",
+   "when": "백만 원을 보낸 판",
+   "ko": "돈이 들어왔다. 10만 원. 보낸 사람 칸에 그 회사 이름이 찍혀 있었다. 화면을 껐다가 다시 켰다. 그대로 있었다.",
+   "en": "Money came in. 100,000 won. The sender’s name was the company’s. He turned the screen off and on again. It was still there.",
+   "ja": "金が入った。10万ウォン。送り主の欄に、あの会社の名前があった。画面を消して、もう一度つけた。まだそこにあった。",
+   "zh-CN": "钱到账了。10万韩元。付款人一栏是那家公司的名字。他把屏幕关掉，又点亮。还在。",
+   "zh-TW": "錢進來了。10萬韓元。匯款人那欄是那家公司的名字。他把螢幕關掉，又打開。還在。"
+  },
+  {
+   "id": "y3_1_097",
+   "scene": "5",
+   "kind": "line",
+   "when": "첫해에 봉투를 넣은 판",
+   "ko": "수첩을 펴고 들어온 돈 칸에 금액을 썼다. 어디서 받았는지 적는 칸에서 볼펜이 멎었다. 재작년 1월에도 이 칸 앞에서 멎었다. 그때 찍힌 점이 몇 장 앞에 그대로 있을 것이다.",
+   "en": "He opened his notebook and wrote the amount in the income column. At the space for where it came from, the pen stopped. It had stopped at that same space two Januaries ago. The dot it left that day would still be there, a few pages back.",
+   "ja": "手帳を開いて、入った金の欄に金額を書いた。どこからもらったのかを書く欄で、ペンが止まった。一昨年の1月にも、この欄の前で止まった。あの時ついた点は、何ページか前にそのまま残っているはずだった。",
+   "zh-CN": "他翻开本子，在收入一栏写下金额。写到钱从哪儿来的那一格，笔停住了。前年一月，笔也是停在这一格。那时留下的墨点，应该还在前面几页。",
+   "zh-TW": "他翻開本子，在收入欄寫下金額。寫到錢從哪裡來的那一格，筆停住了。前年一月，筆也是停在這一格。那時留下的墨點，應該還在前面幾頁。"
+  },
+  {
+   "id": "y3_1_098",
+   "scene": "5",
+   "kind": "line",
+   "ko": "제일 먼저 아버지 신발을 샀다. 재혁이 가 보라던 시장 가게였다. 자기 고객님이라고 했다. 할머니가 제일 안쪽에서 미끄러지지 않는 것을 꺼내 왔다.",
+   "en": "The first thing he bought was a pair of shoes for his father. They came from the market stall Jaehyuk had told him to try. The owner was one of his clients, he’d said. The old woman went all the way to the back and brought out a pair that wouldn’t slip.",
+   "ja": "まず父の靴を買った。ジェヒョクが行ってみろと言っていた市場の店だった。自分のお客さんなのだという。おばあさんが店のいちばん奥から、滑らないのを出してきた。",
+   "zh-CN": "他先给父亲买了双鞋。是宰赫让他去的那家市场小店，说老板是他的客户。老奶奶从最里头拿出了一双防滑的。",
+   "zh-TW": "他先幫父親買了雙鞋。是宰赫叫他去的那家市場小店，說老闆是他的客戶。老奶奶從最裡面拿出了一雙防滑的。"
+  },
+  {
+   "id": "y3_1_099",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“최 실장님 친구면 우리 식구지.” 할머니가 거스름돈을 세면서 물었다. “근데 총각은 통장 볼 줄 알아? 나는 봐도 뭐가 들어온 건지 모르겠어.”",
+   "en": "“Any friend of Mr. Choi’s is family.” Counting out his change, she asked, “Say, do you know how to read a bankbook? I look at mine and I can’t tell what’s come in.”",
+   "ja": "「チェ室長のお友達なら身内も同然だよ」おばあさんがおつりを数えながら聞いた。「ところであんた、通帳は読める？　あたしは見ても、何が入ったんだかさっぱりでね」",
+   "zh-CN": "“崔室长的朋友，那就是自己人。”老奶奶一边数零钱一边问，“小伙子，你会看存折不？我看了也搞不懂进来的是什么钱。”",
+   "zh-TW": "「崔室長的朋友，那就是自己人。」老奶奶一邊數零錢一邊問，「年輕人，你看得懂存摺嗎？我看了也搞不懂進來的是什麼錢。」"
+  },
+  {
+   "id": "y3_1_100",
+   "scene": "5",
+   "kind": "line",
+   "ko": "{name}은 신발 상자 귀퉁이에 현수네 사무실 번호를 적어서 뜯어 줬다. “여기 제 동생이 있어요. 엄청 꼼꼼해요.”",
+   "en": "{name} wrote the number of Hyunsu’s office on a corner of the shoebox and tore it off for her. “A friend of mine works here. He’s like a little brother. He won’t miss a thing.”",
+   "ja": "{name}は靴の箱の角にヒョンスの事務所の番号を書いて、ちぎって渡した。「弟みたいなやつがここにいるんです。すごく几帳面ですよ」",
+   "zh-CN": "{name}在鞋盒角上写下贤秀事务所的电话，撕下来递给她。“我有个弟弟在这儿上班。他特别仔细。”",
+   "zh-TW": "{name}在鞋盒角落寫下賢秀事務所的電話，撕下來遞給她。「我有個弟弟在這裡上班。他超級仔細。」"
+  },
+  {
+   "id": "y3_1_101",
+   "scene": "5",
+   "kind": "line",
+   "ko": "그다음에 재혁에게 전화했다.",
+   "en": "Then he called Jaehyuk.",
+   "ja": "それからジェヒョクに電話した。",
+   "zh-CN": "然后他给宰赫打了电话。",
+   "zh-TW": "然後他打了電話給宰赫。"
+  },
+  {
+   "id": "y3_1_102",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“고기 산다. 나와.”",
+   "en": "“Barbecue’s on me. Get out here.”",
+   "ja": "「肉おごる。出てこい」",
+   "zh-CN": "“请你吃肉。出来。”",
+   "zh-TW": "「請你吃肉。出來。」"
+  },
+  {
+   "id": "y3_1_103",
+   "scene": "5",
+   "kind": "line",
+   "ko": "일 년 만에 지키는 약속이었다. 삼겹살 삼 인분이 순식간에 없어졌다. {name}은 계산서를 엉덩이 밑에 깔고 앉았다.",
+   "en": "He was a year late on that promise. Three servings of pork belly vanished in no time. {name} put the bill under his backside and sat on it.",
+   "ja": "一年越しの約束だった。サムギョプサル三人前があっという間になくなった。{name}は伝票を尻の下に敷いて座った。",
+   "zh-CN": "这顿饭欠了一年。三人份五花肉转眼就没了。{name}把账单压在屁股底下坐着。",
+   "zh-TW": "這頓飯欠了一年。三人份五花肉轉眼就沒了。{name}把帳單壓在屁股底下坐著。"
+  },
+  {
+   "id": "y3_1_104",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“오늘은 못 뺏는다.”",
+   "en": "“You’re not getting it today.”",
+   "ja": "「今日は奪わせねえぞ」",
+   "zh-CN": "“今天你可抢不走。”",
+   "zh-TW": "「今天你別想搶。」"
+  },
+  {
+   "id": "y3_1_105",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“치사하게.”",
+   "en": "“Dirty move.”",
+   "ja": "「ずるいな」",
+   "zh-CN": "“真够赖的。”",
+   "zh-TW": "「很賊耶你。」"
+  },
+  {
+   "id": "y3_1_106",
+   "scene": "5",
+   "kind": "line",
+   "ko": "재혁은 많이 마셨다. 웃고 떠들다가도 불판만 보고 있을 때가 있었다. 고기가 타는데 뒤집지 않았다. {name}이 대신 뒤집었다.",
+   "en": "Jaehyuk drank a lot. He laughed and talked, and then there were moments when he only stared at the grill. The meat was burning and he didn’t turn it. {name} turned it for him.",
+   "ja": "ジェヒョクはよく飲んだ。笑ってしゃべっていたかと思うと、鉄板ばかり見ている時があった。肉が焦げているのに裏返さない。{name}が代わりに裏返した。",
+   "zh-CN": "宰赫喝了不少。有说有笑的，可时不时又只盯着烤盘看。肉要焦了也不翻。{name}替他翻了。",
+   "zh-TW": "宰赫喝了不少。有說有笑的，可是偶爾又只盯著烤盤看。肉要焦了也不翻。{name}幫他翻了。"
+  },
+  {
+   "id": "y3_1_107",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“{name}아.”",
+   "en": "“{name}.”",
+   "ja": "「{name}」",
+   "zh-CN": "“{name}。”",
+   "zh-TW": "「{name}。」"
+  },
+  {
+   "id": "y3_1_108",
+   "scene": "5",
+   "kind": "line",
+   "ko": "집게를 든 채로 봤다. 재혁이 이름을 불렀다. 야, 도 아니고 인마, 도 아니었다.",
+   "en": "He looked up with the tongs in his hand. Jaehyuk had called him by name. Not ‘hey,’ not ‘man.’",
+   "ja": "トングを持ったまま顔を上げた。ジェヒョクが名前を呼んだ。「おい」でも「お前」でもなかった。",
+   "zh-CN": "他拿着夹子抬起头。宰赫叫了他的名字。不是“喂”，也不是“你小子”。",
+   "zh-TW": "他拿著夾子抬起頭。宰赫叫了他的名字。不是「欸」，也不是「你這小子」。"
+  },
+  {
+   "id": "y3_1_109",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“왜.”",
+   "en": "“What?”",
+   "ja": "「なんだよ」",
+   "zh-CN": "“干吗？”",
+   "zh-TW": "「幹嘛？」"
+  },
+  {
+   "id": "y3_1_110",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“너 만약에.” 재혁이 잔을 돌렸다. 한 바퀴, 두 바퀴. “내가 너한테 진짜 잘못하면. 그래도 숨소리만 듣고 나인 줄 알겠냐?”",
+   "en": "“What if…” Jaehyuk turned his glass. Once around, twice. “What if I did something really wrong to you. Would you still know it was me, just from hearing me breathe?”",
+   "ja": "「もしもだけど」ジェヒョクがグラスを回した。一周、二周。「俺がお前に本当にひどいことをしたら。それでも、息の音だけで俺だってわかるか？」",
+   "zh-CN": "“假如啊。”宰赫转着酒杯。一圈，两圈。“假如我真做了对不起你的事，光听喘气声，你还能认出是我吗？”",
+   "zh-TW": "「假如啊。」宰赫轉著酒杯。一圈，兩圈。「假如我真的做了對不起你的事，光聽呼吸聲，你還認得出是我嗎？」"
+  },
+  {
+   "id": "y3_1_111",
+   "scene": "5",
+   "kind": "choice",
+   "ko": "“당연하지. 뛰어가서 패야지.”",
+   "en": "“Of course I would. I’d run over there and beat your ass.”",
+   "ja": "「当たり前だろ。走ってってぶん殴る」",
+   "zh-CN": "“那还用说。我跑过去揍你。”",
+   "zh-TW": "「廢話。我直接跑過去揍你。」"
+  },
+  {
+   "id": "y3_1_112",
+   "scene": "5",
+   "kind": "line",
+   "ko": "재혁이 웃었다. 눈이 빨개졌다. 연기가 많이 나는 집이었다.",
+   "en": "Jaehyuk laughed. His eyes were red. It was a smoky place.",
+   "ja": "ジェヒョクが笑った。目が赤くなっていた。煙の多い店だった。",
+   "zh-CN": "宰赫笑了，眼睛红红的。这家店烟大。",
+   "zh-TW": "宰赫笑了，眼睛紅紅的。這家店煙很大。"
+  },
+  {
+   "id": "y3_1_113",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“그래. 꼭 뛰어와라.”",
+   "en": "“Good. Make sure you run.”",
+   "ja": "「ああ。絶対走ってこいよ」",
+   "zh-CN": "“行。你可一定要跑来。”",
+   "zh-TW": "「好。你一定要跑來喔。」"
+  },
+  {
+   "id": "y3_1_114",
+   "scene": "5",
+   "kind": "choice",
+   "ko": "“무슨 잘못을 하려고.”",
+   "en": "“What are you planning to do?”",
+   "ja": "「何やらかす気だよ」",
+   "zh-CN": "“你打算干什么对不起我的事？”",
+   "zh-TW": "「你是打算做什麼對不起我的事？」"
+  },
+  {
+   "id": "y3_1_115",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“아니야.” 재혁이 잔을 비웠다. “취했다. 고기 타.”",
+   "en": "“Nothing.” Jaehyuk drained his glass. “I’m drunk. The meat’s burning.”",
+   "ja": "「なんでもない」ジェヒョクはグラスを空けた。「酔ったわ。肉、焦げるぞ」",
+   "zh-CN": "“没什么。”宰赫把酒喝干了。“喝多了。肉要焦了。”",
+   "zh-TW": "「沒事。」宰赫把酒喝乾了。「喝多了。肉要焦了。」"
+  },
+  {
+   "id": "y3_1_116",
+   "scene": "5",
+   "kind": "line",
+   "ko": "고기는 {name}이 벌써 다 뒤집어 놓았다.",
+   "en": "{name} had already turned every piece.",
+   "ja": "肉は{name}がとっくに全部裏返してあった。",
+   "zh-CN": "肉{name}早就全翻过了。",
+   "zh-TW": "肉{name}早就全翻過了。"
+  },
+  {
+   "id": "y3_1_117",
+   "scene": "5",
+   "kind": "line",
+   "ko": "가게를 나와서 재혁은 택시를 잡아 놓고 타지 않았다. {name}의 목도리를 고쳐 매 주고, 한 번 더 고쳐 맸다.",
+   "en": "Outside, Jaehyuk hailed a cab and then didn’t get in. He straightened {name}’s scarf, then straightened it again.",
+   "ja": "店を出て、ジェヒョクはタクシーを止めたのに乗らなかった。{name}のマフラーを巻き直し、もう一度巻き直した。",
+   "zh-CN": "出了店门，宰赫拦下一辆出租车，却没上车。他把{name}的围巾重新围好，又重新围了一遍。",
+   "zh-TW": "出了店門，宰赫攔下一輛計程車，卻沒上車。他把{name}的圍巾重新圍好，又重新圍了一次。"
+  },
+  {
+   "id": "y3_1_118",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“들어가.”",
+   "en": "“Go on home.”",
+   "ja": "「帰れよ」",
+   "zh-CN": "“回去吧。”",
+   "zh-TW": "「回去吧。」"
+  },
+  {
+   "id": "y3_1_119",
+   "scene": "5",
+   "kind": "line",
+   "ko": "“너나 들어가, 새끼야.”",
+   "en": "“You go home, asshole.”",
+   "ja": "「お前こそ帰れ、バカ野郎」",
+   "zh-CN": "“你先回，混蛋。”",
+   "zh-TW": "「你先回去啦，混蛋。」"
+  },
+  {
+   "id": "y3_1_120",
+   "scene": "5",
+   "kind": "line",
+   "ko": "재혁은 손만 흔들었다. 욕으로 받지 않았다. 그걸 집에 와서야 생각했다. 그러고는 잊어버렸다.",
+   "en": "Jaehyuk only waved. He didn’t swear back. It struck him once he was home. Then he forgot about it.",
+   "ja": "ジェヒョクは手を振っただけだった。悪態は返ってこなかった。そのことに気づいたのは、家に帰ってからだった。そして忘れた。",
+   "zh-CN": "宰赫只是挥了挥手，没有骂回来。他到家才想起这件事。后来就忘了。",
+   "zh-TW": "宰赫只是揮了揮手，沒有罵回來。他到家才想起這件事。後來就忘了。"
+  },
+  {
+   "id": "y3_1_121",
+   "scene": "6-가",
+   "kind": "title",
+   "ko": "1",
+   "en": "The Little 1",
+   "ja": "数字の1",
+   "zh-CN": "数字1",
+   "zh-TW": "數字1"
+  },
+  {
+   "id": "y3_1_122",
+   "scene": "6-가",
+   "kind": "place",
+   "when": "돈을 보낸 판",
+   "ko": "두 달째 되는 날 밤 · 지금 사는 방",
+   "en": "The night the second payment was due · At home",
+   "ja": "二か月目の支払日の夜・今住んでいる部屋",
+   "zh-CN": "第二个月的到账日，夜里 · 现在住的地方",
+   "zh-TW": "第二個月的入帳日，夜裡 · 現在住的地方"
+  },
+  {
+   "id": "y3_1_123",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "돈이 들어오는 날이었다. 자정이 될 때까지 안 들어왔다.",
+   "en": "The money was due that day. Midnight came and it hadn’t.",
+   "ja": "金が入る日だった。真夜中になっても入らなかった。",
+   "zh-CN": "今天是到账的日子。等到半夜，钱也没来。",
+   "zh-TW": "今天是入帳的日子。等到半夜，錢也沒進來。"
+  },
+  {
+   "id": "y3_1_124",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "저녁 일곱 시에 보낸 문자 옆에 숫자 1이 붙어 있었다.",
+   "en": "The little 1 was still beside the message he’d sent at seven. Unread.",
+   "ja": "夜七時に送ったメッセージの横に、数字の1がついたままだった。まだ読まれていなかった。",
+   "zh-CN": "晚上七点发的那条消息，旁边还挂着数字1。对方没看。",
+   "zh-TW": "晚上七點傳的那則訊息，旁邊還掛著數字1。對方還沒看。"
+  },
+  {
+   "id": "y3_1_125",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "‘야 오늘 아니냐’",
+   "en": "‘Hey, wasn’t it today?’",
+   "ja": "『おい、今日じゃなかったっけ』",
+   "zh-CN": "“喂，不是今天吗？”",
+   "zh-TW": "「欸，不是今天嗎？」"
+  },
+  {
+   "id": "y3_1_126",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "열 시에 하나 더 보냈다. ‘바쁘냐’. 숫자는 그대로였다. {name}은 휴대폰을 엎어 놓았다가 뒤집었다. 재혁의 프로필 사진은 새벽 역 앞에서 찍은 그 사진이었다. 둘 다 웃느라 눈이 반쯤 감겨 있었다.",
+   "en": "At ten he sent one more. ‘Busy?’ The number stayed where it was. {name} put his phone face down, then turned it over again. Jaehyuk’s profile picture was the one from outside the station, that early morning. Both of them were laughing so hard their eyes were half shut.",
+   "ja": "十時にもう一つ送った。『忙しいのか』。数字はそのままだった。{name}は携帯を伏せて、また返した。ジェヒョクのプロフィール写真は、あの早朝、駅前で撮った写真だった。二人とも笑いすぎて、目が半分閉じていた。",
+   "zh-CN": "十点又发了一条：“在忙？”数字还在那儿。{name}把手机扣下，又翻过来。宰赫的头像是那天清早在地铁站门口拍的照片。两个人都笑得眼睛眯成了缝。",
+   "zh-TW": "十點又傳了一則：「在忙？」數字還在那裡。{name}把手機蓋下，又翻過來。宰赫的大頭貼是那天清晨在地鐵站門口拍的照片。兩個人都笑到眼睛瞇成了縫。"
+  },
+  {
+   "id": "y3_1_127",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "바쁘겠지. 월말이니까.",
+   "en": "He must be busy. It was the end of the month.",
+   "ja": "忙しいんだろう。月末だから。",
+   "zh-CN": "应该是忙吧。月底嘛。",
+   "zh-TW": "應該是在忙吧。月底嘛。"
+  },
+  {
+   "id": "y3_1_128",
+   "scene": "6-가",
+   "kind": "line",
+   "ko": "지금은 월초였다.",
+   "en": "It was the beginning of the month.",
+   "ja": "今は月初めだった。",
+   "zh-CN": "可现在是月初。",
+   "zh-TW": "可是現在是月初。"
+  },
+  {
+   "id": "y3_1_129",
+   "scene": "6-나",
+   "kind": "title",
+   "when": "보내지 않은 판",
+   "ko": "지워진 글",
+   "en": "A Deleted Post",
+   "ja": "消された書き込み",
+   "zh-CN": "被删的帖子",
+   "zh-TW": "被刪的文章"
+  },
+  {
+   "id": "y3_1_130",
+   "scene": "6-나",
+   "kind": "place",
+   "ko": "두 달 뒤 · 지금 사는 방",
+   "en": "Two months later · At home",
+   "ja": "二か月後・今住んでいる部屋",
+   "zh-CN": "两个月后 · 现在住的地方",
+   "zh-TW": "兩個月後 · 現在住的地方"
+  },
+  {
+   "id": "y3_1_131",
+   "scene": "6-나",
+   "kind": "line",
+   "ko": "재혁과는 가끔 문자를 했다. 고기 약속은 두 번 미뤄졌다. 두 번 다 재혁이 미뤘다. 돈 이야기는 다시 나오지 않았다. 그래서 {name}은 잊어버리려고 했는데, 지워진 글의 제목이 자꾸 생각났다.",
+   "en": "He and Jaehyuk still texted now and then. Barbecue got put off twice. Both times it was Jaehyuk who put it off. Money never came up again. So {name} tried to forget it, but the title of that deleted post kept coming back.",
+   "ja": "ジェヒョクとは時々メッセージをやり取りした。焼肉の約束は二度延びた。二度ともジェヒョクが延ばした。金の話はもう出なかった。だから{name}は忘れようとしたが、消された書き込みのタイトルが何度も頭に浮かんだ。",
+   "zh-CN": "跟宰赫偶尔还发发消息。说好的烤肉推迟了两回，两回都是宰赫推的。钱的事再没提过。{name}也想忘掉，可那个被删的帖子的标题老是冒出来。",
+   "zh-TW": "跟宰赫偶爾還是會傳訊息。約好的烤肉延了兩次，兩次都是宰赫延的。錢的事沒再提過。{name}也想忘掉，可是那篇被刪文章的標題一直冒出來。"
+  },
+  {
+   "id": "y3_1_132",
+   "scene": "7",
+   "kind": "title",
+   "ko": "같은 날",
+   "en": "The Same Day",
+   "ja": "同じ日",
+   "zh-CN": "同一天",
+   "zh-TW": "同一天"
+  },
+  {
+   "id": "y3_1_133",
+   "scene": "7",
+   "kind": "place",
+   "ko": "일요일 오후 · 지금 사는 방",
+   "en": "Sunday afternoon · At home",
+   "ja": "日曜の午後・今住んでいる部屋",
+   "zh-CN": "周日下午 · 现在住的地方",
+   "zh-TW": "週日下午 · 現在住的地方"
+  },
+  {
+   "id": "y3_1_134",
+   "scene": "7",
+   "kind": "line",
+   "ko": "현수가 노트북을 들고 찾아왔다. 문을 두 번 두드렸다. 셔츠 소매를 걷고 있었고 앞머리가 짧아져 있었다. 이제 남의 장부로 먹고사는 사람 같았다.",
+   "en": "Hyunsu came over with his laptop. He knocked twice. His sleeves were rolled up and his bangs were shorter. He looked like someone who kept other people’s books for a living.",
+   "ja": "ヒョンスがノートパソコンを抱えて訪ねてきた。ドアを二度ノックした。シャツの袖をまくり、前髪も短くなっていた。もう人の帳簿で食べている人の顔だった。",
+   "zh-CN": "贤秀抱着笔记本电脑找上门来，敲了两下门。衬衫袖子卷着，刘海也剪短了。看着已经像个靠替人记账吃饭的人了。",
+   "zh-TW": "賢秀抱著筆電找上門來，敲了兩下門。襯衫袖子捲著，瀏海也剪短了。看起來已經像個靠幫人記帳吃飯的人了。"
+  },
+  {
+   "id": "y3_1_135",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“형. 최재혁이라는 사람 알아요?”",
+   "en": "“Hyung, do you know someone named Choi Jaehyuk?”",
+   "ja": "「兄さん、チェ・ジェヒョクって人、知ってます？」",
+   "zh-CN": "“哥，你认识一个叫崔宰赫的人吗？”",
+   "zh-TW": "「哥，你認識一個叫崔宰赫的人嗎？」"
+  },
+  {
+   "id": "y3_1_136",
+   "scene": "7",
+   "kind": "line",
+   "ko": "라면 물을 올리던 {name}이 돌아봤다.",
+   "en": "{name} had been putting water on for ramyeon. He turned around.",
+   "ja": "ラーメンの湯をかけていた{name}が振り返った。",
+   "zh-CN": "{name}正在烧水煮泡面，回过头来。",
+   "zh-TW": "{name}正在燒水煮泡麵，回過頭來。"
+  },
+  {
+   "id": "y3_1_137",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“내 친구야. 군대. 왜?”",
+   "en": "“He’s my friend. From the army. Why?”",
+   "ja": "「俺の友達だよ。軍隊の。なんで？」",
+   "zh-CN": "“我朋友，一起当兵的。怎么了？”",
+   "zh-TW": "「我朋友，一起當兵的。怎麼了？」"
+  },
+  {
+   "id": "y3_1_138",
+   "scene": "7",
+   "kind": "line",
+   "ko": "현수는 안경을 벗었다가 다시 썼다. 말을 고르는 버릇이었다.",
+   "en": "Hyunsu took his glasses off and put them back on. He did that when he was choosing his words.",
+   "ja": "ヒョンスは眼鏡を外して、またかけた。言葉を選ぶ時の癖だった。",
+   "zh-CN": "贤秀摘下眼镜，又戴上。他斟酌怎么开口的时候就会这样。",
+   "zh-TW": "賢秀摘下眼鏡，又戴上。他在想該怎麼開口的時候就會這樣。"
+  },
+  {
+   "id": "y3_1_139",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“신발 가게 할머니가 오셨어요. 형이 상자에 번호 적어 준 분이요. 통장을 봐 달라고요. 들어온다던 게 안 들어온다고.”",
+   "en": "“The lady from the shoe stall came to see me. The one you gave our number to, on the shoebox. She wanted me to look at her bankbook. The money that was supposed to come in had stopped.”",
+   "ja": "「靴屋のおばあさんがいらしたんです。兄さんが箱に番号を書いてあげた人。通帳を見てくれって。入るはずの金が入らないって」",
+   "zh-CN": "“鞋店的老奶奶来找我了。就是你在鞋盒上写了电话给她的那位。她让我帮忙看看存折，说该来的钱没来。”",
+   "zh-TW": "「鞋店的老奶奶來找我了。就是你在鞋盒上寫電話給她的那位。她請我幫忙看存摺，說該進來的錢沒進來。」"
+  },
+  {
+   "id": "y3_1_140",
+   "scene": "7",
+   "kind": "line",
+   "when": "보내지 않은 판",
+   "ko": "“저희가 시장 가게들 장부를 봐 주거든요. 신발 가게 할머니가 통장도 봐 달라고 하셔서요. 들어온다던 게 안 들어온다고. 근데 형 군대 친구 이름이 있어서.”",
+   "en": "“We do the books for some of the market stalls. The lady at the shoe stall asked me to look at her bankbook, too. The money that was supposed to come in had stopped. And your army friend’s name was in there.”",
+   "ja": "「うち、市場の店の帳簿をいくつか見てるんです。靴屋のおばあさんが、通帳も見てくれって。入るはずの金が入らないって。そしたら、兄さんの軍隊の友達の名前があって」",
+   "zh-CN": "“我们给市场里几家店记账。鞋店的老奶奶让我把存折也看一下，说该来的钱没来。结果上面有哥你那个战友的名字。”",
+   "zh-TW": "「我們幫市場裡幾家店記帳。鞋店的老奶奶請我順便看存摺，說該進來的錢沒進來。結果上面有哥你那個當兵的朋友的名字。」"
+  },
+  {
+   "id": "y3_1_141",
+   "scene": "7",
+   "kind": "line",
+   "ko": "현수가 노트북을 돌려서 {name} 쪽으로 밀었다. “소개인이에요. 아는 사람 있으면 좀 물어봐 달라고 하셔서요. 다른 분들 이름은 가렸어요.”",
+   "en": "Hyunsu turned the laptop and slid it toward {name}. “He’s the one who referred her. She asked me to check with anyone who might know him. I covered up everyone else’s name.”",
+   "ja": "ヒョンスはノートパソコンを回して{name}のほうへ押した。「紹介者なんです。知ってる人がいたら聞いてみてほしいって言われて。ほかの方の名前は隠してあります」",
+   "zh-CN": "贤秀把电脑转过来，推到{name}面前。“他是介绍人。老奶奶说，要是有认识他的人，帮她问一声。其他人的名字我都遮掉了。”",
+   "zh-TW": "賢秀把筆電轉過來，推到{name}面前。「他是介紹人。老奶奶說，要是有人認識他，幫她問一聲。其他人的名字我都遮掉了。」"
+  },
+  {
+   "id": "y3_1_142",
+   "scene": "7",
+   "kind": "line",
+   "ko": "화면에 표가 있었다. 들어온 날짜와 나간 날짜가 두 줄로 나란히 있었다.",
+   "en": "There was a table on the screen. Two columns, side by side. The dates money had come in, and the dates it had gone out.",
+   "ja": "画面に表があった。金が入った日と出ていった日が、二列に並んでいた。",
+   "zh-CN": "屏幕上是一张表。两列日期并排着，一列是进账，一列是出账。",
+   "zh-TW": "螢幕上是一張表。兩列日期並排著，一列是進帳，一列是出帳。"
+  },
+  {
+   "id": "y3_1_143",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“여기 보세요. 할머니가 돈을 넣은 날이 12일이잖아요. 다른 분한테 수익금이 나간 날도 12일이에요. 여기도 같은 날. 여기도.” 현수의 손가락이 표를 따라 내려갔다. “번 돈을 주는 게 아니에요. 다음 사람이 넣은 돈을 앞사람한테 주는 거예요.”",
+   "en": "“Look here. The lady put her money in on the twelfth. Somebody else got paid their profit on the twelfth. Same day here, too. And here.” Hyunsu’s finger moved down the table. “They’re not paying out money they earned. They take what the next person puts in and give it to the person before.”",
+   "ja": "「ここ見てください。おばあさんが金を入れたのが12日ですよね。別の人に収益金が出たのも12日。ここも同じ日。ここも」ヒョンスの指が表をたどって下りた。「稼いだ金を配ってるんじゃないんです。次の人が入れた金を、前の人に渡してるんです」",
+   "zh-CN": "“你看这儿。老奶奶是十二号把钱投进去的吧？有人拿到收益也是十二号。这里也是同一天。这里也是。”贤秀的手指顺着表往下移。“他们发的不是赚来的钱。是拿后面的人投的钱，付给前面的人。”",
+   "zh-TW": "「你看這裡。老奶奶是十二號把錢投進去的吧？有人領到收益也是十二號。這裡也是同一天。這裡也是。」賢秀的手指順著表往下移。「他們發的不是賺來的錢。是拿後面的人投的錢，付給前面的人。」"
+  },
+  {
+   "id": "y3_1_145",
+   "scene": "7",
+   "kind": "line",
+   "ko": "물이 끓기 시작했다. 아무도 불을 끄지 않았다.",
+   "en": "The water came to a boil. Neither of them turned it off.",
+   "ja": "湯が沸き始めた。どちらも火を消さなかった。",
+   "zh-CN": "水开了。谁也没去关火。",
+   "zh-TW": "水滾了。誰也沒去關火。"
+  },
+  {
+   "id": "y3_1_147",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“형도 받았어요?”",
+   "en": "“Did they pay you, too, hyung?”",
+   "ja": "「兄さんも、もらったんですか？」",
+   "zh-CN": "“哥，你也收到过钱？”",
+   "zh-TW": "「哥，你也有收到錢？」"
+  },
+  {
+   "id": "y3_1_148",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“…한 번.”",
+   "en": "“…Once.”",
+   "ja": "「……一回だけ」",
+   "zh-CN": "“……一次。”",
+   "zh-TW": "「……一次。」"
+  },
+  {
+   "id": "y3_1_149",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“언제요?”",
+   "en": "“When?”",
+   "ja": "「いつですか？」",
+   "zh-CN": "“什么时候？”",
+   "zh-TW": "「什麼時候？」"
+  },
+  {
+   "id": "y3_1_150",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "날짜를 말했다. 현수가 표를 봤다. 손가락이 한 줄에서 멈췄다. 안경을 벗었다가 다시 썼다.",
+   "en": "He told him the date. Hyunsu looked at the table. His finger stopped on one line. He took his glasses off and put them back on.",
+   "ja": "日付を言った。ヒョンスが表を見た。指が一行の上で止まった。眼鏡を外して、またかけた。",
+   "zh-CN": "他说了日期。贤秀看着表，手指停在其中一行。他摘下眼镜，又戴上。",
+   "zh-TW": "他說了日期。賢秀看著表，手指停在其中一行。他摘下眼鏡，又戴上。"
+  },
+  {
+   "id": "y3_1_151",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“같은 날 넣은 사람이 있네요.” 현수가 말했다. “그 할머니요.”",
+   "en": "“Someone put money in that same day,” Hyunsu said. “It was her.”",
+   "ja": "「同じ日に金を入れた人がいますね」ヒョンスが言った。「あのおばあさんです」",
+   "zh-CN": "“同一天有人投了钱。”贤秀说，“就是那位老奶奶。”",
+   "zh-TW": "「同一天有人投了錢。」賢秀說，「就是那位老奶奶。」"
+  },
+  {
+   "id": "y3_1_152",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "시장 신발 가게. 할머니 얼굴을 기억했다. 할머니 돈을 받아서 할머니 가게에서 신발을 샀다. 2,000원도 깎아 줬다.",
+   "en": "The shoe stall at the market. He remembered her face. He had taken her money and bought shoes with it at her own stall. She had even knocked off 2,000 won.",
+   "ja": "市場の靴屋。おばあさんの顔を覚えていた。おばあさんの金をもらって、おばあさんの店で靴を買ったのだ。2,000ウォンまけてもくれた。",
+   "zh-CN": "市场里的鞋店。他记得老奶奶的脸。他收了她的钱，又拿到她店里买了鞋。她还给他便宜了2,000韩元。",
+   "zh-TW": "市場裡的鞋店。他記得老奶奶的臉。他收了她的錢，又拿到她店裡買了鞋。她還算他便宜2,000韓元。"
+  },
+  {
+   "id": "y3_1_154",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보내지 않은 판",
+   "ko": "{name}은 검색 창에 남아 있던 제목을 떠올렸다. ‘정산 멈추신 분’. 두 달 동안 혼자 알고 있었다.",
+   "en": "{name} thought of the title he had found in the search results. ‘Has anyone else’s payout stopped?’ For two months he had been the only one who knew.",
+   "ja": "{name}は検索結果に残っていたタイトルを思い出した。『精算が止まってる方』。二か月間、一人で知っていた。",
+   "zh-CN": "{name}想起了搜索结果里剩下的那个标题。“有人的结算停了吗？”两个月来，知道的只有他一个人。",
+   "zh-TW": "{name}想起了搜尋結果裡剩下的那個標題。「有人的款項停發了嗎？」兩個月來，知道的只有他一個人。"
+  },
+  {
+   "id": "y3_1_155",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“재혁이가 그럴 리가.”",
+   "en": "“Jaehyuk wouldn’t—”",
+   "ja": "「ジェヒョクがそんなわけ」",
+   "zh-CN": "“宰赫不可能……”",
+   "zh-TW": "「宰赫不可能……」"
+  },
+  {
+   "id": "y3_1_156",
+   "scene": "7",
+   "kind": "line",
+   "ko": "말하다가 {name}은 멈췄다.",
+   "en": "{name} stopped halfway.",
+   "ja": "言いかけて、{name}は止まった。",
+   "zh-CN": "话说到一半，{name}停住了。",
+   "zh-TW": "話說到一半，{name}停住了。"
+  },
+  {
+   "id": "y3_1_157",
+   "scene": "7",
+   "kind": "line",
+   "ko": "고마워 {name}아. 충분해. 잘했어. 부담 갖지 마.",
+   "en": "Thank you, {name}. That’s plenty. You did the right thing. Don’t feel pressured.",
+   "ja": "ありがとう、{name}。十分だ。それでいい。気にしなくていい。",
+   "zh-CN": "谢谢你，{name}。足够了。你做得对。不要有负担。",
+   "zh-TW": "謝謝你，{name}。足夠了。你做得對。不要有壓力。"
+  },
+  {
+   "id": "y3_1_158",
+   "scene": "7",
+   "kind": "line",
+   "ko": "재혁이 욕을 안 했다. 두 달 동안 한 번도. 라운지에서부터였다.",
+   "en": "Jaehyuk hadn’t sworn at him. Not once in two months. Not since the lounge.",
+   "ja": "ジェヒョクが悪態をつかなくなっていた。二か月間、一度も。ラウンジの時からだった。",
+   "zh-CN": "宰赫没骂过他。两个月里一次都没有。从酒廊那天就开始了。",
+   "zh-TW": "宰赫沒罵過他。兩個月裡一次都沒有。從酒廊那天就開始了。"
+  },
+  {
+   "id": "y3_1_160",
+   "scene": "7",
+   "kind": "choice",
+   "ko": "그 자리에서 재혁에게 전화한다",
+   "en": "Call Jaehyuk right now",
+   "ja": "その場でジェヒョクに電話する",
+   "zh-CN": "当场给宰赫打电话",
+   "zh-TW": "當場打電話給宰赫"
+  },
+  {
+   "id": "y3_1_161",
+   "scene": "7",
+   "kind": "line",
+   "ko": "신호가 갔다. 세 번 만에 받았다. 뒤가 시끄러웠다. 안내 방송 소리 같았다.",
+   "en": "It rang. On the third try, he picked up. It was loud behind him. It sounded like an announcement over a speaker.",
+   "ja": "呼び出し音が鳴った。三度目でつながった。後ろがうるさかった。案内放送のようだった。",
+   "zh-CN": "电话通了，打到第三次才有人接。那头很吵，像是在放广播。",
+   "zh-TW": "電話通了，打到第三次才有人接。那頭很吵，像是在放廣播。"
+  },
+  {
+   "id": "y3_1_162",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“재혁아. 나 돈 좀 빼야겠다.”",
+   "en": "“Jaehyuk. I need to take my money out.”",
+   "ja": "「ジェヒョク。金、引き出したいんだけど」",
+   "zh-CN": "“宰赫，我想把钱取出来。”",
+   "zh-TW": "「宰赫，我想把錢拿回來。」"
+  },
+  {
+   "id": "y3_1_162b",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보내지 않은 판",
+   "ko": "“재혁아. 돈 때문에 물어볼 게 있어.”",
+   "en": "“Jaehyuk. There’s some money I need to ask you about.”",
+   "ja": "「ジェヒョク。金のことで聞きたいことがある」",
+   "zh-CN": "“宰赫，我想问你一笔钱的事。”",
+   "zh-TW": "「宰赫，我想問你一筆錢的事。」"
+  },
+  {
+   "id": "y3_1_163",
+   "scene": "7",
+   "kind": "line",
+   "ko": "숨소리만 났다. 그것만으로도 재혁인 줄 알았다.",
+   "en": "All he heard was breathing. That was enough to know it was him.",
+   "ja": "息の音だけがした。それだけで、ジェヒョクだとわかった。",
+   "zh-CN": "那头只有呼吸声。光凭这个，他就知道是宰赫。",
+   "zh-TW": "那頭只有呼吸聲。光憑這個，他就知道是宰赫。"
+  },
+  {
+   "id": "y3_1_164",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "“…오늘 50만 보낼게. 그거밖에 없어. 지금은.”",
+   "en": "“…I’ll send you 500,000 today. That’s all I have. Right now.”",
+   "ja": "「……今日、50万送る。それしかない。今は」",
+   "zh-CN": "“……今天先给你转50万韩元。只有这些了，现在。”",
+   "zh-TW": "「……今天先匯50萬韓元給你。只有這些了，現在。」"
+  },
+  {
+   "id": "y3_1_165",
+   "scene": "7",
+   "kind": "line",
+   "when": "보내지 않은 판",
+   "ko": "“내 돈 말고. 어떤 할머니 돈.” 숨소리가 멎었다.",
+   "en": "“It’s not my money. It’s an old lady’s.” The breathing stopped.",
+   "ja": "「俺の金じゃない。あるおばあさんの金だ」息の音が止まった。",
+   "zh-CN": "“不是我的钱。是一个老奶奶的。”呼吸声停了。",
+   "zh-TW": "「不是我的錢。是一個老奶奶的。」呼吸聲停了。"
+  },
+  {
+   "id": "y3_1_166",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“너 어디야.”",
+   "en": "“Where are you?”",
+   "ja": "「お前、どこにいる」",
+   "zh-CN": "“你在哪儿？”",
+   "zh-TW": "「你在哪裡？」"
+  },
+  {
+   "id": "y3_1_167",
+   "scene": "7",
+   "kind": "line",
+   "ko": "전화가 끊겼다. 다시 걸었을 때는 꺼져 있었다.",
+   "en": "The line went dead. When he called back, the phone was off.",
+   "ja": "電話が切れた。かけ直した時には、電源が切れていた。",
+   "zh-CN": "电话断了。再打过去，已经关机。",
+   "zh-TW": "電話斷了。再打過去，已經關機。"
+  },
+  {
+   "id": "y3_1_168",
+   "scene": "7",
+   "kind": "choice",
+   "ko": "“재혁이는 아닐 거야.”",
+   "en": "“It can’t be Jaehyuk.”",
+   "ja": "「ジェヒョクは違うと思う」",
+   "zh-CN": "“不会是宰赫的。”",
+   "zh-TW": "「不會是宰赫啦。」"
+  },
+  {
+   "id": "y3_1_169",
+   "scene": "7",
+   "kind": "line",
+   "ko": "현수는 반박하지 않았다. 노트북을 천천히 닫았다.",
+   "en": "Hyunsu didn’t argue. He slowly closed the laptop.",
+   "ja": "ヒョンスは言い返さなかった。ゆっくりノートパソコンを閉じた。",
+   "zh-CN": "贤秀没有反驳，慢慢合上了电脑。",
+   "zh-TW": "賢秀沒有反駁，慢慢闔上了筆電。"
+  },
+  {
+   "id": "y3_1_170",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“형이 그렇게 말할 줄 알았어요.” 현수가 말했다. “그래도 표는 두고 갈게요. 종이로 뽑아 왔어요.”",
+   "en": "“I figured you’d say that,” Hyunsu said. “I’ll leave the table, though. I printed it out.”",
+   "ja": "「兄さんはそう言うと思ってました」ヒョンスが言った。「でも、表は置いていきます。紙に印刷してきたんで」",
+   "zh-CN": "“我就知道哥会这么说。”贤秀说，“表我还是给你留下。我打印出来了。”",
+   "zh-TW": "「我就知道哥會這麼說。」賢秀說，「不過表我還是留給你。我印出來了。」"
+  },
+  {
+   "id": "y3_1_171",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보낸 판",
+   "ko": "현수가 간 뒤에 {name}은 표를 접어서 책 밑에 넣었다. 꺼냈다. 다시 넣었다. 새벽 두 시에 문자 옆의 1을 봤다. 아직 있었다.",
+   "en": "After Hyunsu left, {name} folded the table and put it under a book. He took it out. He put it back. At two in the morning, he checked the 1 beside his message. It was still there.",
+   "ja": "ヒョンスが帰ったあと、{name}は表をたたんで本の下に入れた。取り出した。また入れた。午前二時、メッセージの横の1を見た。まだあった。",
+   "zh-CN": "贤秀走后，{name}把表折起来压在书底下。拿出来，又压回去。凌晨两点，他看了看消息旁边的1。还在。",
+   "zh-TW": "賢秀走後，{name}把表摺起來壓在書底下。拿出來，又壓回去。凌晨兩點，他看了看訊息旁邊的1。還在。"
+  },
+  {
+   "id": "y3_1_171b",
+   "scene": "7",
+   "kind": "line",
+   "when": "돈을 보내지 않은 판",
+   "ko": "현수가 간 뒤에 {name}은 표를 접어서 책 밑에 넣었다. 꺼냈다. 다시 넣었다. 재혁과의 대화창을 열었다가 한 글자도 안 쓰고 닫았다.",
+   "en": "After Hyunsu left, {name} folded the table and put it under a book. He took it out. He put it back. He opened his chat with Jaehyuk and closed it without typing a word.",
+   "ja": "ヒョンスが帰ったあと、{name}は表をたたんで本の下に入れた。取り出した。また入れた。ジェヒョクとのトーク画面を開いて、一文字も打たずに閉じた。",
+   "zh-CN": "贤秀走后，{name}把表折起来压在书底下。拿出来，又压回去。他点开和宰赫的对话框，一个字没打又关上了。",
+   "zh-TW": "賢秀走後，{name}把表摺起來壓在書底下。拿出來，又壓回去。他點開和宰赫的對話框，一個字也沒打又關掉了。"
+  },
+  {
+   "id": "y3_1_172",
+   "scene": "7",
+   "kind": "choice",
+   "ko": "“같이 보자. 처음부터.”",
+   "en": "“Let’s go through it together. From the top.”",
+   "ja": "「一緒に見よう。最初から」",
+   "zh-CN": "“一起看吧。从头看。”",
+   "zh-TW": "「一起看吧。從頭看。」"
+  },
+  {
+   "id": "y3_1_173",
+   "scene": "7",
+   "kind": "line",
+   "ko": "둘은 바닥에 종이를 폈다. 현수가 읽고 {name}이 적었다. 재작년에는 휴대폰으로 영수증 사진을 주고받으며 {name}의 가계부를 맞췄다. 그때는 새벽 한 시가 넘도록 웃으면서 했다. 라면은 불어서 버렸다.",
+   "en": "They spread the pages out on the floor. Hyunsu read and {name} wrote. Two years ago they had sorted out {name}’s own accounts by sending each other pictures of receipts. They’d kept at it past one in the morning, laughing the whole time. The ramyeon went soggy and they threw it out.",
+   "ja": "二人は床に紙を広げた。ヒョンスが読み、{name}が書いた。一昨年は、レシートの写真を送り合って{name}の家計簿を合わせた。あの時は夜中の一時過ぎまで、笑いながらやった。ラーメンはのびてしまって捨てた。",
+   "zh-CN": "两人把纸摊在地上。贤秀念，{name}写。前年他们靠手机互发小票照片，对过{name}的账。那回也弄到凌晨一点多，是一路笑着弄完的。泡面坨了，倒掉了。",
+   "zh-TW": "兩人把紙攤在地上。賢秀念，{name}寫。前年他們靠手機互傳收據照片，對過{name}的帳。那次也弄到凌晨一點多，是一路笑著弄完的。泡麵爛掉了，只好倒掉。"
+  },
+  {
+   "id": "y3_1_174",
+   "scene": "7",
+   "kind": "line",
+   "ko": "할머니가 설명회에서 받아 온 명단이 있었다. 전화 좀 돌려 봐 달라고 맡긴 것이었다. 자정쯤에 표시한 이름이 마흔 개가 넘었다.",
+   "en": "There was a list the old woman had brought home from an information session. She’d asked Hyunsu to try calling some of the people on it. By midnight they had marked more than forty names.",
+   "ja": "おばあさんが説明会でもらってきた名簿があった。少し電話してみてほしいと預かったものだった。真夜中になる頃には、印をつけた名前が四十を超えていた。",
+   "zh-CN": "有一份名单，是老奶奶从说明会上带回来的，托贤秀帮忙打电话问问。到了半夜，标出来的名字超过了四十个。",
+   "zh-TW": "有一份名單，是老奶奶從說明會上帶回來的，拜託賢秀幫忙打電話問問。到了半夜，標出來的名字超過了四十個。"
+  },
+  {
+   "id": "y3_1_175",
+   "scene": "7",
+   "kind": "line",
+   "ko": "“이분도 최 씨 소개네요. 넣은 돈이 제일 커요.” 현수가 말했다. “누구지?”",
+   "en": "“This one was referred by Mr. Choi, too. She put in the most of anybody.” Hyunsu looked at the page. “Who is she?”",
+   "ja": "「この人もチェさんの紹介ですね。入れた額がいちばん大きい」ヒョンスが言った。「誰だろう」",
+   "zh-CN": "“这位也是崔先生介绍的。投的钱最多。”贤秀说，“这是谁啊？”",
+   "zh-TW": "「這位也是崔先生介紹的。投的錢最多。」賢秀說，「這是誰啊？」"
+  },
+  {
+   "id": "y3_1_176",
+   "scene": "7",
+   "kind": "line",
+   "ko": "대답하지 못했다. 재혁의 어머니 이름을 처음 알았다.",
+   "en": "He couldn’t answer. It was the first time he had seen Jaehyuk’s mother’s name.",
+   "ja": "答えられなかった。ジェヒョクの母親の名前を、初めて知った。",
+   "zh-CN": "他答不上来。这才头一次知道宰赫母亲的名字。",
+   "zh-TW": "他答不上來。這才第一次知道宰赫母親的名字。"
+  }
+ ]
+}

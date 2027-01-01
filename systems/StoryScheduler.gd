@@ -20,6 +20,8 @@ const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 # FullStoryFlow expands this first ID into the same ordered chain at entry.
 static func quiet_week_source() -> String:
 	var roots := []
+	var late := preload("res://systems/LateStory.gd").due()
+	if late != "": return late
 	var last_coin := preload("res://systems/LastCoin.gd").due()
 	if last_coin != "": return last_coin
 	var first_day := preload("res://systems/FirstDay.gd").due()
@@ -75,7 +77,7 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 				continue
 		if not selected.is_empty() and (order > best_order or (order == best_order and row.priority >= best)):
 			continue
-		if preload("res://systems/GuarantorStory.gd").retired(row.id,flags):
+		if preload("res://systems/LateStory.gd").retired(row.id) or preload("res://systems/GuarantorStory.gd").retired(row.id,flags):
 			continue
 		if row.id == VISITS.CALL and not row.when.has("first_arrival") and ARRIVAL.reserved(row.id,week):
 			continue

@@ -1,0 +1,50 @@
+{
+ "arc_y5_property_deposit_guarantee_return": {
+  "/title": {
+   "ko": "계약금을 낸 뒤의 보증 서류",
+   "en": "The Guarantee, After the Deposit",
+   "ja": "手付金を払ったあとの保証書類",
+   "zh-CN": "付完定金后的担保文件",
+   "zh-TW": "付完訂金後的保證文件"
+  },
+  "/description": {
+   "ko": "계약금을 보낸 지 3주가 지난 밤이었다. 책상 위에는 계약서 사본과 재혁의 보증 서류가 나란히 놓였다. 등기까지 남은 날짜가 달력에 손가락 두 마디만큼 있었다.\n\n재혁의 보증 건은 그때 정한 그대로였다. 바뀐 것은 {name}의 계좌에서 2억 5,800만원이 빠져나갔다는 사실 하나였다. 대화창에는 재혁의 마지막 말풍선이 그대로 있었다.",
+   "en": "Three weeks had passed since the deposit went out. That night, the contract copy lay on the desk beside Jaehyuk's guarantee papers. On the calendar, registration day was two finger-widths away.\n\nJaehyuk's guarantee stood exactly as it had been settled. The only thing that had changed was that 258 million won had left {name}'s account. Jaehyuk's last message still sat at the bottom of the chat.",
+   "ja": "手付金を送って3週間が過ぎた夜だった。机の上には契約書の写しとジェヒョクの保証書類が並んでいた。カレンダーの上で、登記の日まで指二本分の距離があった。\n\nジェヒョクの保証の件は、あのとき決めたとおりだった。変わったのは、{name}の口座から2億5,800万ウォンが出ていったことだけだった。トークルームには、ジェヒョクの最後の吹き出しがそのまま残っていた。",
+   "zh-CN": "转出定金已经过去3周。这天晚上，桌上并排放着合同副本和宰赫的担保文件。日历上，离登记那天还有两根手指宽的距离。\n\n宰赫的担保一事，还是当时定下的样子。唯一变了的，是{name}的账户里少了2亿5,800万韩元。聊天窗口里，宰赫最后那条消息还停在原处。",
+   "zh-TW": "轉出訂金已經過了3週。這天晚上，桌上並排放著合約副本和宰赫的保證文件。日曆上，離登記那天還有兩根手指寬的距離。\n\n宰赫的保證一事，還是當時說定的樣子。唯一變了的，是{name}的帳戶裡少了2億5,800萬韓元。聊天視窗裡，宰赫最後那則訊息還停在原處。"
+  },
+  "/choices/0/text": {
+   "ko": "재혁에게, 집 계약금은 냈고 네 보증 건은 그대로라고 한 줄 남긴다",
+   "en": "Tell Jaehyuk in one line: the deposit is paid, and your guarantee stands as it was",
+   "ja": "ジェヒョクに、家の手付金は払った、お前の保証の件はそのままだと一行送る",
+   "zh-CN": "给宰赫发一句：房子的定金付了，你的担保照旧",
+   "zh-TW": "傳一句給宰赫：房子的訂金付了，你的保證照舊"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 썼다. “집 계약금은 내 이름으로 냈어. 네 보증 건은 그때 말한 그대로야.” 더 보태지 않고 전송을 눌렀다.\n\n말풍선 옆에 시각이 찍혔다. {name}은 재혁의 서류를 계약서 사본과 다른 파일에 넣었다. 두 장이 같은 클립에 끼는 일은 없을 것이었다.",
+   "en": "{name} typed: “I paid the deposit in my name. Your guarantee is exactly as I said back then.” He added nothing and pressed send.\n\nThe time appeared beside the bubble. {name} filed Jaehyuk's papers apart from the contract copy. The two would never share a clip.",
+   "ja": "{name}は打った。「家の手付金は俺の名前で払った。お前の保証の件は、あのとき言ったとおりだ」それ以上は足さずに送信を押した。\n\n吹き出しの横に時刻が刻まれた。{name}はジェヒョクの書類を契約書の写しとは別のファイルに入れた。二枚が同じクリップに挟まれることはないだろう。",
+   "zh-CN": "{name}打下：“房子的定金，我用自己的名字付了。你的担保，还是我当时说的那样。”没再多加一个字，按下发送。\n\n气泡旁显示出时间。{name}把宰赫的文件放进另一个文件夹，和合同副本分开。这两张纸不会再夹进同一个夹子。",
+   "zh-TW": "{name}打下：「房子的訂金，我用自己的名字付了。你的保證，還是我當時說的那樣。」沒再多加一個字，按下傳送。\n\n泡泡旁顯示出時間。{name}把宰赫的文件放進另一個資料夾，和合約副本分開。這兩張紙不會再夾進同一個夾子。"
+  }
+ },
+ "arc_y5_property_deposit_father_alive": {
+  "/description": {
+   "ko": "등기 전날인 일요일 밤이었다. 계약서 사본 옆에 아버지의 오래된 보증 사본이 놓였다. 받침 하나가 희미한 아버지 이름 옆으로, 계약하던 날 찍힌 ‘계약금 수령’ 도장이 보였다.\n\n돈은 이미 움직였다. 내일 잔금이 맞으면 등기가 나고, 맞지 않으면 계약금은 돌아오지 않는다. {name}은 휴대폰에서 아버지 연락처를 열었다. 화면이 어두워지자 엄지로 한 번 짚었다.",
+   "en": "It was Sunday night, the night before registration. Dad's old guarantee copy lay beside the contract copy. Next to his name, one letter faded, he could see the “Deposit received” stamp from the day of the contract.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. {name} opened Dad's contact on his phone. When the screen dimmed, he touched it once with his thumb.",
+   "ja": "登記の前日、日曜の夜だった。契約書の写しの横に、父の古い保証書の写しが置かれていた。パッチムが一つかすれた父の名前の隣に、契約の日に押された「手付金受領」の印が見えた。\n\n金はもう動いた。明日、残金がそろえば登記が下りる。そろわなければ手付金は戻らない。{name}はスマホで父の連絡先を開いた。画面が暗くなると、親指で一度触れた。",
+   "zh-CN": "登记前一天，星期日晚上。合同副本旁边放着父亲那份旧担保书的副本。父亲名字里有一笔已经模糊，旁边看得见签约那天盖下的“定金已收”的章。\n\n钱已经动了。明天尾款凑齐就能登记，凑不齐定金就回不来。{name}在手机上打开父亲的联系人。屏幕暗下去，他用拇指点了一下。",
+   "zh-TW": "登記前一天，星期日晚上。合約副本旁邊放著父親那份舊保證書的副本。父親名字裡有一筆已經模糊，旁邊看得見簽約那天蓋下的「訂金已收」的章。\n\n錢已經動了。明天尾款湊齊就能登記，湊不齊訂金就回不來。{name}在手機上打開父親的聯絡人。螢幕暗下去，他用拇指點了一下。"
+  }
+ },
+ "arc_y5_property_deposit_father_passed": {
+  "/description": {
+   "ko": "등기 전날인 일요일 밤이었다. 수첩 옆에 아버지의 보증 사본과 계약하던 날 받은 계약금 영수증이 놓였다. 접힌 약봉지가 사본 귀퉁이를 덮었다. 맞은편 의자는 비어 있었다.\n\n돈은 이미 움직였다. 내일 잔금이 맞으면 등기가 나고, 맞지 않으면 계약금은 돌아오지 않는다. 약봉지를 조금 밀자 아버지 이름이 끝까지 보였다.",
+   "en": "It was Sunday night, the night before registration. Beside the notebook lay Dad's guarantee copy and the deposit receipt from the day of the contract. A folded medicine packet covered one corner of the copy. The chair across from him was empty.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. When he nudged the packet aside, Dad's name showed in full.",
+   "ja": "登記の前日、日曜の夜だった。手帳の横に、父の保証書の写しと、契約の日に受け取った手付金の領収書が置かれていた。折りたたんだ薬袋が写しの角を覆っていた。向かいの椅子は空いていた。\n\n金はもう動いた。明日、残金がそろえば登記が下りる。そろわなければ手付金は戻らない。薬袋を少しずらすと、父の名前が最後まで見えた。",
+   "zh-CN": "登记前一天，星期日晚上。笔记本旁放着父亲的担保书副本和签约那天拿到的定金收据。折起来的药袋盖住了副本的一角。对面的椅子空着。\n\n钱已经动了。明天尾款凑齐就能登记，凑不齐定金就回不来。把药袋稍稍推开，父亲的名字完整地露了出来。",
+   "zh-TW": "登記前一天，星期日晚上。筆記本旁放著父親的保證書副本和簽約那天拿到的訂金收據。摺起來的藥袋蓋住了副本的一角。對面的椅子空著。\n\n錢已經動了。明天尾款湊齊就能登記，湊不齊訂金就回不來。把藥袋稍稍推開，父親的名字完整地露了出來。"
+  }
+ }
+}

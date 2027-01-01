@@ -1,0 +1,12 @@
+[
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "I chose the deal even after I heard that Father had died.",
+  "after": "He heard that his father had died, and still chose the deal that day."
+ },
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "I took the train to Changwon after I heard that Father had died.",
+  "after": "He took the train to Changwon after he heard that his father had died."
+ }
+]

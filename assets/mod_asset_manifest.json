@@ -618,6 +618,14 @@
     {
       "kind": "background",
       "ids": [
+        "hill_house_night"
+      ],
+      "relative_path": "backgrounds/hill_house_night.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "holdem_club"
       ],
       "relative_path": "backgrounds/holdem_club_interior.png",

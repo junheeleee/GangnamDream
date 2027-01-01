@@ -1,0 +1,962 @@
+{
+ "amb_guarantee_00": {
+  "/description_memory_if_known/last_payment_endured": {
+   "ko": "집안 빚을 마지막으로 갚던 날, 창구 직원이 보증은 아무나 서는 게 아니라고 했다. 그때 {name}은 고개만 숙였다.",
+   "en": "On the day he made the last payment on the family's debt, the clerk told him that not just anyone should sign as a guarantor. {name} had only lowered his head.",
+   "ja": "家の借金を返し終えた日、窓口の職員に、保証人は誰でもなるものじゃないと言われた。あのとき{name}は、ただ頭を下げただけだった。",
+   "zh-CN": "还清家里债务的那天，柜台职员说，担保不是谁都能做的。当时{name}只是低下了头。",
+   "zh-TW": "還清家裡債務的那天，行員說，擔保不是誰都能做的。當時{name}只是低下了頭。"
+  },
+  "/description_memory_if_known/last_payment_spoke": {
+   "ko": "집안 빚을 마지막으로 갚던 날, 창구 직원이 보증은 아무나 서는 게 아니라고 했다. {name}은 “말씀이 지나치시네요”라고 받아쳤지만, 틀린 말은 아니었다.",
+   "en": "On the day he made the last payment on the family's debt, the clerk told him that not just anyone should sign as a guarantor. {name} had snapped back, \"That's uncalled for.\" But the clerk hadn't been wrong.",
+   "ja": "家の借金を返し終えた日、窓口の職員に、保証人は誰でもなるものじゃないと言われた。{name}は「言いすぎじゃないですか」と言い返したが、間違ったことは言われていなかった。",
+   "zh-CN": "还清家里债务的那天，柜台职员说，担保不是谁都能做的。{name}顶了一句“您这话过分了”，可那话其实没说错。",
+   "zh-TW": "還清家裡債務的那天，行員說，擔保不是誰都能做的。{name}頂了一句「您這話過分了」，可那話其實沒說錯。"
+  },
+  "/description_memory_if_known/last_payment_smiled": {
+   "ko": "집안 빚을 마지막으로 갚던 날, 창구 직원이 보증은 아무나 서는 게 아니라고 했다. {name}은 웃으며 넘겼지만 그 말은 지금까지 잊히지 않았다.",
+   "en": "On the day he made the last payment on the family's debt, the clerk told him that not just anyone should sign as a guarantor. {name} had smiled and let it go, but he had never forgotten it.",
+   "ja": "家の借金を返し終えた日、窓口の職員に、保証人は誰でもなるものじゃないと言われた。{name}は笑って流したが、その言葉は今も忘れられなかった。",
+   "zh-CN": "还清家里债务的那天，柜台职员说，担保不是谁都能做的。{name}当时笑着带过去了，可那句话他到现在都没忘。",
+   "zh-TW": "還清家裡債務的那天，行員說，擔保不是誰都能做的。{name}當時笑著帶過去了，可那句話他到現在都沒忘。"
+  }
+ },
+ "arc_34_money_attracts_money": {
+  "/description_memory_if_known/m3_ledger_reasons_named": {
+   "ko": "첫해 3월에 {name}은 돈을 쓴 이유를 금액 옆에 적어 뒀다. ‘늦게 끝남’, ‘끼니를 거름’. 그 메모 덕분에 그 돈을 왜 썼는지 지금 봐도 바로 알 수 있었다.",
+   "en": "In March of the first year, {name} had written the reason beside each amount he spent. 'Finished late.' 'Skipped a meal.' Thanks to those notes, he could still tell at a glance why he had spent the money.",
+   "ja": "一年目の3月、{name}は使ったお金の横に理由を書いておいた。「遅く終わった」「食事を抜いた」。そのメモのおかげで、何に使ったお金なのか、今見てもすぐに分かった。",
+   "zh-CN": "第一年3月，{name}在每笔支出旁边写了花钱的原因。“下班晚”、“少吃了一顿”。多亏了那些字，现在一看还知道钱为什么花的。",
+   "zh-TW": "第一年3月，{name}在每筆支出旁邊寫了花錢的原因。「下班晚」、「少吃了一頓」。多虧了那些字，現在一看還知道錢為什麼花的。"
+  },
+  "/description_memory_if_known/m3_ledger_totals_only": {
+   "ko": "첫해 3월에 {name}은 합계만 맞추고 돈을 쓴 이유는 적지 않았다. 지금 다시 보니 왜 썼는지 기억나지 않는 돈이 여러 줄 있었다.",
+   "en": "In March of the first year, {name} had only checked the total and hadn't written down why he spent the money. Looking at it again now, there were several lines he couldn't remember the reason for.",
+   "ja": "一年目の3月、{name}は合計だけを合わせて、使った理由は書かなかった。今見返すと、何に使ったのか思い出せない行がいくつもあった。",
+   "zh-CN": "第一年3月，{name}只对了总数，没写花钱的原因。现在再看，有好几笔已经想不起为什么花的了。",
+   "zh-TW": "第一年3月，{name}只對了總數，沒寫花錢的原因。現在再看，有好幾筆已經想不起為什麼花的了。"
+  }
+ },
+ "arc_y4_three_promises": {
+  "/description_memory_if_known/never_stop": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 계획을 바꾸지 않고 밀고 가기로 했다. 하지만 오늘은 아무리 밀어붙여도 세 곳에 다 갈 수는 없었다.",
+   "en": "In the third year, standing at the crosswalk, {name} had decided to push ahead without changing his plan. But no matter how hard he pushed today, he couldn't be in all three places.",
+   "ja": "三年目、横断歩道の前で{name}は、計画を変えずに押し通すと決めた。だが今日は、どんなに無理をしても三つ全部には行けなかった。",
+   "zh-CN": "第三年，站在人行横道前，{name}决定不改计划，一直往前。可今天再怎么拼，也去不了三个地方。",
+   "zh-TW": "第三年，站在斑馬線前，{name}決定不改計劃，一直往前。可今天再怎麼拼，也去不了三個地方。"
+  },
+  "/description_memory_if_known/pivoted_to_safe": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 계획에서 무리한 부분을 지웠다. 오늘도 세 약속을 다 지키려고 하면 무리였다.",
+   "en": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
+   "ja": "三年目、横断歩道の前で{name}は、計画の中の無理な部分を消した。今日も、三つの約束を全部守ろうとするのは無理だった。",
+   "zh-CN": "第三年，站在人行横道前，{name}划掉了计划里太勉强的部分。今天也一样，三个约都想赴就太勉强了。",
+   "zh-TW": "第三年，站在斑馬線前，{name}畫掉了計劃裡太勉強的部分。今天也一樣，三個約都想赴就太勉強了。"
+  },
+  "/description_memory_if_known/plays_hand": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 지금 가진 돈과 기술, 연락할 사람을 메모지에 적어 지갑에 넣었다. 그런데 오늘 모자란 건 돈도 사람도 아니라 시간이었다.",
+   "en": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time.",
+   "ja": "三年目、横断歩道の前で{name}は、今あるお金と技術、連絡できる人をメモに書いて財布に入れた。だが今日足りないのは、お金でも人でもなく、時間だった。",
+   "zh-CN": "第三年，站在人行横道前，{name}把手头的钱、会的手艺和能联系的人写在便条上，放进了钱包。可今天缺的不是钱，也不是人，是时间。",
+   "zh-TW": "第三年，站在斑馬線前，{name}把手頭的錢、會的手藝和能聯絡的人寫在便條上，放進了皮夾。可今天缺的不是錢，也不是人，是時間。"
+  }
+ },
+ "arc_y4_three_promises_deal_only": {
+  "/description_memory_if_known/never_stop": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 계획을 바꾸지 않고 밀고 가기로 했다. 하지만 오늘은 아무리 밀어붙여도 세 곳에 다 갈 수는 없었다.",
+   "en": "In the third year, standing at the crosswalk, {name} had decided to push ahead without changing his plan. But no matter how hard he pushed today, he couldn't be in all three places.",
+   "ja": "三年目、横断歩道の前で{name}は、計画を変えずに押し通すと決めた。だが今日は、どんなに無理をしても三つ全部には行けなかった。",
+   "zh-CN": "第三年，站在人行横道前，{name}决定不改计划，一直往前。可今天再怎么拼，也去不了三个地方。",
+   "zh-TW": "第三年，站在斑馬線前，{name}決定不改計劃，一直往前。可今天再怎麼拼，也去不了三個地方。"
+  },
+  "/description_memory_if_known/pivoted_to_safe": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 계획에서 무리한 부분을 지웠다. 오늘도 세 약속을 다 지키려고 하면 무리였다.",
+   "en": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
+   "ja": "三年目、横断歩道の前で{name}は、計画の中の無理な部分を消した。今日も、三つの約束を全部守ろうとするのは無理だった。",
+   "zh-CN": "第三年，站在人行横道前，{name}划掉了计划里太勉强的部分。今天也一样，三个约都想赴就太勉强了。",
+   "zh-TW": "第三年，站在斑馬線前，{name}畫掉了計劃裡太勉強的部分。今天也一樣，三個約都想赴就太勉強了。"
+  },
+  "/description_memory_if_known/plays_hand": {
+   "ko": "3년 차에 횡단보도 앞에서 {name}은 지금 가진 돈과 기술, 연락할 사람을 메모지에 적어 지갑에 넣었다. 그런데 오늘 모자란 건 돈도 사람도 아니라 시간이었다.",
+   "en": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time.",
+   "ja": "三年目、横断歩道の前で{name}は、今あるお金と技術、連絡できる人をメモに書いて財布に入れた。だが今日足りないのは、お金でも人でもなく、時間だった。",
+   "zh-CN": "第三年，站在人行横道前，{name}把手头的钱、会的手艺和能联系的人写在便条上，放进了钱包。可今天缺的不是钱，也不是人，是时间。",
+   "zh-TW": "第三年，站在斑馬線前，{name}把手頭的錢、會的手藝和能聯絡的人寫在便條上，放進了皮夾。可今天缺的不是錢，也不是人，是時間。"
+  }
+ },
+ "arc_y4_body_witness": {
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": {
+   "ko": "얼마 전 {name}은 못 했던 아버지 약 확인 전화를 화요일로 다시 잡았다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
+   "ja": "少し前、{name}はかけられなかった父の薬の確認の電話を、火曜日に決め直した。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}没打成确认父亲用药的电话，重新约到了星期二。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}沒打成確認父親用藥的電話，重新約到了星期二。這次，輪到他自己的身體出了問題。"
+  },
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": {
+   "ko": "얼마 전 {name}은 못 간 약속을 다시 잡고, 이동 시간까지 달력에 적어 뒀다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
+   "ja": "少し前、{name}は行けなかった約束の日を決め直し、移動時間までカレンダーに書いておいた。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}重新约了那次没去成的见面，连路上所需的时间都记在了日历上。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}重新約了那次沒去成的見面，連路程所需的時間都記在了行事曆上。這次，輪到他自己的身體出了問題。"
+  },
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": {
+   "ko": "얼마 전 {name}은 놓친 계약서 검토를 수요일 여섯 시로 다시 잡았다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had missed a contract review and rescheduled it for six o'clock on Wednesday. This time it was his own body that had given out.",
+   "ja": "少し前、{name}は逃した契約書の確認を、水曜日の六時に決め直した。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}错过了看合同的时间，重新约到了星期三六点。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}錯過了看合約的時間，重新約到了星期三六點。這次，輪到他自己的身體出了問題。"
+  }
+ },
+ "arc_y4_body_witness_hyunsu": {
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": {
+   "ko": "얼마 전 {name}은 놓친 계약서 검토를 수요일 여섯 시로 다시 잡았다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had missed a contract review and rescheduled it for six o'clock on Wednesday. This time it was his own body that had given out.",
+   "ja": "少し前、{name}は逃した契約書の確認を、水曜日の六時に決め直した。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}错过了看合同的时间，重新约到了星期三六点。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}錯過了看合約的時間，重新約到了星期三六點。這次，輪到他自己的身體出了問題。"
+  },
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": {
+   "ko": "얼마 전 {name}은 못 했던 아버지 약 확인 전화를 화요일로 다시 잡았다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
+   "ja": "少し前、{name}はかけられなかった父の薬の確認の電話を、火曜日に決め直した。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}没打成确认父亲用药的电话，重新约到了星期二。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}沒打成確認父親用藥的電話，重新約到了星期二。這次，輪到他自己的身體出了問題。"
+  },
+  "/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": {
+   "ko": "얼마 전 {name}은 못 간 약속을 다시 잡고, 이동 시간까지 달력에 적어 뒀다. 이번에는 자기 몸이 탈이 났다.",
+   "en": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
+   "ja": "少し前、{name}は行けなかった約束の日を決め直し、移動時間までカレンダーに書いておいた。今度は自分の体がおかしくなった。",
+   "zh-CN": "不久前，{name}重新约了那次没去成的见面，连路上所需的时间都记在了日历上。这次，轮到他自己的身体出了问题。",
+   "zh-TW": "不久前，{name}重新約了那次沒去成的見面，連路程所需的時間都記在了行事曆上。這次，輪到他自己的身體出了問題。"
+  }
+ },
+ "arc_y4_borrowed_name_self": {
+  "/description_memory_if_known/arc_y4_family_no_partner": {
+   "ko": "지난번 가족 저녁 자리에도 {name}은 같이 갈 연인이 없었다. 지금도 여기에 이름을 넣어 달라고 부탁할 사람은 없었다.",
+   "en": "For the last family dinner, too, {name} had no partner to bring along. There was still no one he could ask to put a name here.",
+   "ja": "この前の家族の夕食のときも、{name}には一緒に行く恋人がいなかった。今も、ここに名前を入れてほしいと頼める人はいなかった。",
+   "zh-CN": "上次家里约好吃晚饭时，{name}也没有能一起去的恋人。现在，他还是没有能开口请来在这里写名字的人。",
+   "zh-TW": "上次家裡約好吃晚飯時，{name}也沒有能一起去的戀人。現在，他還是沒有能開口請來在這裡寫名字的人。"
+  }
+ },
+ "arc_y4_bill_night": {
+  "/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
+   "ko": "얼마 전 {name}은 다른 사람 이름을 빌리지 않고 자기 이름으로만 대출을 신청했다. 금액도 혼자 갚을 수 있는 만큼으로 낮췄다.",
+   "en": "Not long ago, {name} had applied for the loan in his own name only, without borrowing anyone else's. He had lowered the amount to what he could pay back alone.",
+   "ja": "少し前、{name}はほかの人の名前を借りず、自分の名前だけでローンを申し込んだ。金額も、一人で返せる分まで下げた。",
+   "zh-CN": "不久前，{name}没有借别人的名字，只用自己的名字申请了贷款。金额也降到了自己一个人还得起的程度。",
+   "zh-TW": "不久前，{name}沒有借別人的名字，只用自己的名字申請了貸款。金額也降到了自己一個人還得起的程度。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_partner_review_only": {
+   "ko": "얼마 전 {name}은 상대에게 계약서 사본만 보여 줬다. 이름을 넣어 달라거나 서명해 달라고는 하지 않았다.",
+   "en": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+   "ja": "少し前、{name}は相手に契約書の写しを見せただけだった。名前を入れてほしいとも、署名してほしいとも言わなかった。",
+   "zh-CN": "不久前，{name}只给对方看了合同的复印件，没有请对方写名字，也没有请对方签字。",
+   "zh-TW": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_withdrew_request": {
+   "ko": "얼마 전 {name}은 이름을 빌려 달라던 부탁을 거둬들였다. 그 계약은 그날로 없던 일이 됐다.",
+   "en": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+   "ja": "少し前、{name}は名前を貸してほしいという頼みを取り下げた。その契約は、その日でなかったことになった。",
+   "zh-CN": "不久前，{name}收回了借用别人名字的请求。那份合同当天就作罢了。",
+   "zh-TW": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
+   "ko": "얼마 전 {name}은 자기 이름만 넣은 조건으로 다시 신청하고 접수번호를 받았다. 승인됐다는 문자는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+   "ja": "少し前、{name}は自分の名前だけを入れた条件で申し込み直し、受付番号を受け取った。承認されたというメッセージはまだ来ていなかった。",
+   "zh-CN": "不久前，{name}改成只写自己名字的条件，重新申请，拿到了受理编号。批准的短信还没来。",
+   "zh-TW": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
+   "ko": "얼마 전 {name}은 누가 얼마를 언제까지 빌려주는지, 무엇을 담보로 잡는지 적힌 서류부터 보내 달라고 했다. 서류는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet.",
+   "ja": "少し前、{name}は、誰がいくらをいつまで貸し、何を担保に取るのかが書かれた書類を先に送ってほしいと頼んだ。書類はまだ来ていなかった。",
+   "zh-CN": "不久前，{name}要求先把文件发来，写清谁借多少钱、借到什么时候、拿什么作担保。文件还没到。",
+   "zh-TW": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
+  }
+ },
+ "arc_y4_bill_night_jiyeon": {
+  "/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
+   "ko": "얼마 전 {name}은 다른 사람 이름을 빌리지 않고 자기 이름으로만 대출을 신청했다. 금액도 혼자 갚을 수 있는 만큼으로 낮췄다.",
+   "en": "Not long ago, {name} had applied for the loan in his own name only, without borrowing anyone else's. He had lowered the amount to what he could pay back alone.",
+   "ja": "少し前、{name}はほかの人の名前を借りず、自分の名前だけでローンを申し込んだ。金額も、一人で返せる分まで下げた。",
+   "zh-CN": "不久前，{name}没有借别人的名字，只用自己的名字申请了贷款。金额也降到了自己一个人还得起的程度。",
+   "zh-TW": "不久前，{name}沒有借別人的名字，只用自己的名字申請了貸款。金額也降到了自己一個人還得起的程度。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_partner_review_only": {
+   "ko": "얼마 전 {name}은 상대에게 계약서 사본만 보여 줬다. 이름을 넣어 달라거나 서명해 달라고는 하지 않았다.",
+   "en": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+   "ja": "少し前、{name}は相手に契約書の写しを見せただけだった。名前を入れてほしいとも、署名してほしいとも言わなかった。",
+   "zh-CN": "不久前，{name}只给对方看了合同的复印件，没有请对方写名字，也没有请对方签字。",
+   "zh-TW": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_withdrew_request": {
+   "ko": "얼마 전 {name}은 이름을 빌려 달라던 부탁을 거둬들였다. 그 계약은 그날로 없던 일이 됐다.",
+   "en": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+   "ja": "少し前、{name}は名前を貸してほしいという頼みを取り下げた。その契約は、その日でなかったことになった。",
+   "zh-CN": "不久前，{name}收回了借用别人名字的请求。那份合同当天就作罢了。",
+   "zh-TW": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
+   "ko": "얼마 전 {name}은 자기 이름만 넣은 조건으로 다시 신청하고 접수번호를 받았다. 승인됐다는 문자는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+   "ja": "少し前、{name}は自分の名前だけを入れた条件で申し込み直し、受付番号を受け取った。承認されたというメッセージはまだ来ていなかった。",
+   "zh-CN": "不久前，{name}改成只写自己名字的条件，重新申请，拿到了受理编号。批准的短信还没来。",
+   "zh-TW": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
+   "ko": "얼마 전 {name}은 누가 얼마를 언제까지 빌려주는지, 무엇을 담보로 잡는지 적힌 서류부터 보내 달라고 했다. 서류는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet.",
+   "ja": "少し前、{name}は、誰がいくらをいつまで貸し、何を担保に取るのかが書かれた書類を先に送ってほしいと頼んだ。書類はまだ来ていなかった。",
+   "zh-CN": "不久前，{name}要求先把文件发来，写清谁借多少钱、借到什么时候、拿什么作担保。文件还没到。",
+   "zh-TW": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
+  }
+ },
+ "arc_y4_bill_night_unattached": {
+  "/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
+   "ko": "얼마 전 {name}은 다른 사람 이름을 빌리지 않고 자기 이름으로만 대출을 신청했다. 금액도 혼자 갚을 수 있는 만큼으로 낮췄다.",
+   "en": "Not long ago, {name} had applied for the loan in his own name only, without borrowing anyone else's. He had lowered the amount to what he could pay back alone.",
+   "ja": "少し前、{name}はほかの人の名前を借りず、自分の名前だけでローンを申し込んだ。金額も、一人で返せる分まで下げた。",
+   "zh-CN": "不久前，{name}没有借别人的名字，只用自己的名字申请了贷款。金额也降到了自己一个人还得起的程度。",
+   "zh-TW": "不久前，{name}沒有借別人的名字，只用自己的名字申請了貸款。金額也降到了自己一個人還得起的程度。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_partner_review_only": {
+   "ko": "얼마 전 {name}은 상대에게 계약서 사본만 보여 줬다. 이름을 넣어 달라거나 서명해 달라고는 하지 않았다.",
+   "en": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+   "ja": "少し前、{name}は相手に契約書の写しを見せただけだった。名前を入れてほしいとも、署名してほしいとも言わなかった。",
+   "zh-CN": "不久前，{name}只给对方看了合同的复印件，没有请对方写名字，也没有请对方签字。",
+   "zh-TW": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_withdrew_request": {
+   "ko": "얼마 전 {name}은 이름을 빌려 달라던 부탁을 거둬들였다. 그 계약은 그날로 없던 일이 됐다.",
+   "en": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+   "ja": "少し前、{name}は名前を貸してほしいという頼みを取り下げた。その契約は、その日でなかったことになった。",
+   "zh-CN": "不久前，{name}收回了借用别人名字的请求。那份合同当天就作罢了。",
+   "zh-TW": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
+   "ko": "얼마 전 {name}은 자기 이름만 넣은 조건으로 다시 신청하고 접수번호를 받았다. 승인됐다는 문자는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+   "ja": "少し前、{name}は自分の名前だけを入れた条件で申し込み直し、受付番号を受け取った。承認されたというメッセージはまだ来ていなかった。",
+   "zh-CN": "不久前，{name}改成只写自己名字的条件，重新申请，拿到了受理编号。批准的短信还没来。",
+   "zh-TW": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。"
+  },
+  "/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
+   "ko": "얼마 전 {name}은 누가 얼마를 언제까지 빌려주는지, 무엇을 담보로 잡는지 적힌 서류부터 보내 달라고 했다. 서류는 아직 오지 않았다.",
+   "en": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet.",
+   "ja": "少し前、{name}は、誰がいくらをいつまで貸し、何を担保に取るのかが書かれた書類を先に送ってほしいと頼んだ。書類はまだ来ていなかった。",
+   "zh-CN": "不久前，{name}要求先把文件发来，写清谁借多少钱、借到什么时候、拿什么作担保。文件还没到。",
+   "zh-TW": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
+  }
+ },
+ "arc_daeun_02_regular": {
+  "/description_memory_if_known/relationship_memory:daeun:daeun_tuesday_checkin_kept": {
+   "ko": "지난 화요일 새벽, {name}은 오겠다고 한 시간에 맞춰 편의점에 왔다. 다은은 그 일을 기억하고 있었다.",
+   "en": "Early last Tuesday, {name} had come to the convenience store at the time he said he would. Daeun remembered that.",
+   "ja": "先週の火曜日の未明、{name}は行くと言った時間どおりにコンビニへ来た。ダウンはそのことを覚えていた。",
+   "zh-CN": "上周二凌晨，{name}在自己说好的时间来了便利店。多恩还记得这件事。",
+   "zh-TW": "上週二凌晨，{name}在自己說好的時間來了便利商店。多恩還記得這件事。"
+  }
+ },
+ "arc_father_06_confession": {
+  "/description_memory_if_known/knee_day_faced": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 거실로 들어가 아버지를 일으켜 세웠다. 그게 누구 때문이었는지는 오늘 처음 들었다.",
+   "en": "On the day his father knelt, {name} had gone into the living room and pulled him to his feet. Today was the first time he heard who had put him there.",
+   "ja": "父がひざまずいた日、{name}は居間に入って父を立たせた。それが誰のせいだったのかは、今日初めて聞いた。",
+   "zh-CN": "父亲下跪那天，{name}走进客厅，把父亲扶了起来。那到底是因为谁，他今天才第一次听说。",
+   "zh-TW": "父親下跪那天，{name}走進客廳，把父親扶了起來。那到底是因為誰，他今天才第一次聽說。"
+  },
+  "/description_memory_if_known/knee_day_froze": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 문 뒤에서 듣기만 했다. 그게 누구 때문이었는지는 오늘 처음 들었다.",
+   "en": "On the day his father knelt, {name} had only stood behind the door and listened. Today was the first time he heard who had put him there.",
+   "ja": "父がひざまずいた日、{name}はドアの後ろで聞いているだけだった。それが誰のせいだったのかは、今日初めて聞いた。",
+   "zh-CN": "父亲下跪那天，{name}只是躲在门后听着。那到底是因为谁，他今天才第一次听说。",
+   "zh-TW": "父親下跪那天，{name}只是躲在門後聽著。那到底是因為誰，他今天才第一次聽說。"
+  },
+  "/description_memory_if_known/knee_day_turned": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 못 본 척하고 집을 나와 버렸다. 그게 누구 때문이었는지는 오늘 처음 들었다.",
+   "en": "On the day his father knelt, {name} had pretended not to see and walked out of the house. Today was the first time he heard who had put him there.",
+   "ja": "父がひざまずいた日、{name}は見なかったふりをして家を出てしまった。それが誰のせいだったのかは、今日初めて聞いた。",
+   "zh-CN": "父亲下跪那天，{name}装作没看见，离开了家。那到底是因为谁，他今天才第一次听说。",
+   "zh-TW": "父親下跪那天，{name}裝作沒看見，離開了家。那到底是因為誰，他今天才第一次聽說。"
+  }
+ },
+ "arc_sangchul_confrontation": {
+  "/description_memory_if_known/knee_day_faced": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 거실로 들어가 아버지를 일으켜 세웠다. 그 아버지에게 박상진을 소개한 사람이 지금 앞에 앉아 있었다.",
+   "en": "On the day his father knelt, {name} had gone into the living room and pulled him to his feet. The man who had introduced his father to Park Sangjin was now sitting across from him.",
+   "ja": "父がひざまずいた日、{name}は居間に入って父を立たせた。その父にパク・サンジンを紹介した人が、今、目の前に座っていた。",
+   "zh-CN": "父亲下跪那天，{name}走进客厅，把父亲扶了起来。把朴相镇介绍给父亲的人，此刻就坐在他对面。",
+   "zh-TW": "父親下跪那天，{name}走進客廳，把父親扶了起來。把朴相鎮介紹給父親的人，此刻就坐在他對面。"
+  },
+  "/description_memory_if_known/knee_day_froze": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 문 뒤에 서 있기만 했다. 오늘은 그렇게 넘어가고 싶지 않았다.",
+   "en": "On the day his father knelt, {name} had only stood behind the door. He didn't want to let it go like that today.",
+   "ja": "父がひざまずいた日、{name}はドアの後ろに立っているだけだった。今日はそうやって済ませたくなかった。",
+   "zh-CN": "父亲下跪那天，{name}只是站在门后。今天，他不想再那样算了。",
+   "zh-TW": "父親下跪那天，{name}只是站在門後。今天，他不想再那樣算了。"
+  },
+  "/description_memory_if_known/knee_day_turned": {
+   "ko": "아버지가 무릎을 꿇던 날, {name}은 못 본 척하고 집을 나와 버렸다. 오늘은 그냥 일어나고 싶지 않았다.",
+   "en": "On the day his father knelt, {name} had pretended not to see and walked out of the house. Today he didn't want to just get up and leave.",
+   "ja": "父がひざまずいた日、{name}は見なかったふりをして家を出てしまった。今日は、このまま席を立ちたくなかった。",
+   "zh-CN": "父亲下跪那天，{name}装作没看见，离开了家。今天，他不想就这么起身走掉。",
+   "zh-TW": "父親下跪那天，{name}裝作沒看見，離開了家。今天，他不想就這麼起身走掉。"
+  }
+ },
+ "arc_final_week": {
+  "/description_memory_if_known/m4_housing_priority_runway": {
+   "ko": "첫해 주거 상담에서 {name}은 이사하고도 버틸 돈은 남기겠다고 했다. 5년이 지난 지금도 돈 쓸 일이 생기면 남는 돈부터 계산했다.",
+   "en": "At the housing consultation in the first year, {name} had said he would keep enough money to get by after moving. Five years later, whenever something came up to spend on, he still worked out first what would be left.",
+   "ja": "一年目の住まいの相談で、{name}は引っ越した後もしのげるお金は残すと言った。5年たった今も、お金を使うことがあれば、まず残る額を計算した。",
+   "zh-CN": "第一年做住房咨询时，{name}说要留出搬家后还能撑下去的钱。五年过去了，每到要花钱的时候，他还是先算会剩多少。",
+   "zh-TW": "第一年做居住諮詢時，{name}說要留出搬家後還能撐下去的錢。五年過去了，每到要花錢的時候，他還是先算會剩多少。"
+  },
+  "/description_memory_if_known/m4_housing_priority_privacy": {
+   "ko": "첫해 주거 상담에서 {name}은 문을 닫고 혼자 있을 수 있는 방을 찾는다고 했다. 그런데 오늘 밤은 혼자 있는 방이 너무 조용했다.",
+   "en": "At the housing consultation in the first year, {name} had said he wanted a room where he could close the door and be alone. But tonight, alone in it, the room was too quiet.",
+   "ja": "一年目の住まいの相談で、{name}はドアを閉めて一人でいられる部屋を探していると言った。だが今夜は、一人でいる部屋が静かすぎた。",
+   "zh-CN": "第一年做住房咨询时，{name}说想找一间能关上门独自待着的房间。可今晚一个人待着，屋里安静得过分。",
+   "zh-TW": "第一年做居住諮詢時，{name}說想找一間能關上門獨自待著的房間。可今晚一個人待著，屋裡安靜得過分。"
+  },
+  "/description_memory_if_known/m4_housing_priority_time": {
+   "ko": "첫해 주거 상담에서 {name}은 길에서 쓰는 시간을 줄이고 싶다고 했다. 이제 남은 시간은 일주일이었다.",
+   "en": "At the housing consultation in the first year, {name} had said he wanted to spend less time on the road. Now he had one week left.",
+   "ja": "一年目の住まいの相談で、{name}は行き帰りにかかる時間を減らしたいと言った。残された時間は、あと一週間だった。",
+   "zh-CN": "第一年做住房咨询时，{name}说想少花点时间在路上。现在，剩下的时间只有一周了。",
+   "zh-TW": "第一年做居住諮詢時，{name}說想少花點時間在路上。現在，剩下的時間只有一週了。"
+  }
+ },
+ "arc_year_one_mark": {
+  "/description_memory_if_known/m4_housing_priority_runway": {
+   "ko": "{name}은 작년 4월 주거 상담 때 받은 종이도 꺼냈다. ‘이사 뒤 쓸 수 있는 현금’에 밑줄이 그어져 있었다. 그때 남기기로 한 돈이 정말 남아 있었는지 거래내역을 보며 확인했다.",
+   "en": "{name} also took out the sheet from last April's housing consultation. 'Usable cash after the move' was underlined. He went through the statement to see whether the money he had meant to keep had really been there.",
+   "ja": "{name}は去年4月の住まいの相談でもらった紙も出した。「引っ越した後に使える現金」に線が引いてあった。あのとき残すと決めたお金が本当に残っていたのか、取引明細を見ながら確かめた。",
+   "zh-CN": "{name}把去年4月住房咨询时拿到的那张纸也找了出来。“搬家后能用的现金”下面划着线。他对着流水看了看，当时说要留的钱到底有没有留下来。",
+   "zh-TW": "{name}把去年4月居住諮詢時拿到的那張紙也找了出來。「搬家後能用的現金」下面划著線。他對著交易明細看了看，當時說要留的錢到底有沒有留下來。"
+  },
+  "/description_memory_if_known/m4_housing_priority_privacy": {
+   "ko": "{name}은 작년 4월 주거 상담 때 받은 종이도 꺼냈다. ‘소리가 어디서 멈추는가’라고 적혀 있었다. 그때는 혼자 있을 수 있는 방을 가장 먼저 찾았다. 거래내역만 봐서는 그런 건 하나도 알 수 없었다.",
+   "en": "{name} also took out the sheet from last April's housing consultation. It said, 'Where does the noise stop?' Back then, a room where he could be alone was the first thing he looked for. The bank statement didn't show any of that.",
+   "ja": "{name}は去年4月の住まいの相談でもらった紙も出した。「音はどこで止まるのか」と書いてあった。あのころは、一人でいられる部屋を真っ先に探していた。取引明細を見ても、そういうことは何も分からなかった。",
+   "zh-CN": "{name}把去年4月住房咨询时拿到的那张纸也找了出来。上面写着“声音在哪里止住”。那时候，他最先找的是能一个人待着的房间。光看流水，这些一点都看不出来。",
+   "zh-TW": "{name}把去年4月居住諮詢時拿到的那張紙也找了出來。上面寫著「聲音在哪裡停住」。那時候，他最先找的是能一個人待著的房間。光看明細，這些一點都看不出來。"
+  },
+  "/description_memory_if_known/m4_housing_priority_time": {
+   "ko": "{name}은 작년 4월 주거 상담 때 받은 종이도 꺼냈다. ‘왕복 시간’ 칸에 숫자가 적혀 있었다. 길에서 얼마나 시간을 썼는지는 거래내역에 나오지 않았다. 두 종이를 나란히 놓고 봤다.",
+   "en": "{name} also took out the sheet from last April's housing consultation. There was a number in the 'round-trip time' box. The bank statement didn't show how much time he had spent on the road. He put the two sheets side by side.",
+   "ja": "{name}は去年4月の住まいの相談でもらった紙も出した。「往復時間」の欄に数字が書いてあった。移動にどれだけ時間を使ったかは、取引明細には載っていなかった。二枚の紙を並べて見た。",
+   "zh-CN": "{name}把去年4月住房咨询时拿到的那张纸也找了出来。“往返时间”一栏里写着数字。路上花了多少时间，流水里是看不到的。他把两张纸并排放着看。",
+   "zh-TW": "{name}把去年4月居住諮詢時拿到的那張紙也找了出來。「往返時間」一欄裡寫著數字。路上花了多少時間，明細裡是看不到的。他把兩張紙並排放著看。"
+  }
+ },
+ "arc_year_three_half": {
+  "/description_memory_if_known/arc_y4_three_promises_seen": {
+   "ko": "지난번 토요일에는 약속 세 개가 한꺼번에 겹쳤다. {name}은 지킨 약속에는 밑줄을 긋고, 못 지킨 약속에는 왜 못 갔는지 적었다.",
+   "en": "On that Saturday, three promises had all landed at once. {name} underlined the ones he had kept, and beside the ones he hadn't, he wrote down why.",
+   "ja": "あの土曜日は、三つの約束が一度に重なった。{name}は守れた約束には線を引き、守れなかった約束には、なぜ行けなかったのかを書いた。",
+   "zh-CN": "那个星期六，三个约撞在了一起。{name}给赴了的约划了线，没赴的，就写上为什么没去成。",
+   "zh-TW": "那個星期六，三個約撞在了一起。{name}給赴了的約畫了線，沒赴的，就寫上為什麼沒去成。"
+  }
+ },
+ "arc_y5_general_name_boundary_exact": {
+  "/description_memory_if_known/chapter5_general_minseo_arrival_0": {
+   "ko": "얼마 전 {name}은 민서에게 ‘이제 좀 알 것 같아요’라고 답했다. 목표를 이룬 다음도 준비해야 한다는 말을 이해할 것 같았다.\n\n중개사가 물었다. “어느 기준으로 다시 볼까요?” 다른 사람 이름을 넣지 않으면 살 수 있는 집이 줄어든다. 그래도 지금 여기서 대답할 수 있는 사람은 {name} 혼자였다.",
+   "en": "Not long ago, {name} had written back to Minseo, \"I think I'm starting to understand.\" He thought he understood what she meant about preparing for what comes after the goal.\n\nThe agent asked, \"What should I go by when I look again?\" Without another name, there would be fewer homes he could buy. Still, {name} was the only one here who could answer.",
+   "ja": "少し前、{name}はミンソに「今なら少し分かる気がします」と返した。目標をかなえた後のことも準備しなければという言葉が、分かる気がした。\n\n仲介業者が尋ねた。「どの条件で見直しましょうか」。ほかの人の名前を入れなければ、買える家は減る。それでも、今ここで答えられるのは{name}一人だった。",
+   "zh-CN": "不久前，{name}回复敏瑞说“现在好像有点懂了”。达成目标之后的事也得准备，这话他好像懂了。\n\n中介问：“那按什么条件重新找？”不写别人的名字，能买的房子就会变少。可现在能在这里回答的，只有{name}自己。",
+   "zh-TW": "不久前，{name}回覆敏瑞說「現在好像有點明白了」。達成目標之後的事也得準備，這話他好像懂了。\n\n房仲問：「那按什麼條件重新找？」不寫別人的名字，能買的房子就會變少。可現在能在這裡回答的，只有{name}自己。"
+  },
+  "/description_memory_if_known/chapter5_general_minseo_arrival_1": {
+   "ko": "얼마 전 {name}은 민서에게 ‘아직 도착 안 했어요’라고 답했다. 그 말대로 아직 산 집은 없었다.\n\n중개사가 물었다. “어느 기준으로 다시 볼까요?” 다른 사람 이름을 넣지 않으면 살 수 있는 집이 줄어든다. 그래도 지금 여기서 대답할 수 있는 사람은 {name} 혼자였다.",
+   "en": "Not long ago, {name} had written back to Minseo, \"I haven't arrived yet.\" It was true. He still hadn't bought a home.\n\nThe agent asked, \"What should I go by when I look again?\" Without another name, there would be fewer homes he could buy. Still, {name} was the only one here who could answer.",
+   "ja": "少し前、{name}はミンソに「まだ着いていません」と返した。その言葉どおり、まだ家は買っていなかった。\n\n仲介業者が尋ねた。「どの条件で見直しましょうか」。ほかの人の名前を入れなければ、買える家は減る。それでも、今ここで答えられるのは{name}一人だった。",
+   "zh-CN": "不久前，{name}回复敏瑞说“还没到呢”。确实，他还没有买下房子。\n\n中介问：“那按什么条件重新找？”不写别人的名字，能买的房子就会变少。可现在能在这里回答的，只有{name}自己。",
+   "zh-TW": "不久前，{name}回覆敏瑞說「我還沒到呢」。確實，他還沒有買下房子。\n\n房仲問：「那按什麼條件重新找？」不寫別人的名字，能買的房子就會變少。可現在能在這裡回答的，只有{name}自己。"
+  }
+ },
+ "arc_y5_general_debt_memory_reconnect": {
+  "/description_memory_if_known/chapter5_general_name_boundary_0": {
+   "ko": "아홉 주 전, {name}은 중개사에게 자기 이름과 자기 돈으로 살 수 있는 집만 다시 봐 달라고 했다. 살 수 있는 집은 줄어들었다.\n\n책상 위에는 녹음 화면을 켠 휴대폰과 접어 둔 확인서 사본이 있었다.",
+   "en": "Nine weeks ago, {name} had asked the agent to look again only at homes he could buy in his own name with his own money. There were fewer of them.\n\nOn the desk were his phone, open to the recording screen, and the folded copy of the confirmation.",
+   "ja": "九週間前、{name}は仲介業者に、自分の名前と自分のお金で買える家だけを見直してほしいと頼んだ。買える家は減った。\n\n机の上には、録音画面を開いた携帯と、折っておいた確認書の写しがあった。",
+   "zh-CN": "九周前，{name}请中介只找用自己的名字、自己的钱能买的房子。能买的房子变少了。\n\n书桌上放着打开录音界面的手机，和折好的确认书复印件。",
+   "zh-TW": "九週前，{name}請房仲只找用自己的名字、自己的錢能買的房子。能買的房子變少了。\n\n書桌上放著打開錄音介面的手機，和摺好的確認書影本。"
+  },
+  "/description_memory_if_known/chapter5_general_name_boundary_1": {
+   "ko": "아홉 주 전, {name}은 중개사에게 다른 사람 이름은 넣지 않겠다고 하고 상담을 끝냈다. 그 뒤로 새로 소개받은 집은 없었다.\n\n책상 위에는 녹음 화면을 켠 휴대폰과 접어 둔 확인서 사본이 있었다.",
+   "en": "Nine weeks ago, {name} had told the agent he wouldn't put anyone else's name down and ended the consultation. No new homes had been offered to him since.\n\nOn the desk were his phone, open to the recording screen, and the folded copy of the confirmation.",
+   "ja": "九週間前、{name}は仲介業者に、ほかの人の名前は入れないと言って相談を終えた。それから新しく紹介された家はなかった。\n\n机の上には、録音画面を開いた携帯と、折っておいた確認書の写しがあった。",
+   "zh-CN": "九周前，{name}告诉中介不会写别人的名字，结束了咨询。那之后，再没有新房子介绍过来。\n\n书桌上放着打开录音界面的手机，和折好的确认书复印件。",
+   "zh-TW": "九週前，{name}告訴房仲不會寫別人的名字，結束了諮詢。那之後，再沒有新房子介紹過來。\n\n書桌上放著打開錄音介面的手機，和摺好的確認書影本。"
+  }
+ },
+ "arc_final_countdown": {
+  "/description_memory_if_known/m3_ledger_reasons_named": {
+   "ko": "첫해 3월에 {name}은 돈을 쓴 이유를 금액 옆에 적어 뒀다. 그 메모를 읽으니 그때 누구와 있었는지도 생각났다.",
+   "en": "In March of the first year, {name} had written the reason beside each amount he spent. Reading those notes, he also remembered who he had been with.",
+   "ja": "一年目の3月、{name}は使ったお金の横に理由を書いておいた。そのメモを読むと、あのとき誰といたのかも思い出した。",
+   "zh-CN": "第一年3月，{name}在每笔支出旁边写了花钱的原因。读着那些字，他也想起了当时和谁在一起。",
+   "zh-TW": "第一年3月，{name}在每筆支出旁邊寫了花錢的原因。讀著那些字，他也想起了當時和誰在一起。"
+  },
+  "/description_memory_if_known/m3_ledger_totals_only": {
+   "ko": "첫해 3월에 {name}은 합계만 맞추고 돈을 쓴 이유는 적지 않았다. 지금 보니 그때 누구와 있었는지 생각나지 않았다.",
+   "en": "In March of the first year, {name} had only checked the total and hadn't written down why he spent the money. Looking at it now, he couldn't remember who he had been with.",
+   "ja": "一年目の3月、{name}は合計だけを合わせて、使った理由は書かなかった。今見ても、あのとき誰といたのか思い出せなかった。",
+   "zh-CN": "第一年3月，{name}只对了总数，没写花钱的原因。现在看着，想不起当时和谁在一起了。",
+   "zh-TW": "第一年3月，{name}只對了總數，沒寫花錢的原因。現在看著，想不起當時和誰在一起了。"
+  }
+ },
+ "arc_father_legacy": {
+  "/description_memory_if_known/chapter5_general_debt_memory_reconnect_0": {
+   "ko": "네 주 전, {name}은 빚을 다 갚은 날짜와 민서에게 했던 대답을 31초짜리 음성메모로 남겼다. 아버지에게는 들려줄 수 없는 메모였다.",
+   "en": "Four weeks ago, {name} had recorded a 31-second voice memo with the date the debt was paid off and the answer he had given Minseo. It was a memo he could never play for his father.",
+   "ja": "四週間前、{name}は借金を返し終えた日付と、ミンソにした返事を、31秒の音声メモに残した。父にはもう聞かせられないメモだった。",
+   "zh-CN": "四周前，{name}把还清债务的日期和给敏瑞的回答录成了一段31秒的语音备忘。这段录音，再也没法放给父亲听了。",
+   "zh-TW": "四週前，{name}把還清債務的日期和給敏瑞的回答錄成了一段31秒的語音備忘。這段錄音，再也沒法放給父親聽了。"
+  },
+  "/description_memory_if_known/chapter5_general_debt_memory_reconnect_1": {
+   "ko": "네 주 전, {name}은 빚을 다 갚았다는 확인서 사본을 들고 카페에 혼자 앉아 있었다. 그날도 맞은편 자리는 비어 있었다.",
+   "en": "Four weeks ago, {name} had sat alone in a café with the copy of the paper saying the debt was paid off. The seat across from him had been empty that day, too.",
+   "ja": "四週間前、{name}は借金を返し終えたという確認書の写しを持って、カフェに一人で座っていた。あの日も、向かいの席は空いていた。",
+   "zh-CN": "四周前，{name}带着债务还清的确认书复印件，一个人坐在咖啡馆里。那天，对面的位子也是空的。",
+   "zh-TW": "四週前，{name}帶著債務還清的確認書影本，一個人坐在咖啡廳裡。那天，對面的位子也是空的。"
+  }
+ },
+ "arc_year1_close": {
+  "/description_memory_if_known/m3_ledger_reasons_named": {
+   "ko": "3월에 {name}은 돈을 쓴 이유를 금액 옆에 적어 뒀다. 그 메모를 읽으니 그날 무슨 일이 있었는지 다시 생각났다.",
+   "en": "In March, {name} had written the reason beside each amount he spent. Reading those notes, he remembered what had happened on those days.",
+   "ja": "3月に、{name}は使ったお金の横に理由を書いておいた。そのメモを読むと、その日に何があったのかをまた思い出した。",
+   "zh-CN": "3月，{name}在每笔支出旁边写了花钱的原因。读着那些字，他又想起了那些天发生的事。",
+   "zh-TW": "3月，{name}在每筆支出旁邊寫了花錢的原因。讀著那些字，他又想起了那些天發生的事。"
+  },
+  "/description_memory_if_known/m3_ledger_totals_only": {
+   "ko": "3월에 {name}은 합계만 맞추고 이유 칸은 비워 뒀다. 지금 보니 무슨 일로 쓴 돈인지 기억나지 않는 줄이 많았다.",
+   "en": "In March, {name} had only checked the total and left the reasons blank. Looking at it now, there were many lines he couldn't remember the reason for.",
+   "ja": "3月に、{name}は合計だけを合わせて、理由の欄は空けたままにした。今見ると、何に使ったお金なのか思い出せない行が多かった。",
+   "zh-CN": "3月，{name}只对了总数，原因那一栏空着。现在一看，有不少笔已经想不起是为什么花的了。",
+   "zh-TW": "3月，{name}只對了總數，原因那一欄空著。現在一看，有不少筆已經想不起是為什麼花的了。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:father_call": {
+   "ko": "6월 마지막 금요일, {name}은 아버지에게 먼저 전화했다. 어디가 아픈지도, 언제 창원에 내려갈지도 정해진 건 없었다. 그래도 다음에 전화할 시간은 적어 뒀다.",
+   "en": "On the last Friday of June, {name} called his father first. He didn't find out what was wrong or settle when he would go down to Changwon. But he did write down when he would call next.",
+   "ja": "6月最後の金曜日、{name}は自分から父に電話をかけた。どこが悪いのかも、いつチャンウォンへ帰るのかも決まらなかった。それでも、次に電話する時間は書いておいた。",
+   "zh-CN": "6月最后一个星期五，{name}主动给父亲打了电话。哪里不舒服没问出来，什么时候回昌原也没定。不过，下次打电话的时间他记了下来。",
+   "zh-TW": "6月最後一個星期五，{name}主動給父親打了電話。哪裡不舒服沒問出來，什麼時候回昌原也沒定。不過，下次打電話的時間他記了下來。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
+   "ko": "6월 마지막 금요일, {name}은 한빛유통에서 처음 맡은 월말 오류표를 17:59, 마감 1분 전에 보냈다. 확인하지 못한 숫자에는 ‘현장 재확인’이라고 적었다.",
+   "en": "On the last Friday of June, {name} sent in his first month-end error sheet at Hanbit Distribution at 17:59, one minute before the deadline. Next to the numbers he couldn't confirm, he wrote \"recheck on site.\"",
+   "ja": "6月最後の金曜日、{name}はハンビッ流通で初めて任された月末のエラー表を、締め切り1分前の17:59に送った。確認できなかった数字には「現場で再確認」と書いた。",
+   "zh-CN": "6月最后一个星期五，{name}在 Hanbit 流通第一次负责月末差错表，17:59、离截止还有1分钟时发了出去。没核实的数字旁边，他写了“现场复核”。",
+   "zh-TW": "6月最後一個星期五，{name}在 Hanbit 流通第一次負責月底差異表，17:59、離截止還有1分鐘時發了出去。沒核實的數字旁邊，他寫了「現場複核」。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:city_work_sample&v2_city_service_result_seen": {
+   "ko": "6월 마지막 금요일, {name}은 도시시설운영단에 지원하면서 작업표를 만들어 냈다. 7월 넷째 주에 면접은 보지 않겠다는 문자가 왔다.",
+   "en": "On the last Friday of June, {name} made a worksheet and sent it in with his application to City Facilities. In the fourth week of July, a text came saying there would be no interview.",
+   "ja": "6月最後の金曜日、{name}は都市施設運営団に応募して、作業表を作って出した。7月の第四週に、面接は行わないというメッセージが来た。",
+   "zh-CN": "6月最后一个星期五，{name}应聘城市设施运营团，做好工作表交了上去。7月第四周，来了短信，说不安排面试。",
+   "zh-TW": "6月最後一個星期五，{name}應徵城市設施營運團，做好工作表交了上去。7月第四週，來了簡訊，說不安排面試。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:city_work_sample": {
+   "ko": "6월 마지막 금요일, {name}은 도시시설운영단에 지원하면서 작업표를 만들어 냈다. 접수됐다는 자동 답장이 왔다.",
+   "en": "On the last Friday of June, {name} made a worksheet and sent it in with his application to City Facilities. An automatic reply said it had been received.",
+   "ja": "6月最後の金曜日、{name}は都市施設運営団に応募して、作業表を作って出した。受け付けたという自動返信が来た。",
+   "zh-CN": "6月最后一个星期五，{name}应聘城市设施运营团，做好工作表交了上去。系统自动回复说已经收到。",
+   "zh-TW": "6月最後一個星期五，{name}應徵城市設施營運團，做好工作表交了上去。系統自動回覆說已經收到。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:daeun_checkin": {
+   "ko": "6월 마지막 금요일, {name}은 다은이 야간 근무하는 시간에 맞춰 편의점에 갔다. 손님이 올 때마다 말이 끊겼다. 그래도 먼저 찾아간 건 {name}이었다.",
+   "en": "On the last Friday of June, {name} went to the store during Daeun's night shift. Every time a customer came in, they had to stop talking. Still, {name} was the one who had gone to see her.",
+   "ja": "6月最後の金曜日、{name}はダウンの夜勤の時間に合わせてコンビニへ行った。客が来るたびに話は途切れた。それでも、先に会いに行ったのは{name}だった。",
+   "zh-CN": "6月最后一个星期五，{name}趁多恩上夜班的时候去了便利店。每来一个客人，话就断一次。不过，主动去找人的是{name}。",
+   "zh-TW": "6月最後一個星期五，{name}趁多恩上夜班的時候去了便利商店。每來一個客人，話就斷一次。不過，主動去找人的是{name}。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
+   "ko": "6월 마지막 금요일, {name}은 재혁에게 이번 주 어떻게 지냈냐고 먼저 물었다. 돈 얘기는 한 번도 안 나왔는데 오후 6시가 넘어서도 대화가 이어졌다.",
+   "en": "On the last Friday of June, {name} messaged Jaehyuk first and asked how his week had been. Money never came up once, and they were still talking after 6 p.m.",
+   "ja": "6月最後の金曜日、{name}は自分からジェヒョクに、今週はどうだったかと聞いた。お金の話は一度も出なかったのに、午後6時を過ぎても会話は続いた。",
+   "zh-CN": "6月最后一个星期五，{name}主动问宰赫这周过得怎么样。钱的事一次都没提，过了下午6点两个人还在聊。",
+   "zh-TW": "6月最後一個星期五，{name}主動問宰赫這週過得怎麼樣。錢的事一次都沒提，過了下午6點兩個人還在聊。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:sangchul_ledger": {
+   "ko": "6월 마지막 금요일, {name}은 상철의 명함을 서랍에 넣어 두고 이번 달에 쓴 돈부터 계산했다. 월세, 식비, 교통비, 휴대폰 요금을 장부 한 장에 다 적었다.",
+   "en": "On the last Friday of June, {name} left Sangchul's card in the drawer and worked out what he had spent that month first. He got rent, food, transit, and the phone bill all onto one page.",
+   "ja": "6月最後の金曜日、{name}はサンチョルの名刺を引き出しに入れたまま、まずその月に使ったお金を計算した。家賃、食費、交通費、携帯代を帳簿の一枚に全部書いた。",
+   "zh-CN": "6月最后一个星期五，{name}把相哲的名片放在抽屉里，先算了这个月花的钱。房租、饭钱、交通费、手机费，全都记在一页账上。",
+   "zh-TW": "6月最後一個星期五，{name}把相哲的名片放在抽屜裡，先算了這個月花的錢。月租、伙食費、交通費、手機費，全都記在一頁帳上。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:urgent_paid_shift": {
+   "ko": "6월 마지막 금요일, {name}은 갑자기 자리가 난 심야 하역 일을 하고 28만원을 받았다. 일이 끝나자 손바닥과 허리가 아팠다.",
+   "en": "On the last Friday of June, {name} took a night loading shift that had suddenly opened up and was paid 280,000 won. When it was over, his palms and lower back hurt.",
+   "ja": "6月最後の金曜日、{name}は急に空きが出た深夜の荷役の仕事をして、28万ウォンを受け取った。終わると、手のひらと腰が痛かった。",
+   "zh-CN": "6月最后一个星期五，{name}接了临时空出来的深夜装卸活，拿到28万韩元。干完活，手掌和腰都疼。",
+   "zh-TW": "6月最後一個星期五，{name}接了臨時空出來的深夜裝卸工作，拿到28萬韓元。做完工作，手掌和腰都疼。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:body_rest": {
+   "ko": "6월 마지막 금요일, {name}은 알람만 맞추고 휴대폰을 엎어 놓았다. 해결된 일은 하나도 없었지만 그날은 그냥 잤다.",
+   "en": "On the last Friday of June, {name} set an alarm and put his phone face down. Nothing had been solved, but that night he just slept.",
+   "ja": "6月最後の金曜日、{name}はアラームだけかけて、携帯を伏せた。解決したことは一つもなかったが、その日はただ眠った。",
+   "zh-CN": "6月最后一个星期五，{name}只设了闹钟，就把手机扣在一边。事情一件都没解决，可那天他直接睡了。",
+   "zh-TW": "6月最後一個星期五，{name}只設了鬧鐘，就把手機扣在一邊。事情一件都沒解決，可那天他直接睡了。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:father_call": {
+   "ko": "그날 아버지에게는 전화하지 못했다. 언제 다시 걸지도 정하지 못했다.",
+   "en": "He didn't get to call his father that day. He didn't decide when he would call, either.",
+   "ja": "その日、父には電話できなかった。いつかけ直すかも決められなかった。",
+   "zh-CN": "那天没能给父亲打电话。什么时候再打，也没定下来。",
+   "zh-TW": "那天沒能給父親打電話。什麼時候再打，也沒定下來。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:hanbit_month_close": {
+   "ko": "한빛유통에서 처음 맡은 월말 오류표는 18:00 마감을 넘겼다.",
+   "en": "His first month-end error sheet at Hanbit Distribution missed the 18:00 deadline.",
+   "ja": "ハンビッ流通で初めて任された月末のエラー表は、18:00の締め切りを過ぎてしまった。",
+   "zh-CN": "在 Hanbit 流通第一次负责的月末差错表，没赶上18:00的截止时间。",
+   "zh-TW": "在 Hanbit 流通第一次負責的月底差異表，沒趕上18:00的截止時間。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:city_work_sample": {
+   "ko": "도시시설운영단에 낼 작업표는 내지 못했다. 그래서 기다릴 결과도 없었다.",
+   "en": "He never sent in the worksheet for City Facilities. So there was no result to wait for.",
+   "ja": "都市施設運営団に出す作業表は出せなかった。だから、待つ結果もなかった。",
+   "zh-CN": "要交给城市设施运营团的工作表没有交。所以，也没有结果可等。",
+   "zh-TW": "要交給城市設施營運團的工作表沒有交。所以，也沒有結果可等。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:daeun_checkin": {
+   "ko": "다은이 야간 근무하는 시간을 알면서도 그날은 편의점에 가지 못했다. 다음에 가자고 미뤘다.",
+   "en": "He knew when Daeun's night shift was, but he didn't make it to the store that day. He told himself he would go another time.",
+   "ja": "ダウンの夜勤の時間を知っていながら、その日はコンビニに行けなかった。また今度にしようと先延ばしにした。",
+   "zh-CN": "明明知道多恩上夜班的时间，那天却没能去便利店。他想着下次再去。",
+   "zh-TW": "明明知道多恩上夜班的時間，那天卻沒能去便利商店。他想著下次再去。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:jaehyuk_reply": {
+   "ko": "재혁에게 잘 지내냐고 물어보려고 했는데, 그날은 연락하지 못했다.",
+   "en": "He had meant to ask Jaehyuk how he was doing, but he didn't get in touch that day.",
+   "ja": "ジェヒョクに元気かと聞こうと思っていたが、その日は連絡できなかった。",
+   "zh-CN": "本来想问问宰赫过得好不好，那天却没能联系。",
+   "zh-TW": "本來想問問宰赫過得好不好，那天卻沒能聯絡。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:sangchul_ledger": {
+   "ko": "그달 영수증은 책상 위에 그대로 쌓여 있었다. 어디에 얼마를 썼는지 계산하는 일은 다음으로 미뤘다.",
+   "en": "That month's receipts were still piled on the desk. Working out how much he had spent on what was put off for later.",
+   "ja": "その月のレシートは机の上に積まれたままだった。何にいくら使ったかの計算は後回しにした。",
+   "zh-CN": "那个月的小票还堆在书桌上。钱花在了哪里、花了多少，他留到以后再算。",
+   "zh-TW": "那個月的收據還堆在書桌上。錢花在了哪裡、花了多少，他留到以後再算。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:urgent_paid_shift": {
+   "ko": "심야 하역 일은 하지 않았다. 28만원은 벌지 못했지만, 밤새 짐을 나르지 않아도 됐다.",
+   "en": "He didn't take the night loading shift. He didn't earn the 280,000 won, but he didn't have to haul freight all night, either.",
+   "ja": "深夜の荷役の仕事はしなかった。28万ウォンは稼げなかったが、一晩中荷物を運ばずに済んだ。",
+   "zh-CN": "深夜装卸的活没去干。28万韩元没赚到，但也不用整夜搬货。",
+   "zh-TW": "深夜裝卸的工作沒去做。28萬韓元沒賺到，但也不用整夜搬貨。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:body_rest": {
+   "ko": "그날은 일찍 자지 못했다. 피곤했지만 쉬는 건 뒤로 미뤘다.",
+   "en": "He didn't get to bed early that day. He was tired, but he put off resting.",
+   "ja": "その日は早く寝られなかった。疲れていたが、休むのは後回しにした。",
+   "zh-CN": "那天没能早睡。虽然累，还是把休息往后推了。",
+   "zh-TW": "那天沒能早睡。雖然累，還是把休息往後推了。"
+  }
+ },
+ "arc_year1_close_father_passed": {
+  "/description_memory_if_known/m3_ledger_reasons_named": {
+   "ko": "3월에 {name}은 돈을 쓴 이유를 금액 옆에 적어 뒀다. 그 메모를 읽으니 그날 무슨 일이 있었는지 다시 생각났다.",
+   "en": "In March, {name} had written the reason beside each amount he spent. Reading those notes, he remembered what had happened on those days.",
+   "ja": "3月に、{name}は使ったお金の横に理由を書いておいた。そのメモを読むと、その日に何があったのかをまた思い出した。",
+   "zh-CN": "3月，{name}在每笔支出旁边写了花钱的原因。读着那些字，他又想起了那些天发生的事。",
+   "zh-TW": "3月，{name}在每筆支出旁邊寫了花錢的原因。讀著那些字，他又想起了那些天發生的事。"
+  },
+  "/description_memory_if_known/m3_ledger_totals_only": {
+   "ko": "3월에 {name}은 합계만 맞추고 이유 칸은 비워 뒀다. 지금 보니 무슨 일로 쓴 돈인지 기억나지 않는 줄이 많았다.",
+   "en": "In March, {name} had only checked the total and left the reasons blank. Looking at it now, there were many lines he couldn't remember the reason for.",
+   "ja": "3月に、{name}は合計だけを合わせて、理由の欄は空けたままにした。今見ると、何に使ったお金なのか思い出せない行が多かった。",
+   "zh-CN": "3月，{name}只对了总数，原因那一栏空着。现在一看，有不少笔已经想不起是为什么花的了。",
+   "zh-TW": "3月，{name}只對了總數，原因那一欄空著。現在一看，有不少筆已經想不起是為什麼花的了。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:father_call": {
+   "ko": "6월 마지막 금요일, {name}은 아버지에게 먼저 전화했다. 어디가 아픈지도, 언제 창원에 내려갈지도 정해진 건 없었다. 그래도 다음에 전화할 시간은 적어 뒀다.",
+   "en": "On the last Friday of June, {name} called his father first. He didn't find out what was wrong or settle when he would go down to Changwon. But he did write down when he would call next.",
+   "ja": "6月最後の金曜日、{name}は自分から父に電話をかけた。どこが悪いのかも、いつチャンウォンへ帰るのかも決まらなかった。それでも、次に電話する時間は書いておいた。",
+   "zh-CN": "6月最后一个星期五，{name}主动给父亲打了电话。哪里不舒服没问出来，什么时候回昌原也没定。不过，下次打电话的时间他记了下来。",
+   "zh-TW": "6月最後一個星期五，{name}主動給父親打了電話。哪裡不舒服沒問出來，什麼時候回昌原也沒定。不過，下次打電話的時間他記了下來。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
+   "ko": "6월 마지막 금요일, {name}은 한빛유통에서 처음 맡은 월말 오류표를 17:59, 마감 1분 전에 보냈다. 확인하지 못한 숫자에는 ‘현장 재확인’이라고 적었다.",
+   "en": "On the last Friday of June, {name} sent in his first month-end error sheet at Hanbit Distribution at 17:59, one minute before the deadline. Next to the numbers he couldn't confirm, he wrote \"recheck on site.\"",
+   "ja": "6月最後の金曜日、{name}はハンビッ流通で初めて任された月末のエラー表を、締め切り1分前の17:59に送った。確認できなかった数字には「現場で再確認」と書いた。",
+   "zh-CN": "6月最后一个星期五，{name}在 Hanbit 流通第一次负责月末差错表，17:59、离截止还有1分钟时发了出去。没核实的数字旁边，他写了“现场复核”。",
+   "zh-TW": "6月最後一個星期五，{name}在 Hanbit 流通第一次負責月底差異表，17:59、離截止還有1分鐘時發了出去。沒核實的數字旁邊，他寫了「現場複核」。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:city_work_sample&v2_city_service_result_seen": {
+   "ko": "6월 마지막 금요일, {name}은 도시시설운영단에 지원하면서 작업표를 만들어 냈다. 7월 넷째 주에 면접은 보지 않겠다는 문자가 왔다.",
+   "en": "On the last Friday of June, {name} made a worksheet and sent it in with his application to City Facilities. In the fourth week of July, a text came saying there would be no interview.",
+   "ja": "6月最後の金曜日、{name}は都市施設運営団に応募して、作業表を作って出した。7月の第四週に、面接は行わないというメッセージが来た。",
+   "zh-CN": "6月最后一个星期五，{name}应聘城市设施运营团，做好工作表交了上去。7月第四周，来了短信，说不安排面试。",
+   "zh-TW": "6月最後一個星期五，{name}應徵城市設施營運團，做好工作表交了上去。7月第四週，來了簡訊，說不安排面試。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:city_work_sample": {
+   "ko": "6월 마지막 금요일, {name}은 도시시설운영단에 지원하면서 작업표를 만들어 냈다. 접수됐다는 자동 답장이 왔다.",
+   "en": "On the last Friday of June, {name} made a worksheet and sent it in with his application to City Facilities. An automatic reply said it had been received.",
+   "ja": "6月最後の金曜日、{name}は都市施設運営団に応募して、作業表を作って出した。受け付けたという自動返信が来た。",
+   "zh-CN": "6月最后一个星期五，{name}应聘城市设施运营团，做好工作表交了上去。系统自动回复说已经收到。",
+   "zh-TW": "6月最後一個星期五，{name}應徵城市設施營運團，做好工作表交了上去。系統自動回覆說已經收到。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:daeun_checkin": {
+   "ko": "6월 마지막 금요일, {name}은 다은이 야간 근무하는 시간에 맞춰 편의점에 갔다. 손님이 올 때마다 말이 끊겼다. 그래도 먼저 찾아간 건 {name}이었다.",
+   "en": "On the last Friday of June, {name} went to the store during Daeun's night shift. Every time a customer came in, they had to stop talking. Still, {name} was the one who had gone to see her.",
+   "ja": "6月最後の金曜日、{name}はダウンの夜勤の時間に合わせてコンビニへ行った。客が来るたびに話は途切れた。それでも、先に会いに行ったのは{name}だった。",
+   "zh-CN": "6月最后一个星期五，{name}趁多恩上夜班的时候去了便利店。每来一个客人，话就断一次。不过，主动去找人的是{name}。",
+   "zh-TW": "6月最後一個星期五，{name}趁多恩上夜班的時候去了便利商店。每來一個客人，話就斷一次。不過，主動去找人的是{name}。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
+   "ko": "6월 마지막 금요일, {name}은 재혁에게 이번 주 어떻게 지냈냐고 먼저 물었다. 돈 얘기는 한 번도 안 나왔는데 오후 6시가 넘어서도 대화가 이어졌다.",
+   "en": "On the last Friday of June, {name} messaged Jaehyuk first and asked how his week had been. Money never came up once, and they were still talking after 6 p.m.",
+   "ja": "6月最後の金曜日、{name}は自分からジェヒョクに、今週はどうだったかと聞いた。お金の話は一度も出なかったのに、午後6時を過ぎても会話は続いた。",
+   "zh-CN": "6月最后一个星期五，{name}主动问宰赫这周过得怎么样。钱的事一次都没提，过了下午6点两个人还在聊。",
+   "zh-TW": "6月最後一個星期五，{name}主動問宰赫這週過得怎麼樣。錢的事一次都沒提，過了下午6點兩個人還在聊。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:sangchul_ledger": {
+   "ko": "6월 마지막 금요일, {name}은 상철의 명함을 서랍에 넣어 두고 이번 달에 쓴 돈부터 계산했다. 월세, 식비, 교통비, 휴대폰 요금을 장부 한 장에 다 적었다.",
+   "en": "On the last Friday of June, {name} left Sangchul's card in the drawer and worked out what he had spent that month first. He got rent, food, transit, and the phone bill all onto one page.",
+   "ja": "6月最後の金曜日、{name}はサンチョルの名刺を引き出しに入れたまま、まずその月に使ったお金を計算した。家賃、食費、交通費、携帯代を帳簿の一枚に全部書いた。",
+   "zh-CN": "6月最后一个星期五，{name}把相哲的名片放在抽屉里，先算了这个月花的钱。房租、饭钱、交通费、手机费，全都记在一页账上。",
+   "zh-TW": "6月最後一個星期五，{name}把相哲的名片放在抽屜裡，先算了這個月花的錢。月租、伙食費、交通費、手機費，全都記在一頁帳上。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:urgent_paid_shift": {
+   "ko": "6월 마지막 금요일, {name}은 갑자기 자리가 난 심야 하역 일을 하고 28만원을 받았다. 일이 끝나자 손바닥과 허리가 아팠다.",
+   "en": "On the last Friday of June, {name} took a night loading shift that had suddenly opened up and was paid 280,000 won. When it was over, his palms and lower back hurt.",
+   "ja": "6月最後の金曜日、{name}は急に空きが出た深夜の荷役の仕事をして、28万ウォンを受け取った。終わると、手のひらと腰が痛かった。",
+   "zh-CN": "6月最后一个星期五，{name}接了临时空出来的深夜装卸活，拿到28万韩元。干完活，手掌和腰都疼。",
+   "zh-TW": "6月最後一個星期五，{name}接了臨時空出來的深夜裝卸工作，拿到28萬韓元。做完工作，手掌和腰都疼。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:selected:body_rest": {
+   "ko": "6월 마지막 금요일, {name}은 알람만 맞추고 휴대폰을 엎어 놓았다. 해결된 일은 하나도 없었지만 그날은 그냥 잤다.",
+   "en": "On the last Friday of June, {name} set an alarm and put his phone face down. Nothing had been solved, but that night he just slept.",
+   "ja": "6月最後の金曜日、{name}はアラームだけかけて、携帯を伏せた。解決したことは一つもなかったが、その日はただ眠った。",
+   "zh-CN": "6月最后一个星期五，{name}只设了闹钟，就把手机扣在一边。事情一件都没解决，可那天他直接睡了。",
+   "zh-TW": "6月最後一個星期五，{name}只設了鬧鐘，就把手機扣在一邊。事情一件都沒解決，可那天他直接睡了。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:father_call": {
+   "ko": "그날 아버지에게는 전화하지 못했다. 언제 다시 걸지도 정하지 못했다.",
+   "en": "He didn't get to call his father that day. He didn't decide when he would call, either.",
+   "ja": "その日、父には電話できなかった。いつかけ直すかも決められなかった。",
+   "zh-CN": "那天没能给父亲打电话。什么时候再打，也没定下来。",
+   "zh-TW": "那天沒能給父親打電話。什麼時候再打，也沒定下來。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:hanbit_month_close": {
+   "ko": "한빛유통에서 처음 맡은 월말 오류표는 18:00 마감을 넘겼다.",
+   "en": "His first month-end error sheet at Hanbit Distribution missed the 18:00 deadline.",
+   "ja": "ハンビッ流通で初めて任された月末のエラー表は、18:00の締め切りを過ぎてしまった。",
+   "zh-CN": "在 Hanbit 流通第一次负责的月末差错表，没赶上18:00的截止时间。",
+   "zh-TW": "在 Hanbit 流通第一次負責的月底差異表，沒趕上18:00的截止時間。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:city_work_sample": {
+   "ko": "도시시설운영단에 낼 작업표는 내지 못했다. 그래서 기다릴 결과도 없었다.",
+   "en": "He never sent in the worksheet for City Facilities. So there was no result to wait for.",
+   "ja": "都市施設運営団に出す作業表は出せなかった。だから、待つ結果もなかった。",
+   "zh-CN": "要交给城市设施运营团的工作表没有交。所以，也没有结果可等。",
+   "zh-TW": "要交給城市設施營運團的工作表沒有交。所以，也沒有結果可等。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:daeun_checkin": {
+   "ko": "다은이 야간 근무하는 시간을 알면서도 그날은 편의점에 가지 못했다. 다음에 가자고 미뤘다.",
+   "en": "He knew when Daeun's night shift was, but he didn't make it to the store that day. He told himself he would go another time.",
+   "ja": "ダウンの夜勤の時間を知っていながら、その日はコンビニに行けなかった。また今度にしようと先延ばしにした。",
+   "zh-CN": "明明知道多恩上夜班的时间，那天却没能去便利店。他想着下次再去。",
+   "zh-TW": "明明知道多恩上夜班的時間，那天卻沒能去便利商店。他想著下次再去。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:jaehyuk_reply": {
+   "ko": "재혁에게 잘 지내냐고 물어보려고 했는데, 그날은 연락하지 못했다.",
+   "en": "He had meant to ask Jaehyuk how he was doing, but he didn't get in touch that day.",
+   "ja": "ジェヒョクに元気かと聞こうと思っていたが、その日は連絡できなかった。",
+   "zh-CN": "本来想问问宰赫过得好不好，那天却没能联系。",
+   "zh-TW": "本來想問問宰赫過得好不好，那天卻沒能聯絡。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:sangchul_ledger": {
+   "ko": "그달 영수증은 책상 위에 그대로 쌓여 있었다. 어디에 얼마를 썼는지 계산하는 일은 다음으로 미뤘다.",
+   "en": "That month's receipts were still piled on the desk. Working out how much he had spent on what was put off for later.",
+   "ja": "その月のレシートは机の上に積まれたままだった。何にいくら使ったかの計算は後回しにした。",
+   "zh-CN": "那个月的小票还堆在书桌上。钱花在了哪里、花了多少，他留到以后再算。",
+   "zh-TW": "那個月的收據還堆在書桌上。錢花在了哪裡、花了多少，他留到以後再算。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:urgent_paid_shift": {
+   "ko": "심야 하역 일은 하지 않았다. 28만원은 벌지 못했지만, 밤새 짐을 나르지 않아도 됐다.",
+   "en": "He didn't take the night loading shift. He didn't earn the 280,000 won, but he didn't have to haul freight all night, either.",
+   "ja": "深夜の荷役の仕事はしなかった。28万ウォンは稼げなかったが、一晩中荷物を運ばずに済んだ。",
+   "zh-CN": "深夜装卸的活没去干。28万韩元没赚到，但也不用整夜搬货。",
+   "zh-TW": "深夜裝卸的工作沒去做。28萬韓元沒賺到，但也不用整夜搬貨。"
+  },
+  "/description_memory_if_known/obligation_receipt:demo_collision:deferred:body_rest": {
+   "ko": "그날은 일찍 자지 못했다. 피곤했지만 쉬는 건 뒤로 미뤘다.",
+   "en": "He didn't get to bed early that day. He was tired, but he put off resting.",
+   "ja": "その日は早く寝られなかった。疲れていたが、休むのは後回しにした。",
+   "zh-CN": "那天没能早睡。虽然累，还是把休息往后推了。",
+   "zh-TW": "那天沒能早睡。雖然累，還是把休息往後推了。"
+  }
+ },
+ "v2_hyunsu_player_reachout": {
+  "/description_memory_if_known/relationship_memory:hyunsu:hyunsu_honest_uncertainty": {
+   "ko": "처음 인사한 날, {name}은 현수에게 뭘 하고 싶은지 아직 모르겠다고 했다. 지금도 모르는 건 똑같았지만, 혼자 방에 있는 것보다는 나을 것 같았다.",
+   "en": "The day they first said hello, {name} had told Hyunsu he didn't know yet what he wanted to do. He still didn't, but this seemed better than sitting alone in his room.",
+   "ja": "初めてあいさつした日、{name}はヒョンスに、何がしたいのかまだ分からないと言った。今も分からないのは同じだったが、一人で部屋にいるよりはましな気がした。",
+   "zh-CN": "第一次打招呼那天，{name}对贤秀说，还不知道自己想做什么。现在也还是不知道，但总比一个人待在屋里强。",
+   "zh-TW": "第一次打招呼那天，{name}對賢秀說，還不知道自己想做什麼。現在也還是不知道，但總比一個人待在屋裡強。"
+  },
+  "/description_memory_if_known/relationship_memory:hyunsu:hyunsu_declared_dream": {
+   "ko": "처음 인사한 날, {name}은 현수에게 5년 안에 강남에 가겠다고 했다. 현수는 웃지 않고 어느 역이냐고 물었다. {name}은 그게 자꾸 생각났다.",
+   "en": "The day they first said hello, {name} had told Hyunsu he would make it to Gangnam within five years. Hyunsu hadn't laughed. He had asked which station. {name} kept thinking about that.",
+   "ja": "初めてあいさつした日、{name}はヒョンスに、5年以内にカンナムへ行くと言った。ヒョンスは笑わずに、どの駅かと聞いた。{name}はそれが何度も頭に浮かんだ。",
+   "zh-CN": "第一次打招呼那天，{name}对贤秀说，五年之内要去江南。贤秀没有笑，而是问哪一站。{name}老是想起这句话。",
+   "zh-TW": "第一次打招呼那天，{name}對賢秀說，五年之內要去江南。賢秀沒有笑，而是問哪一站。{name}老是想起這句話。"
+  }
+ },
+ "v2_hyunsu_study_followup": {
+  "/description_memory_if_known/relationship_memory:hyunsu:hyunsu_resume_shared": {
+   "ko": "지난번에는 {name}의 이력서를 먼저 봤다. 현수는 마지막 문장이 변명처럼 안 들려서 좋다고 했다.",
+   "en": "Last time, they had looked at {name}'s résumé first. Hyunsu had said he liked the last sentence because it didn't sound like an excuse.",
+   "ja": "この前は、{name}の履歴書を先に見た。ヒョンスは、最後の文が言い訳に聞こえなくていいと言った。",
+   "zh-CN": "上次先看了{name}的简历。贤秀说，最后一句听起来不像借口，挺好的。",
+   "zh-TW": "上次先看了{name}的履歷。賢秀說，最後一句聽起來不像藉口，挺好的。"
+  },
+  "/description_memory_if_known/relationship_memory:hyunsu:hyunsu_problem_set_shared": {
+   "ko": "지난번에는 현수의 문제집을 먼저 폈다. 휴대폰 타이머를 한 시간에 맞춰 놓고 각자 할 일을 했다.",
+   "en": "Last time, they had opened Hyunsu's workbook first. They had set a phone timer for one hour and each done their own work.",
+   "ja": "この前は、ヒョンスの問題集を先に開いた。携帯のタイマーを一時間に合わせて、それぞれ自分のことをした。",
+   "zh-CN": "上次先翻开了贤秀的习题集。手机计时器定了一个小时，然后各做各的事。",
+   "zh-TW": "上次先翻開了賢秀的題庫。手機計時器定了一個小時，然後各做各的事。"
+  }
+ },
+ "v2_father_health_signal": {
+  "/description_memory_if_known/relationship_memory:father:father_gangnam_words_held_back": {
+   "ko": "지난번 통화에서 {name}은 강남에 가면 제일 먼저 연락하겠다는 말을 하려다 참았다. 오늘은 아버지가 전화를 받지 않아서 아무 말도 하지 못했다.",
+   "en": "On their last call, {name} had almost told his father he would be the first to hear when he made it to Gangnam, but he had held it back. Today his father didn't pick up, so he couldn't say anything at all.",
+   "ja": "この前の電話で、{name}はカンナムに行ったら一番に連絡すると言いかけて、やめた。今日は父が電話に出なかったので、何も言えなかった。",
+   "zh-CN": "上次通话时，{name}本想说到了江南第一个联系他，话到嘴边又忍住了。今天父亲没接电话，他什么都没能说。",
+   "zh-TW": "上次通話時，{name}本想說到了江南第一個聯絡他，話到嘴邊又忍住了。今天父親沒接電話，他什麼都沒能說。"
+  },
+  "/description_memory_if_known/relationship_memory:father:father_quiet_call_ended": {
+   "ko": "지난번 통화에서 {name}은 별말 없이 먼저 전화를 끊었다. 조금 더 물어볼 걸 그랬다.",
+   "en": "On their last call, {name} had hung up first without saying much. He wished he had asked a little more.",
+   "ja": "この前の電話で、{name}はろくに話もせず、自分から電話を切った。もう少し聞いておけばよかった。",
+   "zh-CN": "上次通话时，{name}没说几句就先挂了。早知道就多问几句了。",
+   "zh-TW": "上次通話時，{name}沒說幾句就先掛了。早知道就多問幾句了。"
+  },
+  "/description_memory_if_known/relationship_memory:father:father_asked_more": {
+   "ko": "지난번 통화에서 {name}이 요즘 어떠시냐고 묻자 아버지는 그냥 그렇다고 했다. 그때 더 자세히 물어볼 걸 그랬다.",
+   "en": "On their last call, {name} had asked how he was doing, and his father had said he was all right. He wished he had asked more closely.",
+   "ja": "この前の電話で、{name}が最近どうかと聞くと、父はまあ変わらないと答えた。あのとき、もっと詳しく聞いておけばよかった。",
+   "zh-CN": "上次通话时，{name}问最近怎么样，父亲说就那样。那时候要是问得再细一点就好了。",
+   "zh-TW": "上次通話時，{name}問最近怎麼樣，父親說就那樣。那時候要是問得再細一點就好了。"
+  }
+ },
+ "v2_inventory_count_nights": {
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": {
+   "ko": "선반을 두 번 세어도 열한 개였다. 입고표와 반품 기록을 찾아보니, 전날 한 개를 반품 보관함으로 옮기고 전산에서 빼지 않은 것이었다. 이유는 찾았지만 손목이 저렸고, 인계표는 아직 쓰지 못했다.",
+   "en": "Counted twice, the shelf still held eleven. The receiving and returns logs showed that one had been moved to the returns bin the day before and never taken off the system. He had found the reason, but his wrist was numb and he still hadn't written the handoff sheet.",
+   "ja": "棚を二度数えても十一個だった。入庫票と返品記録を調べると、前日に一個を返品の保管箱へ移したのに、システムから引いていなかったのだ。理由は分かったが、手首がしびれ、引き継ぎ表はまだ書けていなかった。",
+   "zh-CN": "货架数了两遍，还是十一件。翻了入库单和退货记录才知道，前一天有一件挪进了退货箱，系统里却没减掉。原因找到了，可手腕发麻，交接表还没写。",
+   "zh-TW": "貨架數了兩遍，還是十一件。翻了進貨單和退貨紀錄才知道，前一天有一件挪進了退貨箱，系統裡卻沒減掉。原因找到了，可手腕發麻，交班表還沒寫。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": {
+   "ko": "선반을 두 번 세어도 열한 개였다. 인계표에는 전산 12개, 선반 11개라고 쓰고 확인한 시각을 적었다. 왜 하나가 비는지는 끝내 알아내지 못했다.",
+   "en": "Counted twice, the shelf still held eleven. On the handoff sheet he wrote 12 in the system, 11 on the shelf, and the time he had checked. He never found out why one was missing.",
+   "ja": "棚を二度数えても十一個だった。引き継ぎ表には、システム12個、棚11個と書き、確認した時刻も書いた。なぜ一個足りないのかは、最後まで分からなかった。",
+   "zh-CN": "货架数了两遍，还是十一件。交接表上写了系统12件、货架11件，还有核对的时间。为什么少一件，到最后也没弄明白。",
+   "zh-TW": "貨架數了兩遍，還是十一件。交班表上寫了系統12件、貨架11件，還有核對的時間。為什麼少一件，到最後也沒弄明白。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": {
+   "ko": "입고표와 반품 기록을 보니 전날 한 개를 반품 보관함으로 옮긴 것이었다. 인계표에 그 내용과 전산 12개, 선반 11개라는 숫자를 적었다. 하지만 선반을 다시 세어 보지 않아서 11개가 맞는지는 자신이 없었다.",
+   "en": "The receiving and returns logs showed that one had been moved to the returns bin the day before. He wrote that on the handoff sheet, along with 12 in the system and 11 on the shelf. But he hadn't counted the shelf again, so he wasn't sure 11 was right.",
+   "ja": "入庫票と返品記録を見ると、前日に一個を返品の保管箱へ移していた。引き継ぎ表に、そのことと、システム12個、棚11個という数字を書いた。だが棚を数え直していないので、11個で合っているのか自信がなかった。",
+   "zh-CN": "看了入库单和退货记录，是前一天有一件挪进了退货箱。他把这件事和系统12件、货架11件都写进了交接表。可货架没有重新数过，11件对不对，他心里没底。",
+   "zh-TW": "看了進貨單和退貨紀錄，是前一天有一件挪進了退貨箱。他把這件事和系統12件、貨架11件都寫進了交班表。可貨架沒有重新數過，11件對不對，他心裡沒底。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_all_finished": {
+   "ko": "선반을 다시 세어도 열한 개였다. 전날 한 개를 반품 보관함으로 옮기고 전산에서 빼지 않은 기록도 찾았다. 인계표에 차이와 확인한 시각, 이유까지 다 적고 나니 교대 시각이 한참 지나 있었다. 그제야 손목과 허리가 뻐근했다.",
+   "en": "Counted again, the shelf still held eleven. He also found the record of one being moved to the returns bin the day before without being taken off the system. By the time he had written the difference, the time, and the reason on the handoff sheet, his shift had long been over. Only then did he notice how stiff his wrist and back were.",
+   "ja": "棚を数え直しても十一個だった。前日に一個を返品の保管箱へ移して、システムから引いていなかった記録も見つけた。引き継ぎ表に差と確認した時刻、理由まで全部書き終えると、交代の時刻はとっくに過ぎていた。そこでやっと、手首と腰がこわばっているのに気づいた。",
+   "zh-CN": "货架重新数了一遍，还是十一件。前一天有一件挪进退货箱、系统却没减掉的记录也找到了。等他把差额、核对时间和原因都写进交接表，早就过了交班时间。这时他才觉得手腕和腰又酸又僵。",
+   "zh-TW": "貨架重新數了一遍，還是十一件。前一天有一件挪進退貨箱、系統卻沒減掉的紀錄也找到了。等他把差額、核對時間和原因都寫進交班表，早就過了交班時間。這時他才覺得手腕和腰又酸又僵。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": {
+   "ko": "선반을 두 번 세어도 열한 개였다. {name}은 숫자가 안 맞는다고 표시하고, 옆에 확인한 시각과 선반 번호를 적었다.",
+   "en": "Counted twice, the shelf still held eleven. {name} marked that the numbers didn't match and wrote the time and the shelf number beside it.",
+   "ja": "棚を二度数えても十一個だった。{name}は数が合わないと印をつけ、横に確認した時刻と棚の番号を書いた。",
+   "zh-CN": "货架数了两遍，还是十一件。{name}标出数目对不上，在旁边写了核对的时间和货架编号。",
+   "zh-TW": "貨架數了兩遍，還是十一件。{name}標出數目對不上，在旁邊寫了核對的時間和貨架編號。"
+  }
+ },
+ "v2_logistics_class_session": {
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": {
+   "ko": "지난달 재고를 셀 때 {name}은 숫자가 안 맞는 이유를 찾아 놓고도 인계표를 쓰지 못했다. 이번에는 찾는 대로 바로 적기로 했다.",
+   "en": "When he counted stock last month, {name} had found out why the numbers didn't match but never got the handoff sheet written. This time he decided to write things down as soon as he found them.",
+   "ja": "先月在庫を数えたとき、{name}は数が合わない理由を見つけたのに、引き継ぎ表を書けなかった。今度は、見つけたらすぐに書くことにした。",
+   "zh-CN": "上个月盘点时，{name}找到了数目对不上的原因，却没来得及写交接表。这次，他决定找到一处就写一处。",
+   "zh-TW": "上個月盤點時，{name}找到了數目對不上的原因，卻沒來得及寫交班表。這次，他決定找到一處就寫一處。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": {
+   "ko": "지난달 재고를 셀 때 {name}은 하나가 비는 이유를 끝내 찾지 못했다. 이번에는 숫자가 안 맞는 줄의 앞뒤를 하나씩 확인했다.",
+   "en": "When he counted stock last month, {name} never found out why one was missing. This time he checked the lines before and after the wrong one, one by one.",
+   "ja": "先月在庫を数えたとき、{name}は一個足りない理由を最後まで見つけられなかった。今度は、数が合わない行の前後を一つずつ確かめた。",
+   "zh-CN": "上个月盘点时，{name}到最后也没找到为什么少一件。这次，他把对不上的那一行前后逐行查了一遍。",
+   "zh-TW": "上個月盤點時，{name}到最後也沒找到為什麼少一件。這次，他把對不上的那一行前後逐行查了一遍。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": {
+   "ko": "지난달 재고를 셀 때 {name}은 선반을 다시 세어 보지 않은 게 마음에 걸렸다. 이번에는 숫자를 두 번씩 확인했다.",
+   "en": "When he counted stock last month, it had bothered {name} that he hadn't counted the shelf again. This time he checked every number twice.",
+   "ja": "先月在庫を数えたとき、{name}は棚を数え直さなかったことが気になっていた。今度は、数字を二度ずつ確かめた。",
+   "zh-CN": "上个月盘点时，{name}没有重新数货架，一直放心不下。这次，每个数字他都核对了两遍。",
+   "zh-TW": "上個月盤點時，{name}沒有重新數貨架，一直放心不下。這次，每個數字他都核對了兩遍。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_all_finished": {
+   "ko": "지난달 재고를 셀 때 {name}은 할 일을 다 끝내느라 교대 시각을 한참 넘겼다. 강사가 어디부터 확인해야 하는지 알려 주자, 그때도 이걸 알았으면 싶었다.",
+   "en": "When he counted stock last month, {name} had stayed long past the end of his shift to get everything done. When the instructor explained where to check first, he wished he had known that then.",
+   "ja": "先月在庫を数えたとき、{name}は全部終わらせようとして、交代の時刻をだいぶ過ぎてしまった。講師がどこから確かめればいいかを教えると、あのとき知っていればと思った。",
+   "zh-CN": "上个月盘点时，{name}为了把事情都做完，过了交班时间很久才走。讲师讲到该先查哪里，他心想，那时候要是知道就好了。",
+   "zh-TW": "上個月盤點時，{name}為了把事情都做完，過了交班時間很久才走。講師講到該先查哪裡，他心想，那時候要是知道就好了。"
+  },
+  "/description_memory_if_known/activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": {
+   "ko": "지난달 재고를 셀 때 {name}은 숫자가 안 맞는 곳에 확인한 시각과 선반 번호를 적어 뒀다. 이번에도 안 맞는 줄부터 표시했다.",
+   "en": "When he counted stock last month, {name} had written the time and the shelf number where the numbers didn't match. This time, too, he marked the wrong line first.",
+   "ja": "先月在庫を数えたとき、{name}は数が合わない所に、確認した時刻と棚の番号を書いておいた。今度も、合わない行にまず印をつけた。",
+   "zh-CN": "上个月盘点时，{name}在数目对不上的地方写了核对时间和货架编号。这次，他也先把对不上的那一行标了出来。",
+   "zh-TW": "上個月盤點時，{name}在數目對不上的地方寫了核對時間和貨架編號。這次，他也先把對不上的那一行標了出來。"
+  }
+ },
+ "v2_demo_first_bill_opening": {
+  "/description_memory_if_known/relationship_memory:father:father_neighbor_detail_checked": {
+   "ko": "수첩에는 최씨 아저씨에게 들은 날짜 두 개와 ‘약국 봉투’라는 말이 적혀 있었다.",
+   "en": "In the notebook were the two dates he had heard from Mr. Choi and the words 'pharmacy bag.'",
+   "ja": "手帳には、チェさんから聞いた日付二つと「薬局の袋」という言葉が書いてあった。",
+   "zh-CN": "本子上写着从崔先生那里听来的两个日期，和“药店袋子”几个字。",
+   "zh-TW": "本子上寫著從崔先生那裡聽來的兩個日期，和「藥局袋子」幾個字。"
+  },
+  "/description_memory_if_known/relationship_memory:father:father_called_again_that_evening": {
+   "ko": "6월 1일 저녁, {name}은 아버지에게 다시 전화했지만 아버지는 받지 않았다. 수첩에는 아침에 온 문자와 저녁에 전화한 시각이 적혀 있었다.",
+   "en": "On the evening of June 1, {name} had called his father again, but he hadn't picked up. The notebook had that morning's text and the time of the evening call.",
+   "ja": "6月1日の夜、{name}は父にもう一度電話をかけたが、父は出なかった。手帳には、朝に来たメッセージと、夜に電話した時刻が書いてあった。",
+   "zh-CN": "6月1日晚上，{name}又给父亲打了电话，父亲没接。本子上记着早上收到的短信，和晚上打电话的时间。",
+   "zh-TW": "6月1日晚上，{name}又給父親打了電話，父親沒接。本子上記著早上收到的簡訊，和晚上打電話的時間。"
+  },
+  "/description_memory_if_known/relationship_memory:father:father_health_warning_postponed": {
+   "ko": "6월 1일, {name}은 최씨 아저씨의 메시지를 읽고도 아버지에게 다시 전화할 날을 정하지 않았다. 달력의 그 칸은 아직 비어 있었다.",
+   "en": "On June 1, {name} had read Mr. Choi's message but hadn't set a day to call his father again. That space on the calendar was still empty.",
+   "ja": "6月1日、{name}はチェさんのメッセージを読んだのに、父にかけ直す日を決めなかった。カレンダーのその欄は、まだ空いていた。",
+   "zh-CN": "6月1日，{name}看了崔先生的消息，却没定下哪天再给父亲打电话。日历上那一格还空着。",
+   "zh-TW": "6月1日，{name}看了崔先生的訊息，卻沒定下哪天再給父親打電話。日曆上那一格還空著。"
+  }
+ },
+ "v2_demo_first_bill_ledger": {
+  "/description_memory_if_known/m3_ledger_reasons_named": {
+   "ko": "3월에 {name}은 금액 옆에 돈을 쓴 이유도 적었다. 오늘도 한 일 옆에 왜 그걸 먼저 했는지 적어 뒀다.",
+   "en": "In March, {name} had also written the reason beside each amount. Today, too, he wrote down why he had done that one thing first.",
+   "ja": "3月に、{name}は金額の横に使った理由も書いた。今日も、やったことの横に、なぜそれを先にしたのかを書いておいた。",
+   "zh-CN": "3月，{name}在金额旁边也写了花钱的原因。今天，他也在做完的事旁边写了为什么先做它。",
+   "zh-TW": "3月，{name}在金額旁邊也寫了花錢的原因。今天，他也在做完的事旁邊寫了為什麼先做它。"
+  },
+  "/description_memory_if_known/m3_ledger_totals_only": {
+   "ko": "3월에 {name}은 합계만 맞추고 끝냈다. 오늘 일은 더해서 맞출 수 있는 게 아니어서, 한 일과 못 한 일을 따로 적었다.",
+   "en": "In March, {name} had checked the total and left it at that. Today's work wasn't something he could add up, so he wrote what he had done and what he hadn't separately.",
+   "ja": "3月に、{name}は合計だけを合わせて終わりにした。今日のことは足して合わせられるものではなかったので、できたこととできなかったことを別々に書いた。",
+   "zh-CN": "3月，{name}对完总数就算完事。今天的事没法加起来核对，他就把做了的和没做的分开写。",
+   "zh-TW": "3月，{name}對完總數就算完事。今天的事沒法加起來核對，他就把做了的和沒做的分開寫。"
+  }
+ },
+ "final_last_winter": {
+  "/description_memory_if_known/chain_banchan_passed_by": {
+   "ko": "편의점에서 카드를 내밀어 줬던 반찬가게 아주머니를 골목에서 못 본 척 지나친 적이 있었다. 그 뒤로는 다시 보지 못했다.",
+   "en": "He had once walked past the side-dish shop owner, the woman who had offered him her card at the convenience store, and pretended not to see her. He never saw her again.",
+   "ja": "コンビニでカードを差し出してくれた惣菜店のおばさんに路地で会い、気づかないふりをして通り過ぎたことがあった。それきり、もう会うことはなかった。",
+   "zh-CN": "曾在便利店替他递过卡的小菜店大婶，后来在巷子里遇见时，他装作没听见走了过去。那之后，再也没见过她。",
+   "zh-TW": "曾在便利商店替他遞過卡的小菜店大嬸，後來在巷子裡遇見時，他裝作沒聽見走了過去。那之後，再也沒見過她。"
+  },
+  "/description_memory_if_known/chain_banchan_refused_again": {
+   "ko": "반찬가게 아주머니가 그냥 주겠다던 반찬을 끝까지 받지 않은 날이 있었다. 그날 저녁에는 즉석밥만 데워 먹었다.",
+   "en": "There had been a day when he wouldn't take the side dishes the shop owner offered him for free. That evening he heated up instant rice and ate it plain.",
+   "ja": "惣菜店のおばさんがただでくれると言ったおかずを、最後まで受け取らなかった日があった。その晩は、パックご飯だけを温めて食べた。",
+   "zh-CN": "有一天，小菜店大婶说小菜白送他，他到最后也没收。那天晚上，他只热了一盒方便米饭吃。",
+   "zh-TW": "有一天，小菜店大嬸說小菜白送他，他到最後也沒收。那天晚上，他只熱了一盒即食白飯吃。"
+  },
+  "/description_memory_if_known/chain_banchan_card_kept": {
+   "ko": "반찬가게 아들이 준 명함은 아직 지갑에 있었다. 모서리가 다 닳을 때까지 한 번도 연락하지 않았다.",
+   "en": "The business card from the side-dish shop owner's son was still in his wallet. The corners had worn down, and he had never once called.",
+   "ja": "惣菜店の息子がくれた名刺は、まだ財布に入っていた。角がすり切れるまで、一度も連絡しなかった。",
+   "zh-CN": "小菜店儿子给的名片还在钱包里。边角都磨圆了，他一次也没联系过。",
+   "zh-TW": "小菜店兒子給的名片還在皮夾裡。邊角都磨圓了，他一次也沒聯絡過。"
+  },
+  "/description_memory_if_known/chain_exec_kept_distance": {
+   "ko": "지갑을 찾아 준 인연으로 밥을 샀던 전무의 명함도 지갑 안쪽에 그대로 있었다. 전화번호는 끝내 저장하지 않았다.",
+   "en": "The card from the executive who had bought him a meal for returning a lost wallet was still tucked inside his own. He had never saved the number.",
+   "ja": "財布を届けた縁で食事をごちそうしてくれた専務の名刺も、財布の内側にそのまま入っていた。電話番号はとうとう登録しなかった。",
+   "zh-CN": "因为归还钱包，请他吃过饭的那位专务，名片也还夹在钱包里层。电话号码始终没存。",
+   "zh-TW": "因為歸還皮夾，請他吃過飯的那位專務，名片也還夾在皮夾裡層。電話號碼始終沒存。"
+  },
+  "/description_memory_if_known/chain_exec_interview_failed": {
+   "ko": "전무가 추천해 준 곳 면접에서 떨어진 날도 떠올랐다. 지갑 얘기를 왜 안 했냐는 문자가 왔고, {name}은 답장을 쓰다가 지웠다.",
+   "en": "He also thought of the day he failed the interview at the company the executive had recommended him to. A text had come asking why he hadn't mentioned the wallet, and {name} had started a reply and deleted it.",
+   "ja": "専務が推薦してくれた会社の面接に落ちた日も思い出した。なぜ財布の話をしなかったのかというメッセージが来て、{name}は返事を書きかけて消した。",
+   "zh-CN": "他还想起专务推荐的公司面试没过的那天。专务发短信问他怎么没提钱包的事，{name}写了回复又删掉了。",
+   "zh-TW": "他還想起專務推薦的公司面試沒過的那天。專務發簡訊問他怎麼沒提皮夾的事，{name}寫了回覆又刪掉了。"
+  },
+  "/description_memory_if_known/chain_interior_gig_declined": {
+   "ko": "잃어버린 봉투를 찾아 간 손님이 주말에 같이 일하자고 했을 때, {name}은 거절했다. 나중에 생각이 나서 명함을 찾아봤지만 어디에도 없었다.",
+   "en": "When the customer who had got his lost envelope back offered him weekend work, {name} had turned it down. Later he thought of it and looked for the card, but it was nowhere.",
+   "ja": "なくした封筒を受け取りに来た客に、週末に一緒に働かないかと誘われたとき、{name}は断った。後で思い出して名刺を探したが、どこにもなかった。",
+   "zh-CN": "那位取回丢失信封的客人邀他周末一起干活时，{name}拒绝了。后来想起来去找名片，怎么也找不到。",
+   "zh-TW": "那位取回丟失信封的客人邀他週末一起工作時，{name}拒絕了。後來想起來去找名片，怎麼也找不到。"
+  },
+  "/description_memory_if_known/chain_interior_offer_declined": {
+   "ko": "인테리어 사장이 같이 일하자고 했을 때 {name}은 거절했다. 그날 받은 낡은 줄자는 아직 공구함 맨 위에 있었다.",
+   "en": "When the interior contractor asked him to come work with him, {name} had turned him down. The old tape measure he was given that day was still at the top of the toolbox.",
+   "ja": "内装会社の社長に一緒に働こうと誘われたとき、{name}は断った。その日もらった古い巻き尺は、まだ工具箱の一番上にあった。",
+   "zh-CN": "装修公司老板邀他一起干时，{name}拒绝了。那天收到的旧卷尺，还放在工具箱最上面。",
+   "zh-TW": "裝潢公司老闆邀他一起做時，{name}拒絕了。那天收到的舊捲尺，還放在工具箱最上面。"
+  },
+  "/description_memory_if_known/chain_neighbor_kept_distance": {
+   "ko": "고시원 옆방 사람이 짐을 빼던 날, {name}은 잘 가라는 인사만 했다. 6개월을 옆방에 살면서 이름도 물어보지 않았다.",
+   "en": "The day the man next door moved out of the goshiwon, {name} had only said goodbye. They had lived side by side for six months, and he had never even asked his name.",
+   "ja": "コシウォンの隣の部屋の人が引っ越していった日、{name}は元気でと言っただけだった。半年も隣に住んでいて、名前も聞かなかった。",
+   "zh-CN": "考试院隔壁那个人搬走那天，{name}只说了句保重。做了六个月邻居，连名字都没问过。",
+   "zh-TW": "考試院隔壁那個人搬走那天，{name}只說了句保重。做了六個月鄰居，連名字都沒問過。"
+  },
+  "/description_memory_if_known/chain_housing_deadline_missed": {
+   "ko": "옆방에 살던 사람이 청년 주거지원 공고를 알려 줬는데, {name}은 하루 차이로 신청하지 못했다. 알려 줘서 고맙다는 답장도 끝내 보내지 못했다.",
+   "en": "The man who used to live next door had told him about housing support for young people, and {name} had missed the deadline by a day. He never did send the reply thanking him.",
+   "ja": "隣に住んでいた人が若者向けの住宅支援の募集を教えてくれたのに、{name}は一日違いで申し込めなかった。教えてくれてありがとうという返事も、とうとう送れなかった。",
+   "zh-CN": "以前住隔壁的人告诉他青年住房补助的消息，{name}晚了一天，没申请上。那句谢谢你告诉我，也始终没发出去。",
+   "zh-TW": "以前住隔壁的人告訴他青年住房補助的訊息，{name}晚了一天，沒申請上。那句謝謝你告訴我，也始終沒發出去。"
+  },
+  "/description_memory_if_known/chain_celeb_photo_kept": {
+   "ko": "새벽 편의점에 오던 연예인과 찍은 사진이 아직 휴대폰에 있었다. 사진을 찍은 뒤로 그 사람은 다시 오지 않았다.",
+   "en": "The photo he had taken with the celebrity who used to come to the store before dawn was still on his phone. After that photo, the man never came back.",
+   "ja": "未明のコンビニに来ていた芸能人と撮った写真が、まだ携帯に残っていた。写真を撮ってから、その人は二度と来なかった。",
+   "zh-CN": "和那位凌晨常来便利店的艺人拍的合照，还留在手机里。拍了照之后，那个人就再也没来过。",
+   "zh-TW": "和那位凌晨常來便利商店的藝人拍的合照，還留在手機裡。拍了照之後，那個人就再也沒來過。"
+  },
+  "/description_memory_if_known/chain_scam_victim_ignored": {
+   "ko": "홍대에서 대학생이 사기꾼 앞에서 지갑을 꺼내는 걸 보고도 그냥 지나친 적이 있었다. {name}은 그 사람이 사기꾼인 걸 알고 있었다.",
+   "en": "In Hongdae, he had once seen a college student take out a wallet in front of a con man, and walked on by. {name} had known the man was a con man.",
+   "ja": "ホンデで、大学生が詐欺師の前で財布を出すのを見たのに、そのまま通り過ぎたことがあった。{name}は、その男が詐欺師だと知っていた。",
+   "zh-CN": "在弘大，他曾看见一个大学生在骗子面前掏出钱包，却就那么走了过去。{name}明明知道那个人是骗子。",
+   "zh-TW": "在弘大，他曾看見一個大學生在騙子面前掏出錢包，卻就那麼走了過去。{name}明明知道那個人是騙子。"
+  }
+ },
+ "gambling_rock_bottom": {
+  "/description_if_known/gambling_memory_relapsed": {
+   "ko": "새벽. {name}은 텅 빈 계좌 화면을 보고 있었다.\n\n이번엔 빌린 돈까지 날렸다.\n갚을 길이 막막한 숫자가 화면에 떠 있었다.\n\n몸이 떨렸다. 추워서가 아니었다.\n\n다음 베팅을 생각하는 자신을 발견하고, {name}은 소름이 끼쳤다.\n이 와중에도 만회할 한 판을 계산하고 있었다.\n\n휴대폰 연락처에는 아직 전화를 걸 수 있는 이름이 몇 개 남아 있었다. 바로 옆 화면에는 베팅 앱이 그대로 켜져 있었다.\n\n월급날, 과천에서 2분 만에 딴 18만원과 한 달 일해서 받은 월급을 나란히 놓고 본 게 시작이었다.\n‘딱 한 번만 더’ 하던 주말이 쌓여 여기까지 왔다.",
+   "en": "Dawn. {name} stared at the empty account screen.\n\nThis time he'd blown even the borrowed money.\nA number with no way to repay it sat on the screen.\n\nHis body shook. Not from cold.\n\nCatching himself thinking about the next bet, {name} felt a chill.\nEven now, he was calculating one hand to win it all back.\n\nA few names he could still call were left in his contacts. On the very next screen, the betting app was still open.\n\nIt had started on payday, when he set the 180,000 won he had won in two minutes at Gwacheon beside the pay from a month of work.\nOne weekend of 'just once more' after another had brought him here.",
+   "ja": "明け方。{name}は、空っぽの口座の画面を見ていた。\n\n今度は、借りた金まで失った。\nどう返せばいいのか見当もつかない数字が、画面に浮かんでいた。\n\n体が震えた。寒いからではなかった。\n\n次の賭けを考えている自分に気づいて、{name}はぞっとした。\nこんなときでさえ、取り返すための一勝負を計算していた。\n\n連絡先には、まだ電話をかけられる名前がいくつか残っていた。すぐ隣の画面では、賭けのアプリが開いたままだった。\n\n始まりは給料日だった。クァチョンで2分で当てた18万ウォンと、一か月働いてもらった給料を並べて見た、あの日だ。\n「あと一回だけ」と言って過ごした週末が積み重なって、ここまで来てしまった。",
+   "zh-CN": "凌晨，{name}看着空空的账户画面。\n\n这次连借来的钱也输光了。\n屏幕上显示着一个不知该如何偿还的数字。\n\n身体在发抖。不是因为冷。\n\n发现自己还在想下一注，{name}不寒而栗。\n到了这种时候，竟还在盘算哪一局能翻本。\n\n通讯录里，还剩几个可以打电话的名字。旁边的屏幕上，下注的应用还开着。\n\n事情是从发薪日开始的。那天，他把在果川两分钟赢来的18万韩元，和干一个月活拿到的工资摆在一起看。\n一个又一个“就再来一次”的周末，把他带到了这里。",
+   "zh-TW": "凌晨，{name}看著空蕩蕩的銀行帳戶畫面。\n\n這次，連借來的錢都輸光了。\n畫面上的數字，讓人不知道該怎麼還。\n\n身體在發抖。不是因為冷。\n\n發現自己還在想著下一次下注，{name}起了一身雞皮疙瘩。\n都這樣了，還在盤算能翻本的那一局。\n\n通訊錄裡，還剩幾個能打電話的名字。旁邊的畫面上，下注的應用程式還開著。\n\n事情是從發薪日開始的。那天，他把在果川兩分鐘贏來的18萬韓元，和工作一個月領到的薪水擺在一起看。\n一個又一個「就再來一次」的週末，把他帶到了這裡。"
+  }
+ },
+ "gambling_rock_bottom_father_passed": {
+  "/description_if_known/gambling_memory_relapsed": {
+   "ko": "새벽. {name}은 텅 빈 계좌 화면을 보고 있었다.\n\n이번엔 빌린 돈까지 날렸다.\n갚을 길이 막막한 숫자가 화면에 떠 있었다.\n\n몸이 떨렸다. 추워서가 아니었다.\n\n다음 베팅을 생각하는 자신을 발견하고, {name}은 소름이 끼쳤다.\n이 와중에도 만회할 한 판을 계산하고 있었다.\n\n휴대폰 연락처에는 아직 전화를 걸 수 있는 이름이 몇 개 남아 있었다. 바로 옆 화면에는 베팅 앱이 그대로 켜져 있었다.\n\n월급날, 과천에서 2분 만에 딴 18만원과 한 달 일해서 받은 월급을 나란히 놓고 본 게 시작이었다.\n‘딱 한 번만 더’ 하던 주말이 쌓여 여기까지 왔다.",
+   "en": "Dawn. {name} stared at the empty account screen.\n\nThis time he'd blown even the borrowed money.\nA number with no way to repay it sat on the screen.\n\nHis body shook. Not from cold.\n\nCatching himself thinking about the next bet, {name} felt a chill.\nEven now, he was calculating one hand to win it all back.\n\nA few names he could still call were left in his contacts. On the very next screen, the betting app was still open.\n\nIt had started on payday, when he set the 180,000 won he had won in two minutes at Gwacheon beside the pay from a month of work.\nOne weekend of 'just once more' after another had brought him here.",
+   "ja": "明け方。{name}は、空っぽの口座の画面を見ていた。\n\n今度は、借りた金まで失った。\nどう返せばいいのか見当もつかない数字が、画面に浮かんでいた。\n\n体が震えた。寒いからではなかった。\n\n次の賭けを考えている自分に気づいて、{name}はぞっとした。\nこんなときでさえ、取り返すための一勝負を計算していた。\n\n連絡先には、まだ電話をかけられる名前がいくつか残っていた。すぐ隣の画面では、賭けのアプリが開いたままだった。\n\n始まりは給料日だった。クァチョンで2分で当てた18万ウォンと、一か月働いてもらった給料を並べて見た、あの日だ。\n「あと一回だけ」と言って過ごした週末が積み重なって、ここまで来てしまった。",
+   "zh-CN": "凌晨，{name}看着空空的账户画面。\n\n这次连借来的钱也输光了。\n屏幕上显示着一个不知该如何偿还的数字。\n\n身体在发抖。不是因为冷。\n\n发现自己还在想下一注，{name}不寒而栗。\n到了这种时候，竟还在盘算哪一局能翻本。\n\n通讯录里，还剩几个可以打电话的名字。旁边的屏幕上，下注的应用还开着。\n\n事情是从发薪日开始的。那天，他把在果川两分钟赢来的18万韩元，和干一个月活拿到的工资摆在一起看。\n一个又一个“就再来一次”的周末，把他带到了这里。",
+   "zh-TW": "凌晨，{name}看著空蕩蕩的銀行帳戶畫面。\n\n這次，連借來的錢都輸光了。\n畫面上的數字，讓人不知道該怎麼還。\n\n身體在發抖。不是因為冷。\n\n發現自己還在想著下一次下注，{name}起了一身雞皮疙瘩。\n都這樣了，還在盤算能翻本的那一局。\n\n通訊錄裡，還剩幾個能打電話的名字。旁邊的畫面上，下注的應用程式還開著。\n\n事情是從發薪日開始的。那天，他把在果川兩分鐘贏來的18萬韓元，和工作一個月領到的薪水擺在一起看。\n一個又一個「就再來一次」的週末，把他帶到了這裡。"
+  }
+ }
+}

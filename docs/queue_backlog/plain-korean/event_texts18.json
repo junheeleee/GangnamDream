@@ -1,0 +1,131 @@
+{
+ "arc_opp_jiyeon_win": {
+  "/description": {
+   "ko": "한지연에게서 메시지가 왔다. 축하 이모티콘과 프리미엄 금액이 같이 왔다. {name}은 자릿수를 다시 셌다.\n\n지연이 알려 준 덕에 번 돈이었다. 서울에 온 첫해, 강남 카페 옆자리에서 들려오던 큰돈 얘기가 생각났다. 그때 {name}은 듣기만 했다. 이번에는 자기 돈이 들어가 있었다.\n\n답장을 쓰다가 멈췄다. 지연에게 고맙다는 말부터 해야 하는데, 어떻게 써야 할지 몰랐다.",
+   "en": "A message came from Han Jiyeon. There was a party emoji, and next to it the amount the price had gone up. {name} counted the digits again.\n\nHe had made the money because Jiyeon told him about it. He thought of his first year in Seoul, and the talk of big money from the next table at a Gangnam café. Back then {name} had only listened. This time his own money was in it.\n\nHe started a reply, then stopped. The first thing he had to do was thank her, and he did not know how to write it.",
+   "ja": "ハン・ジヨンからメッセージが来た。お祝いの絵文字と、プレミアムの金額が一緒に送られてきた。{name}は桁を数え直した。\n\nジヨンが教えてくれたおかげで稼げた金だった。ソウルに来た年、カンナムのカフェの隣の席から聞こえてきた大金の話を思い出した。あのとき{name}は聞いているだけだった。今度は自分の金が入っていた。\n\n返事を書きかけて手を止めた。まずジヨンにお礼を言わなければならないのに、どう書けばいいのかわからなかった。",
+   "zh-CN": "韩智妍发来了消息。一个庆祝的表情，还有涨了多少的金额。{name}把位数重新数了一遍。\n\n这是因为智妍告诉他，他才赚到的钱。他想起来首尔的头一年，在江南咖啡馆听见邻桌谈论大钱。那时{name}只有听的份。这一次，里面有他自己的钱。\n\n回复写到一半，他停住了。该先谢谢智妍，可他不知道怎么写。",
+   "zh-TW": "韓智妍傳來了訊息。一個慶祝的表情，還有漲了多少的金額。{name}把位數重新數了一遍。\n\n這是因為智妍告訴他，他才賺到的錢。他想起來首爾的頭一年，在江南咖啡廳聽見鄰桌談論大錢。那時{name}只有聽的份。這一次，裡面有他自己的錢。\n\n回覆寫到一半，他停住了。該先謝謝智妍，可他不知道怎麼寫。"
+  }
+ },
+ "drama_addiction_warning": {
+  "/description": {
+   "ko": "오랜만에 아버지와 통화했다.\n근황을 물어보다가, 아버지가 조용히 말했다.\n\n“아들. 니 요즘 목소리가 와 그라노.\n저번에 통화할 때부터 걱정됐다.\n어데 아픈 건 아이제?”\n\n{name}은 아무 말도 못 했다.\n아버지는 말 한마디도 오래 고르는 사람이었다.\n그렇게 물어 놓고 한참 아무 말도 하지 않았다.",
+   "en": "He was on the phone with Dad for the first time in a while.\nThey were catching up when Dad said quietly,\n\n\"Son. You haven't sounded right lately.\nI've been worried since the last time we talked.\nYou're not sick anywhere, right?\"\n\n{name} couldn't say anything.\nDad was a man who took his time over every word.\nHaving asked, he said nothing more for a long while.",
+   "ja": "久しぶりに父と電話で話した。\n近況を尋ねていると、父が静かに言った。\n\n「お前、最近どうしたんだ、その声。\nこの前電話したときから気になっていた。\nどこか具合が悪いんじゃないだろうな？」\n\n{name}は何も言えなかった。\n父は一言話すにも時間をかける人だった。\nそう聞いたきり、長いあいだ黙っていた。",
+   "zh-CN": "久违地和父亲通了电话。\n聊起近况时，父亲轻声说。\n\n“儿子，你最近声音听着不太对。\n上次通电话的时候，我就有点担心。\n没哪里不舒服吧？”\n\n{name}一句话也说不出来。\n父亲说一句话都要想很久。\n问完这句，他半天没再出声。",
+   "zh-TW": "隔了好一陣子，又和父親通了電話。\n聊起近況時，父親輕聲說。\n\n「兒子，你最近聲音聽起來不太對。\n上次通電話的時候，我就有點擔心。\n沒有哪裡不舒服吧？」\n\n{name}一句話也說不出來。\n父親說一句話都要想很久。\n問完這句，他半天沒再出聲。"
+  }
+ },
+ "arc_opp_sangchul_realty": {
+  "/description": {
+   "ko": "임상철에게서 오랜만에 전화가 왔다.\n\n“자네, 종잣돈 좀 모았다며. 마침 물건이 하나 나왔어.”\n\n재개발을 앞둔 빌라였다. 주인이 급히 돈이 필요해서 시세보다 한참 싸게 내놨다고 했다.\n상철이 아는 사람을 통해 먼저 잡아 둔 물건이었다.\n\n“1년 안에 재개발 확정되면 두 배는 봐. 안 되면… 뭐, 돈이 묶이는 거고.\n내가 이 바닥에서 30년을 봤는데, 이건 꽤 될 것 같아.\n근데 결정은 자네가 해. 난 권하지도 말리지도 않아.”\n\n{name}은 전화기를 귀에 댄 채 가진 돈을 따져 봤다. 계약하려면 그중 꽤 많은 돈을 한 번에 넣어야 했다.",
+   "en": "Sangchul called for the first time in a while.\n\n\"I hear you've saved up some seed money. Something just came up.\"\n\nIt was a unit in a low-rise due for redevelopment. The owner needed cash in a hurry and was asking well below market.\nSangchul had got to it first, through someone he knew.\n\n\"If the redevelopment's confirmed within a year, you're looking at double. If not... well, your money's tied up.\nI've been in this business thirty years, and I think this one's got a good chance.\nBut it's your call. I'm not telling you to, and I'm not telling you not to.\"\n\nWith the phone still at his ear, {name} went over what he had. Signing would take a big part of it all at once.",
+   "ja": "久しぶりに、イム・サンチョルから電話が来た。\n\n「元手が少したまったそうだな。ちょうど物件が一つ出たんだ」\n\n再開発を控えた低層の集合住宅だった。持ち主が急に金が必要になり、相場よりずっと安く出したという。\nサンチョルが知り合いを通じて先に押さえておいた物件だった。\n\n「1年以内に再開発が決まれば、二倍にはなる。決まらなければ……まあ、金が動かせなくなる。\nこの業界を30年見てきたが、これはかなり見込みがある。\nだが、決めるのはお前だ。勧めもしないし、止めもしない」\n\n{name}は電話を耳に当てたまま、手持ちの金を数えた。契約するなら、そのうちかなりの額を一度に入れなければならなかった。",
+   "zh-CN": "林相哲久违地打来了电话。\n\n“听说你攒了点本钱。正好有个房源。”\n\n是一处等着再开发的低层公寓。业主急着用钱，开价比市价低了不少。\n相哲托熟人先把它留住了。\n\n“1年内再开发要是定下来，能翻两倍。定不下来……嗯，钱就压在里面了。\n我在这行看了30年，这个挺有希望。\n不过，由你自己决定。我不劝你买，也不拦你。”\n\n{name}把电话贴在耳边，盘算着手里的钱。要签的话，得一次拿出其中很大一部分。",
+   "zh-TW": "久違地接到林相哲的電話。\n\n「聽說你存了些本錢。剛好有個物件。」\n\n是一間等著都更的低樓層集合住宅。屋主急著用錢，開價比行情低了不少。\n相哲託熟人先把它留住了。\n\n「1年內都更要是定下來，能翻兩倍。定不下來……嗯，錢就套在裡面了。\n我在這行看了30年，這個滿有希望的。\n不過，由你自己決定。我不勸你買，也不攔你。」\n\n{name}把電話貼在耳邊，盤算著手上的錢。要簽的話，得一次拿出其中很大一部分。"
+  },
+  "/choices/0/result_text": {
+   "ko": "임상철과 나란히 앉아 계약서에 도장을 찍었다.\n상철이 {name}의 어깨를 두드렸다. “잘했어. 이제 기다리는 게 일이야.”\n집에 와서 계약서를 다시 펴 봤다. 주식은 불안하면 그날 팔면 됐는데, 이건 그럴 수가 없었다.",
+   "en": "He sat down beside Sangchul and stamped the contract.\nSangchul patted {name} on the shoulder. \"Good. From here on, the job is waiting.\"\nAt home he unfolded the contract again. With stocks, he could sell the same day if he got nervous. Not with this.",
+   "ja": "イム・サンチョルと並んで座り、契約書に判を押した。\nサンチョルが{name}の肩をたたいた。「よくやった。あとは待つのが仕事だ」\n家に帰って契約書をもう一度広げた。株なら不安になったその日に売ればよかったが、これはそうはいかなかった。",
+   "zh-CN": "他和林相哲并排坐下，在合同上盖了章。\n相哲拍了拍{name}的肩膀。“做得好。接下来，等着就是正事。”\n回到家，他又把合同摊开看了一遍。股票要是心里没底，当天就能卖掉，这个可不行。",
+   "zh-TW": "他和林相哲並肩坐下，在契約上蓋了章。\n相哲拍了拍{name}的肩膀。「做得好。接下來的工作，就是等。」\n回到家，他又把契約攤開看了一遍。股票要是心裡不踏實，當天就能賣掉，這個可不行。"
+  },
+  "/choices/1/result_text": {
+   "ko": "“무리 안 하는 게 맞지.” 수화기 너머에서 종이 넘기는 소리가 났다.\n{name}은 다 잃어도 다음 달을 버틸 수 있는 금액이 얼마인지 메모지에 적었다. 상철에게는 그 숫자만 불러 줬다.",
+   "en": "\"Right not to stretch yourself.\" He heard paper turning on the other end.\n{name} jotted down how much he could lose and still get through next month. That was the only number he read out to Sangchul.",
+   "ja": "「無理はしないのが正しい」。電話の向こうで紙をめくる音がした。\n{name}は、全部なくしても来月をしのげる額をメモに書いた。サンチョルにはその数字だけを伝えた。",
+   "zh-CN": "“不勉强才对。”电话那头传来翻纸的声音。\n{name}在便条上写下一个数，就算全赔了，下个月也撑得过去。他只把这个数报给了相哲。",
+   "zh-TW": "「不勉強才對。」電話那頭傳來翻紙的聲音。\n{name}在便條上寫下一個數字，就算全賠了，下個月也撐得過去。他只把這個數字報給了相哲。"
+  },
+  "/choices/2/result_text": {
+   "ko": "“…그래. 자네 돈인데. 신중한 것도 능력이지.”\n임상철은 더 권하지 않았다.\n전화를 끊고 나서 {name}은 두 배면 얼마였을지 계산해 봤다. 괜히 했다 싶었다.",
+   "en": "\"...All right. It's your money. Being careful is a skill too.\"\nSangchul didn't push.\nAfter they hung up, {name} worked out what double would have come to. He wished he hadn't.",
+   "ja": "「……そうか。お前の金だ。慎重なのも、一つの力だな」\nイム・サンチョルはそれ以上勧めなかった。\n電話を切ってから、{name}は二倍ならいくらになっていたか計算してみた。しなければよかった。",
+   "zh-CN": "“……行。你的钱嘛。谨慎也是本事。”\n林相哲没再劝。\n挂了电话，{name}算了算翻两倍会是多少。算完又后悔了。",
+   "zh-TW": "「……嗯。是你的錢嘛。謹慎也是本事。」\n林相哲沒再勸。\n掛了電話，{name}算了算翻兩倍會是多少。算完又後悔了。"
+  }
+ },
+ "arc_sangchul_mirror_receipt": {
+  "/description": {
+   "ko": "병동에서 온 문자였다. 보호자에게 전화해 달라는 내용이었다. 임상철은 문자를 들여다보지 않았다. 대신 명함 한 장을 꺼내 휴대폰 옆에 놓고 손가락으로 눌렀다.\n\n“내일 아침에 볼 사람들이야. 지금 잡으면 자네 몫도 생겨.”\n\n병동에 전화하면 오늘은 여기서 일어나야 했다. {name}은 휴대폰과 명함을 번갈아 봤다. 상철은 명함에서 손가락을 떼지 않고 기다렸다.",
+   "en": "It was a message from the ward, asking the guardian to call. Sangchul didn't look at it. He took out a business card, laid it beside the phone, and kept one finger on it.\n\n\"These are the people I'm seeing tomorrow morning. Get in now and there'll be a share for you too.\"\n\nIf he called the ward, the evening was over. {name} looked from the phone to the card. Sangchul waited, his finger still on it.",
+   "ja": "病棟からのメッセージだった。家族に電話をしてほしいという。イム・サンチョルは画面をのぞき込まなかった。代わりに名刺を一枚出して携帯の横に置き、指で押さえた。\n\n「明日の朝に会う連中だ。今押さえれば、君の取り分もできる」\n\n病棟に電話するなら、今夜はここで席を立たなければならない。{name}は携帯と名刺を交互に見た。サンチョルは名刺から指を離さずに待っていた。",
+   "zh-CN": "是病区发来的短信，请家属回个电话。林相哲没去看内容，只掏出一张名片，放在手机旁边，用手指按住。\n\n“明早要见的人。现在定下来，也有你一份。”\n\n要给病区打电话，今晚就得到此为止。{name}看看手机，又看看名片。相哲的手指一直没离开名片，等着他。",
+   "zh-TW": "是病房傳來的訊息，請家屬回個電話。林相哲沒去看內容，只掏出一張名片，放在手機旁邊，用手指按住。\n\n「明早要見的人。現在定下來，也有你一份。」\n\n要打給病房，今晚就得到此為止。{name}看看手機，又看看名片。相哲的手指一直沒離開名片，等著他。"
+  },
+  "/choices/0/text": {
+   "ko": "명함을 상철에게 돌려주고 병동에 전화한다",
+   "en": "Give the card back to Sangchul and call the ward",
+   "ja": "名刺をサンチョルに返し、病棟に電話する",
+   "zh-CN": "把名片还给相哲，给病区打电话",
+   "zh-TW": "把名片還給相哲，打電話給病房"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 통화 버튼을 누르고, 연결음이 울리는 동안 명함을 상철 쪽으로 밀었다.\n\n“오늘은 여기까지 하겠습니다.”\n\n임상철은 붙잡지 않고 명함만 도로 넣었다. 병동에서 전화를 받자 {name}은 밖으로 나갔다. “네, 보호자 {name}입니다.” 통화를 마치고 돌아보니 상철은 혼자 남은 술을 따르고 있었다.",
+   "en": "{name} pressed call and, while it rang, slid the card back to Sangchul.\n\n\"I'm done for tonight.\"\n\nSangchul didn't stop him. He just put the card away. When the ward picked up, {name} stepped outside the tent. \"Yes, this is {name}. I'm his guardian.\" When he looked back after the call, Sangchul was pouring himself what was left of the bottle.",
+   "ja": "{name}は通話ボタンを押し、呼び出し音が鳴る間に名刺をサンチョルのほうへ押し戻した。\n\n「今日はここまでにします」\n\nイム・サンチョルは引き留めず、名刺をしまった。病棟が電話に出ると、{name}は屋台の外へ出た。「はい、家族の{name}です」。電話を終えて振り返ると、サンチョルは一人で残りの酒をついでいた。",
+   "zh-CN": "{name}按下通话键，趁电话还没接通，把名片推还给相哲。\n\n“今天就到这里吧。”\n\n林相哲没挽留，只把名片收了回去。病区接起电话，{name}走到了棚子外面。“喂，我是家属{name}。”打完电话回头一看，相哲正一个人倒着剩下的酒。",
+   "zh-TW": "{name}按下通話鍵，趁電話還沒接通，把名片推還給相哲。\n\n「今天就到這裡吧。」\n\n林相哲沒挽留，只把名片收了回去。病房接起電話，{name}走到了棚子外面。「喂，我是家屬{name}。」講完電話回頭一看，相哲正一個人倒著剩下的酒。"
+  },
+  "/choices/1/text": {
+   "ko": "휴대폰을 뒤집어 놓고 명함을 받는다",
+   "en": "Turn the phone face down and take the card",
+   "ja": "携帯を伏せて名刺を受け取る",
+   "zh-CN": "把手机扣下，收下名片",
+   "zh-TW": "把手機翻面，收下名片"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 휴대폰을 뒤집어 놓았다. 상철이 누르고 있던 명함을 당겨 주머니에 넣고 술을 한 잔 더 시켰다.\n\n“내일 몇 시죠?”\n\n임상철이 시간과 이름 둘을 적어 줬다. 휴대폰이 한 번 더 울렸다. 둘 다 들었지만 아무도 뒤집어 보지 않았다.",
+   "en": "{name} turned the phone face down. He pulled the card out from under Sangchul's finger, put it in his pocket, and ordered another drink.\n\n\"What time tomorrow?\"\n\nSangchul wrote down a time and two names. The phone buzzed once more. They both heard it, and neither of them turned it over.",
+   "ja": "{name}は携帯を伏せた。サンチョルが押さえていた名刺を引き寄せてポケットに入れ、酒をもう一杯頼んだ。\n\n「明日は何時ですか？」\n\nイム・サンチョルが時刻と二人の名前を書いた。携帯がもう一度鳴った。二人とも聞こえていたが、どちらも表に返さなかった。",
+   "zh-CN": "{name}把手机扣在桌上，抽出相哲按着的名片，收进口袋，又点了一杯酒。\n\n“明天几点？”\n\n林相哲写下时间和两个人的名字。手机又响了一次。两个人都听见了，谁也没把它翻过来。",
+   "zh-TW": "{name}把手機翻面放在桌上，抽出相哲按著的名片，收進口袋，又點了一杯酒。\n\n「明天幾點？」\n\n林相哲寫下時間和兩個人的名字。手機又響了一次。兩個人都聽見了，誰也沒把它翻過來。"
+  }
+ },
+ "arc_career_ceiling": {
+  "/description_if_known/sangchul_mirror_hospital_face_up": {
+   "ko": "임상철은 {name}이 자기와 닮았다고 했다. 그날 {name}은 명함을 돌려주고 병동에 전화했다. 후회하지는 않았다. 그런데 일을 마치고 돌아오는 길에 그 명함이 자꾸 생각났다.\n\n{name}은 휴대폰에 월급명세서를 띄우고 계산기를 켰다. 세후 월급에서 방값과 생활비를 뺐다. 월급은 해마다 오르고 승진도 제때 한다고 쳤다. 이렇게 모으면 30억까지 몇 년이나 걸릴까. 몇 번을 두드려도 은퇴할 나이를 한참 지나 있었다.\n\n그날 아침 그 자리에 나갔으면 얼마나 벌었을까. {name}은 그것도 계산해 보려다 말았다. 얼마짜리 일인지 물어보지도 않았다.",
+   "en": "Sangchul had said {name} was like him. That night {name} had handed back the card and called the ward. He didn't regret it. But on his way home from work, he kept thinking about that card.\n\n{name} pulled up his payslip and opened the calculator. From his take-home pay he subtracted housing and living costs. He gave himself a raise every year and every promotion on time. Saving like that, how many years would it take to reach 3 billion won? However often he ran it, he was well past retirement age.\n\nHow much would he have made if he'd gone that morning? {name} started to work that out too, then stopped. He had never even asked how much it was worth.",
+   "ja": "イム・サンチョルは、{name}が自分に似ていると言った。あの夜、{name}は名刺を返して病棟に電話した。後悔はしていない。それなのに仕事の帰り道、あの名刺のことが何度も頭に浮かんだ。\n\n{name}は携帯に給与明細を出し、電卓を開いた。手取りから部屋代と生活費を引いた。給料は毎年上がり、昇進も順調にいくことにした。このまま貯めたら、30億ウォンまで何年かかるだろう。何度計算しても、定年をとっくに過ぎていた。\n\nあの朝、その席に出ていたらいくら稼げただろう。{name}はそれも計算しようとして、やめた。いくらの話なのか、聞いてもいなかった。",
+   "zh-CN": "林相哲说{name}跟他很像。那天晚上，{name}把名片还了回去，给病区打了电话。他不后悔。可下班回去的路上，老是想起那张名片。\n\n{name}在手机上调出工资条，打开计算器。税后工资减去房钱和生活费。就当工资年年涨，升职也一次不落。这么攒下去，攒到30亿韩元要多少年？算了几遍，都早就过了退休的年纪。\n\n那天早上要是去了，能挣多少？{name}本想把这个也算一算，又作罢了。他连那是多少钱的买卖都没问过。",
+   "zh-TW": "林相哲說{name}跟他很像。那天晚上，{name}把名片還了回去，打了電話給病房。他不後悔。可是下班回去的路上，老是想起那張名片。\n\n{name}在手機上叫出薪資單，打開計算機。稅後薪水扣掉房錢和生活費。就當薪水年年漲，升遷也一次不漏。這樣存下去，存到30億韓元要幾年？算了幾遍，都早就過了退休的年紀。\n\n那天早上要是去了，能賺多少？{name}本來想把這個也算一算，又作罷了。他連那是多少錢的生意都沒問過。"
+  },
+  "/description_if_known/sangchul_mirror_deal_face_up": {
+   "ko": "임상철은 {name}이 자기와 닮았다고 했다. 그날 {name}은 병동에서 온 전화를 받지 않고 명함을 주머니에 넣었다. 일을 마치고 돌아오는 길에 주머니에서 그 명함이 만져졌다.\n\n{name}은 휴대폰에 월급명세서를 띄우고 계산기를 켰다. 세후 월급에서 방값과 생활비를 뺐다. 월급은 해마다 오르고 승진도 제때 한다고 쳤다. 이렇게 모으면 30억까지 몇 년이나 걸릴까. 몇 번을 두드려도 은퇴할 나이를 한참 지나 있었다.\n\n{name}은 명함을 꺼내 휴대폰 옆에 대 봤다. 월급으로 안 되면 이쪽이라도 가 봐야 할 것 같았다. 그런데 명함을 볼 때마다 뒤집어 놓은 휴대폰이 울리던 소리도 같이 생각났다.",
+   "en": "Sangchul had said {name} was like him. That night {name} had let the ward's call ring and put the card in his pocket. On his way home from work, his fingers found it there.\n\n{name} pulled up his payslip and opened the calculator. From his take-home pay he subtracted housing and living costs. He gave himself a raise every year and every promotion on time. Saving like that, how many years would it take to reach 3 billion won? However often he ran it, he was well past retirement age.\n\n{name} took out the card and held it beside the phone. If a salary wasn't going to do it, he felt he had to try this way. But every time he looked at the card, he also remembered the phone buzzing face down on the table.",
+   "ja": "イム・サンチョルは、{name}が自分に似ていると言った。あの夜、{name}は病棟からの電話に出ず、名刺をポケットに入れた。仕事の帰り道、ポケットの中でその名刺が指に触れた。\n\n{name}は携帯に給与明細を出し、電卓を開いた。手取りから部屋代と生活費を引いた。給料は毎年上がり、昇進も順調にいくことにした。このまま貯めたら、30億ウォンまで何年かかるだろう。何度計算しても、定年をとっくに過ぎていた。\n\n{name}は名刺を出して携帯の横に当ててみた。給料で無理なら、こっちに行ってみるしかない気がした。けれど名刺を見るたびに、伏せた携帯が鳴っていた音も一緒に思い出した。",
+   "zh-CN": "林相哲说{name}跟他很像。那天晚上，{name}没接病区的电话，把名片放进了口袋。下班回去的路上，他在口袋里摸到了那张名片。\n\n{name}在手机上调出工资条，打开计算器。税后工资减去房钱和生活费。就当工资年年涨，升职也一次不落。这么攒下去，攒到30亿韩元要多少年？算了几遍，都早就过了退休的年纪。\n\n{name}掏出名片，放在手机旁边比了比。靠工资不行的话，好像只能走这条路试试。可每次看到名片，他也会想起手机扣在桌上嗡嗡响的声音。",
+   "zh-TW": "林相哲說{name}跟他很像。那天晚上，{name}沒接病房的電話，把名片放進了口袋。下班回去的路上，他在口袋裡摸到了那張名片。\n\n{name}在手機上叫出薪資單，打開計算機。稅後薪水扣掉房錢和生活費。就當薪水年年漲，升遷也一次不漏。這樣存下去，存到30億韓元要幾年？算了幾遍，都早就過了退休的年紀。\n\n{name}掏出名片，放在手機旁邊比了比。靠薪水不行的話，好像只能走這條路試試。可是每次看到名片，他也會想起手機翻面放在桌上嗡嗡響的聲音。"
+  },
+  "/description": {
+   "ko": "임상철은 {name}이 자기와 닮았다고 했다. 칭찬이라고 했는데, 일을 마치고 돌아오는 길에도 그 말이 자꾸 걸렸다.\n\n{name}은 휴대폰에 월급명세서를 띄우고 계산기를 켰다. 세후 월급에서 방값과 생활비를 뺐다. 월급은 해마다 오르고 승진도 제때 한다고 쳤다. 이렇게 모으면 30억까지 몇 년이나 걸릴까. 몇 번을 두드려도 은퇴할 나이를 한참 지나 있었다.\n\n아버지도 평생 월급을 받았다. 하루도 안 쉬고 다녔는데 남은 건 빚이었다. 열심히만 다녀서는 안 된다는 걸 {name}도 모르지는 않았다. 숫자로 보니까 더는 모르는 척할 수가 없었다.",
+   "en": "Sangchul had said {name} was like him. He'd called it a compliment, but on his way home from work it still nagged at {name}.\n\n{name} pulled up his payslip and opened the calculator. From his take-home pay he subtracted housing and living costs. He gave himself a raise every year and every promotion on time. Saving like that, how many years would it take to reach 3 billion won? However often he ran it, he was well past retirement age.\n\nHis father had drawn a salary all his life, too. He'd never missed a day, and what he had to show for it was debt. {name} had always known that working hard wouldn't be enough. Now that he'd seen the number, he couldn't pretend he didn't.",
+   "ja": "イム・サンチョルは、{name}が自分に似ていると言った。褒めているのだと言われたが、仕事の帰り道でもその言葉が引っかかっていた。\n\n{name}は携帯に給与明細を出し、電卓を開いた。手取りから部屋代と生活費を引いた。給料は毎年上がり、昇進も順調にいくことにした。このまま貯めたら、30億ウォンまで何年かかるだろう。何度計算しても、定年をとっくに過ぎていた。\n\n父も一生、給料をもらって働いた。一日も休まず通って、残ったのは借金だった。まじめに通うだけでは届かないことくらい、{name}も知っていた。数字で見てしまうと、もう知らないふりはできなかった。",
+   "zh-CN": "林相哲说{name}跟他很像，还说是在夸他。可下班回去的路上，心里还是别扭。\n\n{name}在手机上调出工资条，打开计算器。税后工资减去房钱和生活费。就当工资年年涨，升职也一次不落。这么攒下去，攒到30亿韩元要多少年？算了几遍，都早就过了退休的年纪。\n\n父亲也领了一辈子工资。一天都没歇过，最后剩下的是债。光靠勤勤恳恳上班不行，{name}不是不知道。可看到了数字，就再也没法装作不知道。",
+   "zh-TW": "林相哲說{name}跟他很像，還說是在稱讚。可是下班回去的路上，心裡還是彆扭。\n\n{name}在手機上叫出薪資單，打開計算機。稅後薪水扣掉房錢和生活費。就當薪水年年漲，升遷也一次不漏。這樣存下去，存到30億韓元要幾年？算了幾遍，都早就過了退休的年紀。\n\n父親也領了一輩子薪水。一天都沒休息過，最後剩下的是債。光靠認真上班不行，{name}不是不知道。可是看到了數字，就再也沒辦法裝作不知道。"
+  },
+  "/choices/0/result_text": {
+   "ko": "주식 앱 알림을 끄고 휴대폰을 엎어 뒀다. 일하는 동안에는 일만 하고, 다른 돈벌이는 퇴근하고 나서 알아보기로 했다.\n\n다음 근무 날 {name}은 평소보다 일찍 나가 맡은 일을 먼저 끝냈다. 누가 요즘 무슨 좋은 일 있느냐고 물었다. {name}은 그냥 잠을 잘 잤다고 했다.",
+   "en": "{name} turned off the stock app's alerts and put the phone face down. At work he would just work. Other ways to make money could wait until he was off.\n\nOn his next shift he went in early and got his own work done first. Someone asked if he'd had good news. {name} said he'd just slept well.",
+   "ja": "株アプリの通知を切り、携帯を伏せて置いた。仕事中は仕事だけにして、ほかの稼ぎ方は帰ってから調べることにした。\n\n次の勤務の日、{name}はいつもより早く出て、自分の仕事を先に片づけた。最近いいことでもあったのかと聞かれた。{name}は、よく眠れただけだと答えた。",
+   "zh-CN": "他关掉股票应用的提醒，把手机扣下。上班时间只管上班，别的赚钱门路，下班以后再说。\n\n下一次上班，{name}比平时早到，先把自己的活干完了。有人问他最近是不是有什么好事。{name}说，只是睡得好。",
+   "zh-TW": "他關掉股票 App 的通知，把手機翻面放下。上班時間只管上班，別的賺錢門路，下班以後再說。\n\n下一次上班，{name}比平常早到，先把自己的工作做完了。有人問他最近是不是有什麼好事。{name}說，只是睡得好。"
+  },
+  "/choices/1/result_text": {
+   "ko": "휴대폰으로 이직 사이트를 열었다. 희망 연봉을 올릴수록 공고는 줄고 필요한 경력은 길어졌다.\n\n{name}은 그중 세 개를 저장했다. 옮긴다고 30억이 가까워질지는 몰랐다. 그래도 지금 월급보다는 나았다.\n\n이력서 파일을 열어 보니 마지막으로 고친 날이 지금 일자리에 지원하던 날이었다.",
+   "en": "{name} opened a job site on his phone. The higher he set the salary, the fewer the listings, and the more years they wanted.\n\nHe saved three of them. He didn't know if changing jobs would bring 3 billion won any closer. Still, they paid better than this.\n\nWhen he opened his résumé, the last time he'd edited it was the day he applied for the job he had now.",
+   "ja": "携帯で転職サイトを開いた。希望年収を上げるほど求人は減り、求められる経験年数は長くなった。\n\n{name}はそのうち三つを保存した。移ったところで30億ウォンに近づくのかはわからない。それでも今の給料よりはよかった。\n\n履歴書のファイルを開くと、最後に直したのは今の仕事に応募した日だった。",
+   "zh-CN": "他用手机打开招聘网站。期望年薪调得越高，职位越少，要求的年限越长。\n\n{name}收藏了其中三个。换了工作，30亿韩元会不会近一点，他不知道。不过总比现在的工资高。\n\n打开简历一看，上次修改还是应聘现在这份工作的那天。",
+   "zh-TW": "他用手機打開求職網站。期望年薪調得越高，職缺越少，要求的年資越長。\n\n{name}收藏了其中三個。換了工作，30億韓元會不會近一點，他不知道。不過總比現在的薪水高。\n\n打開履歷一看，上次修改還是應徵現在這份工作的那天。"
+  },
+  "/choices/2/result_text": {
+   "ko": "계산기를 껐다. 월급만으로 30억을 모을 생각은 처음부터 없었다. 그래도 월급이 들어와야 방값을 내고 밥을 먹는다.\n\n{name}은 다음 근무 시간을 확인하고 알람을 맞췄다. 나머지 돈을 어디서 벌지는 자고 나서 생각하기로 했다.",
+   "en": "{name} closed the calculator. He had never planned to save 3 billion won on salary alone. Still, it was the salary that paid for his room and his meals.\n\nHe checked when his next shift was and set the alarm. Where the rest would come from, he'd think about after some sleep.",
+   "ja": "電卓を閉じた。給料だけで30億ウォン貯めるつもりは、初めからなかった。それでも給料が入らなければ、部屋代も払えないし飯も食えない。\n\n{name}は次の勤務時間を確かめ、アラームを合わせた。残りをどこで稼ぐかは、寝てから考えることにした。",
+   "zh-CN": "他关掉计算器。只靠工资攒30亿韩元，他从一开始就没这么想过。可房钱要交，饭要吃，都得靠工资。\n\n{name}看了看下次上班的时间，定好闹钟。剩下的钱从哪儿挣，睡醒了再想。",
+   "zh-TW": "他關掉計算機。只靠薪水存30億韓元，他從一開始就沒這麼想過。可是房錢要繳，飯要吃，都得靠薪水。\n\n{name}看了看下次上班的時間，設好鬧鐘。剩下的錢從哪裡賺，睡醒了再想。"
+  }
+ }
+}

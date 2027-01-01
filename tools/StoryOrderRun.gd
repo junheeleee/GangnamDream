@@ -92,13 +92,13 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		_ensure_policy_seed()
 		var seed_key := _policy_rng.seed + str(current.deadline.path).length()
 		return visible_indices[posmod(seed_key,visible_indices.size())]
-	if (current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212") or current.has("changwon") or current.has("first_day") or current.has("last_coin")) and not visible_indices.is_empty():
+	if (current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212") or current.has("changwon") or current.has("first_day") or current.has("last_coin") or current.has("late_story")) and not visible_indices.is_empty():
 		# Keep retries stable without consuming rolls for later unrelated events.
 		_ensure_policy_seed()
 		var base := _policy_rng
 		_policy_rng = RandomNumberGenerator.new()
 		var script_path := ""
-		for k in ["last_coin","first_day","changwon","door212","three_paths","arrival","guarantor"]:
+		for k in ["late_story","last_coin","first_day","changwon","door212","three_paths","arrival","guarantor"]:
 			if current.has(k):
 				script_path = str(current[k].path)
 				break

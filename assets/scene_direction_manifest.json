@@ -1128,6 +1128,14 @@
       "intensity": 0.0,
       "weather_source": "none"
     },
+    "hill_house_night": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "broker_source_table": {
       "environment": "indoor",
       "depth": "near",

@@ -36,8 +36,8 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
 # W194–196 now schedules arc_y5_first_table directly, including the first meeting with Hajin.
-EXPECTED_ROOT_COUNT = 448
-EXPECTED_EXPOSED_COUNT = 616
+EXPECTED_ROOT_COUNT = 451
+EXPECTED_EXPOSED_COUNT = 618
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

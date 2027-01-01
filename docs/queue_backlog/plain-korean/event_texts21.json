@@ -1,0 +1,123 @@
+{
+ "callback_pride_motive_check": {
+  "/description": {
+   "ko": "요즘은 자존심 하나로 버티는 것 같았다.\n오늘 문득 헷갈렸다. 정말 강남에 가고 싶은 건지, 누구한테 보여 주고 싶은 건지.",
+   "en": "Lately it felt like pride was all that kept him going.\nToday he suddenly wasn't sure. Did he really want to get to Gangnam, or did he want someone to see him there?",
+   "ja": "このところ、プライドだけで持ちこたえている気がした。\n今日、ふとわからなくなった。本当にカンナムへ行きたいのか、誰かに見せつけたいのか。",
+   "zh-CN": "最近好像全靠一口气撑着。\n今天忽然糊涂了。是真的想去江南，还是想做给谁看？",
+   "zh-TW": "最近好像全靠一口氣撐著。\n今天忽然糊塗了。是真的想去江南，還是想做給誰看？"
+  },
+  "/choices/0/text": {
+   "ko": "왜 강남인지 다시 적어 본다",
+   "en": "Write down again why it has to be Gangnam",
+   "ja": "なぜカンナムなのか、もう一度書いてみる",
+   "zh-CN": "重新写写为什么是江南",
+   "zh-TW": "重新寫寫為什麼是江南"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 수첩을 펴고 이유를 적어 봤다. 보란 듯이 살고 싶어서. 창문 큰 방에서 자고 싶어서. 더는 방값 걱정을 하기 싫어서.\n맨 윗줄을 지우려다 말았다. 그것도 사실이었다.",
+   "en": "{name} opened his notebook and wrote down his reasons. To show them all. To sleep in a room with a big window. To never worry about rent again.\nHe almost crossed out the top line, then left it. That was true too.",
+   "ja": "{name}は手帳を開いて、理由を書いてみた。見返してやりたいから。窓の大きな部屋で眠りたいから。もう部屋代の心配をしたくないから。\n一番上の行を消そうとして、やめた。それも本当だった。",
+   "zh-CN": "{name}翻开笔记本，写下理由。想活给他们看看。想睡在窗户大的房间里。不想再为房租发愁。\n他本想划掉最上面那行，又停住了。那也是真的。",
+   "zh-TW": "{name}翻開筆記本，寫下理由。想活給他們看看。想睡在窗戶大的房間裡。不想再為房租發愁。\n他本想劃掉最上面那行，又停住了。那也是真的。"
+  },
+  "/choices/1/result_text": {
+   "ko": "이유야 뭐든 가기만 하면 된다고 생각했다.\n그런데 지난달 목표를 채운 날 밤에도, {name}은 자랑할 사람이 떠오르지 않았다.",
+   "en": "Whatever the reason, he told himself, all that mattered was getting there.\nBut even on the night he hit last month's target, {name} couldn't think of anyone to tell.",
+   "ja": "理由は何であれ、行ければいいのだと思った。\nけれど、先月の目標を達成した日の夜も、{name}には自慢したい相手が思い浮かばなかった。",
+   "zh-CN": "他想，管它什么理由，到了就行。\n可就连上个月达成目标的那天晚上，{name}也想不出能跟谁炫耀。",
+   "zh-TW": "他想，管它什麼理由，到了就行。\n可就連上個月達成目標的那天晚上，{name}也想不出能跟誰炫耀。"
+  }
+ },
+ "callback_rejected_rescue_job_echo": {
+  "/description": {
+   "ko": "고시원 주인이 일자리를 제안했을 때, {name}은 ‘마음만 받겠습니다, 더 나은 자리를 찾는 중’이라며 사양했었다.\n\n괜한 고집이었나 싶은 날도 있었다.\n\n오늘 아주머니 번호로 문자가 왔다. ‘총각, 요즘은 일 다녀?’",
+   "en": "When the goshiwon owner offered him a job, {name} turned it down. ‘I appreciate the thought, but I'm looking for something better.’\n\nSome days he wondered if he'd just been stubborn.\n\nToday a text came from her number. ‘Young man, are you working these days?’",
+   "ja": "コシウォンの大家に仕事を紹介されたとき、{name}は「お気持ちだけいただきます。もっと良い仕事を探しているところです」と辞退したことがあった。\n\nつまらない意地だったかと思う日もあった。\n\n今日、大家のおばさんの番号からメッセージが来た。『あんた、最近は仕事してるの？』",
+   "zh-CN": "考试院老板介绍工作时，{name}曾婉拒：“您的心意我领了，我还在找更好的工作。”\n\n有时他也会想，是不是自己瞎固执。\n\n今天，老板娘的号码发来一条短信：“小伙子，最近有在上班吗？”",
+   "zh-TW": "考試院老闆介紹工作時，{name}曾說「心意我領了，我還在找更好的工作」，婉拒了對方。\n\n有時他也會想，是不是自己太固執了。\n\n今天，老闆娘的號碼傳來一則簡訊：「小夥子，最近有在上班嗎？」"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 ‘네, 그럭저럭 지내요’라고 답했다.\n\n그날로 돌아가도 똑같이 사양할 것 같았다. 더 나은 자리를 찾겠다는 마음은 그대로였다.",
+   "en": "{name} wrote back, ‘Yes, I'm getting by.’\n\nIf he could go back to that day, he'd probably turn it down again. He still meant to find something better.",
+   "ja": "{name}は『はい、なんとかやってます』と返した。\n\nあの日に戻っても、同じように断る気がした。もっと良い仕事を見つけるという気持ちは変わらなかった。",
+   "zh-CN": "{name}回了一句：“嗯，还过得去。”\n\n就算回到那天，他大概还是会推掉。想找更好工作的念头，一直没变。",
+   "zh-TW": "{name}回了一句：「嗯，還過得去。」\n\n就算回到那天，他大概還是會推掉。想找更好工作的念頭，一直沒變。"
+  },
+  "/choices/1/text": {
+   "ko": "그때 고마웠다고 답장하고 찾아가기로 한다",
+   "en": "Thank her for that day and plan a visit",
+   "ja": "あのときのお礼を返信し、訪ねることにする",
+   "zh-CN": "回信谢谢她当时的好意，打算去看看她",
+   "zh-TW": "回訊息謝謝她當時的好意，打算去看看她"
+  }
+ },
+ "callback_declined_sangchul_deal_echo": {
+  "/choices/0/result_text": {
+   "ko": "임상철이 말했다. \"아쉽지만 신중한 게 틀린 건 아니야.\"\n\n그날 넣었으면 지금쯤 1.8배였다. 반대편 열차가 들어오자 통화가 잠깐 끊겼다.\n{name}은 다음 열차를 기다리면서 그 돈이 지금 얼마가 됐을지 계산해 봤다. 괜히 했다 싶었다.",
+   "en": "Sangchul said, \"It's a shame, but being careful isn't wrong.\"\n\nIf he had put money in that day, it would be worth 1.8 times as much now. A train came in on the opposite side and the call cut out for a moment.\nWhile he waited for the next one, {name} worked out what that money would have become. He wished he hadn't.",
+   "ja": "イム・サンチョルが言った。「惜しいが、慎重なのは間違いじゃない」\n\nあの日投資していれば、今ごろ1.8倍だった。反対側に電車が入ってくると、通話が一瞬途切れた。\n{name}は次の電車を待ちながら、その金が今いくらになっていたかを計算してみた。しなければよかったと思った。",
+   "zh-CN": "林相哲说：“可惜归可惜，但谨慎也没错。”\n\n那天要是投了，现在就是1.8倍了。对面列车进站，通话短暂断了。\n{name}等着下一班车，算了算那笔钱现在会变成多少。算完就后悔了。",
+   "zh-TW": "林相哲說：「雖然可惜，但謹慎並沒有錯。」\n\n那天要是投了，現在就變成1.8倍了。對向列車進站時，通話短暫斷了。\n{name}等著下一班列車，算了算那筆錢現在會變成多少。算完就後悔了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "임상철이 \"그래. 다음 건 또 있어\" 했다.\n\n통화를 끊자 다음 열차 도착 안내가 떴다. 꼭 같이 하자고 한 게 인사말이었는지 진심이었는지, {name}은 스스로도 알 수 없었다.",
+   "en": "\"Sure,\" Sangchul said. \"There'll be another one.\"\n\nWhen the call ended, the sign announced the next train. {name} couldn't tell whether he'd said \"next time for sure\" to be polite or because he meant it.",
+   "ja": "イム・サンチョルは「ああ。次の案件もある」と言った。\n\n電話を切ると、次の電車の到着案内が出た。次は必ず一緒にと言ったのが社交辞令だったのか本心だったのか、{name}は自分でもわからなかった。",
+   "zh-CN": "林相哲说：“好。下次还有别的。”\n\n挂断电话，下一班列车的到站提示亮了起来。说下次一定一起，到底是客套还是真心，{name}自己也说不清。",
+   "zh-TW": "林相哲說：「好。下次還有別的案子。」\n\n掛斷電話，下一班列車的進站訊息亮了起來。說下次一定一起，到底是客套還是真心，{name}自己也說不清。"
+  }
+ },
+ "callback_jaehyuk_exploited_echo": {
+  "/choices/0/result_text": {
+   "ko": "{name}은 거절 버튼을 눌렀다. 예전 같았으면 무슨 일인가 싶어서 받았을 것이다.\n\n휴대폰이 조용해지고 나서야 화면에서 눈을 뗐다.",
+   "en": "{name} pressed decline. There was a time he would have picked up, wondering what was wrong.\n\nOnly when the phone went quiet did he look away from it.",
+   "ja": "{name}は拒否ボタンを押した。前なら、何かあったのかと思って出ていただろう。\n\n携帯が静かになって、ようやく画面から目を離した。",
+   "zh-CN": "{name}按下了拒接键。换作以前，他会担心出了什么事，就接起来了。\n\n等手机安静下来，他才把目光从屏幕上移开。",
+   "zh-TW": "{name}按下了拒接鍵。換作以前，他會擔心出了什麼事，就接起來了。\n\n等手機安靜下來，他才把目光從螢幕上移開。"
+  }
+ },
+ "callback_escaped_dirty_money_echo": {
+  "/choices/0/result_text": {
+   "ko": "200만원 아래에 ‘반환 150만원’이라고 적고 두 줄을 괄호로 묶었다. 50만원이 비었다. {name}은 그 옆에 접수증의 날짜를 적었다. 이미 써 버린 돈이라고는 적지 못했다.",
+   "en": "Under two million won he wrote “returned: 1.5 million won” and bracketed the two lines. That left 500,000 won. {name} wrote the date from the receipt beside it. He couldn't bring himself to write that he had already spent it.",
+   "ja": "200万ウォンの下に「返還　150万ウォン」と書き、二行を括弧でくくった。50万ウォン足りなかった。{name}はその横に受付票の日付を書いた。もう使ってしまった金だとは書けなかった。",
+   "zh-CN": "他在200万韩元下面写了“退还150万韩元”，用括号把两行括在一起。还差50万韩元。{name}在旁边写上回执的日期。那是已经花掉的钱，这句话他没能写下来。",
+   "zh-TW": "他在200萬韓元下面寫了「返還150萬韓元」，用括號把兩行括在一起。還差50萬韓元。{name}在旁邊寫上收執聯的日期。那是已經花掉的錢，這句話他沒能寫下來。"
+  },
+  "/choices/1/text": {
+   "ko": "은행에서 또 물어보면 꺼낼 수 있게 접수증을 챙긴다",
+   "en": "Keep the receipt handy in case the bank asks again",
+   "ja": "銀行にまた聞かれたら出せるように、受付票をしまう",
+   "zh-CN": "收好回执，银行再问起时好拿出来",
+   "zh-TW": "收好收執聯，銀行再問起時好拿出來"
+  }
+ },
+ "callback_hyunsu_comforted_echo": {
+  "/choices/0/text": {
+   "ko": "그때 찾아가길 잘했다고 생각한다",
+   "en": "He's glad he went that day",
+   "ja": "あのとき訪ねてよかったと思う",
+   "zh-CN": "觉得那时候去找他是对的",
+   "zh-TW": "覺得那時候去找他是對的"
+  }
+ },
+ "callback_sent_money_instead_echo": {
+  "/description": {
+   "ko": "직접 가는 대신 돈을 보냈던 게 두 달 반 전이다.\n오늘 아버지께서 짧은 문자를 보내셨다.\n‘그때 보내 준 돈 잘 썼다. 고맙다.’",
+   "en": "Two and a half months since he sent money instead of going in person.\nToday a short text came from his father.\n‘That money you sent was a real help. Thank you.’",
+   "ja": "自分で行く代わりに金を送ったのは、二か月半前のことだ。\n今日、父から短いメッセージが来た。\n『あのとき送ってくれた金、助かった。ありがとう』",
+   "zh-CN": "没有亲自过去，而是转了钱，那是两个半月前。\n今天，父亲发来一条简短的短信。\n“你那时寄来的钱派上用场了。谢谢。”",
+   "zh-TW": "沒有親自去，而是寄了錢，已經是兩個半月前的事。\n今天，父親傳來一則短訊息。\n「你那時寄來的錢派上用場了。謝謝。」"
+  }
+ },
+ "callback_accepted_job_grind_echo": {
+  "/description": {
+   "ko": "편의점 냉장고에서 캔 하나가 옆으로 굴렀다. 직원이 계산대 너머에서 보더니 빈 상자를 내려놨다. “또 저기로 갔네. 다다음 금요일 저녁 일곱 시에 음료가 또 들어오는데, 그 손수레를 혼자 어떻게 밀지.”\n\n{name}은 쪼그려 앉았다. 손가락 두 마디만 더 뻗으면 닿을 거리였다. 그새 뒤에 선 손님이 다른 줄로 옮겨 갔다.",
+   "en": "A can rolled sideways in the convenience store fridge. The clerk looked over the till and set down an empty box. “There it goes again. More drinks are coming Friday after next at seven. How am I supposed to push that cart by myself?”\n\n{name} crouched down. His fingers were a couple of inches short. The customer behind him moved to another line.",
+   "ja": "コンビニの冷蔵ケースで缶が横に転がった。店員がレジ越しに見て空き箱を置いた。「またあそこか。再来週の金曜、夜七時にまた飲み物が入るのに、あの台車を一人でどうやって押せばいいんだか」\n\n{name}はしゃがんだ。あと指二節分で届きそうだ。その間に後ろの客が別の列に移った。",
+   "zh-CN": "便利店的冷柜里，一个罐子横着滚了过去。店员隔着收银台看了一眼，放下手里的空箱子。“又滚那儿去了。下下个星期五晚上七点还要进一批饮料，那推车我一个人怎么推啊。”\n\n{name}蹲下身，还差两截指节就够得着。身后的人已经换了一队。",
+   "zh-TW": "便利商店的冷藏櫃裡，一罐飲料橫著滾了過去。店員從收銀臺後探頭看了一眼，放下手裡的空箱子。「又滾到那裡去了。下下個星期五晚上七點還要進一批飲料，那推車我一個人怎麼推啊。」\n\n{name}蹲了下來，還差兩截指節就碰得到。身後的客人已經換了一排。"
+  }
+ }
+}

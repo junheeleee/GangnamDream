@@ -2525,7 +2525,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 		return money >= int(next_housing_quote().due) - int(authored.get("effects", {}).get("money", 0))
 	if event_id == preload("res://systems/CareerLife.gd").WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
 		return money >= -int(authored.effects.money)
-	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
+	if event_id == YEAR_FIVE.WEDDING and not event.has("late_story") and int(authored.get("effects", {}).get("money", 0)) < 0:
 		var quote := YEAR_FIVE.wedding_quote(authored)
 		return quote.gap == 0 or quote.product != ""
 	if event_id == YEAR_FIVE.APPLY and event.choices.find(choice) == 2 and YEAR_FIVE.filed_condition() in ["cap", "review"]:
@@ -2595,6 +2595,10 @@ func apply_choice(event, authored_choice) -> bool:
 	const DEADLINE := preload("res://systems/JaehyukDeadline.gd")
 	const WEEKEND := preload("res://systems/DaeunWeekend.gd")
 	const PICNIC := preload("res://systems/HanRiverPicnic.gd")
+	const LATE_STORY := preload("res://systems/LateStory.gd")
+	if event.has("late_story") or LATE_STORY.owns(event.get("id","")):
+		if not LATE_STORY.can_commit(event,authored_choice,LocaleManager.language):
+			return false
 	const LAST_COIN := preload("res://systems/LastCoin.gd")
 	if event.has("last_coin") or LAST_COIN.owns(event.get("id","")):
 		if not LAST_COIN.can_commit(event,authored_choice,LocaleManager.language):
@@ -2742,7 +2746,7 @@ func apply_choice(event, authored_choice) -> bool:
 	if id in ["recovery_relapse_test", "recovery_one_month_clean"] and _full_story_run():
 		choice = choice.duplicate(true)
 		choice.result_text = YEAR_FIVE.result(id, receipt_choice_index, choice.result_text)
-	if id in [YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER, YEAR_FIVE.FILE, YEAR_FIVE.APPLY]:
+	if id in [YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER, YEAR_FIVE.FILE, YEAR_FIVE.APPLY] and not event.has("late_story"):
 		choice = choice.duplicate(true)
 		choice.text = YEAR_FIVE.quoted_choice(event, receipt_choice_index, choice.text)
 		if id == YEAR_FIVE.FILE or id == YEAR_FIVE.APPLY:
@@ -2778,6 +2782,14 @@ func apply_choice(event, authored_choice) -> bool:
 	# personal debt. The passbook never enters the household balance.
 	if event.has("last_coin") and LAST_COIN.RELEASED in choice.get("flags",[]):
 		loans["bank"] += int(event.last_coin.shortfall)
+	# These prices are spoken in the scene. Cash goes first and the bank
+	# carries the rest, as it did when a borrowed name was released.
+	if event.has("late_story"):
+		var short := LATE_STORY.shortfall(effect_payload,money)
+		if short > 0:
+			effect_payload = effect_payload.duplicate()
+			effect_payload.money = int(effect_payload.money) + short
+			loans["bank"] += short
 	var cash_before_effects: float = money
 	apply_effects(effect_payload)
 	var cash_paid: float = money - cash_before_effects
@@ -2932,6 +2944,8 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry.weekend = event.weekend.duplicate()
 	if event.has("picnic"):
 		event_entry.picnic = event.picnic.duplicate()
+	if event.has("late_story"):
+		event_entry.late_story = event.late_story.duplicate(true)
 	if event.has("last_coin"):
 		event_entry.last_coin = event.last_coin.duplicate()
 	if event.has("first_day"):
@@ -6182,6 +6196,8 @@ func load_from_dict(data):
 ## 그림자 이벤트 — N턴 후 자동 발동 예약
 func add_deferred_event(event_id: String, delay: int) -> void:
 	const GUARANTOR := preload("res://systems/GuarantorStory.gd")
+	if preload("res://systems/LateStory.gd").retired(event_id):
+		return
 	if GUARANTOR.retired(event_id,flags) or (event_id in GUARANTOR.S.ORDER and GUARANTOR.enabled(flags)):
 		return
 	if event_id == JIYEON_SPEECH.VISITS.BUSAN_POSTCARD and JIYEON_SPEECH.VISITS.already_knows_busan():

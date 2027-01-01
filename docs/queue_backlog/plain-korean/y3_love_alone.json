@@ -1,0 +1,490 @@
+{
+ "source": "CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md",
+ "lines": [
+  {
+   "id": "y3_a_000",
+   "scene": "1",
+   "kind": "title",
+   "ko": "두 시간 전부터",
+   "en": "Two Hours Early",
+   "ja": "二時間前から",
+   "zh-CN": "提前两小时",
+   "zh-TW": "提早兩小時"
+  },
+  {
+   "id": "y3_a_001",
+   "scene": "1",
+   "kind": "place",
+   "ko": "일요일 낮 · 한강 공원, 벚꽃",
+   "en": "Sunday, midday · Han River park, cherry blossoms",
+   "ja": "日曜の昼・漢江公園、桜",
+   "zh-CN": "周日中午 · 汉江公园，樱花",
+   "zh-TW": "週日中午 · 漢江公園，櫻花"
+  },
+  {
+   "id": "y3_a_002",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“형, 여기요! 여기!”",
+   "en": "“Hyung! Over here!”",
+   "ja": "「兄さん、こっち！　こっちです！」",
+   "zh-CN": "“哥，这儿！这儿！”",
+   "zh-TW": "「哥，這裡！這裡！」"
+  },
+  {
+   "id": "y3_a_003",
+   "scene": "1",
+   "kind": "line",
+   "ko": "현수가 돗자리 한가운데에 서서 두 팔을 흔들고 있었다. 돗자리는 4인용이었다. 네 귀퉁이에 신발과 가방과 두꺼운 책이 놓여 있었다. 회계 원리였다.",
+   "en": "Hyunsu stood in the middle of a picnic mat, waving both arms. It was a mat for four. The corners were held down with his shoes, his bag, and a thick book. Principles of Accounting.",
+   "ja": "ヒョンスがレジャーシートの真ん中に立って両腕を振っていた。4人用のシートだった。四隅に靴とカバンと分厚い本が置いてあった。会計原理。",
+   "zh-CN": "贤秀站在野餐垫正中间，挥着两只胳膊。那是4人用的垫子，四个角压着鞋、包，还有一本厚书。《会计原理》。",
+   "zh-TW": "賢秀站在野餐墊正中間，揮著兩隻手。那是4人用的墊子，四個角壓著鞋子、包包，還有一本厚書。《會計原理》。"
+  },
+  {
+   "id": "y3_a_004",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“언제 왔어?”",
+   "en": "“How long have you been here?”",
+   "ja": "「いつ来たんだ？」",
+   "zh-CN": "“你什么时候来的？”",
+   "zh-TW": "「你什麼時候來的？」"
+  },
+  {
+   "id": "y3_a_005",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“두 시간 전이요. 자리 없을까 봐.”",
+   "en": "“Two hours. I thought we might not get a spot.”",
+   "ja": "「二時間前です。場所がなくなると思って」",
+   "zh-CN": "“两小时前。怕没位子。”",
+   "zh-TW": "「兩小時前。怕沒位子。」"
+  },
+  {
+   "id": "y3_a_006",
+   "scene": "1",
+   "kind": "line",
+   "ko": "둘러보니 전부 연인이었다. 왼쪽도 연인, 오른쪽도 연인. 앞에는 개를 데려온 연인이 있었다. 남자 둘이 앉은 돗자리는 여기 하나였다.",
+   "en": "They were surrounded by couples. A couple on the left, a couple on the right. In front, a couple with a dog. Theirs was the only mat with two men on it.",
+   "ja": "見回すとカップルばかりだった。左もカップル、右もカップル。前には犬を連れたカップル。男二人で座っているのはここだけだった。",
+   "zh-CN": "往周围一看，全是情侣。左边是情侣，右边也是情侣。前面是带着狗的情侣。两个男人坐一张垫子的，只有他们。",
+   "zh-TW": "往四周一看，全是情侶。左邊是情侶，右邊也是情侶。前面是帶狗的情侶。兩個男人坐一張墊子的，只有他們。"
+  },
+  {
+   "id": "y3_a_007",
+   "scene": "1",
+   "kind": "line",
+   "ko": "현수가 보온병을 꺼냈다. 컵라면을 두 개 꺼냈다. 눈금 있는 컵도 꺼냈다.",
+   "en": "Hyunsu took out a thermos. He took out two cups of ramyeon. He took out a measuring cup.",
+   "ja": "ヒョンスが魔法瓶を出した。カップ麺を二つ出した。目盛りつきのカップまで出した。",
+   "zh-CN": "贤秀拿出保温瓶。拿出两盒杯面。又拿出一个带刻度的杯子。",
+   "zh-TW": "賢秀拿出保溫瓶。拿出兩碗杯麵。又拿出一個有刻度的杯子。"
+  },
+  {
+   "id": "y3_a_008",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“그걸 가져왔어?”",
+   "en": "“You brought that?”",
+   "ja": "「それ、持ってきたのか？」",
+   "zh-CN": "“这你都带来了？”",
+   "zh-TW": "「這個你也帶來了？」"
+  },
+  {
+   "id": "y3_a_009",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“물은 맞춰야죠.”",
+   "en": "“You’ve got to get the water right.”",
+   "ja": "「お湯は合わせないと」",
+   "zh-CN": "“水得量准啊。”",
+   "zh-TW": "「水要量準啊。」"
+  },
+  {
+   "id": "y3_a_010",
+   "scene": "1",
+   "kind": "line",
+   "ko": "현수는 무릎을 꿇고 눈높이를 맞춰서 물을 따랐다. 옆 돗자리의 여자가 쳐다봤다. 꽃잎이 하나 떨어져서 물 위에 앉았다. 현수가 심각한 얼굴로 봤다.",
+   "en": "Hyunsu knelt down and poured with his eyes level with the line. The woman on the next mat stared. A petal came down and settled on the water. Hyunsu studied it with a grave face.",
+   "ja": "ヒョンスは膝をついて目盛りに目線を合わせ、湯を注いだ。隣のシートの女の人がじっと見ていた。花びらが一枚落ちて、湯の上にとまった。ヒョンスが深刻な顔で見つめた。",
+   "zh-CN": "贤秀跪在垫子上，眼睛对着刻度倒水。旁边垫子上的女人直往这边看。一片花瓣落下来，停在水面上。贤秀一脸严肃地看着它。",
+   "zh-TW": "賢秀跪在墊子上，眼睛對準刻度倒水。旁邊墊子上的女生一直往這邊看。一片花瓣落下來，停在水面上。賢秀一臉嚴肅地看著它。"
+  },
+  {
+   "id": "y3_a_011",
+   "scene": "1",
+   "kind": "line",
+   "ko": "“이거 무게가 있을까요?”",
+   "en": "“Do you think that weighs anything?”",
+   "ja": "「これ、重さありますかね？」",
+   "zh-CN": "“你说这个算不算重量？”",
+   "zh-TW": "「你說這個算不算重量？」"
+  },
+  {
+   "id": "y3_a_012",
+   "scene": "2",
+   "kind": "title",
+   "ko": "삼 분",
+   "en": "Three Minutes",
+   "ja": "三分",
+   "zh-CN": "三分钟",
+   "zh-TW": "三分鐘"
+  },
+  {
+   "id": "y3_a_013",
+   "scene": "2",
+   "kind": "place",
+   "ko": "이어서 · 돗자리 위",
+   "en": "A little later · On the mat",
+   "ja": "そのまま・シートの上",
+   "zh-CN": "接着 · 野餐垫上",
+   "zh-TW": "接著 · 野餐墊上"
+  },
+  {
+   "id": "y3_a_014",
+   "scene": "2",
+   "kind": "line",
+   "ko": "라면이 익는 동안 강을 봤다. 건너편 건물들이 물에 거꾸로 서 있었다.",
+   "en": "While the noodles cooked, they watched the river. The buildings on the far side stood upside down in the water.",
+   "ja": "麺が戻るまで川を見ていた。向こう岸のビルが水面に逆さまに立っていた。",
+   "zh-CN": "等面泡开的时候，他们看着江面。对岸的楼倒立在水里。",
+   "zh-TW": "等麵泡開的時候，他們看著江面。對岸的大樓倒立在水裡。"
+  },
+  {
+   "id": "y3_a_015",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“형은 안 외로워요?”",
+   "en": "“Don’t you get lonely, hyung?”",
+   "ja": "「兄さんは寂しくないんですか？」",
+   "zh-CN": "“哥，你不孤单吗？”",
+   "zh-TW": "「哥，你不會孤單嗎？」"
+  },
+  {
+   "id": "y3_a_016",
+   "scene": "2",
+   "kind": "line",
+   "ko": "현수는 정면을 보고 물었다. 그런 걸 물을 때는 안 쳐다본다.",
+   "en": "Hyunsu was looking straight ahead when he asked. He never looked at you when he asked things like that.",
+   "ja": "ヒョンスは正面を見たまま聞いた。そういうことを聞くとき、こっちを見ない。",
+   "zh-CN": "贤秀看着前方问。问这种事的时候，他从来不看人。",
+   "zh-TW": "賢秀看著前方問。問這種事的時候，他從來不看人。"
+  },
+  {
+   "id": "y3_a_017",
+   "scene": "2",
+   "kind": "line",
+   "when": "다은을 보낸 판",
+   "ko": "지난달에 다은이 올린 사진을 봤다. 마트 앞에서 어머니와 웃고 있었다. 얼굴이 좋아 보였다. 한참 보다가 하트는 안 눌렀다.",
+   "en": "He had seen a picture Daeun posted last month. She was laughing with her mother in front of a supermarket. She looked well. He looked at it for a long time and didn’t tap the heart.",
+   "ja": "先月、ダウンが上げた写真を見た。スーパーの前で母親と笑っていた。元気そうだった。長いこと見て、ハートは押さなかった。",
+   "zh-CN": "上个月，他看到了多恩发的照片。她和妈妈在超市门口笑着，气色很好。他看了很久，没有点那个红心。",
+   "zh-TW": "上個月，他看到了多恩發的照片。她和媽媽在超市門口笑著，氣色很好。他看了很久，沒有按愛心。"
+  },
+  {
+   "id": "y3_a_018",
+   "scene": "2",
+   "kind": "line",
+   "when": "지연을 보낸 판",
+   "ko": "신발장 맨 밑에 파란 슬리퍼가 있었다. 앞코가 붙어 있어서 이제 소리가 안 났다.",
+   "en": "There was a pair of blue slippers at the bottom of his shoe cabinet. The toe had been glued, so they didn’t make that sound anymore.",
+   "ja": "下駄箱のいちばん下に青いスリッパがあった。つま先がくっつけてあって、もう音はしなかった。",
+   "zh-CN": "鞋柜最底下有一双蓝拖鞋。鞋头粘好了，走起来不会再响了。",
+   "zh-TW": "鞋櫃最底下有一雙藍拖鞋。鞋頭黏好了，走起來不會再響了。"
+  },
+  {
+   "id": "y3_a_019",
+   "scene": "2",
+   "kind": "choice",
+   "ko": "“가끔.”",
+   "en": "“Sometimes.”",
+   "ja": "「たまに」",
+   "zh-CN": "“有时候。”",
+   "zh-TW": "「有時候。」"
+  },
+  {
+   "id": "y3_a_020",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“저도요.” 현수가 안경을 올렸다. “근데 저는 일요일 저녁에만 그래요. 여섯 시쯤.”",
+   "en": "“Me too.” Hyunsu pushed up his glasses. “But only on Sunday evenings. Around six.”",
+   "ja": "「僕もです」ヒョンスが眼鏡を上げた。「でも僕は、日曜の夕方だけなんです。六時くらい」",
+   "zh-CN": "“我也是。”贤秀推了推眼镜。“不过我只有周日傍晚才会。六点左右。”",
+   "zh-TW": "「我也是。」賢秀推了推眼鏡。「不過我只有週日傍晚才會。六點左右。」"
+  },
+  {
+   "id": "y3_a_021",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“왜 여섯 시야?”",
+   "en": "“Why six?”",
+   "ja": "「なんで六時？」",
+   "zh-CN": "“为什么是六点？”",
+   "zh-TW": "「為什麼是六點？」"
+  },
+  {
+   "id": "y3_a_022",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“그때 밥을 하는데 1인분은 물 맞추기가 어려워요. 오차가 너무 커요. 2인분부터 안정적이거든요.”",
+   "en": "“That’s when I cook rice, and it’s hard to get the water right for one. The margin of error’s too big. It gets stable from two servings up.”",
+   "ja": "「その時間にごはんを炊くんですけど、1人分は水加減が難しいんです。誤差が大きすぎて。2人分から安定するんですよ」",
+   "zh-CN": "“那时候我煮饭，一人份的水不好量。误差太大了。两人份以上才稳定。”",
+   "zh-TW": "「那時候我煮飯，一人份的水不好量。誤差太大了。兩人份以上才穩定。」"
+  },
+  {
+   "id": "y3_a_023",
+   "scene": "2",
+   "kind": "choice",
+   "ko": "“너는?”",
+   "en": "“What about you?”",
+   "ja": "「お前は？」",
+   "zh-CN": "“你呢？”",
+   "zh-TW": "「你呢？」"
+  },
+  {
+   "id": "y3_a_024",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“질문을 질문으로 막는 거 상사들이 하는 거예요.” 현수가 말했다. 회사에 다니더니 말이 늘었다. “…저는 형이 전화 안 받으면 좀 그래요.”",
+   "en": "“Answering a question with a question is what bosses do,” Hyunsu said. He talked more now that he had a job. “…I do, a little. When you don’t pick up.”",
+   "ja": "「質問に質問で返すのは上司のやることですよ」ヒョンスが言った。会社に入ってから口数が増えた。「……僕は、兄さんが電話に出ないと、ちょっと」",
+   "zh-CN": "“用问题挡问题，那是领导才干的事。”贤秀说。上了班以后，他话多了。“……哥不接我电话的时候，我就有点儿。”",
+   "zh-TW": "「用問題擋問題，那是主管才會做的事。」賢秀說。上班以後，他話變多了。「……哥沒接我電話的時候，我就有一點。」"
+  },
+  {
+   "id": "y3_a_025",
+   "scene": "2",
+   "kind": "line",
+   "ko": "라면 뚜껑을 봤다. 아직 1분이 남아 있었다.",
+   "en": "He looked at the lid of his ramyeon. There was still a minute to go.",
+   "ja": "カップ麺のふたを見た。まだ1分残っていた。",
+   "zh-CN": "他看着杯面的盖子。还有一分钟。",
+   "zh-TW": "他看著杯麵的蓋子。還有一分鐘。"
+  },
+  {
+   "id": "y3_a_026",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“저기, 죄송한데요.”",
+   "en": "“Um, excuse me.”",
+   "ja": "「あの、すみません」",
+   "zh-CN": "“那个，不好意思。”",
+   "zh-TW": "「那個，不好意思。」"
+  },
+  {
+   "id": "y3_a_027",
+   "scene": "2",
+   "kind": "line",
+   "ko": "왼쪽 연인이었다. 사진을 찍어 달라고 했다. {name}이 휴대폰을 받아 세 장을 찍었다. 여자가 고맙다고 하더니 말했다.",
+   "en": "It was the couple on the left. They wanted their picture taken. {name} took the phone and shot three. The woman thanked him.",
+   "ja": "左のカップルだった。写真を撮ってほしいという。{name}はスマホを受け取って三枚撮った。女の人が礼を言って、続けた。",
+   "zh-CN": "是左边那对情侣，想请人帮忙拍照。{name}接过手机，拍了三张。女生道了谢，又说：",
+   "zh-TW": "是左邊那對情侶，想請人幫忙拍照。{name}接過手機，拍了三張。女生道了謝，又說："
+  },
+  {
+   "id": "y3_a_028",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“두 분도 찍어 드릴까요?”",
+   "en": "“Want me to take one of you two?”",
+   "ja": "「お二人も撮りましょうか？」",
+   "zh-CN": "“给你们俩也拍一张吧？”",
+   "zh-TW": "「幫你們兩個也拍一張吧？」"
+  },
+  {
+   "id": "y3_a_029",
+   "scene": "2",
+   "kind": "line",
+   "ko": "{name}과 현수가 서로를 봤다. 동시에 “아뇨” 했고, 여자는 벌써 휴대폰을 들고 있었다.",
+   "en": "{name} and Hyunsu looked at each other. They both said “No, thanks” at once. She already had her phone up.",
+   "ja": "{name}とヒョンスは顔を見合わせた。同時に「いえ」と言ったが、女の人はもうスマホを構えていた。",
+   "zh-CN": "{name}和贤秀对看了一眼，同时说：“不用。”女生已经把手机举起来了。",
+   "zh-TW": "{name}和賢秀互看了一眼，同時說：「不用。」女生已經把手機舉起來了。"
+  },
+  {
+   "id": "y3_a_030",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“붙으세요! 더요!”",
+   "en": "“Get closer! Closer!”",
+   "ja": "「くっついて！　もっと！」",
+   "zh-CN": "“靠近点！再近点！”",
+   "zh-TW": "「靠近一點！再近一點！」"
+  },
+  {
+   "id": "y3_a_031",
+   "scene": "2",
+   "kind": "line",
+   "ko": "둘은 붙었다. 어깨가 닿자 현수의 귀가 빨개졌다. 손을 어디 둘지 몰라서 {name}은 컵라면을 들었다. 현수도 들었다.",
+   "en": "They got closer. When their shoulders touched, Hyunsu’s ears went red. {name} didn’t know what to do with his hands, so he picked up his ramyeon. Hyunsu picked his up, too.",
+   "ja": "二人はくっついた。肩が触れるとヒョンスの耳が赤くなった。手の置き場に困って、{name}はカップ麺を持った。ヒョンスも持った。",
+   "zh-CN": "两人靠了过去。肩膀一碰，贤秀的耳朵就红了。{name}不知道手该放哪儿，就端起了杯面。贤秀也端了起来。",
+   "zh-TW": "兩人靠了過去。肩膀一碰，賢秀的耳朵就紅了。{name}不知道手該放哪裡，就端起了杯麵。賢秀也端了起來。"
+  },
+  {
+   "id": "y3_a_032",
+   "scene": "2",
+   "kind": "line",
+   "ko": "“하나, 둘.”",
+   "en": "“One, two.”",
+   "ja": "「いち、に」",
+   "zh-CN": "“一，二。”",
+   "zh-TW": "「一，二。」"
+  },
+  {
+   "id": "y3_a_033",
+   "scene": "2",
+   "kind": "line",
+   "ko": "꽃잎이 한꺼번에 떨어졌다. 현수가 재채기를 했다.",
+   "en": "Petals came down all at once. Hyunsu sneezed.",
+   "ja": "花びらがいっぺんに落ちた。ヒョンスがくしゃみをした。",
+   "zh-CN": "花瓣一下子全落了下来。贤秀打了个喷嚏。",
+   "zh-TW": "花瓣一下子全落了下來。賢秀打了個噴嚏。"
+  },
+  {
+   "id": "y3_a_034",
+   "scene": "3",
+   "kind": "title",
+   "ko": "벽",
+   "en": "The Wall",
+   "ja": "壁",
+   "zh-CN": "墙",
+   "zh-TW": "牆"
+  },
+  {
+   "id": "y3_a_035",
+   "scene": "3",
+   "kind": "place",
+   "ko": "그날 밤 · 지금 사는 방",
+   "en": "That night · At home",
+   "ja": "その夜・今住んでいる部屋",
+   "zh-CN": "当天夜里 · 现在住的地方",
+   "zh-TW": "當天夜裡 · 現在住的地方"
+  },
+  {
+   "id": "y3_a_036",
+   "scene": "3",
+   "kind": "line",
+   "when": "재혁과 첫차를 타며 사진을 찍은 판",
+   "ko": "사진이 왔다. 현수는 눈을 감고 입을 벌리고 있었다. 컵라면은 기울어져 있었다. {name}은 웃고 있었다. 눈까지 같이 웃고 있었다. 새해 첫차 앞에서 찍은 사진 말고는 그런 얼굴이 없었다.",
+   "en": "The picture came. Hyunsu’s eyes were shut and his mouth was wide open. His ramyeon was tipping over. {name} was laughing. Even his eyes were laughing. Apart from that picture at the station before the first train, there wasn’t another one of him with that face.",
+   "ja": "写真が届いた。ヒョンスは目をつぶって口を開けていた。カップ麺が傾いていた。{name}は笑っていた。目まで一緒に笑っていた。始発の前に駅で撮った写真のほかに、そんな顔をしたものはなかった。",
+   "zh-CN": "照片来了。贤秀闭着眼、张着嘴，手里的杯面歪着。{name}在笑，连眼睛都在笑。除了首班车之前在地铁站门口拍的那张，他再没有过这样的脸。",
+   "zh-TW": "照片傳來了。賢秀閉著眼、張著嘴，手裡的杯麵歪著。{name}在笑，連眼睛都在笑。除了首班車之前在地鐵站門口拍的那張，他再沒有過這樣的臉。"
+  },
+  {
+   "id": "y3_a_036b",
+   "scene": "3",
+   "kind": "line",
+   "when": "첫차 사진이 없는 판",
+   "ko": "사진이 왔다. 현수는 눈을 감고 입을 벌리고 있었다. 컵라면은 기울어져 있었다. {name}은 웃고 있었다. 눈까지 같이 웃고 있었다. 그런 얼굴로 찍힌 사진은 오랜만이었다.",
+   "en": "The picture came. Hyunsu’s eyes were shut and his mouth was wide open. His ramyeon was tipping over. {name} was laughing. Even his eyes were laughing. It had been a long time since anyone caught him with that face.",
+   "ja": "写真が届いた。ヒョンスは目をつぶって口を開けていた。カップ麺が傾いていた。{name}は笑っていた。目まで一緒に笑っていた。そんな顔で写ったのは久しぶりだった。",
+   "zh-CN": "照片来了。贤秀闭着眼、张着嘴，手里的杯面歪着。{name}在笑，连眼睛都在笑。很久没拍到过这样的脸了。",
+   "zh-TW": "照片傳來了。賢秀閉著眼、張著嘴，手裡的杯麵歪著。{name}在笑，連眼睛都在笑。很久沒拍到過這樣的臉了。"
+  },
+  {
+   "id": "y3_a_037",
+   "scene": "3",
+   "kind": "line",
+   "ko": "‘이거 지워요’ 현수가 보냈다.",
+   "en": "‘Delete this,’ Hyunsu wrote.",
+   "ja": "『これ、消してください』ヒョンスが送ってきた。",
+   "zh-CN": "“把这张删了。”贤秀发来消息。",
+   "zh-TW": "「把這張刪掉。」賢秀傳來訊息。"
+  },
+  {
+   "id": "y3_a_038",
+   "scene": "3",
+   "kind": "line",
+   "ko": "‘싫어’",
+   "en": "‘No.’",
+   "ja": "『やだ』",
+   "zh-CN": "“不要。”",
+   "zh-TW": "「不要。」"
+  },
+  {
+   "id": "y3_a_039",
+   "scene": "3",
+   "kind": "line",
+   "ko": "문구점에 가서 한 장 뽑았다. 300원이었다. 벽에는 달력과 목표 금액을 적은 종이뿐이었다. 그 사이에 자리가 있었다.",
+   "en": "He went to the stationery store and had it printed. 300 won. There was nothing on his wall but a calendar and the paper with his target amount. There was space between the two.",
+   "ja": "文房具屋に行って一枚プリントした。300ウォンだった。壁にはカレンダーと、目標金額を書いた紙しかなかった。その間に場所があった。",
+   "zh-CN": "他去文具店洗了一张。300韩元。墙上只有日历和写着目标金额的纸。两样中间还有空。",
+   "zh-TW": "他去文具店洗了一張。300韓元。牆上只有月曆和寫著目標金額的紙。兩樣中間還有空位。"
+  },
+  {
+   "id": "y3_a_040",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "목표 금액 옆에 붙인다",
+   "en": "Put it next to the target amount",
+   "ja": "目標金額の横に貼る",
+   "zh-CN": "贴在目标金额旁边",
+   "zh-TW": "貼在目標金額旁邊"
+  },
+  {
+   "id": "y3_a_041",
+   "scene": "3",
+   "kind": "line",
+   "ko": "자리가 좁아서 종이를 조금 밀었다. 처음으로 밀었다.",
+   "en": "It was a tight fit, so he moved the paper over a little. He had never moved it before.",
+   "ja": "場所が狭くて、紙を少しずらした。ずらしたのは初めてだった。",
+   "zh-CN": "地方窄，他把那张纸往旁边挪了挪。这还是头一回挪它。",
+   "zh-TW": "地方窄，他把那張紙往旁邊挪了挪。這還是第一次挪它。"
+  },
+  {
+   "id": "y3_a_042",
+   "scene": "3",
+   "kind": "choice",
+   "ko": "문 옆에 붙인다",
+   "en": "Put it next to the door",
+   "ja": "ドアの横に貼る",
+   "zh-CN": "贴在门边",
+   "zh-TW": "貼在門邊"
+  },
+  {
+   "id": "y3_a_043",
+   "scene": "3",
+   "kind": "line",
+   "ko": "나갈 때마다 보이는 자리였다. 불을 끄려고 손을 뻗으면 현수의 재채기가 보였다.",
+   "en": "He would see it every time he left. When he reached to turn off the light, there was Hyunsu’s sneeze.",
+   "ja": "出かけるたびに見える場所だった。明かりを消そうと手を伸ばすと、ヒョンスのくしゃみが見えた。",
+   "zh-CN": "每次出门都看得到。伸手去关灯，就看见贤秀在打喷嚏。",
+   "zh-TW": "每次出門都看得到。伸手去關燈，就看見賢秀在打噴嚏。"
+  },
+  {
+   "id": "y3_a_044",
+   "scene": "3",
+   "kind": "line",
+   "ko": "여섯 시가 되면 전화를 하기로 했다. 다음 일요일부터. 달력에 적었다.",
+   "en": "They agreed to call each other at six. Starting next Sunday. He wrote it on the calendar.",
+   "ja": "六時になったら電話することにした。次の日曜から。カレンダーに書いた。",
+   "zh-CN": "他们说好六点打电话。从下个周日开始。他在日历上写了下来。",
+   "zh-TW": "他們說好六點打電話。從下個週日開始。他在月曆上寫了下來。"
+  },
+  {
+   "id": "y3_a_045",
+   "scene": "3",
+   "kind": "line",
+   "ko": "‘여섯 시. 물.’",
+   "en": "‘Six o’clock. Water.’",
+   "ja": "『六時。水』",
+   "zh-CN": "“六点。水。”",
+   "zh-TW": "「六點。水。」"
+  },
+  {
+   "id": "y3_a_046",
+   "scene": "3",
+   "kind": "line",
+   "when": "재혁에게 돈을 보낸 판",
+   "ko": "재혁에게 보낸 문자 옆의 1은 아직 그대로였다. 그날 밤에는 그걸 안 봤다.",
+   "en": "The little 1 was still there beside his message to Jaehyuk. That night he didn’t look at it.",
+   "ja": "ジェヒョクに送ったメッセージの横の1は、まだそのままだった。その夜は、それを見なかった。",
+   "zh-CN": "发给宰赫的那条消息旁边，1还在。那天晚上，他没有去看。",
+   "zh-TW": "傳給宰赫的那則訊息旁邊，1還在。那天晚上，他沒有去看。"
+  }
+ ]
+}

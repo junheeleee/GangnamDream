@@ -2,6 +2,11 @@
 
 ## 2027-01-01
 
+- Claude(Codex 대신 구현): 198~208주 지연의 「첫 손님」과 201~204주 혼자 지낸 판의 「미역국」을 본편에 넣었다. 지연이 산 집의 전입신고서, 상견례나 하객 명단, 쫄면집이나 호텔, 구슬까지 앞선 답대로 갈린다. 옛 예식과 가을 국밥집은 새 경로를 시작한 판에 다시 오지 않는다.
+- 남은 편은 `systems/LateStory.gd` 하나가 읽는다. 장면, 조건, 답, 돈은 `content/meta/late_story.json`, 날짜는 `story_schedule.json`의 `late_story`에 있다.
+- 맞는 그림과 녹음이 없는 자리는 [교체 목록](LATE_STORY_ASSETS.md)에 적었다. 목록에 없는 임시 장소나 얼굴 없는 사람이 생기면 `tools/late_story_assets.py`가 실패한다.
+- Claude: 5년 차 「여덟 집」과 「집주인」 한국어 원고를 본편 기록에 맞춰 다시 쓰고 다섯 언어로 옮겼다(119칸·407칸). 선고 날짜, 아버지가 떠나신 판, 하진을 소개한 판, 조 이사에게 받은 돈의 내역이 갈래마다 맞는다. 조건은 [누락 점검 18·19절](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md).
+- Claude: 5년 차 봄 세 편(「맨 나중에」·「첫 손님」·「미역국」)의 한국어 원고를 앞 사건에 맞춰 고쳤다. 오백 원의 세 사연, 돈이 모자란 판의 예식, 국숫집의 퇴거 안내문, 상견례에서 처음 알게 되는 판, 1월 생일을 바로잡았다. 다섯 언어로 387칸을 옮겼다(`y5_ep1_daeun`·`y5_ep1_jiyeon`·`y5_ep1_alone`). 조건은 누락 점검 17절에 있다. 게임 파일은 고치지 않았다.
 - 197주 `arc_y5_daeun_magnet`에서 어머니 통장을 돌려줘도 잔액은 늘지 않는다. 177주에 받은 3천만 원에서 다은 이름을 빼려면 3,600만 원을 내고 부족한 만큼만 민준 명의로 빌린다.
 - 197주 청혼을 미루면 다은이 냉장고 위 상자를 그린다. 199주에는 형편에 따라 구청 예식실도 고른다.
 - 203주 `arc_daeun_wedding_day`에서 첫해 오백 원 약속을 지킨 판은 분식집·하천·상담료 중 하나를 떠올린다. 다른 판은 새끼손가락 반지가 영수증 그림에 남는다.
@@ -23,6 +28,11 @@
 
 ## 2026-12-30
 
+- 4년 차 마지막 편 「창원」을 고치고 다섯 언어 203칸으로 옮겨 4년 차 네 편의 번역을 끝냈다. 아버지의 생사 규칙은 바꾸지 않았고 근거 셋이 새 이야기에서도 남는지 확인했다. 신발, 재혁의 봉투, 상철의 종이컵, 야간진료처럼 앞 선택에 달린 문장을 나눴다. 조건은 누락 점검 16절에 있다. 게임 파일은 고치지 않았다.
+- 4년 차 셋째 편 「새벽 두 시 십이 분」을 고치고 다섯 언어 141칸으로 옮겼다. 다은, 지연의 전화를 받은 현수, 현수로 오는 사람을 나누고, 현수를 모르는 판은 지금 게임의 혼자 119에 전화하는 장면을 쓴다. 문밖에서 기다린 기록과 의사의 말을 고쳐 위험한 안내로 읽히지 않게 했다. 조건은 누락 점검 15절에 있다. 게임 파일은 고치지 않았다.
+- 4년 차 둘째 편 「세 갈래」를 앞 사건 여섯 편과 5년 차 첫 편에 맞춰 고치고 다섯 언어 259칸으로 옮겼다. 다은 어머니의 통장은 여기서 풀지 않고 5년 차로 넘긴다. 상철은 이용하기로 한 판과 묻은 판에서만 서류를 내밀고 나머지는 조 이사가 맡는다. 조건과 다시 쓰는 칸은 누락 점검 14절에 있다. 게임 파일은 고치지 않았다.
+- Claude: 4년 차 「먼저 도착한 사람」 181칸을 5개 국어로 씀(`plain-korean/y4_ep1.json`). 오백 원 약속이 없는 판의 프로포즈, 먼저 강남에 사는 판, 상철을 이용한 판의 국숫집 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+
 - 132주 `arc_y3_imga_cafe`. 상환을 요구하면 상철은 아버지의 계좌번호만 받는다. 입금 확인 전화는 다음 달 `arc_y3_cost_after_repaid`에서 한 번 받는다.
 - 132주 `arc_y3_imga_cafe`. 신고하거나 사과를 받아들이거나 상환을 요구한 민준은 아버지에게 창원에 내려가서 이야기하겠다고 한다.
 - 133~136주 `arc_y3_cost_after_leveraged`. 금요일 국숫집, 신발 가게, 처음 듣는 목소리 순으로 전화를 건 사람을 고른다. 지연과 메뉴를 고른 판만 고추 세 개를 기억한다.
@@ -43,6 +53,16 @@
 - 161주 `arc_y4_body_witness`와 두 변형. 진료를 받은 판은 한 번만 62,000원을 낸다. 아버지에게 알린 판에서는 아버지가 왼손으로 하는 법을 가르쳐 주겠다고 한다. 그 답은 `door212_told_father`로 남긴다.
 
 ## 2026-12-29
+
+- Claude: [중간 수정을 멈추고 지금 규칙으로 완성한다](DECISIONS.md)는 사용자 결정을 기록. 12월 22일 새 원고의 대사가 게임에 들어간 비율은 1년 차 24~69%, 3~5년 차는 대부분 0~6%라 해마다 기준이 갈려 있음을 확인.
+- Claude: 5년 차 원고 요청 일곱 건 처리. 현금으로 산 집, 계약 날짜, 답을 미룬 뒤의 다은, 두 번 나오던 퇴사, 마지막 서명(`plain-korean/event_texts24.json`·`scene_variants24.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28B.md)
+- Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
+- Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
+- Claude: 3년 차 「값」 164칸을 5개 국어로 써 3년 차 원고를 마침(`plain-korean/y3_ep4.json`). 같은 전화가 두 번 나오던 「임가」 끝을 고치고(207칸), 사과를 들었는지와 아버지에게 어디까지 말했는지에 따라 마지막 대사를 나눔. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 3년 차 「임가」 원고를 상철과의 1~2년 차 장면에 맞춰 고치고 204칸을 5개 국어로 씀(`plain-korean/y3_ep3.json`). 이 편보다 먼저 정체를 알려 주는 옛 입구를 찾아 닫는 조건을 적음. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 3년 차 「삽」 원고를 게임에 들어간 「이번 주까지만」에 맞춰 고치고 233칸을 5개 국어로 씀(`plain-korean/y3_ep2.json`). 돈을 보내지 않은 판, 현수를 모르는 판, 같이 하기로 한 판의 문장을 새로 씀. [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: 지연의 3년 차 점검. 가을 이야기를 본 판에서 90주에 옛 고백 「세 가지 이유」가 이어 열리는 것을 찾아 닫는 조건을 적고, 연인 판의 부산행 12칸을 5개 국어로 씀(`plain-korean/y3_love_jiyeon.json`). [내용](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md)
+- Claude: [원고·지시와 진행 표 대조](queue_backlog/CLAUDE-OMISSION-CHECK-2026-12-29.md). 완료된 여섯 행에는 빠진 사건이 없다. Codex가 쓰기로 했으나 표에 없는 열한 항목과, 본편에 전해지지 않은 사용자 결정 네 가지(현수 얼굴 포함)를 적었다. 게임에 고쳐 들어간 1~2년 차와 어긋난 뒤 원고(삽의 단서, 콩떡, 별명, 사진, 커피 상자)를 게임 사실에 맞췄다. 3년 차 여섯 편을 끝까지 대조하고 「이번 주까지만」 171칸을 다섯 언어로 옮겼다(`plain-korean/y3_ep1.json`). 이어서 「괜찮아요 열한 번」 165칸과 「돗자리」 48칸도 옮겼다.
 
 - 114주 `arc_y3_shovel_search`. 눈이 녹아 삽이 드러났을 때 두 친구는 낙엽송 세 그루 밑에 다시 묻었다. 민준이 이 장소를 떠올리고 나서 선택한다.
 - 114주 `arc_jaehyuk_04b_counter`. 증거로 부르면 어묵집에서 만나고 토요일에 귀가한다. 직접 산으로 찾아간 판은 금요일에 귀가한다.
@@ -127,6 +147,15 @@
 
 ## 2026-12-26
 
+- Claude: Codex가 알려 준 연결 회상 카드 159종을 모두 읽고 8장면 15칸을 고침(`plain-korean/event_texts21.json`, 5개 국어). 회상 카드가 화면에 안 나온다던 앞 기록을 정정. [내용](queue_backlog/CLAUDE-RECALL-CARDS-2026-12-26.md)
+- Claude: 실제로 나오는 17장면 34칸의 남은 알기 어려운 문장을 고침(`plain-korean/event_texts20.json`, 5개 국어). 새 본편이 무작위 카드를 띄우지 않는 것을 확인해 그 카드들은 뺌. [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-LAST-2026-12-26.md)
+- Claude: 플레이 기록에 한 번도 안 나온 장면에서 옛 말투가 심한 여덟 장면 29칸을 고침(`plain-korean/event_texts19.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-RARE-2026-12-26.md)
+- Claude: 일어나지 않은 일을 전제하는 장면을 더 찾고, 문장 교정에서 빠졌던 다섯 장면 17칸을 고침(`plain-korean/event_texts18.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-MISSED-2026-12-26.md)
+- Claude: Codex 요청 처리. 분양을 권한 적 없는 지연이 그 이유를 털어놓던 장면을 권유 없음·거절·계약으로 나눔(`plain-korean/event_texts17.json`·`jiyeon_speech17.json`, 5개 국어). [내용](queue_backlog/CLAUDE-JIYEON-NO-OFFER-2026-12-26.md)
+- Claude: 12월 11일 Codex 요청(ORDER-844) 처리. 207주 인수 제안의 회신 기한을 ‘다음 달’에서 ‘올해 안’으로, 실제 잔액과 안 맞던 “통장 전부” 문장을 계약서 금액 300만원으로 고침(`plain-korean/event_texts16.json`, 2칸, 5개 국어). 이로써 문서에 남은 Claude 원고 요청은 없다.
+- Claude: 결말에 다시 나오는 짧은 줄 41칸을 앞 장면을 잊어도 알아보게 고침(`plain-korean/ending_echo1.json`, 5개 국어 169문장). Codex가 보류한 「수첩」 7칸 포함. [내용](queue_backlog/CLAUDE-ENDING-ECHO-2026-12-25.md)
+- Claude: 결말 「수첩」 화면에서 앞 장면을 잊으면 뜻을 모를 10칸을 고침(`plain-korean/return_visit1.json`, 사용자 질문 “준하가 누구야?”). 준하는 시험용 이름이다. [내용](queue_backlog/CLAUDE-RETURN-VISIT-ENDING-2026-12-25.md)
+- Claude: 결말 35종을 다 읽고 18종 55칸을 5개 국어로 다듬음. 실제 선택과 다르게 기억하던 네 곳과 아버지의 어색한 사투리도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDINGS-2026-12-25.md`.
 - 교정 17~20·Mac .3·이관 42~48
 
 ## 2026-12-25
@@ -135,6 +164,19 @@
 
 ## 2026-12-24
 
+- Claude: 너무 풀어 쓴 문장을 원문과 대조해 61칸을 5개 국어로 되살림(`plain-korean/event_texts15.json`, 사용자 지적). 기준과 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-RESTORE-2026-12-25.md`.
+- Claude: 결말 화면의 인물 후일담·한 줄 요약·몸과 밤 기록·다음 회차 힌트, 월말 수첩 문구 52개를 5개 국어로 다시 씀(처음 82개에서 뜻이 통하는 비유는 원문으로 되돌림, 사용자 지적). 코드 안 문자열이라 빠져 있던 자리. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDING-UI-2026-12-25.md`.
+- Claude: 결혼식 하객 명단 8칸을 그림의 이름표에 맞춤(`plain-korean/event_texts14.json`). 습관 장면 반복 횟수는 옛 빌드 기준이었음을 바로잡음.
+- Claude: 옛 빌드에서 한 판에 최대 24번 나오던 습관 장면(경마·투자·카지노·홀덤) 8개를 5개 국어로 다시 쓰고 본문 가짓수를 늘림. 결혼식 문장 6칸은 그림의 이름표에 맞춤. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-HABITS-2026-12-25.md`.
+- Claude: Codex가 돌려준 회상 네 가지를 고침(31칸, 5개 국어). 마지막 주 옛 문장 13개, 다은·지연을 마주치는 장소, 맞지 않던 ‘1년 전’. 파일은 `docs/queue_backlog/plain-korean/event_texts12.json`.
+- Claude: 읽을 목록의 마지막 119개를 다 읽고 88개(450칸)를 5개 국어로 다시 씀. 지난 선택을 떠올리는 장면이 대부분. 앞 장면과 말이 안 맞던 회상 11개도 바로잡음. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED7-2026-12-24.md`.
+- Claude: 많이 나온 순서로 사건 59개를 더 읽고 29개(100칸)를 5개 국어로 다시 씀. 다은의 고향·청혼·결혼식, 상철의 모임, 5년 차 발령이 중심. 결혼식 본문의 ‘화면 왼쪽’ 같은 말도 뺌. 남은 것은 119개. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED6-2026-12-24.md`.
+- Claude: 많이 나온 순서로 사건 64개를 더 읽고 22개(94칸)를 5개 국어로 다시 씀. 마지막 해의 새벽, 아버지 부고, 3년 차 상철 뒷이야기가 중심. 남은 것은 178개. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED5-2026-12-24.md`.
+- Claude: 5년 차 계약 장면 38개를 읽고 33개(252칸)를 5개 국어로 다시 씀. 계약서가 온 날부터 네 사람 회의, 접수 창구, 마지막 서명까지. 검사 문구를 고칠 곳과 정할 것은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED4-2026-12-24.md`.
+- Claude: 많이 나온 사건 43개를 더 읽고 22개(102칸)와 5년 차 대출 서류 17줄을 5개 국어로 다시 씀. 재혁이 잠적한 뒤 이야기, 정선, 4년 차 토요일과 새벽이 중심. 남은 243개도 이어 감. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED3-2026-12-24.md`.
+- Claude: 플레이 기록 353개로 실제로 나온 사건을 세어, 많이 나온 51개를 읽고 21개를 5개 국어로 다시 씀(121칸, Codex 요청 포함). 아버지 입원과 상철 장면이 중심. 남은 286개도 많이 나온 순서로 이어 감. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED2-2026-12-24.md`.
+- Claude: 선택 뒤에 이어지는 사건 35개를 읽고 19개(80칸)를 5개 국어로 다시 씀. 강남 카페와 재혁 보증 부탁이 대부분. Codex가 돌려준 회상 6칸도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-FOLLOWUPS-2026-12-24.md`.
+- Claude: 일정표에 있는데 안 읽었던 사건 95개를 읽고 33개(186칸)를 5개 국어로 다시 씀. 챕터 2~5 카드, 1·3·4년 차 연말, 5년 차 횡단보도, 지연의 부산 이야기. 번체 글자 오류 101줄 고침 목록도 만듦. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-SCHEDULE-2026-12-24.md`. 다음은 가끔 뜨는 사건.
 - 예식장 지연·공책 18·재혁 16장. 습관74·15판·복원23. 5언어 결혼100·부고94·계약33·서류17.
 - 회상481·128+5, 직업·수첩842, 22·27·19·33·174편, 지연36·시연45·복원95+23.
 

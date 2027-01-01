@@ -1,0 +1,13 @@
+{
+ "설명": "locale/jiyeon_speech.json의 이 칸들만 바꾼다. 같은 사건의 text0은 그대로 둔다.",
+ "update": {
+  "jiyeon_plain_speech": {
+   "callback_jiyeon_refused_coffee_echo": {
+    "result_text0": {
+     "ko": "“아니야. 내가 너무 갑자기 말했지.”\n\n지연의 얼굴이 조금 편해졌다. 둘은 커피가 나올 때까지 같이 서 있었다.",
+     "ja": "「ううん。私が急に言い出したから」\n\nジヨンの表情が少しやわらいだ。二人はコーヒーができるまで一緒に立っていた。"
+    }
+   }
+  }
+ }
+}

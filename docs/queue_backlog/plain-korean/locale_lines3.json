@@ -1,0 +1,11 @@
+{
+ "year_one_continuity": {
+  "race_ticket": {
+   "ko": "휴대폰 메모에 적힌 지난번 경마 결과는 {net}.",
+   "en": "The note on his phone for last time at the track said {net}.",
+   "ja": "スマホのメモに書いた前回の競馬の結果は{net}。",
+   "zh-CN": "手机备忘录里记着上次赛马的结果：{net}。",
+   "zh-TW": "手機備忘錄裡記著上次賽馬的結果：{net}。"
+  }
+ }
+}

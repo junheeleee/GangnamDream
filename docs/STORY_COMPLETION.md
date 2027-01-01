@@ -36,7 +36,7 @@
 | [x] | 148~157 | [먼저 도착한 사람](https://github.com/junheeleee/GangnamDream/blob/102b42e39a88098ba5d0426e0aeaa144614a9d8f/docs/queue_backlog/plain-korean/y4_ep1.json) → [세 갈래](https://github.com/junheeleee/GangnamDream/blob/7854168fefa313ef7cb757c397ab21d7ede5da22/docs/queue_backlog/plain-korean/y4_ep2.json). 27층에 갔거나 다시 찾아간 판에서만 177주에 원본을 받는다. | 841·834 |
 | [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
 | [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
-| [ ] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)의 실제 동료. | 841·842 |
+| [x] | 194~208 | [하나 더](#194196주-하나-더) → 다은 [맨 나중에](#197203주-맨-나중에), 지연 [첫 손님](#198208주-첫-손님), 혼자 지낸 판 [미역국](#201204주-미역국). 그림과 소리는 [교체 목록](LATE_STORY_ASSETS.md)에 남긴다. | 841·842 |
 | [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
 | [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
@@ -410,7 +410,7 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 
 ## 197~203주 맨 나중에
 
-다은과 연인이고 150주 청혼의 두 답 중 하나를 남긴 판에서 읽는다. 진행 중인 옛 예식은 원래 경로를 따른다. 번호는 670aef3de의 다섯 언어 원고와 `locale/last_coin.json`의 `y5_1d_` 뒤 세 자리다. 지연과 혼자 지낸 판은 각각 이어서 연결하므로 194~208주 전체 행은 열어 둔다.
+다은과 연인이고 150주 청혼의 두 답 중 하나를 남긴 판에서 읽는다. 진행 중인 옛 예식은 원래 경로를 따른다. 번호는 670aef3de의 다섯 언어 원고와 `locale/last_coin.json`의 `y5_1d_` 뒤 세 자리다. 지연과 혼자 지낸 판은 아래 두 절에 있다.
 
 | 원고 | 본편 위치 | 조건과 결과 |
 |---|---|---|
@@ -426,6 +426,38 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 - `LastCoinCheck`와 실제 입력에서 다섯 언어의 155칸을 모두 확인했다. 큰 글자 960×600, 1280×720, 1280×800에서 키보드와 패드로 70건을 진행해 본문·선택·결과 2,310건과 저장 복원 240건을 대조했다.
 - `c5b91ec8c`의 20경로에서 174주까지 장면·답·체력·멘탈이 같았다. 다은과 예식에 간 다섯 판 중 한 판은 197주에 이름을 빼 228주에 다시 묻지 않았고 네 판은 뒤에 다시 물었다. 나머지 15판은 결말까지 사건과 답이 같다. `firm_notes`는 228주에 답이 달라져 결말이 `ordinary_life`에서 `with_daeun`으로 바뀌었다.
 - 기존 예식 입장과 근접 그림, 양가 부모 반응, 식당과 집을 썼다. 새 그림 제작은 따로 남긴다. 최신 133~137은 점심을 먹는 장면이어서 초안의 잠든 다은은 쓰지 않는다.
+
+## 198~208주 첫 손님
+
+지연에게 158주 서울 도착 게이트에서 “기다릴게”라고 했고 지금도 연인인 판에서 읽는다. 다른 답을 한 연인과 진행 중인 옛 예식은 원래 경로를 따른다. 번호는 `locale/late_first_house.json`의 `y5_1j_` 뒤 세 자리이고 조건과 답은 `content/meta/late_story.json`에 있다.
+
+| 원고 | 본편 위치 | 조건과 결과 |
+|---|---|---|
+| 1 찾으시던 집 000~033 | 198~199주 `arc_jiyeon_year5_return` | 85주에 들은 답에 따라 공책이 ‘열리는 창문’이나 ‘두꺼운 벽’이다. 전입신고서에 ‘남편(예정)’이라고 쓰거나 손님으로 남는다. 손님으로 남아도 연인이고 예식 장면만 오지 않는다. |
+| 2 건물 034~065 | 200~203주 `arc_jiyeon_wedding_gap_decision` | 아버지가 계실 때만 상견례다. 기사를 읽었는지, 지연에게 말했는지로 세 갈래다. |
+| 2-나 명단 066~080 | 같은 주 | 아버지가 떠나신 판. 현수를 모르면 073이다. |
+| 3 그 정도 081~098 | 같은 사건 | 호텔은 2,000만 원이고 모자란 만큼 은행 빚이 된다. 쫄면집을 고르면 그 골목에 안내문을 보낸 판만 098을 읽는다. |
+| 4 스물네 명 099~133 | 4주 뒤 `arc_jiyeon_wedding_night_choice` | 국수 168,000원. 현수, 하진, 재혁은 실제로 아는 판에만 온다. |
+| 4-나 이백 명 134~142 | 같은 사건 | 호텔로 정한 판. |
+| 5 구슬 143~154 | 그날 밤 | 쫄면집 판만 146에서 안내문 일을 말한다. 구슬을 밀거나 물집을 본다. |
+
+- `087`은 `081`과 같은 제목이라 쓰지 않는다.
+- 새 경로를 시작한 판에는 옛 청혼, 예식 간격, 명단, 첫날밤 사건과 창가 후일담이 다시 오지 않는다. 시작하지 않은 저장은 그대로 둔다.
+
+## 201~204주 미역국
+
+연인이 없고 현수를 아는 판에서 읽는다. `arc_y5_gukbap_hyunsu`의 국밥집을 민준의 방으로 바꿨다. 번호는 `locale/late_seaweed.json`의 `y5_1a_` 뒤 세 자리다.
+
+| 원고 | 조건과 결과 |
+|---|---|
+| 1 한 봉지 000~018 | 병원에 간 판은 접수증, 아니면 고시원 명부에서 생일을 안다. |
+| 2 숨 019~039 | 116주에 재혁과 경찰서에 간 판만 재혁이 온다. |
+| 2-나 택배 040~051 | 나머지 판. 실제로 일한 물류센터, 배달, 사무실 가운데 한 사람이 오고 없으면 고시원 총무다. |
+| 3 두 숫자 052~076 | 첫날 수첩에 강남을 적은 판은 056·070, 아니면 055·068이다. 야간 문자는 1월에 하진과 저녁을 먹은 판만 온다. |
+
+- 옛 가을 국밥집과 현수의 5년 차 전화는 이 판에 다시 오지 않는다. 혼자 보내는 토요일 `arc_y5_saturday_solo`는 10월과 결말이 읽으므로 남겼다.
+- 두 편은 `LateStoryCheck`가 다섯 언어에서 모든 조건과 답을 걷고 90번 정산해 저장 전후를 대조했다.
+- Codex가 다시 볼 판단: 호텔 비용을 정하는 날 바로 내는 것, 모자란 돈을 은행 빚으로 잡는 것, 쫄면집의 호감도 8.
 
 ## 완성 뒤
 

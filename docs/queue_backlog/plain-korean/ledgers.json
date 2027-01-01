@@ -1,0 +1,253 @@
+{
+ "scene_presuppositions": [
+  {
+   "event": "arc_intro_02_dad_call",
+   "check": 1,
+   "quote": "고시원, 새벽 세 시."
+  },
+  {
+   "event": "arc_intro_02_dad_call",
+   "check": 2,
+   "quote": "전화가 울렸다. 아버지였다"
+  },
+  {
+   "event": "arc_intro_03_sns",
+   "check": 0,
+   "quote": "새벽 2시, 고시원 방."
+  },
+  {
+   "event": "arc_intro_03_sns",
+   "check": 1,
+   "quote": "이 방에서 지낸 지 일곱 달째였다"
+  },
+  {
+   "event": "arc_intro_03_sns",
+   "check": 2,
+   "quote": "그 통장으로 지금 누구 돈이"
+  },
+  {
+   "event": "arc_intro_03_sns",
+   "check": 3,
+   "quote": "그 번호는 아직 차단해 둔 채였다"
+  },
+  {
+   "event": "arc_chapter1_close",
+   "check": 0,
+   "quote": "강남 카페에 처음 가 봤고"
+  },
+  {
+   "event": "arc_chapter1_close",
+   "check": 1,
+   "quote": "현수와 라면을 먹었다"
+  },
+  {
+   "event": "arc_ch1_startup_first_idea",
+   "check": 0,
+   "quote": "고시원 침대에 누워"
+  },
+  {
+   "event": "arc_father_01_call",
+   "check": 0,
+   "quote": "아버지한테서 전화가 왔다."
+  },
+  {
+   "event": "arc_sangchul_01_meet",
+   "check": 1,
+   "quote": "고시원에서 나갈 수 있을까 싶어"
+  },
+  {
+   "event": "arc_father_quiet_call",
+   "check": 1,
+   "quote": "다은 씨가 삼각김밥 하나 사면"
+  },
+  {
+   "event": "arc_father_quiet_call",
+   "check": 2,
+   "quote": "지난번 전화에서는 “아버지도요?”라고"
+  },
+  {
+   "event": "arc_father_quiet_call",
+   "check": 3,
+   "quote": "지난번에 잘 될 것 같다고 말해 버렸다"
+  },
+  {
+   "event": "arc_father_quiet_call",
+   "check": 4,
+   "quote": "지난번에는 23초 만에 끊었다"
+  },
+  {
+   "event": "v2_hanbit_offer_message",
+   "check": 0,
+   "quote": "2월에 본 면접을"
+  },
+  {
+   "event": "arc_rescue_job",
+   "check": 1,
+   "quote": "고시원 원장 아주머니"
+  },
+  {
+   "event": "cafe_cb_stole_00",
+   "check": 0,
+   "quote": "그날 카페에서 훔쳐본 번호가"
+  },
+  {
+   "event": "arc_paycheck_reality",
+   "check": 1,
+   "quote": "비 오던 날에는 팔만 원을"
+  },
+  {
+   "event": "arc_goshiwon_goodbye",
+   "check": 0,
+   "quote": "고시원 복도를 걸었다"
+  },
+  {
+   "event": "arc_housing_new_life",
+   "check": 0,
+   "quote": "현수가 듣던 강의 소리도 없었다"
+  },
+  {
+   "event": "arc_housing_new_life",
+   "check": 2,
+   "quote": "오늘부터 여기가 집이었다"
+  },
+  {
+   "event": "arc_y1_new_room_first_month",
+   "check": 0,
+   "quote": "이 방에 와서 처음 낸 전기요금이었다"
+  },
+  {
+   "event": "arc_spec_tech_result",
+   "check": 0,
+   "quote": "몇 달 동안 만들었다"
+  },
+  {
+   "event": "race_number_three",
+   "check": 0,
+   "quote": "편의점에서 본 신문 아저씨와 비슷한"
+  },
+  {
+   "event": "race_number_three_result",
+   "check": 0,
+   "quote": "누군가 계속 3번을 외쳤다"
+  },
+  {
+   "event": "arc_y1_current_route_open_door",
+   "check": 0,
+   "quote": "회의실 책상에는 {name}의 출근 기록"
+  },
+  {
+   "event": "arc_four_months_in",
+   "check": 0,
+   "quote": "서울에 온 지도 반년이 다 돼 갔다"
+  },
+  {
+   "event": "arc_gangnam_visit_alone",
+   "check": 0,
+   "quote": "이번에는 볼일도 없이 강남에 왔다"
+  },
+  {
+   "event": "arc_spec_social_result",
+   "check": 0,
+   "quote": "6개월 전에 만난 사람이"
+  },
+  {
+   "event": "callback_envy_fuel_cost",
+   "check": 0,
+   "quote": "앱을 닫은 새벽에 적은 세 줄이"
+  },
+  {
+   "event": "race_coworker_encounter",
+   "check": 0,
+   "quote": "같은 일터에서 제일 조용한 사람이었다"
+  },
+  {
+   "event": "callback_freelance_second_client",
+   "check": 0,
+   "quote": "첫 의뢰를 끝낸 지 두 달이"
+  },
+  {
+   "event": "race_mentor_truth",
+   "check": 0,
+   "quote": "경마 아저씨는 오늘 술이"
+  },
+  {
+   "event": "callback_medication_visited_echo",
+   "check": 0,
+   "quote": "개찰구까지 나와 {name}의 가방부터"
+  },
+  {
+   "event": "hyunsu_reunion_later",
+   "check": 0,
+   "quote": "시험에 떨어진 날 현수 방 문 앞에서"
+  },
+  {
+   "event": "hyunsu_reunion_photo",
+   "check": 0,
+   "quote": "고시원 주방에서 라면이 익기를"
+  },
+  {
+   "event": "arc_invest_first_loss",
+   "check": 0,
+   "quote": "‘팔았습니다’라고 보냈다"
+  },
+  {
+   "event": "arc_y2_worn_face",
+   "check": 0,
+   "quote": "야간 근무를 마친 다은이"
+  },
+  {
+   "event": "callback_enjoyed_work_echo",
+   "check": 0,
+   "quote": "점심시간에 맡은 일을 다 끝내고"
+  },
+  {
+   "event": "drama_startup_offer",
+   "check": 0,
+   "quote": "지금 직장을 그만둘 수 있을지"
+  },
+  {
+   "event": "arc_sangchul_known_reflex",
+   "check": 0,
+   "quote": "빈손과 낡은 운동화를 차례로 보던"
+  },
+  {
+   "event": "arc_money_loneliness",
+   "check": 0,
+   "quote": "아버지에게 전화했다. 돈 얘기는"
+  },
+  {
+   "event": "callback_asked_father_more_echo",
+   "check": 0,
+   "quote": "아버지가 먼저 말을 꺼냈다"
+  },
+  {
+   "event": "arc_y4_family_commitment_none",
+   "check": 0,
+   "quote": "서울에 올라온 아버지가 여섯 시에 식당을"
+  }
+ ],
+ "transition_contracts": {
+  "story_arrival->story_knee_door": {
+   "arrival_cue_en": "It was the winter he was twenty-seven"
+  },
+  "story_prologue_dad->story_prologue_goal": {
+   "arrival_cue_ko": "고시원 책상에 새 수첩을 폈다",
+   "arrival_cue_en": "opened a new notebook on the desk"
+  },
+  "v2_opening_application_send->arc_intro_01_meal": {
+   "arrival_cue_ko": "마포구에 있는 건물 3층이었고 엘리베이터는 없었다",
+   "arrival_cue_en": "third floor of a building in Mapo-gu"
+  },
+  "arc_intro_01_meal->arc_intro_02_dad_call": {
+   "arrival_cue_ko": "고시원, 새벽 세 시.",
+   "arrival_cue_en": "The goshiwon, three in the morning."
+  },
+  "arc_intro_04_hyunsu->arc_chapter1_close": {
+   "arrival_cue_ko": "현수가 들어가고 나서도",
+   "arrival_cue_en": "Even after Hyunsu went in"
+  },
+  "arc_goshiwon_goodbye->arc_housing_new_life": {
+   "arrival_cue_en": "He opened the last box"
+  }
+ }
+}

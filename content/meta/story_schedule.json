@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "slots": {
+    "late_story": [
+      {"id":"arc_jiyeon_year5_return","weeks":[198,199],"priority":10,"when":{"full_run":true}},
+      {"id":"arc_jiyeon_wedding_gap_decision","weeks":[200,203],"priority":20,"when":{"full_run":true}},
+      {"id":"arc_y5_gukbap_hyunsu","weeks":[201,204],"priority":30,"when":{"full_run":true}},
+      {"id":"arc_jiyeon_wedding_night_choice","weeks":[204,208],"priority":40,"when":{"full_run":true}}
+    ],
     "last_coin": [
       {"id":"arc_y5_daeun_magnet","weeks":[197,197],"priority":10,"when":{"full_run":true}},
       {"id":"arc_daeun_wedding_prep","weeks":[199,199],"priority":20,"when":{"full_run":true}},

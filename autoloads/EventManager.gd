@@ -882,7 +882,7 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
 		return false
 	# Deferred deliveries and the rhythm ledger share this check.
-	if preload("res://systems/GuarantorStory.gd").retired(id,GameState.flags):
+	if preload("res://systems/LateStory.gd").retired(id) or preload("res://systems/GuarantorStory.gd").retired(id,GameState.flags):
 		return false
 	if id == VISITS.BUSAN_POSTCARD and VISITS.already_knows_busan():
 		return false

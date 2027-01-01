@@ -1,0 +1,18 @@
+{
+ "scenes/MainGame.gd": [
+  {
+   "before": {
+    "ko": "30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.",
+    "en": "With 3 billion won to his name, he looked down at his own hands first. None of it was money he was ashamed of."
+   },
+   "count": 1,
+   "after": {
+    "ko": "30억을 쥐고도 자기 손부터 내려다봤다.",
+    "en": "With 3 billion won to his name, he looked down at his own hands first.",
+    "ja": "30億ウォンを手にしても、まず自分の手を見下ろした。",
+    "zh-CN": "手里有了30亿韩元，他先低头看了看自己的手。",
+    "zh-TW": "手裡有了30億韓元，他先低頭看了看自己的手。"
+   }
+  }
+ ]
+}

@@ -314,7 +314,7 @@ static func married_afterword() -> String:
 	if verdict == 0: return line("fatherOffice")
 	if verdict == 2: return line("firstTextTogether")
 	if GameState.flags.get("arc_jiyeon_verdict_seen", false): return line("notebookEdge")
-	match _dated_choice(WEDDING, 205):
+	match _dated_choice(WEDDING, 200):
 		0: return line("groomGuests")
 		1: return line("guestList")
 	return line("notebookEdge") if GameState.uses_jiyeon_shared_home_presentation() else ""

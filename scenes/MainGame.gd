@@ -16,6 +16,7 @@ const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const YEAR_TWO_FILM := preload("res://systems/YearTwoFilm.gd")
 const YEAR_THREE_FILM := preload("res://systems/YearThreeFilm.gd")
+const LATE_STORY := preload("res://systems/LateStory.gd")
 const YEAR_FIVE_FILM := preload("res://systems/YearFiveFilm.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
@@ -9203,6 +9204,7 @@ func _next_arc_id(
 		return "hyunsu_year4_echo"
 	# ── 현수 Y5 — 5년의 끝에서 온 전화 (moral_tint 반응형) ──
 	if t >= 200 and f.get("hyunsu_year4_echo_seen", false) \
+			and not LATE_STORY.retired("hyunsu_year5_call") \
 			and not f.get("hyunsu_year5_call_seen", false):
 		return "hyunsu_year5_call"
 
@@ -9350,16 +9352,19 @@ func _next_arc_id(
 			and not VISITS.busan(t) \
 			and not f.get("arc_jiyeon_year5_return_seen", false) \
 			and not f.get("arc_jiyeon_year5_news_seen", false) \
+			and not LATE_STORY.retired("arc_jiyeon_y5_feelings") \
 			and GameState.moral_stage() <= -1:
 		return "arc_jiyeon_y5_feelings"
 	# ── 지연 결혼 국면 (다은의 거울상: 그녀 세계에 맞출 것인가, 나답게 살 것인가) ──
 	# Y5에 연애가 확정되는 표준 지연 경로는 Y4 결혼 대화 창(t<=188)을 놓친다.
 	# 기존 대화를 먼저 회수해 고백 직후 결혼식으로 점프하는 시간 역행을 막는다.
 	if t >= 193 and VISITS.local_partner(t)=="jiyeon" \
+			and not LATE_STORY.retired("arc_y4_marriage_talk") \
 			and not f.get("arc_y4_marriage_talk_seen", false):
 		return "arc_y4_marriage_talk"
 	# ① 그녀의 결혼식 — 처가 눈높이 vs 민준 현실(텅 빈 신랑석 = class gap 수치화)
 	if t >= 205 and VISITS.local_partner(t)=="jiyeon" \
+			and not LATE_STORY.retired("arc_jiyeon_wedding_gap") \
 			and f.get("arc_y4_marriage_talk_seen", false) \
 			and not f.get("arc_jiyeon_wedding_gap_seen", false):
 		return "arc_jiyeon_wedding_gap"
@@ -9520,6 +9525,7 @@ func _wedding_night_arc_id(person_id: String, f: Dictionary) -> String:
 				return "arc_daeun_wedding_night"
 		"jiyeon":
 			if f.get("arc_jiyeon_wedding_gap_seen", false) \
+					and not LATE_STORY.retired("arc_jiyeon_wedding_night") \
 					and not f.get("arc_jiyeon_wedding_night_seen", false):
 				return "arc_jiyeon_wedding_night"
 	return ""

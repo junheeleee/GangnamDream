@@ -1,0 +1,265 @@
+{
+ "scenes": {
+  "property_self_no_balance_loan": {
+   "/description": {
+    "ko": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩을 펴고, 휴대폰으로 등기 완료 문자를 다시 보았다. 집주인은 {name} 한 사람이었다. 은행 앱에는 잔금이 빠져나간 내역이 맨 위에 있었다. 잔금을 내려고 빌린 돈은 없었다.\n\n열쇠는 아직 봉투째 책상 끝에 놓여 있었다. 수첩에는 여기까지 오는 동안 만난 사람들의 이름이 그대로 있었다.\n\n수첩 마지막 장에는 한 줄만 비어 있었다.",
+    "en": "Seven days until his 38th birthday. Back from the registry office, {name} opened the notebook where he had first written 3 billion won and looked again at the registration text on his phone. The home had one owner, {name}. At the top of his banking app was the transfer for the balance. He hadn't borrowed anything to pay it.\n\nThe keys were still in their envelope at the end of the desk. In the notebook were the names of the people he had met on the way here.\n\nOn the last page of the notebook, only one line was empty.",
+    "ja": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳を開き、スマホで登記完了のメッセージをもう一度見た。家の持ち主は{name}一人だった。銀行アプリのいちばん上に、残金を払った記録があった。残金のために借りた金はなかった。\n\n鍵はまだ封筒に入ったまま、机の端に置かれていた。手帳には、ここまで来るあいだに出会った人たちの名前がそのままあった。\n\n手帳の最後のページは、一行だけ空いていた。",
+    "zh-CN": "离38岁生日还有7天。{name}从登记所回来，翻开最初写下30亿韩元的本子，又用手机看了一遍登记完成的短信。房主只有{name}一个人。手机银行最上面，是付出尾款的记录。为了付尾款，他没有借钱。\n\n钥匙还装在信封里，放在桌子一头。本子里，一路走来遇到的人的名字都还在。\n\n本子最后一页，只空着一行。",
+    "zh-TW": "離38歲生日還有7天。{name}從登記所回來，翻開最初寫下30億韓元的本子，又用手機看了一遍登記完成的簡訊。房主只有{name}一個人。手機銀行最上面，是付出尾款的紀錄。為了付尾款，他沒有借錢。\n\n鑰匙還裝在信封裡，放在桌子一頭。本子裡，一路走來遇到的人的名字都還在。\n\n本子最後一頁，只空著一行。"
+   },
+   "/choices/0/text": {
+    "ko": "마지막 줄에 내 이름을 쓰고, 이 집에 들어간 돈도 적는다",
+    "en": "Write my name on the last line, and what this home cost too",
+    "ja": "最後の行に自分の名前を書き、この家に使った金も記す",
+    "zh-CN": "在最后一行写下自己的名字，也记下这套房子花的钱",
+    "zh-TW": "在最後一行寫下自己的名字，也記下這間房子花的錢"
+   },
+   "/choices/0/result_text": {
+    "ko": "{name}은 등기 문자의 소유자 이름과 수첩의 빈 줄을 맞췄다. 그 아래에 계약금과 잔금을 보낸 날짜와 금액을 그대로 옮겨 적었다.\n\n이름과 금액이 한 쪽에 같이 남았다. 열쇠 봉투는 열지 않았다. 펜을 놓자 손바닥에 볼펜 자국이 얕게 남아 있었다.",
+    "en": "{name} lined up the owner's name in the text with the empty line in the notebook. Beneath it he copied the dates and amounts of the deposit and the balance exactly.\n\nThe name and the figures stayed on the same page. He didn't open the key envelope. When he set the pen down, a faint groove from it was left in his palm.",
+    "ja": "{name}は登記メッセージの所有者名と手帳の空いた行を合わせた。その下に、手付金と残金を送った日付と金額をそのまま書き写した。\n\n名前と金額が同じページに残った。鍵の封筒は開けなかった。ペンを置くと、手のひらにボールペンの跡が浅く残っていた。",
+    "zh-CN": "{name}把短信里的所有人名字和笔记本的空行对齐。在下面原样抄下转出定金和尾款的日期和金额。\n\n名字和金额留在同一页上。钥匙信封没有拆开。放下笔时，掌心留着一道浅浅的笔痕。",
+    "zh-TW": "{name}把簡訊裡的所有人名字和筆記本的空行對齊。在下面原樣抄下轉出訂金和尾款的日期和金額。\n\n名字和金額留在同一頁上。鑰匙信封沒有拆開。放下筆時，掌心留著一道淺淺的筆痕。"
+   },
+   "/choices/1/text": {
+    "ko": "집값과 사람들이 내준 시간까지 넣고 한 번 더 계산한다",
+    "en": "Add in the price and the time people gave, and calculate once more",
+    "ja": "家の値段と、みんなが割いてくれた時間まで入れて、もう一度計算する",
+    "zh-CN": "把房价和大家花的时间都算进去，再算一遍",
+    "zh-TW": "把房價和大家花的時間都算進去，再算一遍"
+   },
+   "/choices/1/result_text": {
+    "ko": "{name}은 집값을 적고, 민서와 상철이 서류를 봐 준 시간까지 비용에 넣었다. 남는 돈이 얼마인지 한 번 더 계산했다.\n\n그 숫자 옆에 자기 이름을 크게 썼다. 펜을 너무 눌러 뒷장까지 자국이 났다.",
+    "en": "{name} wrote down the price, and counted the time Minseo and Sangchul had spent on his papers as a cost too. He calculated once more how much was left.\n\nBeside that number he wrote his own name, large. He pressed so hard that the pen left marks on the next page.",
+    "ja": "{name}は家の値段を書き、ミンソとサンチョルが書類を見てくれた時間まで費用に入れた。いくら残るのか、もう一度計算した。\n\nその数字の横に自分の名前を大きく書いた。ペンを強く押しすぎて、次のページまで跡がついた。",
+    "zh-CN": "{name}写下房价，把敏瑞和相哲替他看文件的时间也算作成本。还剩多少，他又算了一遍。\n\n在那个数字旁边，他把自己的名字写得很大。笔压得太重，后面一页都留下了印子。",
+    "zh-TW": "{name}寫下房價，把敏瑞和相哲替他看文件的時間也算作成本。還剩多少，他又算了一遍。\n\n在那個數字旁邊，他把自己的名字寫得很大。筆壓得太重，後面一頁都留下了印子。"
+   }
+  },
+  "property_jiyeon_no_shared_debt": {
+   "/description": {
+    "ko": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩 옆에 지연의 동의서를 놓고, 휴대폰으로 등기 완료 문자를 다시 보았다. 집주인은 {name} 한 사람이었다. 동의서에는 지연의 이름과 서명이 있었다. 지연이 갚아야 할 돈은 없었다.\n\n열쇠 봉투는 아직 열지 않았다. 지연이 이름을 내준 종이도 버리지 못하고 있었다.\n\n수첩 마지막 장에는 한 줄만 비어 있었다.",
+    "en": "Seven days until his 38th birthday. Back from the registry office, {name} put Jiyeon's consent form beside the notebook where he had first written 3 billion won, and looked again at the registration text on his phone. The home had one owner, {name}. The consent form had Jiyeon's name and signature on it. There was no money she had to pay back.\n\nHe still hadn't opened the envelope with the keys. He couldn't throw away the paper Jiyeon had put her name to, either.\n\nOn the last page of the notebook, only one line was empty.",
+    "ja": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳の横にジヨンの同意書を置き、スマホで登記完了のメッセージをもう一度見た。家の持ち主は{name}一人だった。同意書にはジヨンの名前と署名があった。ジヨンが返さなければならない金はなかった。\n\n鍵の封筒はまだ開けていなかった。ジヨンが名前を貸してくれた紙も、捨てられずにいた。\n\n手帳の最後のページは、一行だけ空いていた。",
+    "zh-CN": "离38岁生日还有7天。{name}从登记所回来，把智妍的同意书放在最初写下30亿韩元的本子旁边，又用手机看了一遍登记完成的短信。房主只有{name}一个人。同意书上有智妍的名字和签名。没有要智妍还的钱。\n\n装钥匙的信封还没有打开。智妍签过名的那张纸，他也一直舍不得扔。\n\n本子最后一页，只空着一行。",
+    "zh-TW": "離38歲生日還有7天。{name}從登記所回來，把智妍的同意書放在最初寫下30億韓元的本子旁邊，又用手機看了一遍登記完成的簡訊。房主只有{name}一個人。同意書上有智妍的名字和簽名。沒有要智妍還的錢。\n\n裝鑰匙的信封還沒有打開。智妍簽過名的那張紙，他也一直捨不得丟。\n\n本子最後一頁，只空著一行。"
+   },
+   "/choices/0/text": {
+    "ko": "마지막 줄에 내 이름을 쓰고, 지연이 이름을 내준 일도 적는다",
+    "en": "Write my name on the last line, and that Jiyeon lent me hers",
+    "ja": "最後の行に自分の名前を書き、ジヨンが名前を貸してくれたことも書く",
+    "zh-CN": "在最后一行写上自己的名字，也写下智妍借过名字给我",
+    "zh-TW": "在最後一行寫上自己的名字，也寫下智妍借過名字給我"
+   },
+   "/choices/0/result_text": {
+    "ko": "{name}은 빈 줄에 자기 이름을 썼다. 그 아래에 ‘지연이 이름을 내줬다. 지연이 갚을 돈은 없다’고 적었다.\n\n잉크가 마르는 동안 {name}은 두 사람의 이름을 번갈아 보았다.",
+    "en": "{name} wrote his name on the empty line. Below it he wrote, \"Jiyeon lent me her name. She has nothing to pay back.\"\n\nWhile the ink dried, {name} looked from her name to his.",
+    "ja": "{name}は空いた行に自分の名前を書いた。その下に「ジヨンが名前を貸してくれた。ジヨンが返す金はない」と書いた。\n\nインクが乾くあいだ、{name}は二人の名前を交互に見た。",
+    "zh-CN": "{name}在空着的那一行写上自己的名字。下面写着：“智妍借了名字给我。她没有要还的钱。”\n\n等墨水干的时候，{name}来回看着两个人的名字。",
+    "zh-TW": "{name}在空著的那一行寫上自己的名字。下面寫著：「智妍借了名字給我。她沒有要還的錢。」\n\n等墨水乾的時候，{name}來回看著兩個人的名字。"
+   },
+   "/choices/1/text": {
+    "ko": "지연이 이름을 내준 일과 민서가 쓴 시간까지 넣고 한 번 더 계산한다",
+    "en": "Add in Jiyeon's name and Minseo's time, and calculate once more",
+    "ja": "ジヨンが名前を貸してくれたことと、ミンソが使った時間まで入れて、もう一度計算する",
+    "zh-CN": "把智妍借的名字和敏瑞花的时间也算进去，再算一遍",
+    "zh-TW": "把智妍借的名字和敏瑞花的時間也算進去，再算一遍"
+   },
+   "/choices/1/result_text": {
+    "ko": "{name}은 번 돈과 쓴 돈을 나누어 적었다. 쓴 돈 쪽에는 민서가 서류를 봐 준 시간도 넣었다. 지연이 이름을 내준 건 얼마라고 적어야 할지 몰라 칸을 비워 뒀다.\n\n마지막 줄에는 자기 이름을 크게 썼다. 펜을 너무 눌러 뒷장까지 자국이 났다.",
+    "en": "{name} wrote what he had earned and what he had spent in separate columns. On the spending side he put the time Minseo had spent on his papers. He didn't know what figure to write for Jiyeon lending him her name, so he left that space blank.\n\nOn the last line he wrote his own name, large. He pressed so hard that the pen left marks on the next page.",
+    "ja": "{name}は稼いだ金と使った金を分けて書いた。使ったほうには、ミンソが書類を見てくれた時間も入れた。ジヨンが名前を貸してくれたことはいくらと書けばいいのかわからず、欄を空けておいた。\n\n最後の行には自分の名前を大きく書いた。ペンを強く押しすぎて、次のページまで跡がついた。",
+    "zh-CN": "{name}把赚的钱和花的钱分开写。花的那一边，也写进了敏瑞替他看文件的时间。智妍借出名字这件事，他不知道该写多少，就把那一格空着。\n\n最后一行，他把自己的名字写得很大。笔压得太重，后面一页都留下了印子。",
+    "zh-TW": "{name}把賺的錢和花的錢分開寫。花的那一邊，也寫進了敏瑞替他看文件的時間。智妍借出名字這件事，他不知道該寫多少，就把那一格空著。\n\n最後一行，他把自己的名字寫得很大。筆壓得太重，後面一頁都留下了印子。"
+   },
+   "/choices/2/result_text": {
+    "ko": "{name}은 지연, 민서, 현수, 상철, 재혁, 아버지의 이름을 한 사람씩 적었다. 자기 이름은 맨 마지막에 썼다.\n\n다 쓰고 나니 먼저 전화하고 싶은 사람이 있었다. {name}은 휴대폰을 들어 연락처를 열었다.",
+    "en": "{name} wrote the names of Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last.\n\nWhen he was done, there was someone he wanted to call first. {name} picked up his phone and opened his contacts.",
+    "ja": "{name}はジヨン、ミンソ、ヒョンス、サンチョル、ジェヒョク、父の名前を一人ずつ書いた。自分の名前は最後に書いた。\n\n書き終えると、まず電話したい人がいた。{name}はスマホを取って連絡先を開いた。",
+    "zh-CN": "{name}把智妍、敏瑞、贤秀、相哲、宰赫和父亲的名字一个个写下来。自己的名字写在最后。\n\n写完以后，他有个想先打电话的人。{name}拿起手机，打开了通讯录。",
+    "zh-TW": "{name}把智妍、敏瑞、賢秀、相哲、宰赫和父親的名字一個個寫下來。自己的名字寫在最後。\n\n寫完以後，他有個想先打電話的人。{name}拿起手機，打開了通訊錄。"
+   }
+  },
+  "quit_after_w235": {
+   "/title": {
+    "ko": "책상에서 나온 것",
+    "en": "What Was in the Desk",
+    "ja": "机から出てきたもの",
+    "zh-CN": "抽屉里翻出来的东西",
+    "zh-TW": "抽屜裡翻出來的東西"
+   },
+   "/description": {
+    "ko": "회사를 나온 지 2주가 됐다. 알람을 꺼 뒀는데도 아침 일곱 시에 눈이 떠졌다.\n\n같은 팀에 있던 사람에게서 문자가 와 있었다. ‘서랍에서 나왔는데 {name} 씨 거 맞죠?’ 사진에는 볼펜 두 자루와 머그잔이 찍혀 있었다.\n\n잔 손잡이에 난 금을 보고 {name}은 자기 것인 줄 알았다.",
+    "en": "Two weeks had passed since he left the company. He'd turned off his alarm, but he still woke at seven.\n\nThere was a text from someone on his old team. ‘These were in the drawer. They're yours, right, {name}?’ The photo showed two ballpoint pens and a mug.\n\n{name} knew the mug by the crack in its handle.",
+    "ja": "会社を辞めて2週間がたった。アラームは切ってあるのに、朝七時に目が覚めた。\n\n同じチームにいた人からメッセージが来ていた。『引き出しから出てきたんですが、{name}さんのですよね？』写真にはボールペン二本とマグカップが写っていた。\n\n持ち手のひびを見て、{name}は自分のものだとわかった。",
+    "zh-CN": "离开公司已经2周了。闹钟明明关了，早上七点他还是醒了。\n\n以前同组的人发来一条短信。“抽屉里翻出来的，{name}，是你的吧？”照片里是两支圆珠笔和一个马克杯。\n\n看到杯把上的裂纹，{name}就认出是自己的。",
+    "zh-TW": "離開公司已經2週了。鬧鐘明明關了，早上七點他還是醒了。\n\n以前同組的人傳來一則簡訊。「抽屜裡翻出來的，{name}，是你的吧？」照片裡是兩支原子筆和一個馬克杯。\n\n看到杯把上的裂痕，{name}就認出是自己的。"
+   },
+   "/choices/0/text": {
+    "ko": "‘맞아요. 그동안 고마웠어요.’",
+    "en": "‘They're mine. Thanks for everything.’",
+    "ja": "『僕のです。今までありがとうございました』",
+    "zh-CN": "“是我的。这段时间谢谢你们。”",
+    "zh-TW": "「是我的。這段時間謝謝你們。」"
+   },
+   "/choices/0/result_text": {
+    "ko": "‘택배로 보낼게요. 가서 잘돼요.’\n\n어디로 가느냐고는 묻지 않았다. 그날은 고맙다는 말도 못 하고 나왔다. {name}은 그 말을 이제야 한 게 다행이다 싶었다.",
+    "en": "‘I'll mail them to you. Good luck out there.’\n\nThey didn't ask where he was going. He had left that day without even saying thank you. {name} was glad he'd finally said it.",
+    "ja": "『宅配で送りますね。うまくいきますように』\n\nどこへ行くのかは聞かれなかった。あの日は、ありがとうも言えずに出てきた。{name}は、今になってでも言えてよかったと思った。",
+    "zh-CN": "“我给你寄过去。祝你一切顺利。”\n\n对方没问他要去哪里。那天他连声谢谢都没说就走了。{name}觉得，还好现在说出来了。",
+    "zh-TW": "「我寄過去給你。祝你一切順利。」\n\n對方沒問他要去哪裡。那天他連聲謝謝都沒說就走了。{name}覺得，還好現在說出來了。"
+   },
+   "/choices/1/text": {
+    "ko": "‘버리셔도 돼요. 저는 할 일이 생겨서요.’",
+    "en": "‘You can throw them out. I've got things to do now.’",
+    "ja": "『捨ててもらって大丈夫です。やることができたので』",
+    "zh-CN": "“扔掉就行。我现在有要做的事了。”",
+    "zh-TW": "「丟掉就好。我現在有要做的事了。」"
+   },
+   "/choices/1/result_text": {
+    "ko": "‘네. 그럴게요.’\n\n{name}은 수첩을 펴고 오늘 할 일을 적으려고 했다. 회의도 보고도 없었다. 맨 윗줄에 뭘 써야 할지 한참 생각했다.",
+    "en": "‘Okay. Will do.’\n\n{name} opened his notebook to write down what he had to do today. There were no meetings and no reports. He thought for a long time about what to put on the top line.",
+    "ja": "『はい。そうしますね』\n\n{name}は手帳を開いて、今日やることを書こうとした。会議も報告もなかった。一番上の行に何を書けばいいのか、しばらく考えた。",
+    "zh-CN": "“好，那我扔了。”\n\n{name}翻开笔记本，想写下今天要做的事。没有会议，也没有报告。最上面那行该写什么，他想了好一会儿。",
+    "zh-TW": "「好，那我丟了。」\n\n{name}翻開筆記本，想寫下今天要做的事。沒有會議，也沒有報告。最上面那行該寫什麼，他想了好一會兒。"
+   },
+   "/choices/2/text": {
+    "ko": "답장하지 않고 다시 눕는다",
+    "en": "Don't reply, and lie back down",
+    "ja": "返信せずにまた横になる",
+    "zh-CN": "不回复，又躺下",
+    "zh-TW": "不回覆，又躺下"
+   },
+   "/choices/2/result_text": {
+    "ko": "휴대폰을 엎어 놓고 눈을 감았다. 잠은 오지 않았다. 창밖에서 출근하는 사람들 발소리가 들렸다.\n\n{name}은 저녁이 돼서야 ‘제 거 맞아요’라고 보냈다.",
+    "en": "He put the phone face down and closed his eyes. Sleep didn't come. Outside the window he could hear the footsteps of people going to work.\n\nIt was evening before {name} wrote back, ‘Yes, they're mine.’",
+    "ja": "携帯を伏せて目を閉じた。眠れなかった。窓の外から、出勤する人たちの足音が聞こえた。\n\n夕方になってようやく、{name}は『僕のです』と送った。",
+    "zh-CN": "他把手机扣过去，闭上眼睛。睡不着。窗外传来上班的人的脚步声。\n\n到了傍晚，{name}才回了一句：“是我的。”",
+    "zh-TW": "他把手機蓋過去，閉上眼睛。睡不著。窗外傳來上班的人的腳步聲。\n\n到了傍晚，{name}才回了一句：「是我的。」"
+   }
+  },
+  "protection_boundary_daeun_after_no_answer": {
+   "/description": {
+    "ko": "카페 앞에서 다은과 반대 방향으로 헤어진 뒤 처음 만나는 자리였다. 다은은 자기 이름이 들어간 계약서 얘기라고 해서 나왔다고 했다.\n\n토요일 밤 8시 10분, {name}은 창가 자리에서 다은에게 계약서 두 부를 보여 주었다. 하나는 세 번째 안이었다. 마지막 장 ‘공동 책임 예정자’ 칸에 ‘김다은’이라고 적혀 있었다. 다른 하나는 네 번째 안이었다. 그 칸이 비어 있고 {name}의 이름만 남았다. 대신 빌릴 수 있는 돈이 11억 8천만원에서 7억 6천만원으로 줄었다.\n\n다은은 자기 이름이 적힌 칸을 먼저 보고, 그다음에 빈칸을 보았다. 들고 있던 파란 샤프를 내려놓았다.\n\n“{name} 씨, 이름이 빠졌으니까 이제 괜찮다는 얘기예요? 제 이름 들어갔을 때는 왜 말 안 했어요?”\n\n{name}은 바로 대답하지 못했다.",
+    "en": "It was the first time they'd met since walking off in opposite directions outside the café. Daeun said she had come because it was about a contract with her name in it.\n\nAt 8:10 on Saturday night, at a window table, {name} showed Daeun two copies of the contract. One was the third draft. On its last page, the \"Prospective co-obligor\" field read \"Kim Daeun.\" The other was the fourth draft. That field was empty, and only {name}'s name was left. In exchange, the amount he could borrow had dropped from 1.18 billion won to 760 million won.\n\nDaeun looked first at the field with her name, then at the empty one. She put down the blue mechanical pencil she was holding.\n\n\"{name}, so my name's out and now everything's fine? Why didn't you tell me when it went in?\"\n\n{name} couldn't answer right away.",
+    "ja": "カフェの前でダウンと反対の方向へ別れてから、初めて会う席だった。ダウンは、自分の名前が入った契約書の話だというから来たと言った。\n\n土曜の夜8時10分、{name}は窓際の席で、ダウンに契約書を二部見せた。一つは三番目の案だった。最後のページの「共同責任予定者」の欄に「キム・ダウン」と書いてあった。もう一つは四番目の案だった。その欄は空いていて、{name}の名前だけが残っていた。その代わり、借りられる金は11億8,000万ウォンから7億6,000万ウォンに減っていた。\n\nダウンは自分の名前が書かれた欄を先に見て、それから空欄を見た。持っていた青いシャープペンシルを置いた。\n\n「{name}さん、名前が消えたからもう大丈夫、っていう話ですか？　私の名前が入ったときは、どうして言ってくれなかったんですか」\n\n{name}はすぐに答えられなかった。",
+    "zh-CN": "在咖啡馆门口各走各的方向以后，这是他们第一次见面。多恩说，因为是写着她名字的合同，她才来的。\n\n周六晚上8点10分，{name}在靠窗的位子上，给多恩看了两份合同。一份是第三稿，最后一页“拟共同责任人”一栏写着“金多恩”。另一份是第四稿，那一栏空着，只剩{name}自己的名字。相应地，能借的钱从11亿8千万韩元减到了7亿6千万韩元。\n\n多恩先看写着自己名字的那一栏，再看空着的那一栏。她放下了手里的蓝色自动铅笔。\n\n“{name}，你是说名字拿掉了，所以现在没事了？当初写上我名字的时候，怎么不告诉我？”\n\n{name}一时答不上来。",
+    "zh-TW": "在咖啡廳門口各走各的方向以後，這是他們第一次見面。多恩說，因為是寫著她名字的合約，她才來的。\n\n週六晚上8點10分，{name}在靠窗的位子上，給多恩看了兩份合約。一份是第三稿，最後一頁「擬共同責任人」一欄寫著「金多恩」。另一份是第四稿，那一欄空著，只剩{name}自己的名字。相應地，能借的錢從11億8千萬韓元減到了7億6千萬韓元。\n\n多恩先看寫著自己名字的那一欄，再看空著的那一欄。她放下了手裡的藍色自動鉛筆。\n\n「{name}，你是說名字拿掉了，所以現在沒事了？當初寫上我名字的時候，怎麼不告訴我？」\n\n{name}一時答不上來。"
+   },
+   "/choices/2/result_text": {
+    "ko": "{name}은 계약서에 딸린 합의서도 펼쳤다. ‘주말 및 야간 시간을 우선 제공한다’는 조항이 있었다.\n\n다은은 그 문장을 한참 들여다봤다.\n“이름은 빠졌는데, {name} 씨 밤이랑 주말은 다 여기 들어가 있네요. 이거 끝나면 {name} 씨한테는 뭐가 남아요?”\n\n다은은 파란 샤프로 ‘야간’이라는 글자에 동그라미를 쳤다.",
+    "en": "{name} also opened the side agreement attached to the contract. One clause said he would \"give priority to it on weekends and at night.\"\n\nDaeun looked at that sentence for a long time.\n\"My name's out, but all your nights and weekends are still in here. When this is over, {name}, what will you have left?\"\n\nWith the blue pencil, Daeun circled the word \"night.\"",
+    "ja": "{name}は契約書についている合意書も広げた。「週末および夜間の時間を優先して提供する」という条項があった。\n\nダウンはその文を長いこと見つめた。\n「私の名前は消えたけど、{name}さんの夜と週末は全部ここに入ってるんですね。これが終わったら、{name}さんには何が残るんですか」\n\nダウンは青いシャープペンシルで「夜間」という字に丸をつけた。",
+    "zh-CN": "{name}把合同附带的协议也翻开了。里面有一条：“优先提供周末及夜间时间”。\n\n多恩把那句话看了很久。\n“我的名字是拿掉了，可{name}，你的晚上和周末全在这里面。等这个结束了，{name}，你还剩下什么？”\n\n多恩用蓝色自动铅笔把“夜间”圈了起来。",
+    "zh-TW": "{name}把合約附帶的協議也翻開了。裡面有一條：「優先提供週末及夜間時間」。\n\n多恩把那句話看了很久。\n「我的名字是拿掉了，可{name}，你的晚上和週末全在這裡面。等這個結束了，{name}，你還剩下什麼？」\n\n多恩用藍色自動鉛筆把「夜間」圈了起來。"
+   }
+  },
+  "after_goal_daeun_after_no_answer": {
+   "/title": {
+    "ko": "아무 때나 말고",
+    "en": "Not Just Any Time",
+    "ja": "いつでもいいわけじゃなく",
+    "zh-CN": "不是什么时候都行",
+    "zh-TW": "不是什麼時候都行"
+   },
+   "/description": {
+    "ko": "일요일 저녁 7시 40분, 다은이 이름이 정말 빠졌는지 한 번 더 보자고 해서 만난 자리였다. 계약서 옆에는 민서가 세 칸을 그려 준 냅킨이 놓여 있었다.\n\n다은은 마지막 장까지 넘겨 보고 계약서를 덮었다. “이제 없네요. 그래도 이 일로 저한테 연락할 일은 또 생기겠죠?”\n\n{name}은 그럴 것 같다고 했다. 다은이 물었을 때 아직 모르겠다고 한 건 {name}이었다. 다른 얘기를 꺼낼 수는 없었다.\n\n“그럼 언제 연락할지 정해 줘요. 아무 때나 전화 오는 건 싫어요.”\n\n{name}은 휴대폰에서 달력을 열었다.",
+    "en": "At 7:40 on Sunday evening, they had met because Daeun wanted to check once more that her name was really out. Beside the contract lay the napkin with Minseo's three boxes.\n\nDaeun went through to the last page and closed the contract. \"It's gone. But you'll still have to contact me about this, won't you?\"\n\n{name} said he probably would. When she had asked him, he was the one who'd said he didn't know yet. He couldn't bring up anything else.\n\n\"Then decide when you'll contact me. I don't want calls at just any time.\"\n\n{name} opened the calendar on his phone.",
+    "ja": "日曜の夜7時40分、名前が本当に消えたのかもう一度見たいとダウンが言って、会うことになった席だった。契約書の横には、ミンソが枠を三つ描いてくれたナプキンが置かれていた。\n\nダウンは最後のページまでめくって、契約書を閉じた。「もうないですね。でも、この件で私に連絡することは、またありますよね？」\n\n{name}は、たぶんあると言った。ダウンに聞かれたとき、まだわからないと答えたのは{name}だった。ほかの話を切り出すことはできなかった。\n\n「じゃあ、いつ連絡するか決めてください。いつでも電話が来るのは嫌です」\n\n{name}はスマホでカレンダーを開いた。",
+    "zh-CN": "周日晚上7点40分，是多恩说想再确认一次名字是不是真的拿掉了，他们才见的面。合同旁边放着敏瑞画了三个格子的餐巾纸。\n\n多恩翻到最后一页，合上了合同。“是没有了。不过这件事，你以后还是得联系我吧？”\n\n{name}说，大概会的。当初多恩问他，说还不知道的人是{name}。别的话，他开不了口。\n\n“那就定好什么时候联系。我不想随时都接到电话。”\n\n{name}在手机上打开日历。",
+    "zh-TW": "週日晚上7點40分，是多恩說想再確認一次名字是不是真的拿掉了，他們才見的面。合約旁邊放著敏瑞畫了三個格子的餐巾紙。\n\n多恩翻到最後一頁，闔上了合約。「是沒有了。不過這件事，你以後還是得聯絡我吧？」\n\n{name}說，大概會的。當初多恩問他，說還不知道的人是{name}。別的話，他開不了口。\n\n「那就定好什麼時候聯絡。我不想隨時都接到電話。」\n\n{name}在手機上打開行事曆。"
+   },
+   "/choices/0/text": {
+    "ko": "계약 얘기는 목요일 저녁에만 하겠다고 한다",
+    "en": "Say he'll only talk about the contract on Thursday evenings",
+    "ja": "契約の話は木曜の夜だけにすると言う",
+    "zh-CN": "说合同的事只在周四晚上谈",
+    "zh-TW": "說合約的事只在週四晚上談"
+   },
+   "/choices/0/result_text": {
+    "ko": "“목요일 저녁에만 연락할게요. 급해도요.”\n\n“이번 목요일부터 해 봐요. 다른 날 전화해야 되면, 바빴다고만 하지 말고 왜 그날이어야 하는지 말해 줘요.”\n\n{name}은 이번 목요일 저녁 7시에 ‘다은 씨, 계약’이라고 적었다.",
+    "en": "\"I'll only contact you on Thursday evenings. Even if it's urgent.\"\n\n\"Start with this Thursday. If you have to call on another day, don't just say you were busy. Tell me why it has to be that day.\"\n\nAt 7 p.m. this Thursday, {name} wrote \"Daeun, contract.\"",
+    "ja": "「連絡は木曜の夜だけにします。急ぎでも」\n\n「今週の木曜からやってみてください。ほかの日に電話しなきゃいけないなら、忙しかったとだけ言わないで、どうしてその日じゃないとだめなのか話してください」\n\n{name}は今週の木曜の夜7時に「ダウンさん、契約」と書いた。",
+    "zh-CN": "“我只在周四晚上联系你。急事也一样。”\n\n“先从这周四开始。要是非得别的日子打来，别只说忙，告诉我为什么一定得是那天。”\n\n{name}在这周四晚上7点写下“多恩，合同”。",
+    "zh-TW": "「我只在週四晚上聯絡妳。急事也一樣。」\n\n「先從這週四開始。要是非得別的日子打來，別只說忙，告訴我為什麼一定得是那天。」\n\n{name}在這週四晚上7點寫下「多恩，合約」。"
+   },
+   "/choices/1/text": {
+    "ko": "한 달에 한 번, 일요일에 모아서 말하겠다고 한다",
+    "en": "Say he'll save it all for one Sunday a month",
+    "ja": "月に一度、日曜にまとめて話すと言う",
+    "zh-CN": "说每个月一次，周日一起说",
+    "zh-TW": "說每個月一次，週日一起說"
+   },
+   "/choices/1/result_text": {
+    "ko": "“다음 달 첫 일요일에 물어볼 걸 한꺼번에 들고 올게요.”\n\n다은은 자기 휴대폰으로 그날 일정을 확인했다.\n“낮에 한 시간이면 돼요. 저녁은 비워 두지 마세요.”\n\n{name}은 달력의 그 일요일에 동그라미를 쳤다.",
+    "en": "\"On the first Sunday of next month, I'll bring everything I need to ask at once.\"\n\nDaeun checked that day on her own phone.\n\"An hour in the daytime is enough. Don't keep the evening free.\"\n\n{name} circled that Sunday on the calendar.",
+    "ja": "「来月の最初の日曜に、聞きたいことをまとめて持ってきます」\n\nダウンは自分のスマホでその日の予定を確かめた。\n「昼に一時間あれば足ります。夜は空けておかなくていいです」\n\n{name}はカレンダーのその日曜に丸をつけた。",
+    "zh-CN": "“下个月第一个周日，我把要问的一起带来。”\n\n多恩用自己的手机查了那天的安排。\n“白天一个小时就够了。晚上不用空出来。”\n\n{name}在日历上把那个周日圈了起来。",
+    "zh-TW": "「下個月第一個週日，我把要問的一起帶來。」\n\n多恩用自己的手機查了那天的安排。\n「白天一個小時就夠了。晚上不用空出來。」\n\n{name}在行事曆上把那個週日圈了起來。"
+   },
+   "/choices/2/text": {
+    "ko": "몸이 아프거나 가족에게 연락이 오면 계약부터 멈추고 알리겠다고 한다",
+    "en": "Say that if he gets sick or his family calls, he'll stop the contract first and tell her",
+    "ja": "体の具合が悪いときや家族から連絡が来たときは、まず契約を止めて知らせると言う",
+    "zh-CN": "说身体不舒服或家里来电话时，先停下合同的事，再告诉她",
+    "zh-TW": "說身體不舒服或家裡來電話時，先停下合約的事，再告訴她"
+   },
+   "/choices/2/result_text": {
+    "ko": "“제가 아프거나 집에서 연락이 오면, 계약부터 멈추고 말할게요.”\n\n다은은 고개를 끄덕이지 않았다. 냅킨의 ‘사람’ 칸에 ‘먼저 말하기’라고 적었다.\n“저 아니어도 누구한테든 말해요. 쓰러지고 나서 서류 때문에 연락받는 건 싫어요.”\n\n{name}은 냅킨을 버리지 않고 접어서 챙겼다.",
+    "en": "\"If I get sick, or if my family calls, I'll stop the contract first and tell you.\"\n\nDaeun didn't nod. In the \"People\" box on the napkin, she wrote \"Tell someone first.\"\n\"It doesn't have to be me. Tell anyone. I don't want to get a call about paperwork after you've collapsed.\"\n\n{name} didn't throw the napkin away. He folded it and kept it.",
+    "ja": "「俺が具合を悪くしたり、家から連絡が来たりしたら、まず契約を止めて話します」\n\nダウンはうなずかなかった。ナプキンの「人」の枠に「先に話す」と書いた。\n「私じゃなくても、誰かに話してください。倒れたあとで、書類のことで連絡が来るのは嫌です」\n\n{name}はナプキンを捨てずに、折って取っておいた。",
+    "zh-CN": "“要是我病了，或者家里来电话，我就先停下合同的事，跟你说。”\n\n多恩没有点头。她在餐巾纸“人”那一格写下“先告诉别人”。\n“不是我也行，跟谁都行，说出来。我不想等你倒下以后，因为文件的事接到电话。”\n\n{name}没把餐巾纸扔掉，折好收了起来。",
+    "zh-TW": "「要是我病了，或者家裡來電話，我就先停下合約的事，跟妳說。」\n\n多恩沒有點頭。她在餐巾紙「人」那一格寫下「先告訴別人」。\n「不是我也行，跟誰都行，說出來。我不想等你倒下以後，因為文件的事接到電話。」\n\n{name}沒把餐巾紙扔掉，摺好收了起來。"
+   }
+  }
+ },
+ "ending_signature": {
+  "final_signature": {
+   "owned": {
+    "ko": "마지막 서명 · 책임\n마지막 장에 자기 이름을 썼다. 책임은 아무한테도 넘기지 않았다. 그래도 남의 시간을 빌려 쓴 일이나 미뤄 둔 연락은 그대로 남아 있었다.",
+    "en": "THE LAST SIGNATURE · RESPONSIBILITY\nHe wrote his own name on the last page. He passed the responsibility to no one. But the time he had borrowed from others and the calls he had put off were still there.",
+    "ja": "最後の署名 · 責任\n最後のページに自分の名前を書いた。責任は誰にも押しつけなかった。それでも、人の時間を借りたことや、後回しにした連絡は、そのまま残っていた。",
+    "zh-CN": "最后的签名 · 责任\n他在最后一页写下自己的名字，没有把责任推给谁。可是借用过的别人的时间，一直拖着没打的电话，都还在那里。",
+    "zh-TW": "最後的簽名 · 責任\n他在最後一頁寫下自己的名字，沒有把責任推給誰。可是借用過的別人的時間，一直拖著沒打的電話，都還在那裡。"
+   },
+   "collateral": {
+    "ko": "마지막 서명 · 계산\n마지막 장에는 사람들이 내준 시간까지 비용으로 적었다. 숫자는 맞춰 봤지만, 정말 그만큼이었는지는 끝내 알 수 없었다.",
+    "en": "THE LAST SIGNATURE · ACCOUNTING\nOn the last page he wrote down even the time people had given him as a cost. He made the numbers add up, but he never could tell if that was really what it had been worth.",
+    "ja": "最後の署名 · 勘定\n最後のページには、みんなが割いてくれた時間まで費用として書いた。数字は合わせてみたが、本当にそれだけのものだったのかは、最後までわからなかった。",
+    "zh-CN": "最后的签名 · 核算\n最后一页上，连大家为他花的时间，他也记成了成本。数字是对上了，可是不是真的只值这么多，他到最后也不知道。",
+    "zh-TW": "最後的簽名 · 核算\n最後一頁上，連大家為他花的時間，他也記成了成本。數字是對上了，可是不是真的只值這麼多，他到最後也不知道。"
+   },
+   "people": {
+    "ko": "마지막 서명 · 사람들\n마지막 장에 사람들의 이름부터 썼다. 그런다고 떠난 사람이 돌아오거나 용서해 주는 건 아니었다. 그래도 누구한테 먼저 연락해야 하는지는 알게 됐다.",
+    "en": "THE LAST SIGNATURE · PEOPLE\nHe wrote people's names first on the last page. That didn't bring back anyone who had left, or make them forgive him. But he knew now who he had to call first.",
+    "ja": "最後の署名 · 人びと\n最後のページには、まず人の名前を書いた。そうしたからといって、離れた人が戻るわけでも、許してくれるわけでもない。それでも、誰に先に連絡すべきかはわかった。",
+    "zh-CN": "最后的签名 · 那些人\n在最后一页，他先写下了那些人的名字。这样做，离开的人不会因此回来，也不会因此原谅他。不过他知道了，该先联系谁。",
+    "zh-TW": "最後的簽名 · 那些人\n在最後一頁，他先寫下了那些人的名字。這樣做，離開的人不會因此回來，也不會因此原諒他。不過他知道了，該先聯絡誰。"
+   }
+  },
+  "final_signature_forfeited": {
+   "owned": {
+    "ko": "마지막 서명 · 책임\n마지막 장에 잃은 계약금과 자기 이름을 나란히 썼다. 집은 없었다. 누구 탓이라고도 쓰지 않았다.",
+    "en": "THE LAST SIGNATURE · RESPONSIBILITY\nOn the last page he wrote the lost deposit and his own name side by side. There was no home. He didn't write that it was anyone else's fault.",
+    "ja": "最後の署名 · 責任\n最後のページに、失った手付金と自分の名前を並べて書いた。家はなかった。誰のせいだとも書かなかった。",
+    "zh-CN": "最后的签名 · 责任\n他在最后一页把失去的定金和自己的名字写在一起。房子没有了。他也没有写是谁的错。",
+    "zh-TW": "最後的簽名 · 責任\n他在最後一頁把失去的訂金和自己的名字寫在一起。房子沒有了。他也沒有寫是誰的錯。"
+   },
+   "collateral": {
+    "ko": "마지막 서명 · 계산\n마지막 장에 얼마가 모자랐는지 적고 그 밑에 이름을 썼다. 계산은 맞았다. 어디서부터 잘못됐는지는 숫자만 봐서는 알 수 없었다.",
+    "en": "THE LAST SIGNATURE · ACCOUNTING\nOn the last page he wrote how much he had fallen short, and his name under it. The math was right. Where it had started to go wrong, the numbers alone couldn't tell him.",
+    "ja": "最後の署名 · 勘定\n最後のページに、いくら足りなかったのかを書き、その下に名前を書いた。計算は合っていた。どこから間違えたのかは、数字だけ見てもわからなかった。",
+    "zh-CN": "最后的签名 · 核算\n他在最后一页写下差了多少钱，在下面签了名。账没有算错。可到底是从哪里开始错的，光看数字看不出来。",
+    "zh-TW": "最後的簽名 · 核算\n他在最後一頁寫下差了多少錢，在下面簽了名。帳沒有算錯。可到底是從哪裡開始錯的，光看數字看不出來。"
+   },
+   "people": {
+    "ko": "마지막 서명 · 사람들\n해제 통지서 뒷면에 도와준 사람들의 이름을 썼다. 계약금은 돌아오지 않았다. 전화할 사람은 아직 있었다.",
+    "en": "THE LAST SIGNATURE · PEOPLE\nOn the back of the cancellation notice he wrote the names of the people who had helped him. The deposit didn't come back. There were still people he could call.",
+    "ja": "最後の署名 · 人びと\n解除通知書の裏に、助けてくれた人たちの名前を書いた。手付金は戻らなかった。電話できる人は、まだいた。",
+    "zh-CN": "最后的签名 · 那些人\n他在解约通知书的背面，写下帮过自己的人的名字。定金没有回来。能打电话的人还在。",
+    "zh-TW": "最後的簽名 · 那些人\n他在解約通知書的背面，寫下幫過自己的人的名字。訂金沒有回來。能打電話的人還在。"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "file": "tools/ending_distinctness_audit.py",
+  "before": "그녀의 이름을 지름길의 서류로 쓰지 않고",
+  "after": "급하다고 다은의 이름을 서류에 쓴 적은 없었다"
+ },
+ {
+  "file": "tools/ending_distinctness_audit.py",
+  "before": "without putting her name on the paperwork for a shortcut",
+  "after": "never put her name on the paperwork for a shortcut"
+ }
+]
