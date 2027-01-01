@@ -457,8 +457,16 @@ static func _notebook_text(template: String) -> String:
 
 static func _last_notes(ending: Dictionary, work: Dictionary) -> void:
 	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	const EIGHT := preload("res://systems/EightHomes.gd")
 	for event in [Y5.TRAY, Y5.PETITION]:
 		var flags := {}
+		if event == Y5.PETITION and EIGHT.started():
+			var memory := EIGHT.memory(true)
+			if memory != "":
+				work.beats.append(GameState.format_event_text(memory))
+				work.titles.append(EIGHT.line(46,LocaleManager.language))
+				work.images.append(CONSEQUENCES.HOME)
+			continue
 		for key in (Y5.TRAY_FLAGS if event == Y5.TRAY else Y5.PETITION_FLAGS):
 			if GameState.flags.get(key, false): flags[key] = true
 		if flags.is_empty(): continue

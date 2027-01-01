@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
   "slots": {
+    "eight_homes": [
+      {"id":"arc_y5_eight_market","weeks":[212,212],"priority":10,"when":{"full_run":true}},
+      {"id":"arc_y5_eight_pen","weeks":[213,213],"priority":20,"when":{"full_run":true}},
+      {"id":"arc_y5_eight_door","weeks":[216,216],"priority":30,"when":{"full_run":true}}
+    ],
     "house_referral": [
       {"id":"arc_y5_house_referral","weeks":[209,209],"priority":10,"when":{"full_run":true}}
     ],

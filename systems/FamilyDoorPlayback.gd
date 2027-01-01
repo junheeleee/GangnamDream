@@ -8,6 +8,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	if source < 0 or source >= pages.size():
 		return {}
 	if event.has("last_coin"):
+		if pages[source][0] == "eight":
+			return preload("res://systems/EightHomes.gd").cut(pages[source],event.last_coin)
 		if pages[source][0] == "house_referral":
 			return preload("res://systems/HouseReferral.gd").cut(pages[source],event.last_coin)
 		if pages[source][0] == "late_birthday":
@@ -88,6 +90,8 @@ static func caption(frame) -> bool:
 	var view: Dictionary = frame._current_presentation
 	var speaker: String = "" if frame._showing_choices else view.get("speaker", "")
 	frame._name_tag.text = STAGE.caption(speaker,frame._story_player_display_name())
+	if speaker == "oh" and frame._current.has("last_coin"):
+		frame._name_tag.text = preload("res://systems/JeongseonVisit.gd").caption(speaker,frame._story_player_display_name())
 	if frame._current.has("three_paths") or frame._current.has("door212") or frame._current.has("changwon") or (frame._current.has("last_coin") and speaker == "jo"):
 		frame._name_tag.text = preload("res://systems/ThreePathsStage.gd").caption(speaker,frame._story_player_display_name())
 	if frame._current.has("arrival") and speaker in ["daeun","jiyeon","hyunsu"]:

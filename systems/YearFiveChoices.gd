@@ -358,6 +358,8 @@ static func dating_finale() -> String:
 # different depending on what actually happened two years earlier.
 static func petition_afterword() -> String:
 	const FILM := preload("res://systems/YearFiveFilm.gd")
+	const EIGHT := preload("res://systems/EightHomes.gd")
+	if EIGHT.started(): return LocaleManager.saved_story_line(EIGHT.memory(false))
 	if GameState.turn < FILM.PETITION_WEEKS[0] or GameState.flags.get("sangchul_reported", false):
 		return ""
 	var reply := _dated_choice(FILM.PETITION, FILM.PETITION_WEEKS[0])

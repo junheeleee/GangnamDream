@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arc_y5_eight_market",
+    "title": "빈칸 하나",
+    "description": "비 오는 목요일 저녁 · 그 카페\n\n‘한 번만 보자. 내 재판 때문에.’",
+    "choices": [
+      {
+        "text": "“아버지 대신 써 달래요.”",
+        "result_text": "오 사장의 드라이버가 멈췄다. “그건 안 되지.” 처음으로 안 웃었다. “그게 또 그거잖아. 남의 이름.”",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "안경값을 묻는다",
+        "result_text": "“됐어. 아직은 버틸 만해.” 오 사장이 말했다. “더 안 보이면 와.”",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "cafe",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 212,
+      "max_turn": 212
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "sangchul"
+    ],
+    "cooldown": 9999
+  }
+]

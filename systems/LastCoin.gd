@@ -1,6 +1,7 @@
 extends RefCounted
 ## The drawer and the magnet share an evening, not a decision. Freeze each
 ## prompt on entry and settle only after the last reply on that date.
+const EIGHT := preload("res://systems/EightHomes.gd")
 const REFERRAL := preload("res://systems/HouseReferral.gd")
 const SOUP := preload("res://systems/LateBirthday.gd")
 const GUEST := preload("res://systems/FirstGuest.gd")
@@ -29,6 +30,8 @@ static func reserved() -> bool:
 
 
 static func due() -> String:
+	var homes := EIGHT.due()
+	if homes != "": return homes
 	if REFERRAL.due(): return REFERRAL.ID
 	if SOUP.due(): return SOUP.ID
 	var guest := GUEST.due()
@@ -45,7 +48,7 @@ static func due() -> String:
 
 
 static func owns(id: String) -> bool:
-	if id not in WEEK and id not in GUEST.WEEK and id not in [SOUP.ID,REFERRAL.ID]: return false
+	if id not in WEEK and id not in GUEST.WEEK and id not in EIGHT.WEEK and id not in [SOUP.ID,REFERRAL.ID]: return false
 	var chain: Dictionary = GameState.flags.get(FLOW.STATE_KEY,{}).get("chain",{})
 	return chain.get("turn") == GameState.turn and chain.get("last_coin") == id
 
@@ -58,6 +61,7 @@ static func _coin() -> int:
 
 
 static func _stamp(id: String) -> Dictionary:
+	if id in EIGHT.WEEK: return EIGHT.stamp(id)
 	if id == REFERRAL.ID: return REFERRAL.stamp()
 	if id == SOUP.ID: return SOUP.stamp()
 	if id in GUEST.WEEK: return GUEST.stamp(id)
@@ -89,6 +93,7 @@ static func _stamp(id: String) -> Dictionary:
 
 static func _valid(m: Dictionary) -> bool:
 	var id: String = str(m.get("id",""))
+	if id in EIGHT.WEEK: return EIGHT.valid(m)
 	if id == REFERRAL.ID: return REFERRAL.valid(m)
 	if id == SOUP.ID: return SOUP.valid(m)
 	if id in GUEST.WEEK: return GUEST.valid(m)
@@ -123,6 +128,7 @@ static func _index(m: Dictionary) -> int:
 static func valid_record(id: String, week: int, index: int, m: Variant) -> bool:
 	var expected: Variant = WEEK.get(id,GUEST.WEEK.get(id))
 	if id == SOUP.ID: expected = SOUP.WEEK
+	if id in EIGHT.WEEK: expected = EIGHT.WEEK[id]
 	if id == REFERRAL.ID: expected = REFERRAL.WEEK
 	return expected == week and m is Dictionary and m.get("id") == id and _valid(m) and m.reply != "" and _index(m) == index
 
@@ -154,6 +160,7 @@ static func _settle(m: Dictionary, option: Dictionary) -> void:
 
 
 static func book_for(id: String) -> GDScript:
+	if id in EIGHT.WEEK: return EIGHT
 	if id == REFERRAL.ID: return REFERRAL
 	if id == SOUP.ID: return SOUP
 	return GUEST if id in GUEST.WEEK else P
@@ -169,6 +176,7 @@ static func _menu(m: Dictionary, lang: String) -> Dictionary:
 	if guest:
 		title = 0 if m.id == GUEST.HOUSE else (66 if view.body[0] in [76,78] else view.body[0])
 	if m.id == SOUP.ID: title = 0 if m.path == "" else 52
+	if m.id in EIGHT.WEEK: title = view.body[0]
 	if m.id == REFERRAL.ID: title = 0 if m.path == "" else 39
 	var event := {"id":m.id,"title":book.line(title,lang),
 		"description":body.text,"family_pages":body.pages,"last_coin":m.duplicate(),
@@ -190,6 +198,7 @@ static func _menu(m: Dictionary, lang: String) -> Dictionary:
 			var result: Dictionary = book.passage(view.results[i],lang)
 			if m.id == SOUP.ID: SOUP.settle(m,option)
 			if m.id == REFERRAL.ID: REFERRAL.settle(m,i,option)
+			if m.id in EIGHT.WEEK: EIGHT.settle(m,i,option)
 			option.result_text = result.text
 			if m.reply == str(i):
 				if not guest: _settle(m,option)

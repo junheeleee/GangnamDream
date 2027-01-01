@@ -40,6 +40,14 @@ static func _job(at: int) -> int:
 
 
 static func _petition() -> Dictionary:
+	const EIGHT := preload("res://systems/EightHomes.gd")
+	if EIGHT.started():
+		var answer := EIGHT.answer()
+		if answer not in [0,1,2]: return {}
+		for i in EIGHT.MARKS.size():
+			if GameState.flags.get(EIGHT.MARKS[i],false) != (i == answer): return {}
+		var evening: int = EIGHT.WEEK[EIGHT.PEN]
+		return {"source":answer, "at":evening, "night":evening}
 	var read := FILM.choice_receipt(YEAR.PETITION)
 	var source := _index(read.get("choice_index"), 3)
 	var at := _index(read.get("turn"), 233)
@@ -115,7 +123,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		if meet < 0 or start < 1 or job.is_empty(): return {}
 		return {"id":CONTACT, "bg":"current_housing", "source":meet, "job":job, "start":start,
 			"text":line("meet"+str(meet))+"\n\n"+line("blank"), "choices":[line("direct"),line("log")]}
-	if week in [229,231,236]:
+	if week in [213,229,231,236]:
 		var paper := _petition()
 		if paper.get("night") != week or FOUR.VISITS.channel("mother", week) == "": return {}
 		var variant: String = "" if paper.source == 0 else str(paper.source)

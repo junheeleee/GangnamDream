@@ -238,11 +238,11 @@
     "zh-TW": "回到家，那句話還在耳邊。你爸當初也該那麼做的。媽媽打來了電話。"
   },
   "ink2": {
-    "ko": "집에 와서 외투를 벗자 안주머니에서 종이가 바스락거렸다. 탄원서를 꺼내는데 엄마한테서 전화가 왔다.",
-    "en": "The folded petition rustled in Minjun’s pocket as he took off his coat at home. His mother called as he took it out.",
-    "ja": "家でコートを脱ぐと、内ポケットの嘆願書がかさっと鳴った。取り出したところで母から電話がかかってきた。",
-    "zh-CN": "回到家脱大衣时，内袋里折好的求情书沙沙作响。敏俊刚把它拿出来，妈妈就打来了电话。",
-    "zh-TW": "回家脫下大衣時，內袋裡摺好的陳情書沙沙作響。敏俊才把它拿出來，媽媽就打電話來了。"
+    "ko": "집에 와서 안주머니에서 탄원서를 꺼내는데 엄마한테 전화가 왔다.",
+    "en": "His mother called just as he took the folded petition out of his pocket at home.",
+    "ja": "家に帰って内ポケットから嘆願書を取り出したところで、母から電話がかかってきた。",
+    "zh-CN": "回到家，刚从内袋里拿出求情书，妈妈就打来了电话。",
+    "zh-TW": "回到家，才從內袋裡拿出陳情書，媽媽就打電話來了。"
   },
   "voice": {
     "ko": "“니 감기 들었나? 목소리가 와 그라노.”",

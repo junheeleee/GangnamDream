@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_eight_market",
+    "title": "One Blank Line",
+    "description": "A rainy Thursday evening · The same café\n\n‘Let’s meet, just once. It’s about my trial.’",
+    "choices": [
+      {
+        "text": "“He’s asking me to sign for my father.”",
+        "result_text": "Mr. Oh’s screwdriver stopped. “That’s no good.” For the first time, he wasn’t smiling. “That’s the same thing all over again. Somebody else’s name.”"
+      },
+      {
+        "text": "Ask how much glasses would cost",
+        "result_text": "“Never mind. You can still get by without them,” said Mr. Oh. “Come back when it gets worse.”"
+      }
+    ]
+  }
+]

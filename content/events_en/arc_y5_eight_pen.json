@@ -1,0 +1,29 @@
+[
+  {
+    "id": "arc_y5_eight_pen",
+    "title": "The Pen",
+    "description": "Thursday evening, the following week · The same café\n\nSangchul had gotten there first again. The petition hadn’t changed. The top line was still blank.",
+    "choices": [
+      {
+        "text": "“I won’t write my father’s name. I’ll sign with mine.”",
+        "result_text": "He left the top line blank and wrote in the margin below. {full_name}. Beside it he added one more line. ‘I sign only my own name.’"
+      },
+      {
+        "text": "Give the petition back. “I’m not signing.”",
+        "result_text": "Sangchul wasn’t surprised. It took him a long time to get the paper back into the envelope."
+      },
+      {
+        "text": "“Come with me. To Changwon.”",
+        "result_text": "The mug slipped out of Sangchul’s hand. Coffee soaked into the corner of the petition."
+      },
+      {
+        "text": "“Put my name back in.”",
+        "result_text": "Sangchul looked as if he hadn’t understood."
+      },
+      {
+        "text": "“I can’t give you an answer today.”",
+        "result_text": "“All right,” Sangchul said at once. “You don’t have to sign. You don’t have to say you won’t, either.”"
+      }
+    ]
+  }
+]

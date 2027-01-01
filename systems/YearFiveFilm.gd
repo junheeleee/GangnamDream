@@ -73,7 +73,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 			and bool(flags.get("father_crisis_stabilized", false)) \
 			and preload("res://systems/StoryVisits.gd").channel("father",week)!="" and booked("ward"):
 		return TRAY
-	if week in PETITION_WEEKS and far_from_goal() and not FILM.read(PETITION) and petition_ready(flags):
+	if week in PETITION_WEEKS and not preload("res://systems/EightHomes.gd").started() and far_from_goal() and not FILM.read(PETITION) and petition_ready(flags):
 		return PETITION
 	return ""
 

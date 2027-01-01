@@ -36,8 +36,9 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
 # W209 opens the referral and optional receipt as a single root.
-EXPECTED_ROOT_COUNT = 452
-EXPECTED_EXPOSED_COUNT = 619
+# W212, W213 and W216 are separate playable scenes.
+EXPECTED_ROOT_COUNT = 455
+EXPECTED_EXPOSED_COUNT = 622
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

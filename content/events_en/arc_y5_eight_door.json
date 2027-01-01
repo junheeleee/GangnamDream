@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_eight_door",
+    "title": "The Door Handle",
+    "description": "Early July, evening · A side street in Sinchon\n\nThe trial had opened, he heard. There was a short item in the news. The verdict would come in the winter.",
+    "choices": [
+      {
+        "text": "Keep the box on a shelf",
+        "result_text": "He put it on the top shelf, then took it down again. He set it where he could reach it."
+      },
+      {
+        "text": "Take it to the dry cleaner next door the next day",
+        "result_text": "He hung it on the cleaner’s door handle with a note. ‘Please, help yourself.’ When he passed by that evening, the owner raised a paper cup to him."
+      }
+    ]
+  }
+]

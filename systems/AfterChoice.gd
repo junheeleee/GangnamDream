@@ -186,6 +186,9 @@ static func scene(week: int) -> Dictionary:
 
 
 static func _crossing() -> Dictionary:
+	# The June reply already contains the walk home. Only the older October
+	# scene needs a separate crossing (and its winter coat).
+	if preload("res://systems/EightHomes.gd").started(): return {}
 	var petition := pick("arc_y5_sangchul_petition")
 	if petition in [0, 1, 2] and answer("outside") >= 0:
 		return _scene("petition", ["petition", ["petition_done", "petition_no", "petition_wait"][petition],

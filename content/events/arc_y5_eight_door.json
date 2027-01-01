@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arc_y5_eight_door",
+    "title": "문손잡이",
+    "description": "칠월 초 저녁 · 신촌 골목\n\n첫 재판이 열렸다고 했다. 뉴스에 짧게 나왔다. 선고는 겨울에 난다고 했다.",
+    "choices": [
+      {
+        "text": "상자를 선반에 둔다",
+        "result_text": "맨 위에 올렸다가 도로 내렸다. 손이 닿는 칸에 놓았다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "다음 날 부동산 옆 세탁소에 가져다준다",
+        "result_text": "세탁소 문손잡이에 걸고 ‘드세요’라고 썼다. 저녁에 지나가는데 세탁소 아저씨가 종이컵을 들어 보였다.",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "street",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 216,
+      "max_turn": 216
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "sangchul"
+    ],
+    "cooldown": 9999
+  }
+]
