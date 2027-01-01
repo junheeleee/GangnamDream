@@ -40,7 +40,7 @@ static func _visitor() -> String:
 	if FILM.choice_receipt(SHOVEL.COUNTER).has("guarantor") and V.chose(SHOVEL.COUNTER) == 0: return "jaehyuk"
 	if preload("res://systems/FirstDay.gd")._work() != "": return "warehouse"
 	var f := GameState.flags
-	var jobs := [GameState.current_job.get("id","")]
+	var jobs: Array = [GameState.current_job.get("id","")]
 	for row in f.get("career_decisions",{}).values(): jobs.append(row.get("job",""))
 	var delivery := jobs.has("job_02")
 	var shifts: Array = f.get(BUDGET.WORK,{}).values()
