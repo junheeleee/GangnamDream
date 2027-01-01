@@ -22,6 +22,14 @@ func _checks() -> bool:
 		_waiting(199,lang)
 		GameState.event_log.back().erase("last_coin")
 		if A.due() != "": return false
+		_waiting(199,lang)
+		GameState.money = 0
+		GameState.loans.bank = 200000000
+		GameState.loans.second = 200000000
+		if not _start(J.MEAL): return false
+		var terms := A.resume(DataRegistry.find_event(J.MEAL),{},false,lang)
+		if not GameState.choice_available(terms,terms.choices[1]): return false
+		if not _answer(J.MEAL,[1],1) or GameState.money != -168000: return false
 		for i in range(4):
 			_waiting(197,lang)
 			if i%2: _prior("arc_y2_autumn_hill",85,1,{"autumn_answers":"10"})

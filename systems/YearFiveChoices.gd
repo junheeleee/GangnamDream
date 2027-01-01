@@ -141,6 +141,10 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 	var id := str(event.get("id", ""))
 	if id == FATHER_ECHO and idx == 0:
 		return line("dad_write" if EventManager.father_death_is_monotonic() else "dad_tell")
+	if id == WEDDING and event.has("last_coin"):
+		# The guest-list prompt shares the date, but has no price. The
+		# later spoken answers keep their words and use the budget row.
+		return original
 	if id == WEDDING and idx == 0:
 		var quote := wedding_quote(event.choices[idx])
 		if quote.gap == 0:

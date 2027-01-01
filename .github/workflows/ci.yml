@@ -98,6 +98,7 @@ jobs:
                tools/story_order_first_day.json tools/story_order_first_day.py \
                tools/story_order_changwon.json tools/story_order_changwon.py \
                tools/story_order_door212.json tools/story_order_door212.py \
+               systems/FirstGuest.gd tools/FirstGuestCheck.* locale/first_guest.json \
                systems/LastCoin*.gd tools/LastCoinCheck.* locale/last_coin.json \
                systems/FirstDay.gd tools/FirstDayCheck.* locale/first_day.json \
                systems/Changwon*.gd tools/ChangwonCheck.* locale/changwon.json \

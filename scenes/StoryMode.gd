@@ -11757,6 +11757,11 @@ func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 		var budget := LIVING.position(quote.cost)
 		quote.caption = LIVING.line("short") if budget.shortfall >= budget.gap else LIVING.phrase("gap")
 	var extra := ""
+	if _current.get("id") == YEAR_FIVE.WEDDING and _current.has("last_coin") and index == 0 and not choice.has("scene_prompt"):
+		var gift := YEAR_FIVE.wedding_quote(choice)
+		if gift.gap > 0 and gift.product != "":
+			extra = YEAR_FIVE.line("fund_gift", {"cost":YEAR_FIVE.money(gift.cost), "gap":YEAR_FIVE.money(gift.gap),
+				"bank":YEAR_FIVE.line("lender_" + str(gift.product))})
 	if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and index in [0, 2] and LIVING.evening(GameState.turn).is_empty():
 		extra = LIVING.phrase("dinner_time") % LIVING.won(LIVING.SHORT_PAY)
 	if _current.get("id") == YEAR_ONE_CONTINUITY.ROOM_VIEWING and choice.get("housing_upgrade", false):
@@ -12050,6 +12055,8 @@ func _stop_story_choice_countdown() -> void:
 ## 향후 requires_flag/requires_not_flag 확장 여지. 없으면 항상 표시.
 func _choice_visible(ch: Dictionary, choice_index: int = -1) -> bool:
 	if not _read_only_replay and _current.has("last_coin") and choice_index >= 0:
+		if _current.id == YEAR_FIVE.WEDDING:
+			return GameState.choice_available(_current,ch)
 		return LAST_COIN.available(_current.last_coin,choice_index)
 	if not _read_only_replay and _current.get("id") == DECISION_PHONE.TABLE and choice_index == 0 and DECISION_PHONE.missed_table():
 		return false

@@ -2526,6 +2526,10 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if event_id == preload("res://systems/CareerLife.gd").WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
 		return money >= -int(authored.effects.money)
 	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
+		if event.has("last_coin") and "jiyeon_noodles_chosen" in authored.get("flags",[]):
+			# Food is an ordinary cash expense. Do not offer or take a
+			# wedding loan, or leave a player with no selectable reply.
+			return true
 		var quote := YEAR_FIVE.wedding_quote(authored)
 		return quote.gap == 0 or quote.product != ""
 	if event_id == YEAR_FIVE.APPLY and event.choices.find(choice) == 2 and YEAR_FIVE.filed_condition() in ["cap", "review"]:
@@ -2910,7 +2914,8 @@ func apply_choice(event, authored_choice) -> bool:
 	if not payment.is_empty():
 		payment["cash"] = int(money)
 		payment["delta"] = int(money - cash_before_choice)
-		choice.result_text = YEAR_FIVE.payment_text(id, choice.result_text, payment)
+		if not event.has("last_coin"):
+			choice.result_text = YEAR_FIVE.payment_text(id, choice.result_text, payment)
 	var event_entry := {
 		"turn": turn,
 		"event_id": event.get("id", ""),
