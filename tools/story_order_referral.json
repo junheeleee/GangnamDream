@@ -1,0 +1,385 @@
+{
+ "parent": "8599c14491ad850158696aeda8fc1d58745326620f7ff9de2b2a5ce32e56f96b",
+ "routes": {
+  "care_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_daeun_year3_stable_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "e2196d77f7ebcb4c84dfb7da49a540d886c6002f850ce26104e45a2e17ea34d8",
+   "ending": "with_daeun"
+  },
+  "days_off": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_shared_doubt_echo"
+    ],
+    "237": [
+     "arc_money_loneliness"
+    ],
+    "238": [
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ],
+    "237": [
+     1
+    ],
+    "238": [],
+    "240": [
+     0,
+     2
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "cb8beecf321c2edda89baeafacdcbae5e645b15ef619e11c3c22ee230600f887",
+   "ending": "sangchul_reckoning"
+  },
+  "diligent_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_walked_alone_35_echo"
+    ],
+    "225": [
+     "arc_money_loneliness"
+    ],
+    "237": [
+     "arc_pre_ending_father_call"
+    ],
+    "238": [],
+    "240": [
+     "arc_final_countdown_career_executed",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ],
+    "225": [
+     1
+    ],
+    "229": [
+     0
+    ],
+    "235": [
+     1
+    ],
+    "237": [
+     0
+    ],
+    "238": [
+     0
+    ],
+    "240": [
+     2,
+     1
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "9e7e1730d3fb6a6824a7379bcd99afaea1ff819bc613c61d95d405cd1216f8f1",
+   "ending": "late_call"
+  },
+  "firm_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "7d08fbaa0966f0583a32e50ad8165973568af004ba38bf580b6fec3b4331957b",
+   "ending": "burnout"
+  },
+  "firm_notes": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_congratulated_friend_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "92e1139665d1d7b266e52b0cbb7ee01bb1173902283b3027f9d1b4d01a0efda2",
+   "ending": "with_daeun"
+  },
+  "firm_walk": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_daeun_year3_stable_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "36c4b4c73719ff329ee65b5a3088bdaf12478f8fbfc33813d5a46a00e70c024f",
+   "ending": "with_daeun"
+  },
+  "firm_water": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8af3157620cfb29511a39df502a73d1a659d0de7d9a2077928eadbaba805aa66",
+   "ending": "burnout"
+  },
+  "founder_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_congratulated_friend_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "faf8a0af836c18f04f52d45189171af48b5360a93b85163b805034c069069e6c",
+   "ending": "with_daeun"
+  },
+  "gamble_chase_job": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_hyunsu_comforted_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "3fc709987fe2f5a760cd0dad1e148d88c9967a5639605af588a2cf2ce429b749",
+   "ending": "sangchul_reckoning"
+  },
+  "gamble_small_job": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_midpoint_steady_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "8484d2a6744a31a5bad265b99568b4a120a3e27bfe5711398c2f9e032e1b734f",
+   "ending": "late_call"
+  },
+  "loss_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_gangnam_reason_father_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "3ea661ae50503a831e6a40d8f725511e8cf2a598b9824a5d40a17d0ef7715e58",
+   "ending": "ordinary_life"
+  },
+  "overtime": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_shared_doubt_echo"
+    ],
+    "237": [
+     "arc_money_loneliness"
+    ],
+    "238": [
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ],
+    "237": [
+     1
+    ],
+    "238": [],
+    "240": [
+     0,
+     2
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "cb8beecf321c2edda89baeafacdcbae5e645b15ef619e11c3c22ee230600f887",
+   "ending": "sangchul_reckoning"
+  },
+  "people_s03": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_gangnam_reason_father_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "b59dbbd8560e7326b1e2aec4cd49ec1dded51dce09e89f7ee362a1a784fc5c82",
+   "ending": "sangchul_reckoning"
+  },
+  "pressure": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_shared_doubt_echo"
+    ],
+    "237": [
+     "arc_money_loneliness"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     0,
+     2
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "bbcf1d7f50f13ee6027610af713b34dce5974a167092a0cf007ae618517e927f",
+   "ending": "sangchul_reckoning"
+  },
+  "rest": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_hyunsu_comforted_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "3fc709987fe2f5a760cd0dad1e148d88c9967a5639605af588a2cf2ce429b749",
+   "ending": "sangchul_reckoning"
+  },
+  "rested": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_shared_doubt_echo"
+    ],
+    "237": [
+     "arc_money_loneliness"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     0,
+     2
+    ]
+   },
+   "stamp": "4908c3eeeae03d357044e1176ea21edcd53b6423daddad1e781eba558614f076",
+   "decisions": "bbcf1d7f50f13ee6027610af713b34dce5974a167092a0cf007ae618517e927f",
+   "ending": "sangchul_reckoning"
+  },
+  "romance_daeun_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_congratulated_friend_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "3e184277a6eb3a3c639edea051600e1a9943e0a51154207d4a585fb029d8a0f5",
+   "ending": "with_daeun"
+  },
+  "romance_jiyeon_s01": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_congratulated_friend_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "b25b42b18a2b68d7a93ffee5ea0cfd54ad86d4590449b13e998c2d7aef5efaa5",
+   "ending": "ordinary_life"
+  },
+  "trade_cycle_job": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_father_promise"
+    ]
+   },
+   "undo": {
+    "209": [
+     1
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "d6a88dfe29dcb64313c92d56439273ca4c4d59f6f29f097a99f3579ef5ccbd3c",
+   "ending": "late_call"
+  },
+  "trade_index_job": {
+   "weeks": {
+    "209": [
+     "arc_y5_house_referral",
+     "callback_cut_sns_echo"
+    ]
+   },
+   "undo": {
+    "209": [
+     0
+    ]
+   },
+   "stamp": "65aad8a7ec98fd9be0c23b5a92be46d8ab716162deb597be67c3ea4d560bf391",
+   "decisions": "6a01754d67c15fd0d0b8c6fc392ce5bf5b41c638cb677ee719dcc1d14b936601",
+   "ending": "late_call"
+  }
+ }
+}
