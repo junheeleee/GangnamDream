@@ -4,6 +4,7 @@ from copy import deepcopy
 import story_order_first_guest as guest
 import story_order_birthday as birthday
 import story_order_referral as referral
+import story_order_eight as eight
 from story_order_arrival import with_answers
 from story_order_spring import campaigns
 from story_order_visit import require
@@ -28,7 +29,7 @@ class LastCoinTrace:
     def observe(self, kind, week, data):
         if kind == "week_open" and week in (225, 237):
             self.may_assets[week] = data["state"]["total_assets"]
-        if kind == "week_close" and (week in SPRING.values() or week == referral.WEEK):
+        if kind == "week_close" and (week in SPRING.values() or week == referral.WEEK or week in eight.WEEKS.values()):
             self.logged.extend(_records(r for r in data["state_after"]["event_log"] if r["turn"] == week))
         if kind != "story_choice":
             return
@@ -39,6 +40,8 @@ class LastCoinTrace:
             return
         m, reply, saved = data["last_coin"], data["authored_index"], data["last_coin_choice"]
         expected = 0 if event == DAY else int((m["path"] + m["reply"])[0])
+        if event in eight.WEEKS:
+            eight.charge(self.name, event, m, delta)
         if event == referral.CALL:
             referral.check_fee(self.name, m, delta)
         if event == birthday.DINNER:
@@ -48,7 +51,7 @@ class LastCoinTrace:
             guest.charge(self.name, event, reply, delta)
             expected = reply
         display = m["tier"] + 1 if event == PREP and reply == 2 else reply + 1
-        require(event == m["id"] and (referral.WEEK if event == referral.CALL else SPRING.get(event)) == week and m["reply"] == str(reply)
+        require(event == m["id"] and (referral.WEEK if event == referral.CALL else SPRING.get(event, eight.WEEKS.get(event))) == week and m["reply"] == str(reply)
                 and saved == expected and data["display_index"] == display and data["choice_text"].strip()
                 and tail == [[week, event, saved, m]], f"{self.name}: wrong wedding answer at {week}")
         if event == MAGNET:
@@ -65,10 +68,16 @@ class LastCoinTrace:
         log = [r for group in flags["full_story_flow_preview"]["read_receipts"].values() for r in group]
         require(self.live == self.logged == _records(log), f"{self.name}: saved receipts disagree")
         spring_choices = choices
+        june_undo = {}
+        if "eight" in patch:
+            june = [r for r in self.live if r[1] in eight.WEEKS]
+            spring_choices = eight.compare(self.name, final, choices, patch["eight"], june, fingerprint)
+            june_undo = patch["eight"][1]["undo"]
+            self.live = [r for r in self.live if r[1] not in eight.WEEKS]
         may_undo = {}
         if "referral" in patch:
             may = [r for r in self.live if r[1] == referral.CALL]
-            spring_choices = referral.compare(self.name, final, choices, patch["referral"], may, self.may_assets, fingerprint)
+            spring_choices = referral.compare(self.name, final, spring_choices, patch["referral"], may, self.may_assets, fingerprint)
             may_undo = patch["referral"][1]["undo"]
             self.live = [r for r in self.live if r[1] != referral.CALL]
         require(fingerprint(self.live) == patch["stamp"]
@@ -93,7 +102,7 @@ class LastCoinTrace:
         earlier, base = january
         original = with_answers(self.name, earlier["weeks"], previous, base["undo"])
         undo = {}
-        for w in base["undo"].keys() | patch["undo"].keys() | may_undo.keys():
+        for w in base["undo"].keys() | patch["undo"].keys() | may_undo.keys() | june_undo.keys():
             old = [r for r in original if r[0] == int(w)]
             if old != [r for r in choices if r[0] == int(w)]:
                 undo[w] = [r[2] for r in old]

@@ -1,0 +1,841 @@
+{
+ "parent": "8835328a3fdc05dc8b721e8aecc62b4f680be0c666e1d40c16db8de032a18bdb",
+ "routes": {
+  "care_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_midpoint_steady_echo"
+    ],
+    "233": [
+     "callback_goal_grounded_echo"
+    ],
+    "237": [
+     "callback_called_father_first_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     0
+    ],
+    "237": [
+     0
+    ]
+   },
+   "stamp": "1c4129e3eff67e5b39aa510685b2d584d41470d9661f2e1877fc11715304d99a",
+   "decisions": "34c997b300fc1cb7c3893f2b16efa2af7789a74a9a62f64c6d4b2a143bd850dc",
+   "ending": "with_daeun"
+  },
+  "days_off": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     0
+    ]
+   },
+   "stamp": "713faf9a95d827d00cb45b17a29e8f96909ce9cd91f467cd9789474b27cb8dec",
+   "decisions": "2fb3aa92ccbaebefc39a80299ed2500fafe6c67f16d63be8986b5c5dc7d30e8d",
+   "ending": "sangchul_reckoning"
+  },
+  "diligent_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "cb_cost_reclaimed_echo"
+    ],
+    "233": [
+     "cb_crack_hardened_echo"
+    ],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     2
+    ],
+    "233": [
+     0
+    ],
+    "235": [
+     0
+    ],
+    "240": [
+     2,
+     0
+    ]
+   },
+   "stamp": "1c4129e3eff67e5b39aa510685b2d584d41470d9661f2e1877fc11715304d99a",
+   "decisions": "8f99274d9b97fd01327da6f3b1ed9f3eff2fa09306726099ae1f427f7dd3174d",
+   "ending": "late_call"
+  },
+  "firm_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "7d08fbaa0966f0583a32e50ad8165973568af004ba38bf580b6fec3b4331957b",
+   "ending": "burnout"
+  },
+  "firm_notes": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_goal_grounded_echo"
+    ],
+    "233": [
+     "callback_called_father_first_echo"
+    ],
+    "237": [
+     "callback_sangchul_quietly_distanced_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     1
+    ],
+    "236": [
+     3
+    ],
+    "237": [
+     1
+    ]
+   },
+   "stamp": "2dbb9e097c29620d498f205b503c0081922ff940c6449de27e25d6bde64e6473",
+   "decisions": "f95d7a57243699d40a98094368c34655fb011eaf5f33f84543931b5ad48e8dc5",
+   "ending": "with_daeun"
+  },
+  "firm_walk": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_midpoint_steady_echo"
+    ],
+    "233": [
+     "callback_goal_grounded_echo"
+    ],
+    "237": [
+     "callback_called_father_first_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     0
+    ],
+    "229": [
+     1
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     3
+    ],
+    "237": [
+     0
+    ],
+    "240": [
+     2,
+     0
+    ]
+   },
+   "stamp": "0415121d046a82d348d2e1cdf5bbb94607ff1f03650a962fbff77887fe9ce3b6",
+   "decisions": "ef7dd0d21bac0895636c526652b955e39184c8a9ee80cc7069b0805d7c4a6602",
+   "ending": "with_daeun"
+  },
+  "firm_water": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8af3157620cfb29511a39df502a73d1a659d0de7d9a2077928eadbaba805aa66",
+   "ending": "burnout"
+  },
+  "founder_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_jaehyuk_reported_witness"
+    ],
+    "233": [
+     "callback_midpoint_steady_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     2
+    ]
+   },
+   "stamp": "81bc15311afe9d964b887d165f988ad1e70dc27ebb609adc6f16a8924148c68b",
+   "decisions": "6657d3934f2c77de39eb0ab123c498a28005511064b394fe75afa5094c0c75c4",
+   "ending": "with_daeun"
+  },
+  "gamble_chase_job": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_jiyeon_real_talk_echo"
+    ],
+    "233": [
+     "callback_honest_comparison_echo"
+    ],
+    "237": [
+     "callback_father_promise"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     0
+    ],
+    "216": [
+     0
+    ],
+    "229": [
+     0
+    ],
+    "230": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "234": [
+     1
+    ],
+    "236": [
+     2
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     2,
+     2
+    ]
+   },
+   "stamp": "aa8bf5255ce8088bc15b1085679712c2a8b1246c3c14d0133d2c45fb9b6e5d9e",
+   "decisions": "f0e1b120bbb3144f38115428c7556c96a08b4916a0ee4b88b2128e70586d2f3f",
+   "ending": "sangchul_reckoning"
+  },
+  "gamble_small_job": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "cb_cost_reclaimed_echo"
+    ],
+    "233": [
+     "cb_grace_echo"
+    ],
+    "237": [
+     "arc_quit_job"
+    ],
+    "238": [
+     "arc_pre_ending_father_call",
+     "story_month_cash_note"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "235": [
+     1
+    ],
+    "236": [
+     1
+    ],
+    "237": [
+     0
+    ],
+    "238": []
+   },
+   "stamp": "1c4129e3eff67e5b39aa510685b2d584d41470d9661f2e1877fc11715304d99a",
+   "decisions": "5907529ebed1294a403c2c9069ad427a72f4528a8f6faf1adc10e2e62e10dc97",
+   "ending": "late_call"
+  },
+  "loss_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_jaehyuk_reported_witness"
+    ],
+    "233": [
+     "callback_midpoint_steady_echo"
+    ],
+    "237": [
+     "callback_goal_grounded_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     1
+    ],
+    "237": [
+     0
+    ]
+   },
+   "stamp": "69b0ddfae68d206beb031a3137c0172a3d112c4327e581f578756289110cf8d6",
+   "decisions": "886d6400c6ba1b3fc67a07ed0a8e75ac68340df7185e4f996fa28298f069a8fd",
+   "ending": "ordinary_life"
+  },
+  "overtime": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     0
+    ]
+   },
+   "stamp": "713faf9a95d827d00cb45b17a29e8f96909ce9cd91f467cd9789474b27cb8dec",
+   "decisions": "2fb3aa92ccbaebefc39a80299ed2500fafe6c67f16d63be8986b5c5dc7d30e8d",
+   "ending": "sangchul_reckoning"
+  },
+  "people_s03": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_midpoint_steady_echo"
+    ],
+    "233": [
+     "callback_goal_grounded_echo"
+    ],
+    "237": [
+     "callback_called_father_first_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     1
+    ],
+    "229": [
+     0
+    ],
+    "230": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     2
+    ],
+    "237": [
+     0
+    ],
+    "240": [
+     1,
+     0
+    ]
+   },
+   "stamp": "1577468efceb37e8ab298724fdc44957aed438915ed6aefc1efe4d417f648b52",
+   "decisions": "e33241a8a9d7e5cb1c8d5aa730a14692cd89de83938906344118f1104d09492f",
+   "ending": "sangchul_reckoning"
+  },
+  "pressure": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     2
+    ],
+    "216": [
+     0
+    ]
+   },
+   "stamp": "713faf9a95d827d00cb45b17a29e8f96909ce9cd91f467cd9789474b27cb8dec",
+   "decisions": "0899cad0a9a2d5b69b74f84be8fe718227adcaeb3dc38a4dfa580346feb3edc1",
+   "ending": "sangchul_reckoning"
+  },
+  "rest": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_jiyeon_real_talk_echo"
+    ],
+    "233": [
+     "callback_honest_comparison_echo"
+    ],
+    "237": [
+     "callback_father_promise"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     0
+    ],
+    "216": [
+     0
+    ],
+    "229": [
+     0
+    ],
+    "230": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "234": [
+     1
+    ],
+    "236": [
+     2
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     2,
+     2
+    ]
+   },
+   "stamp": "aa8bf5255ce8088bc15b1085679712c2a8b1246c3c14d0133d2c45fb9b6e5d9e",
+   "decisions": "f0e1b120bbb3144f38115428c7556c96a08b4916a0ee4b88b2128e70586d2f3f",
+   "ending": "sangchul_reckoning"
+  },
+  "rested": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     2
+    ],
+    "216": [
+     0
+    ]
+   },
+   "stamp": "713faf9a95d827d00cb45b17a29e8f96909ce9cd91f467cd9789474b27cb8dec",
+   "decisions": "0899cad0a9a2d5b69b74f84be8fe718227adcaeb3dc38a4dfa580346feb3edc1",
+   "ending": "sangchul_reckoning"
+  },
+  "romance_daeun_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_midpoint_steady_echo"
+    ],
+    "233": [
+     "callback_goal_grounded_echo"
+    ],
+    "237": [
+     "callback_called_father_first_echo"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     1
+    ],
+    "230": [
+     1
+    ],
+    "233": [
+     0
+    ],
+    "236": [
+     0
+    ],
+    "237": [
+     0
+    ]
+   },
+   "stamp": "0415121d046a82d348d2e1cdf5bbb94607ff1f03650a962fbff77887fe9ce3b6",
+   "decisions": "b5790322ca33dac9980e8673217406fee534cc301b65128bc6ebd0af5e51215e",
+   "ending": "with_daeun"
+  },
+  "romance_jiyeon_s01": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ]
+   },
+   "stamp": "81bc15311afe9d964b887d165f988ad1e70dc27ebb609adc6f16a8924148c68b",
+   "decisions": "a6f43a3eb9a022989fb12145220e6f5d43c20a298950f76033a00ed610417686",
+   "ending": "ordinary_life"
+  },
+  "trade_cycle_job": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_cut_sns_echo"
+    ],
+    "233": [
+     "cb_weight_stayed_echo"
+    ],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     0
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "235": [
+     0
+    ],
+    "236": [
+     1
+    ],
+    "240": [
+     1,
+     0
+    ]
+   },
+   "stamp": "94cac264b668b4160e1cac0ceabb2b0924339417de4b0dddb7cd9fb57a5addea",
+   "decisions": "114af448939397f87ecf6901a409f8a13c2706d7243eda1ed7dd04a5493442e0",
+   "ending": "late_call"
+  },
+  "trade_index_job": {
+   "weeks": {
+    "212": [
+     "arc_y5_eight_market"
+    ],
+    "213": [
+     "arc_y5_eight_pen",
+     "age_39_final"
+    ],
+    "216": [
+     "arc_y5_eight_door",
+     "arc_endgame_sixmonths"
+    ],
+    "229": [
+     "callback_goal_grounded_echo"
+    ],
+    "233": [
+     "callback_called_father_first_echo",
+     "story_month_cash_note"
+    ],
+    "237": [
+     "arc_pre_ending_father_call"
+    ],
+    "238": [
+     "story_month_cash_note"
+    ],
+    "240": [
+     "arc_final_countdown_career_executed",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "212": [],
+    "213": [
+     1
+    ],
+    "216": [
+     2
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     1,
+     0
+    ],
+    "234": [
+     1
+    ],
+    "235": [
+     2
+    ],
+    "237": [
+     2
+    ],
+    "238": [
+     0,
+     0
+    ],
+    "240": [
+     1,
+     0
+    ]
+   },
+   "stamp": "94cac264b668b4160e1cac0ceabb2b0924339417de4b0dddb7cd9fb57a5addea",
+   "decisions": "37238fb2c5b88e10987286e8efe23ddf65d7885c7eb98f9c3ecb8e2b9e049d02",
+   "ending": "late_call"
+  }
+ }
+}

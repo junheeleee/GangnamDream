@@ -25,6 +25,7 @@ from story_order_arrival import (ArrivalTrace, apply_arrival, carry_call, spring
 import story_order_first_guest as guest
 import story_order_birthday as birthday
 import story_order_referral as referral
+import story_order_eight as eight
 from story_order_last_coin import LastCoinTrace, apply_last_coin, check_controls as check_last_coin_controls
 from story_order_first_day import (FirstDayTrace, apply_first_day, check_recovery as check_first_day_recovery,
                                    check_controls as check_first_day_controls)
@@ -1240,7 +1241,7 @@ def verify(root, reference, profiles, family, controls):
         if length == WEEKS:
             full[side] = run
     check_first_day_recovery(reference, spring_selections(family["selections"]),
-                             guest.previous_choices(reference, referral.prior_choices(reference, choices)), hp, endings)
+                             guest.previous_choices(reference, referral.prior_choices(reference, eight.prior_choices(reference, choices))), hp, endings)
     require(len(full) == 18, "missing full runs including the recovery case")
     print("STORY_ORDER_PAIR_OK previous W166 and W217 splits checked, current W161 calls, both pairs finish W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
@@ -1283,7 +1284,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 first_day_controls=4 last_coin_controls=5 first_guest_controls=5 birthday_controls=5 referral_controls=5 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 first_day_controls=4 last_coin_controls=5 first_guest_controls=5 birthday_controls=5 referral_controls=5 eight_controls=8 traces=6")
 
 
 def test_trace_formats():
@@ -1497,7 +1498,13 @@ def main():
             "unreviewed May referral recording")
     before_call = reference
     reference = referral.apply_referral(reference, call, fingerprint)
+    homes = load(HERE / "story_order_eight.json")
+    require(fingerprint(homes) == "115872c2b5070f27226837770a49b85781e7bd37dba02dac49cdaa02ac18abb6",
+            "unreviewed Eight Homes recording")
+    before_homes = reference
+    reference = eight.apply_eight(reference, homes, fingerprint)
     if args.self_test:
+        eight.check_controls(before_homes, homes, fingerprint)
         referral.check_controls(before_call, call, fingerprint)
         birthday.check_controls(before_dinner, dinner, fingerprint)
         guest.check_controls(before_guest, visit, fingerprint)
