@@ -1,6 +1,7 @@
 """Check the drawer, the name on the contract and the ceremony as separate decisions."""
 from copy import deepcopy
 
+import story_order_first_guest as guest
 from story_order_arrival import with_answers
 from story_order_spring import campaigns
 from story_order_visit import require
@@ -10,6 +11,7 @@ MAGNET = "arc_y5_daeun_magnet"
 PREP = "arc_daeun_wedding_prep"
 DAY = "arc_daeun_wedding_day"
 WEEKS = {MAGNET: 197, PREP: 199, DAY: 203}
+SPRING = {**WEEKS, **guest.WEEKS}
 
 
 def _records(rows):
@@ -22,7 +24,7 @@ class LastCoinTrace:
         self.live, self.logged = [], []
 
     def observe(self, kind, week, data):
-        if kind == "week_close" and week in WEEKS.values():
+        if kind == "week_close" and week in SPRING.values():
             self.logged.extend(_records(r for r in data["state_after"]["event_log"] if r["turn"] == week))
         if kind != "story_choice":
             return
@@ -33,8 +35,11 @@ class LastCoinTrace:
             return
         m, reply, saved = data["last_coin"], data["authored_index"], data["last_coin_choice"]
         expected = 0 if event == DAY else int((m["path"] + m["reply"])[0])
+        if event in guest.WEEKS:
+            guest.charge(self.name, event, reply, delta)
+            expected = reply
         display = m["tier"] + 1 if event == PREP and reply == 2 else reply + 1
-        require(event == m["id"] and WEEKS.get(event) == week and m["reply"] == str(reply)
+        require(event == m["id"] and SPRING.get(event) == week and m["reply"] == str(reply)
                 and saved == expected and data["display_index"] == display and data["choice_text"].strip()
                 and tail == [[week, event, saved, m]], f"{self.name}: wrong wedding answer at {week}")
         if event == MAGNET:
@@ -50,9 +55,11 @@ class LastCoinTrace:
         flags = final["flags"]
         log = [r for group in flags["full_story_flow_preview"]["read_receipts"].values() for r in group]
         require(self.live == self.logged == _records(log) and fingerprint(self.live) == patch["stamp"]
-                and [r[1] for r in self.live] == [k for _, k, _ in choices if k in WEEKS],
+                and [r[1] for r in self.live] == [k for _, k, _ in choices if k in SPRING],
                 f"{self.name}: different wedding in the saved game")
-        if self.live:
+        if self.live and self.live[0][1] == guest.HOUSE:
+            guest.check_guest(self.name, self.live, choices, flags)
+        elif self.live:
             magnet, _, day = [r[-1] for r in self.live]
             released = magnet["signed"] and magnet["reply"] == "0"
             require(bool(flags.get("daeun_name_released")) == released

@@ -1,0 +1,816 @@
+{
+ "parent": "4be18987c08c851b62060fdf1ee2dfc5c1f89ce00e42b0c150c6fe10e50674fb",
+ "routes": {
+  "care_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8f7a283e8af209f87f8e870409787a95008528bc332902d3ad8a771c50f5f0c2",
+   "ending": "with_daeun"
+  },
+  "days_off": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [
+     "amb_headhunter_00"
+    ],
+    "196": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "198": [
+     "story_month_cash_note"
+    ],
+    "207": [
+     "arc_y5_contract_cover_career"
+    ],
+    "209": [
+     "callback_shared_doubt_echo"
+    ],
+    "221": [
+     "callback_hyunsu_comforted_echo"
+    ],
+    "225": [
+     "callback_hyunsu_drift_talked_echo"
+    ],
+    "229": [
+     "callback_asked_hyunsu_plan_echo"
+    ],
+    "233": [
+     "callback_called_about_medication_echo"
+    ],
+    "235": [
+     "arc_y5_contract_execution_career"
+    ],
+    "237": [
+     "arc_pre_ending_father_call"
+    ],
+    "240": [
+     "arc_final_countdown_career_executed",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     1
+    ],
+    "195": [
+     1
+    ],
+    "196": [
+     1
+    ],
+    "197": [
+     1,
+     0
+    ],
+    "198": [],
+    "200": [
+     0
+    ],
+    "201": [
+     0
+    ],
+    "207": [],
+    "209": [
+     0
+    ],
+    "221": [
+     0
+    ],
+    "222": [
+     0
+    ],
+    "225": [
+     0
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "234": [
+     0
+    ],
+    "235": [
+     0
+    ],
+    "236": [
+     0
+    ],
+    "237": [
+     0
+    ],
+    "240": [
+     1,
+     0
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "5550cd438c996d1e73806fce60f857b56da5242300e2c52604fadf4b87dd3c12",
+   "ending": "sangchul_reckoning"
+  },
+  "diligent_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "fdf7867b035ef13e2cb7cc78f11750725246466b6e53eca3f3774ed8fe6a56b5",
+   "ending": "late_call"
+  },
+  "firm_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "7d08fbaa0966f0583a32e50ad8165973568af004ba38bf580b6fec3b4331957b",
+   "ending": "burnout"
+  },
+  "firm_notes": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "f649e28d343d30a26652f903ddc8fe21a78cacd92608946b897d1d8452ce4267",
+   "ending": "with_daeun"
+  },
+  "firm_walk": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "29b019836564543b08b487467c19d276fbfa08e4a00bd09e6b45d04bffeb61c9",
+   "ending": "with_daeun"
+  },
+  "firm_water": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8af3157620cfb29511a39df502a73d1a659d0de7d9a2077928eadbaba805aa66",
+   "ending": "burnout"
+  },
+  "founder_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "9819dbbab43315d072c794e231e12e7a3c7ec45313987ddff022c7819eb3e50e",
+   "ending": "with_daeun"
+  },
+  "gamble_chase_job": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "205": [
+     "gamble_y5_last_table"
+    ],
+    "206": [],
+    "207": [],
+    "208": [],
+    "217": [
+     "callback_hyunsu_drift_talked_echo"
+    ],
+    "218": [],
+    "219": [],
+    "220": [],
+    "226": [
+     "arc_y5_saturday_solo"
+    ],
+    "227": [],
+    "228": [],
+    "229": [
+     "arc_y5_sangchul_petition"
+    ],
+    "237": [
+     "callback_honest_comparison_echo"
+    ],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     0
+    ],
+    "195": [
+     1
+    ],
+    "197": [
+     1
+    ],
+    "201": [
+     0
+    ],
+    "205": [
+     0,
+     1,
+     1
+    ],
+    "206": [
+     0,
+     0,
+     1
+    ],
+    "207": [
+     0
+    ],
+    "208": [
+     2
+    ],
+    "209": [
+     1
+    ],
+    "217": [
+     1
+    ],
+    "218": [
+     0
+    ],
+    "219": [
+     2
+    ],
+    "220": [
+     0
+    ],
+    "226": [
+     0
+    ],
+    "227": [
+     1
+    ],
+    "228": [
+     1,
+     0,
+     0
+    ],
+    "229": [
+     0
+    ],
+    "235": [
+     1
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     1,
+     2
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "9f5fdcd1f995e189f37ac152926e88ef63440709f2473c077c4905f942fac06d",
+   "ending": "sangchul_reckoning"
+  },
+  "gamble_small_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "e42624785a29c953545fbc6e1b2ad91654bba977112ee35c4c0561527fa3b702",
+   "ending": "late_call"
+  },
+  "loss_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "d2900f59b1b5cb72f6ec4f1c3026f9017e40e5147b3602b481d8709a05dbab83",
+   "ending": "ordinary_life"
+  },
+  "overtime": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [
+     "amb_headhunter_00"
+    ],
+    "196": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "198": [
+     "story_month_cash_note"
+    ],
+    "207": [
+     "arc_y5_contract_cover_career"
+    ],
+    "209": [
+     "callback_shared_doubt_echo"
+    ],
+    "221": [
+     "callback_hyunsu_comforted_echo"
+    ],
+    "225": [
+     "callback_hyunsu_drift_talked_echo"
+    ],
+    "229": [
+     "callback_asked_hyunsu_plan_echo"
+    ],
+    "233": [
+     "callback_called_about_medication_echo"
+    ],
+    "235": [
+     "arc_y5_contract_execution_career"
+    ],
+    "237": [
+     "arc_pre_ending_father_call"
+    ],
+    "240": [
+     "arc_final_countdown_career_executed",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     1
+    ],
+    "195": [
+     1
+    ],
+    "196": [
+     1
+    ],
+    "197": [
+     1,
+     0
+    ],
+    "198": [],
+    "200": [
+     0
+    ],
+    "201": [
+     0
+    ],
+    "207": [],
+    "209": [
+     0
+    ],
+    "221": [
+     0
+    ],
+    "222": [
+     0
+    ],
+    "225": [
+     0
+    ],
+    "229": [
+     0
+    ],
+    "233": [
+     0
+    ],
+    "234": [
+     0
+    ],
+    "235": [
+     0
+    ],
+    "236": [
+     0
+    ],
+    "237": [
+     0
+    ],
+    "240": [
+     1,
+     0
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "5550cd438c996d1e73806fce60f857b56da5242300e2c52604fadf4b87dd3c12",
+   "ending": "sangchul_reckoning"
+  },
+  "people_s03": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "9915a4afda785d59fccd3b15e6b8056ab449fdccaa9ab381d5c8a5a8ca57c52f",
+   "ending": "sangchul_reckoning"
+  },
+  "pressure": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [
+     "amb_headhunter_00"
+    ],
+    "196": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "205": [
+     "gamble_y5_last_table"
+    ],
+    "206": [],
+    "207": [],
+    "208": [],
+    "226": [
+     "arc_y5_saturday_solo"
+    ],
+    "228": [],
+    "235": [
+     "arc_pre_ending_father_call"
+    ],
+    "237": [
+     "callback_jiyeon_real_talk_echo"
+    ],
+    "238": [],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     0
+    ],
+    "195": [
+     1
+    ],
+    "196": [
+     0
+    ],
+    "197": [
+     1
+    ],
+    "205": [
+     0,
+     0,
+     1
+    ],
+    "206": [
+     1,
+     0,
+     0
+    ],
+    "207": [
+     0
+    ],
+    "208": [
+     0
+    ],
+    "209": [
+     1
+    ],
+    "217": [
+     1
+    ],
+    "221": [
+     0
+    ],
+    "222": [
+     2
+    ],
+    "226": [
+     0
+    ],
+    "228": [
+     1,
+     0,
+     1
+    ],
+    "233": [
+     1
+    ],
+    "235": [
+     0
+    ],
+    "236": [
+     1
+    ],
+    "237": [
+     0
+    ],
+    "238": [
+     0
+    ],
+    "240": [
+     2,
+     1
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "bf5d73762c1062c1d31efa3d082d960877e1a251fefb5c2cafdbab4e4175bfa4",
+   "ending": "sangchul_reckoning"
+  },
+  "rest": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "205": [
+     "gamble_y5_last_table"
+    ],
+    "206": [],
+    "207": [],
+    "208": [],
+    "217": [
+     "callback_hyunsu_drift_talked_echo"
+    ],
+    "218": [],
+    "219": [],
+    "220": [],
+    "226": [
+     "arc_y5_saturday_solo"
+    ],
+    "227": [],
+    "228": [],
+    "229": [
+     "arc_y5_sangchul_petition"
+    ],
+    "237": [
+     "callback_honest_comparison_echo"
+    ],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     0
+    ],
+    "195": [
+     1
+    ],
+    "197": [
+     1
+    ],
+    "201": [
+     0
+    ],
+    "205": [
+     0,
+     1,
+     1
+    ],
+    "206": [
+     0,
+     0,
+     1
+    ],
+    "207": [
+     0
+    ],
+    "208": [
+     2
+    ],
+    "209": [
+     1
+    ],
+    "217": [
+     1
+    ],
+    "218": [
+     0
+    ],
+    "219": [
+     2
+    ],
+    "220": [
+     0
+    ],
+    "226": [
+     0
+    ],
+    "227": [
+     1
+    ],
+    "228": [
+     1,
+     0,
+     0
+    ],
+    "229": [
+     0
+    ],
+    "235": [
+     1
+    ],
+    "237": [
+     1
+    ],
+    "240": [
+     1,
+     2
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "9f5fdcd1f995e189f37ac152926e88ef63440709f2473c077c4905f942fac06d",
+   "ending": "sangchul_reckoning"
+  },
+  "rested": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table",
+     "gamble_y5_stop_ahead"
+    ],
+    "195": [
+     "amb_headhunter_00"
+    ],
+    "196": [],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "205": [
+     "gamble_y5_last_table"
+    ],
+    "206": [],
+    "207": [],
+    "208": [],
+    "226": [
+     "arc_y5_saturday_solo"
+    ],
+    "228": [],
+    "235": [
+     "arc_pre_ending_father_call"
+    ],
+    "237": [
+     "callback_jiyeon_real_talk_echo"
+    ],
+    "238": [],
+    "240": [
+     "arc_final_countdown",
+     "arc_final_week"
+    ]
+   },
+   "undo": {
+    "194": [
+     1,
+     0
+    ],
+    "195": [
+     1
+    ],
+    "196": [
+     0
+    ],
+    "197": [
+     1
+    ],
+    "205": [
+     0,
+     0,
+     1
+    ],
+    "206": [
+     1,
+     0,
+     0
+    ],
+    "207": [
+     0
+    ],
+    "208": [
+     0
+    ],
+    "209": [
+     1
+    ],
+    "217": [
+     1
+    ],
+    "221": [
+     0
+    ],
+    "222": [
+     2
+    ],
+    "226": [
+     0
+    ],
+    "228": [
+     1,
+     0,
+     1
+    ],
+    "233": [
+     1
+    ],
+    "235": [
+     0
+    ],
+    "236": [
+     1
+    ],
+    "237": [
+     0
+    ],
+    "238": [
+     0
+    ],
+    "240": [
+     2,
+     1
+    ]
+   },
+   "stamp": "b99f8dd6e87486e1eb32c7371c3172b270c2771021f822cec972675bfcc96a67",
+   "decisions": "bf5d73762c1062c1d31efa3d082d960877e1a251fefb5c2cafdbab4e4175bfa4",
+   "ending": "sangchul_reckoning"
+  },
+  "romance_daeun_s01": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "0368ce324d77aa33f06f80460b874361cff7c6c840d83fa72c8c47b39eb81d56",
+   "ending": "with_daeun"
+  },
+  "romance_jiyeon_s01": {
+   "weeks": {
+    "194": [
+     "arc_y5_first_table"
+    ],
+    "197": [
+     "arc_jiyeon_year5_return"
+    ],
+    "199": [
+     "arc_jiyeon_wedding_gap_decision"
+    ],
+    "202": [
+     "story_month_cash_note"
+    ],
+    "203": [
+     "arc_jiyeon_wedding_night_choice"
+    ],
+    "205": [
+     "gamble_y5_last_table"
+    ],
+    "206": [],
+    "207": []
+   },
+   "undo": {
+    "194": [
+     1,
+     0
+    ],
+    "197": [
+     0
+    ],
+    "199": [],
+    "200": [
+     0
+    ],
+    "202": [],
+    "203": [],
+    "205": [
+     1,
+     1,
+     1
+    ],
+    "206": [
+     0,
+     0,
+     1
+    ],
+    "207": [
+     1
+    ],
+    "209": [
+     1
+    ],
+    "216": [
+     1
+    ],
+    "236": [
+     1
+    ]
+   },
+   "stamp": "75d6e774903c1c15c9ad7f5bb09af403fe13438a82db8f7c8a7658ca480cfcba",
+   "decisions": "335f736b671fe214bacd14ac6a1f079e1bc3d919474d384c3e2b59c4dc584422",
+   "ending": "ordinary_life"
+  },
+  "trade_cycle_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "0fdf3d361ee8788d50ece878f1d8039eee50877007cf0b316bd747a934bc4644",
+   "ending": "late_call"
+  },
+  "trade_index_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "afe77cf84c6534c5983f65707856e264b45c70c0a3d062e007157078e9247aee",
+   "ending": "late_call"
+  }
+ }
+}

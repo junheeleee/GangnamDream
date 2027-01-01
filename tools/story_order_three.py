@@ -239,8 +239,11 @@ class ThreeTrace:
         flags = final["flags"]
         if partner == "jiyeon":
             returns = [r for r in choices if r[1] == "arc_jiyeon_year5_return"]
-            stayed = returns == [[194, "arc_jiyeon_year5_return", 0]]
-            require((stayed or returns == [[194, "arc_jiyeon_year5_return", 1]])
+            week = 197 if any("last_coin" in r and r["event_id"] == "arc_jiyeon_year5_return"
+                              for page in flags["full_story_flow_preview"]["read_receipts"].values()
+                              for r in page) else 194
+            stayed = returns == [[week, "arc_jiyeon_year5_return", 0]]
+            require((stayed or returns == [[week, "arc_jiyeon_year5_return", 1]])
                     and bool(flags.get("arc_jiyeon_wedding_gap_seen")) == stayed
                     and bool(flags.get("arc_jiyeon_wedding_night_seen")) == stayed,
                     f"{self.name}: wedding inconsistent with the reply on returning to Seoul")
