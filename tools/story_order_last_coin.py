@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 import story_order_first_guest as guest
+import story_order_birthday as birthday
 from story_order_arrival import with_answers
 from story_order_spring import campaigns
 from story_order_visit import require
@@ -11,7 +12,7 @@ MAGNET = "arc_y5_daeun_magnet"
 PREP = "arc_daeun_wedding_prep"
 DAY = "arc_daeun_wedding_day"
 WEEKS = {MAGNET: 197, PREP: 199, DAY: 203}
-SPRING = {**WEEKS, **guest.WEEKS}
+SPRING = {**WEEKS, **guest.WEEKS, birthday.DINNER: birthday.WEEK}
 
 
 def _records(rows):
@@ -35,6 +36,9 @@ class LastCoinTrace:
             return
         m, reply, saved = data["last_coin"], data["authored_index"], data["last_coin_choice"]
         expected = 0 if event == DAY else int((m["path"] + m["reply"])[0])
+        if event == birthday.DINNER:
+            birthday.check_gift(self.name, m, delta)
+            expected = reply
         if event in guest.WEEKS:
             guest.charge(self.name, event, reply, delta)
             expected = reply
@@ -57,7 +61,9 @@ class LastCoinTrace:
         require(self.live == self.logged == _records(log) and fingerprint(self.live) == patch["stamp"]
                 and [r[1] for r in self.live] == [k for _, k, _ in choices if k in SPRING],
                 f"{self.name}: different wedding in the saved game")
-        if self.live and self.live[0][1] == guest.HOUSE:
+        if self.live and self.live[0][1] == birthday.DINNER:
+            birthday.check_dinner(self.name, self.live, choices, flags)
+        elif self.live and self.live[0][1] == guest.HOUSE:
             guest.check_guest(self.name, self.live, choices, flags)
         elif self.live:
             magnet, _, day = [r[-1] for r in self.live]

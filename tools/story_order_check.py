@@ -23,6 +23,7 @@ import full_story_policy_run as policy
 from story_order_arrival import (ArrivalTrace, apply_arrival, carry_call, spring_selections,
                                  check_controls as check_arrival_controls)
 import story_order_first_guest as guest
+import story_order_birthday as birthday
 from story_order_last_coin import LastCoinTrace, apply_last_coin, check_controls as check_last_coin_controls
 from story_order_first_day import (FirstDayTrace, apply_first_day, check_recovery as check_first_day_recovery,
                                    check_controls as check_first_day_controls)
@@ -1281,7 +1282,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 first_day_controls=4 last_coin_controls=5 first_guest_controls=5 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 autumn_controls=8 family_controls=10 friday_controls=6 weekend_controls=7 spring_controls=4 guarantor_controls=9 arrival_controls=9 three_controls=9 night_controls=7 changwon_controls=5 first_day_controls=4 last_coin_controls=5 first_guest_controls=5 birthday_controls=5 traces=6")
 
 
 def test_trace_formats():
@@ -1485,7 +1486,13 @@ def main():
             "unreviewed first guest recording")
     before_guest = reference
     reference = guest.apply_first_guest(reference, visit, fingerprint)
+    dinner = load(HERE / "story_order_birthday.json")
+    require(fingerprint(dinner) == "02c10cad7ed92b93e92b0f9eee4796762709f3e900caf72145e9064f4e96124c",
+            "unreviewed March birthday recording")
+    before_dinner = reference
+    reference = birthday.apply_birthday(reference, dinner, fingerprint)
     if args.self_test:
+        birthday.check_controls(before_dinner, dinner, fingerprint)
         guest.check_controls(before_guest, visit, fingerprint)
         check_last_coin_controls(before_ceremony, ceremony, fingerprint)
         check_first_day_controls(before_january, january, fingerprint)
