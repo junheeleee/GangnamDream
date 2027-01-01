@@ -77,6 +77,8 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 			continue
 		if preload("res://systems/GuarantorStory.gd").retired(row.id,flags):
 			continue
+		if row.id == VISITS.RETURN and week < 197 and preload("res://systems/FirstGuest.gd").reserved():
+			continue
 		if row.id == VISITS.CALL and not row.when.has("first_arrival") and ARRIVAL.reserved(row.id,week):
 			continue
 		facts.event_id = row.id

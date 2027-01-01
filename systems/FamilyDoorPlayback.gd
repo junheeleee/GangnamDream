@@ -8,6 +8,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	if source < 0 or source >= pages.size():
 		return {}
 	if event.has("last_coin"):
+		if pages[source][0] == "first_guest":
+			return preload("res://systems/FirstGuest.gd").cut(pages[source],event.last_coin)
 		return preload("res://systems/LastCoinPages.gd").cut(pages[source],event.last_coin)
 	if event.has("first_day"):
 		return preload("res://systems/FirstDay.gd").cut(pages[source],event.first_day)
@@ -103,7 +105,7 @@ static func caption(frame) -> bool:
 			frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 		elif speaker in ["mother","shop"]:
 			frame._name_tag.text = preload("res://systems/DeadlineScene.gd").word(speaker,LocaleManager.language)
-	if frame._current.has("last_coin") and speaker in ["daeun","jaehyuk"]:
+	if frame._current.has("last_coin") and speaker in ["daeun","jaehyuk","jiyeon"]:
 		frame._name_tag.text = ImageRegistry.get_person_info(speaker).get("name","")
 	if frame._current.has("first_day") and speaker == "hajin":
 		frame._name_tag.text = preload("res://systems/FirstDay.gd").line(101,LocaleManager.language)

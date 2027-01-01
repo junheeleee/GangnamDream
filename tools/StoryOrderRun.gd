@@ -69,7 +69,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	# A fixed transfer or guarantee belongs to the last question, never
 	# to a preliminary reply sharing its event ID. In particular the two
 	# texts before the three guarantee decisions have no third button.
-	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212")) \
+	if id in _declared_choice_ids and (current.has("deadline") or current.has("guarantor") or current.has("arrival") or current.has("three_paths") or current.has("door212") or current.has("last_coin")) \
 			and ((current.has("door212") and current.door212.path != "") or (not current.has("door212") and current.choices[0].has("scene_prompt"))):
 		var visible: Array[int] = []
 		for button in _visible_choice_buttons(story):

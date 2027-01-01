@@ -54,9 +54,10 @@ func _answer(id: String, path: Array, expected: int, includes := "", excludes :=
 				if A.P.cut(row,current.last_coin).detail == "coin": sounds.append(row[1])
 			var handover: bool = current.last_coin.path != "" and current.last_coin.coin > 0
 			if sounds != ([107] if handover else []): return false
-		var page := A.P.page(current.last_coin)
+		var book: GDScript = A.GUEST if id in A.GUEST.WEEK else A.P
+		var page: Dictionary = book.page(current.last_coin)
 		var number: int = page.options[step]
-		if current.choices[step].text != A.P.line(number,lang): return false
+		if current.choices[step].text != book.line(number,lang): return false
 		seen[number] = true
 		var saved := {"event_id":id,"last_coin":current.last_coin}
 		var reloaded := A.resume(raw,JSON.parse_string(JSON.stringify(saved)),false,lang)

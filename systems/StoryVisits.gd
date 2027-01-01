@@ -182,6 +182,7 @@ static func partner() -> String:
 
 static func busan(week: int) -> bool:
 	var opened := when(RETURN)
+	if opened > 0 and week >= opened and preload("res://systems/YearOneFilm.gd").choice_receipt(RETURN).has("last_coin"): return false
 	if opened > 0: return month(week) <= month(opened)
 	if GameState.flags.get("arc_jiyeon_year5_return_seen", false):
 		# Old saves have no week on the event. Month 49 is the earliest

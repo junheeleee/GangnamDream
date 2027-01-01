@@ -432,6 +432,13 @@ def validate(table, main):
                 (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
                 (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
     calls.append((None, "last_coin"))
+    guest = (ROOT / "systems/FirstGuest.gd").read_text(encoding="utf-8")
+    require('.pick("first_guest",' in guest and "GUEST.due()" in spring
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_guest", [])]
+            == [(event,[w,w],{"full_run":True}) for event,w in [
+                ("arc_jiyeon_year5_return",197), ("arc_jiyeon_wedding_gap_decision",199),
+                ("arc_jiyeon_wedding_night_choice",203)]], "first guest spring schedule")
+    calls.append((None, "first_guest"))
     first_day = (ROOT / "systems/FirstDay.gd").read_text(encoding="utf-8")
     require('SCHEDULE.pick("first_day",' in first_day and "FIRST_DAY.due()" in flow
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("first_day", [])]
