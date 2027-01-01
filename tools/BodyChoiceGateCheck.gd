@@ -152,7 +152,9 @@ func _check_immediate_warning(checkpoint: Dictionary) -> void:
 		var index: int = sample[1]
 		var wallet := id == "amb_wallet_00"
 		var capped := id == "amb_health_00" and index == 0
-		_production_prepared_owner(checkpoint, 203 if id.ends_with("father_passed") else 37)
+		# The solo W203 queue now starts with the birthday dinner. The warning
+		# fixture needs its own root and the same bereaved household.
+		_production_prepared_owner(checkpoint, 202 if id.ends_with("father_passed") else 37)
 		GameState.current_job = DataRegistry.get_job("job_07").duplicate(true)
 		GameState.flags["mlm_trapped"] = true
 		if id.ends_with("father_passed"):
