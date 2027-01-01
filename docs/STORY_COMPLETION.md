@@ -37,7 +37,7 @@
 | [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
 | [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
 | [x] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_jiyeon.json)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_alone.json)의 실제 동료. | 841·842 |
-| [~] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep3.json) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
+| [~] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep3.json) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep2.json) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
 | [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
 
@@ -510,3 +510,9 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 - `order/test.log`에서 240주 완주 18판의 209주에 한 번씩 나타났고 173주 과로로 끝난 두 판에는 없었다. 208주까지의 순서와 선택, 20판의 결말을 대조했다. 8월 이후는 아직 연결하지 않았다.
 - `diligent_s01`은 225주 자산이 95,598,919원에서 소개비를 더한 101,598,919원이 되어 1억 사건이 237주에서 225주로 앞당겨졌다. 229주 탄원과 235주 직장 계약에서 답이 달라졌고 237주 아버지 전화와 240주 계약 이행을 확인했다. 결말은 양쪽 모두 `late_call`이다.
 - 대조 네 판은 237주에 소개비를 포함해 1억을 넘었다. 두 판에서 아버지 전화가 238주에 이어졌고, 네 판 모두 240주 선택은 달라졌지만 결말은 `sangchul_reckoning`으로 같았다.
+
+## 212~216주 여덟 집
+
+- ORDER-835·834·846에서 탄원서와 정선의 안경값, 어머니 전화, 수첩을 함께 연결한다. 범위는 5언어 사건과 일정표, 대화 연출, 저장과 회상, 검사와 원장이다.
+- T2 한 편을 세 번에 나눠 읽는다. 212주 카페와 시장에서 오 사장에게 무엇을 물을지 고른다. 213주에는 상철에게 답한다. 창원에 동행하면 아버지의 생사에 따라 평상이나 공원 벤치로 이어진다. 216주에는 커피 상자를 어디 둘지 고른다. 이동에 맞춰 배경과 환경음을 바꾸고, 정선에서처럼 오 사장은 이름표로 구별한다.
+- 229주 옛 탄원서와 그 답은 보존한다. 창원 동행과 서류에 자기 이름을 되돌리는 답은 서명·거절·보류와 따로 기록한다.
