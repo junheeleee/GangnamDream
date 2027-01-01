@@ -37,7 +37,7 @@
 | [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
 | [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
 | [x] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_jiyeon.json)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_alone.json)의 실제 동료. | 841·842 |
-| [ ] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
+| [~] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep3.json) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
 | [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
 
@@ -498,3 +498,15 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 - 일곱 경로에서 97주까지 사건과 답이 같았다. 98주부터 열리던 약속을 한 번의 귀향으로 합치면서 `firm_water`와 `firm_job`에서는 103주에 창업 제안을 받았다. 이전에는 162주에 회사를 팔았고 이번에는 159주와 167주에 계속 일하다 174주에 과로로 끝났다. 나머지 다섯 판은 다은과 함께하는 결말을 유지했다. 이전 기록은 그대로 두고 `tools/story_order_weekend.json`에서 달라진 주를 비교한다.
 - 영향 검사 170개 중 168개가 첫 실행에서 통과했다. 누락된 그림을 시험 환경에 다시 불러와 문손잡이 20경로를 확인했고, 109주 귀향을 장소와 관계 검사에 등록한 뒤 관련 검사 10개가 통과했다.
 - 검증 기록은 `build/schedule731/freeze28/y3eleven`의 `memory2/out`, `ui/proof.json`, `recheck.log`, `impact.log`, `family-fresh/out`, `supplement-audit.log`에 있다. 실제 기기에서의 감상과 다섯 언어 최종 검수는 다섯 해를 모두 넣은 뒤에 한다.
+
+## 209주 집주인 첫 방문
+
+| 2aae3c8ce 원고 | 게임 위치 | 확인한 갈래 |
+|---|---|---|
+| 1 밥값 000~038 | `arc_y5_house_referral` · `HouseReferral.gd` | 조 이사를 아는지에 따라 011·012 중 하나를 읽는다. 상철이 소개비를 밝히기 전에 카페를 떠났으면 016이다. 소개했을 때만 600만 원이 한 번 들어온다. |
+| 1-나 계산서 039~053 | 같은 사건의 두 번째 선택 | 거절과 녹음 뒤에만 열린다. 처음 답은 선택 번호에, 계산서와 입주 안내문 중 무엇을 보았는지는 별도 답에 남는다. |
+
+- `build/schedule731/freeze28/y5owner`의 `canonical/out`에서 다섯 언어 30건과 숫자를 저장한 뒤 복원한 상철의 답을 확인했다. `ui/verify.log`에서 큰 글자 세 해상도로 본문·선택·결과 950건과 저장 복원 100건을 대조했다.
+- `order/test.log`에서 240주 완주 18판의 209주에 한 번씩 나타났고 173주 과로로 끝난 두 판에는 없었다. 208주까지의 순서와 선택, 20판의 결말을 대조했다. 8월 이후는 아직 연결하지 않았다.
+- `diligent_s01`은 225주 자산이 95,598,919원에서 소개비를 더한 101,598,919원이 되어 1억 사건이 237주에서 225주로 앞당겨졌다. 229주 탄원과 235주 직장 계약에서 답이 달라졌고 237주 아버지 전화와 240주 계약 이행을 확인했다. 결말은 양쪽 모두 `late_call`이다.
+- 대조 네 판은 237주에 소개비를 포함해 1억을 넘었다. 두 판에서 아버지 전화가 238주에 이어졌고, 네 판 모두 240주 선택은 달라졌지만 결말은 `sangchul_reckoning`으로 같았다.
