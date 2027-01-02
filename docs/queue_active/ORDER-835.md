@@ -180,4 +180,4 @@ E5 1~3(국면 숨김, 강남 상승기 대출 매수)은 완료했다. [요약�
 
 [월말 1,028건](../queue_archive/ORDER-836-REST.md)
 
-[x] [209주 집주인 첫 방문](../STORY_COMPLETION.md#209주-집주인-첫-방문) · [여덟 집](../STORY_COMPLETION.md#212216주-여덟-집)
+[x] [209~235주 집주인](../STORY_COMPLETION.md#221235주-집주인) · [여덟 집](../STORY_COMPLETION.md#212216주-여덟-집)

@@ -37,7 +37,7 @@
 | [x] | 161 | [새벽 두 시 십이 분](https://github.com/junheeleee/GangnamDream/blob/657b1695f38b4e86ff2f0788530fa1276d225b04/docs/queue_backlog/plain-korean/y4_ep3.json). 161주 지하철부터 다음 날 아침까지 잇는다. 다음 행에서 174주 기차 뒤에 177주 서류가 오는 것을 확인했다. | 836·846 |
 | [x] | 174~192 | [창원](https://github.com/junheeleee/GangnamDream/blob/65e507327726e249393d016e6ea48236238997b2/docs/queue_backlog/plain-korean/y4_ep4.json). 174주 기차, 177주 서류, 181주 병동 연락, 185~188주 고비, 192주 법원 등기 안내 순이다. 약 확인과 아버지의 생사 판정은 유지한다. | 833·845 |
 | [x] | 194~208 | [하나 더](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md) → [맨 나중에](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_daeun.json)의 오백 원 또는 새끼손가락 반지와 영수증 그림, [첫 손님](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_jiyeon.json)의 기사와 하객 명단, [미역국](https://github.com/junheeleee/GangnamDream/blob/670aef3dee57040dcacc59b5b76722b16f3f1def/docs/queue_backlog/plain-korean/y5_ep1_alone.json)의 실제 동료. | 841·842 |
-| [~] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep3.json) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep2.json) → 221·226~227·231·235주. 하진의 이름을 쓰지 않는 길과 먼저 경고한 경우를 확인한다. | 835·834·846 |
+| [x] | 209~235 | [집주인](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep3.json) 첫 방문 → 212~216주 [여덟 집](https://github.com/junheeleee/GangnamDream/blob/2aae3c8ce5aa7903734ec1a79f0a85fc13064589/docs/queue_backlog/plain-korean/y5_ep2.json) → 221·226~227·231·235주. [장면별 위치와 확인 결과](#221235주-집주인). | 835·834·846 |
 | [ ] | 237~240 | [이름 쓰는 칸](https://github.com/junheeleee/GangnamDream/blob/7ddbe5a2962e5d4c97fbbbf4ac0cbb16ee142e0c/docs/queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 장면 2-나 「콩떡」은 첫해에 경찰서에 갔던 판에서만 연다. 봉투를 넣지 않았으면 역 청소 아주머니의 말, 넣었으면 은행 서류의 ‘아들전세’를 떠올린다. 첫해에 떡 장면을 추가하지 않는다. 실제 서명과 빈칸이 마지막 연락, 결말, 수첩, 크레딧까지 이어지는지 세 갈래로 확인한다. | 731·833·838 |
 | [ ] | 다섯 해 연결 뒤 | [연말 전환](https://github.com/junheeleee/GangnamDream/blob/86e0c92082a6e29adc8b8bebf60cfd9800a37f7b/docs/queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)의 수정본 0절에 맞춰 정산과 수첩, 고른 사진, 새해 및 결말 중복을 전 구간 대조한다. 진행·저장 회귀와 남은 일정표 검증을 끝내고 문맥 목록을 한 번에 전달한다. 다섯 언어 최종 검수는 이때 한 번 한다. | 157·731·844·845 |
 
@@ -536,3 +536,34 @@ db5a0b758에서 저장 23개를 복원하고 20경로를 다시 진행했다. 16
 - 213주에 상철을 이용한 판은 네 번째 답으로 이름을 되돌리고 다섯 번째로 보류한다. 나머지 판에서는 네 번째가 보류다. `EightHomes.answer()`가 당시 선택지 구성을 읽어 구분한다.
 - `AfterChoice`와 `FifthPromises`는 새 답에 229주 횡단보도를 반복하지 않는다. `LifeReview`와 `YearFiveChoices`는 창원 동행과 이름 복구를 따로 회상한다.
 - `67dfcfd4d`의 `confirm.log`에서 옛 저장 23개, 240주 완주 18판의 사건 4,079건과 173주 과로 2판을 대조했다. 같은 폴더의 `union-last`에서 변경 영향 검사 155개가 모두 통과했다. 옛 저장 23개는 호환성 검사에 쓴 표본이다. 탄원서 다섯 답은 별도 조건 검사로 확인했다.
+
+## 221~235주 집주인
+
+[209주 첫 방문](#209주-집주인-첫-방문) 때의 전화와 계산서를 읽는다. 5월 기록이 없는 옛 저장은 어느 답으로도 간주하지 않는다. 2aae3c8ce의 19절과 같은 판의 `y5_ep3.json`을 따랐다. 본문·선택·결과는 `locale/house_owner.json`, 조건은 `HouseOwner.gd`, 화면에 보내는 순서는 `HouseOwnerPages.gd`에 있다.
+
+| 원고 | 사건과 주차 | 이 판에서 읽는 기록 |
+|---|---|---|
+| 2 느낌표 054~073 | 221주 `arc_y5_owner_window` | 하진을 소개하지 않았고 종이를 함께 보지 않았다. 1월에 번호를 주었는지 돈을 빌려주었는지 나눈다. |
+| 2-나 쓰기 전 074~095 | 221주 같은 사건 | 종이를 함께 봐서 하진이 서명하지 않았다. 3~5를 건너뛴다. |
+| 3-가 집들이 096~112 | 227주 `arc_y5_owner_visit` | 소개하지 않았고 하진이 서명한 판에만 집들이부터 읽는다. |
+| 3-나 055 113~138 | 226주 `arc_y5_owner_call` | 소개한 판만 전화가 온다. 시인하면 가진 돈에서 최대 600만 원을 돌려준다. 모른다고 하면 9-라로 간다. |
+| 4 같은 숫자 139~165 | 227주 `arc_y5_owner_visit` | 소개한 사실을 인정한 판은 이 대목부터 읽는다. 아버지와 이미 만난 판을 구분한다. |
+| 5 창문 166~185 | 227주 같은 사건 | 앞의 답을 보존하고 하진을 만난 1월을 돌아본 뒤 다시 대답한다. |
+| 6 두 수첩 186~224 | 231주 `arc_y5_owner_book` | 실제 지급된 수고비와 소개비만 읽는다. 27층과 홀덤 기록도 따로 본다. |
+| 6-나 제 볼펜 225~258 | 231주 같은 사건 | 하진이 서명하지 않았다. 녹음이 있을 때만 들려준다. 수첩을 안 내면 258에서 끝나고 내면 9-가로 간다. |
+| 7 계단 259~287 | 231주 같은 사건 | 연인·동거, 재혁을 찾아간 곳을 구분한다. 현금이 3천만 원보다 적어도 자기 이름을 쓰는 답과 하진에게 맡기는 답의 저장 번호는 바뀌지 않는다. |
+| 8-가 집주인인데요 288~308 | 231주 경찰서 | 첫해 조사·나중에 영상 확인·처음 방문을 나눈다. 하진이 직접 전화한다. |
+| 8-나 3,000만 원 309~325 | 231주 돈을 내는 답 | 새로 들어오는 사람에게 한 말까지 고른 뒤 한 번만 낸다. |
+| 8-다 여기 하나 326~338 | 231주 이름을 쓰는 답 | 목욕탕 대화를 기억한다. |
+| 8-라 하진 씨 일 339~347 | 231주 결정을 맡기는 답 | 상철을 이용한 판에만 346을 붙인다. |
+| 9-가 성함 348~363 | 235주 `arc_y5_owner_door` | 6-나 또는 8-가의 뒤다. 9월에 돌려준 돈을 빼고 남은 금액과 현금을 비교한다. |
+| 9-나 종이 한 장 364~378 | 235주 같은 사건 | 8-나에서 돈을 낸 판의 후속 신고 여부를 남긴다. |
+| 9-다 보일러 379~396 | 235주 같은 사건 | 8-다에서 이름을 쓴 판의 동거·연인·현수를 구분한다. 해당 없는 판은 그 줄을 생략한다. |
+| 9-라 없는 번호 397~406 | 235주 같은 사건 | 3-나에서 모른다고 했거나 8-라에서 하진에게 맡긴 판이다. |
+
+### 선택과 저장 확인
+
+- `HouseOwnerCheck`는 다섯 언어로 450건을 대조했다. 신고, 3천만 원 납부, 대신 서명, 하진에게 맡기기 외에 수첩을 내지 않고 끝내는 길도 확인했다. 5월 답이 없는 옛 저장에는 새 사건을 만들지 않는다.
+- `freeze28/y5ownerfinish/ui/verify.log`에서 키보드·패드 모의 입력 180건과 저장 복원 420건을 확인했다. 960×600, 1280×720, 1280×800에서 다섯 언어로 본문·선택·결과 6,015건을 읽었고 각 언어에서 353칸이 모두 원고와 일치했다.
+- `order/test.log`의 20판을 여덟 집 반영 직후와 대조했다. 18판 모두 5월에 소개하고 226주에 모른다고 대답해 235주에 9-라를 봤다. 다른 갈래는 별도 조건 검사와 입력 검사에서 확인했다. 토요일은 같은 상대와 227주에 만났다. 235주에 계약이나 아버지 전화가 있으면 두 사건을 모두 읽었다. 이미 계약 순서를 확정한 저장은 그 순서를 지킨다.
+- 240주까지 완주한 18판에서 사건 수는 4,079건에서 4,115건으로 늘었다. 새 두 장면을 빼고 토요일을 원래 주로 돌려 비교하면 기존 선택과 순서가 모두 같다. 결말도 같았고 173주에 쓰러진 두 판은 달라진 곳이 없었다.
