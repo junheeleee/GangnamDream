@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_visit",
+    "title": "The Same Number",
+    "description": "Moments later · Hajin’s room\n\nThere were twenty-three pages. Hajin had marked them up with yellow highlighter. They were the papers of someone who had studied them.",
+    "choices": [
+      {
+        "text": "“This isn’t your fault, Hajin.”",
+        "result_text": "“I signed it.” His voice went flat. “It’s my name.”"
+      },
+      {
+        "text": "“What about the last page? There’s one more, isn’t there?”",
+        "result_text": "Hajin was chewing his nails. He pulled out the back of the folder. 24 million won, borrowed for moving costs and taxes."
+      }
+    ]
+  }
+]

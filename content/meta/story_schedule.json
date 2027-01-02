@@ -1,6 +1,13 @@
 {
   "schema_version": 1,
   "slots": {
+    "house_owner": [
+      {"id":"arc_y5_owner_window","weeks":[221,221],"priority":10,"when":{"full_run":true}},
+      {"id":"arc_y5_owner_call","weeks":[226,226],"priority":20,"when":{"full_run":true}},
+      {"id":"arc_y5_owner_visit","weeks":[227,227],"priority":30,"when":{"full_run":true}},
+      {"id":"arc_y5_owner_book","weeks":[231,231],"priority":40,"when":{"full_run":true}},
+      {"id":"arc_y5_owner_door","weeks":[235,235],"priority":50,"when":{"full_run":true}}
+    ],
     "eight_homes": [
       {"id":"arc_y5_eight_market","weeks":[212,212],"priority":10,"when":{"full_run":true}},
       {"id":"arc_y5_eight_pen","weeks":[213,213],"priority":20,"when":{"full_run":true}},

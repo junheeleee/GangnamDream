@@ -1,0 +1,25 @@
+[
+  {
+    "id": "arc_y5_owner_book",
+    "title": "The Stairs",
+    "description": "That night · The stairwell\n\nHajin was sitting on the stairs between the third and fourth floors. He said he hadn’t gone into the apartment. The light came on and went off. If you waved a hand, it came on again.\n\nHe sat down next to him. He’d prepared a few things to say, but something else came out.",
+    "choices": [
+      {
+        "text": "Go to the police with Hajin",
+        "result_text": "“The money comes in at eleven,” said Hajin. “For 301. Can’t you stop it?”"
+      },
+      {
+        "text": "Pay the 30 million won Hajin wrote down",
+        "result_text": "He was given a receipt. With it came the papers with a line through Hajin’s name. His father’s name was gone, too. Everything was in order."
+      },
+      {
+        "text": "Sign his own name in place of Hajin’s",
+        "result_text": "A line went through Hajin’s name. Above it, {name} wrote his own. He’d meant to see if his hand was shaking. By the time he remembered, he’d already finished writing."
+      },
+      {
+        "text": "Tell Hajin it’s for him to decide",
+        "result_text": "“…Right,” said Hajin. “That’s true. It’s my name.”"
+      }
+    ]
+  }
+]

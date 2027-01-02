@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_window",
+    "title": "感叹号",
+    "description": "八月的夜晚 · 现在住的地方\n\n“大叔！！！”",
+    "choices": [
+      {
+        "text": "“问过钱由谁还了吗？”",
+        "result_text": "“问啦！！！照您教的问的！！！”"
+      },
+      {
+        "text": "“恭喜”",
+        "result_text": "“暖房那天您一定要来”"
+      }
+    ]
+  }
+]

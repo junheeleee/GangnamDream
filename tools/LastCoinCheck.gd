@@ -21,7 +21,7 @@ func _prepare() -> bool:
 	var fixture := preload("res://tools/ManualSaveCheck.gd").new()
 	fixture._purchase_prepared_reader(GameState.serialize().duplicate(true))
 	var snapshot: Dictionary = GameState.serialize().duplicate(true)
-	for w in [175,197,199,203,209,212,213,216]:
+	for w in [175,197,199,203,209,212,213,216,221,226,227,231,235]:
 		fixture._production_prepared_owner(snapshot,w)
 		prefixes[w] = GameState.serialize().duplicate(true)
 	var ok: bool = fixture._failures.is_empty()

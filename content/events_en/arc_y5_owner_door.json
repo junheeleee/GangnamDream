@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_door",
+    "title": "One Sheet of Paper",
+    "description": "An evening in November · The gimbap place in Sinchon\n\nHajin moved into the goshiwon. He said dinner was on him. Two rolls of gimbap and one ramyeon.",
+    "choices": [
+      {
+        "text": "“Will you come with me? To report them, this time.”",
+        "result_text": "Hajin looked at {name}. Then he got up and went over to the water dispenser. He took the flyer down. He peeled off every bit of the tape, too, and folded it up."
+      },
+      {
+        "text": "Finish the ramyeon",
+        "result_text": "The broth had gone cold. Hajin looked at the flyer, then turned back to his bowl. He paid on the way out. As the door closed, the draft made the flyer flap. It didn’t come off."
+      }
+    ]
+  }
+]

@@ -2267,6 +2267,13 @@ def _last_coin_direct_receipt_owned_ids(*, state=None):
             if ({row["id"]:row["weeks"] for row in schedule["slots"].get("eight_homes", [])} == eight
                     and '.pick("eight_homes",' in homes and 'EIGHT.due()' in spring
                     and 'EIGHT.settle(m,i,option)' in spring and 'EIGHT.valid(m)' in spring):
+                owner = (root / "systems/HouseOwner.gd").read_text()
+                visits = {"arc_y5_owner_"+name: [w,w] for name,w in (
+                    ("window",221),("call",226),("visit",227),("book",231),("door",235))}
+                if ({row["id"]:row["weeks"] for row in schedule["slots"].get("house_owner", [])} == visits
+                        and '.pick("house_owner",' in owner and 'OWNER.due()' in spring
+                        and 'OWNER.settle(m,i,option)' in spring and 'OWNER.valid(m)' in spring):
+                    return {magnet, birthday, referral, *eight, *visits}
                 return {magnet, birthday, referral, *eight}
             return {magnet, birthday, referral}
         return {magnet, birthday}
@@ -2357,8 +2364,10 @@ def _self_test_chapter5_direct_wiring():
     dedicated = r3_wired | jiyeon_wired | career_wired | founder_wired
     coin_wired = _last_coin_direct_receipt_owned_ids()
     if coin_wired != {"arc_y5_daeun_magnet", "arc_y5_late_birthday", "arc_y5_house_referral",
-                          "arc_y5_eight_market", "arc_y5_eight_pen", "arc_y5_eight_door"} or coin_wired & dedicated:
-        raise AssertionError("expected the W197 to W216 receipt owners")
+                          "arc_y5_eight_market", "arc_y5_eight_pen", "arc_y5_eight_door",
+                          "arc_y5_owner_window", "arc_y5_owner_call", "arc_y5_owner_visit",
+                          "arc_y5_owner_book", "arc_y5_owner_door"} or coin_wired & dedicated:
+        raise AssertionError("expected the W197 to W235 receipt owners")
     dedicated |= coin_wired
     if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")

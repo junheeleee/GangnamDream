@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arc_y5_owner_window",
+    "title": "느낌표",
+    "description": "팔월 밤 · 지금 사는 방\n\n‘아저씨!!!’",
+    "choices": [
+      {
+        "text": "‘누가 갚는지 물어봤어요?’",
+        "result_text": "‘물어봤죠!!! 배운 대로!!!’",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "‘축하해요’",
+        "result_text": "‘집들이 때 꼭 오세요’",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 221,
+      "max_turn": 221
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "hajin"
+    ],
+    "cooldown": 9999
+  }
+]

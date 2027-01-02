@@ -102,6 +102,7 @@ jobs:
                tools/story_order_first_day.json tools/story_order_first_day.py \
                tools/story_order_changwon.json tools/story_order_changwon.py \
                tools/story_order_door212.json tools/story_order_door212.py \
+               systems/HouseOwner.gd systems/HouseOwnerPages.gd tools/HouseOwnerCheck.* locale/house_owner.json \
                systems/EightHomes.gd tools/EightHomesCheck.* locale/eight_homes.json \
                systems/HouseReferral.gd tools/HouseReferralCheck.* locale/house_referral.json \
                systems/LateBirthday.gd tools/LateBirthdayCheck.* locale/late_birthday.json \

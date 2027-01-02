@@ -8,6 +8,8 @@ static func cut(event: Dictionary, result: bool, source: int) -> Dictionary:
 	if source < 0 or source >= pages.size():
 		return {}
 	if event.has("last_coin"):
+		if pages[source][0] == "house_owner":
+			return preload("res://systems/HouseOwner.gd").cut(pages[source],event.last_coin)
 		if pages[source][0] == "eight":
 			return preload("res://systems/EightHomes.gd").cut(pages[source],event.last_coin)
 		if pages[source][0] == "house_referral":

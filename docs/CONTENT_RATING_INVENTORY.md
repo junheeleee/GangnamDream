@@ -8,7 +8,7 @@
 ## 가장 중요한 범위 판정
 
 `export_presets.cfg`의 10개 retail/legacy preset은 모두 `all_resources`다. 따라서 legacy V2의 공식 24주 경로가
-열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 137파일은
+열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 142파일은
 DataRegistry가 부팅 때 등록하고 도박·위험거래 노드 10개(직접 미니게임 9개 + 허브 1개)는 MainGame 진입 때 생성한다.
 `패키지 포함`, `런타임 로드`, `공식 fresh-start 도달`을 같은 값으로 읽지 않는다.
 
@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 137파일 · 1901건, ID 일치
-- 패키지 사건: 1901건 · 현재 shipping 사건: 1837건 · author-only reference 원고: 64건
+- KO/EN 사건: 각각 142파일 · 1906건, ID 일치
+- 패키지 사건: 1906건 · 현재 shipping 사건: 1842건 · author-only reference 원고: 64건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 501장 · source raster: 630장
 - 게임 pack 대상 raster: 622장 · ImageRegistry 외부 pack 대상: 121장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 172개
-- 사건 ID SHA-256: `19ccf5f231f796a173f539e6884fa2564befc20d51e141e141dc5c3c61146dc2`
+- 사건 ID SHA-256: `4a8eeb675417ae75064b91615b56bc82ce91b743489114224e8d70f2887a0358`
 - KO/EN 엔딩 본문 SHA-256: `0cdc6b16eae7a40104eb413aedca3418db89974d9210b711656b52100c4e3f0d`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을

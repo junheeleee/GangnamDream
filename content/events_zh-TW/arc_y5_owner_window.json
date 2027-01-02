@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_window",
+    "title": "驚嘆號",
+    "description": "八月的夜晚 · 現在住的地方\n\n「大叔！！！」",
+    "choices": [
+      {
+        "text": "「問過錢由誰還了嗎？」",
+        "result_text": "「問啦！！！照您教的問的！！！」"
+      },
+      {
+        "text": "「恭喜」",
+        "result_text": "「入厝那天您一定要來」"
+      }
+    ]
+  }
+]

@@ -432,6 +432,12 @@ def validate(table, main):
                 (197,"arc_y5_daeun_magnet"), (199,"arc_daeun_wedding_prep"),
                 (203,"arc_daeun_wedding_day"))], "unwired spring wedding")
     calls.append((None, "last_coin"))
+    owner = (ROOT / "systems/HouseOwner.gd").read_text(encoding="utf-8")
+    require('.pick("house_owner",' in owner and "OWNER.due()" in spring
+            and [(r["id"],r["weeks"],r["when"]) for r in slots.get("house_owner", [])]
+            == [("arc_y5_owner_"+key,[week,week],{"full_run": True})
+                for key,week in (("window",221),("call",226),("visit",227),("book",231),("door",235))], "unwired House Owner")
+    calls.append((None, "house_owner"))
     eight = (ROOT / "systems/EightHomes.gd").read_text(encoding="utf-8")
     require('.pick("eight_homes",' in eight and "EIGHT.due()" in spring
             and [(r["id"],r["weeks"],r["when"]) for r in slots.get("eight_homes", [])]

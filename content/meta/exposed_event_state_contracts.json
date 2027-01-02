@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 455,
-    "exposed_count": 622,
+    "root_count": 460,
+    "exposed_count": 627,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "a29257ce6654beb73c11804568155b3e67654910b8419e7234ed5050f90e159f",
-    "exposed_ids_sha256": "9dab1314cdfec5988c2f64288b8705ffb314c52861db3ad44f0133b2c147ede4"
+    "root_ids_sha256": "b55e75d9c24b8f5f325c2935e07100cae30709531a6bf1f75bea2ac9fbc3b055",
+    "exposed_ids_sha256": "5e928383ed901516f549b32f92170e989ae8dc9999ce4c29e65a89cc7b7a2353"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1872,6 +1872,25 @@
     "arc_y5_name_on_line_jiyeon": [
       "location",
       "relationship"
+    ],
+    "arc_y5_owner_book": [
+      "father_life",
+      "location"
+    ],
+    "arc_y5_owner_call": [
+      "housing",
+      "location"
+    ],
+    "arc_y5_owner_door": [
+      "housing",
+      "location"
+    ],
+    "arc_y5_owner_visit": [
+      "location"
+    ],
+    "arc_y5_owner_window": [
+      "housing",
+      "location"
     ],
     "arc_y5_people_verdict_daeun_exact": [
       "location",

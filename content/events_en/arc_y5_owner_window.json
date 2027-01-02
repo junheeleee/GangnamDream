@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_window",
+    "title": "Exclamation Marks",
+    "description": "A night in August · His current home\n\n‘Hey!!!’",
+    "choices": [
+      {
+        "text": "‘Did you ask who pays it back?’",
+        "result_text": "‘Sure did!!! Just like you taught me!!!’"
+      },
+      {
+        "text": "‘Congratulations’",
+        "result_text": "‘You have to come to the housewarming’"
+      }
+    ]
+  }
+]

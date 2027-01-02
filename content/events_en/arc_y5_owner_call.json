@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arc_y5_owner_call",
+    "title": "055",
+    "description": "A night in September · His current home\n\nA call came from a number he didn’t know. The area code was 055.",
+    "choices": [
+      {
+        "text": "“…It was me.”",
+        "result_text": "It was quiet on the other end for a long time. The man didn’t hang up."
+      },
+      {
+        "text": "“I’m not sure.”",
+        "result_text": "“Ah, I see. Sorry to bother you when you’re busy,” the man said. “Thank you for being so good to my boy, all the same. I wanted to tell you that.”"
+      }
+    ]
+  }
+]

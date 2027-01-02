@@ -1,0 +1,35 @@
+[
+  {
+    "id": "arc_y5_owner_door",
+    "title": "종이 한 장",
+    "description": "십일월 저녁 · 신촌 김밥집\n\n하진은 고시원으로 옮겼다. 밥을 사겠다고 했다. 김밥 두 줄에 라면 하나였다.",
+    "choices": [
+      {
+        "text": "“같이 갈래요? 이번에는 신고하러.”",
+        "result_text": "하진이 {name}을 봤다. 그러고는 일어나서 정수기 옆으로 갔다. 종이를 뗐다. 테이프까지 깨끗하게 떼서 접었다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "라면을 마저 먹는다",
+        "result_text": "국물이 식었다. 하진은 종이를 보다가 자기 그릇으로 고개를 돌렸다. 나올 때 하진이 계산을 했다. 문이 닫히면서 바람에 종이가 펄럭였다. 떨어지지는 않았다.",
+        "choice_kind": "decision"
+      }
+    ],
+    "background": "restaurant",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 235,
+      "max_turn": 235
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "hajin"
+    ],
+    "cooldown": 9999
+  }
+]
