@@ -1,0 +1,478 @@
+{
+ "parent": "ef43ed53cae721a78b3257f197d9ad945e2906a59fc42091c1c349d38e427bce",
+ "routes": {
+  "care_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_daeun"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "6719ad2d260af487c2ee54886072a1d7abaf3f1e7f8d05b200b15a2bebfa24d9",
+   "decisions": "85cfb3038d524c4a1ecca04b4a8e36d2a462d873eac00cf1017f89c44c0e20a3",
+   "ending": "with_daeun"
+  },
+  "days_off": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "719980b642dcbb349a9938fa654b6d8daf477c0d3d9f5ae4c6bee3bc1e0bc157",
+   "decisions": "101c55c463804c0dafcbaa47483172535902951c3f0c64ce9aca72fac4d04123",
+   "ending": "sangchul_reckoning"
+  },
+  "diligent_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     1
+    ]
+   },
+   "stamp": "f8370f067faf604690ef8c13795c27b4075789d66db73bb7e7734b9a5579254f",
+   "decisions": "adc952cf8310686a890c0c83c97ae65380160a0cec0f168dc57f5dcc45554a22",
+   "ending": "late_call"
+  },
+  "firm_job": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "7d08fbaa0966f0583a32e50ad8165973568af004ba38bf580b6fec3b4331957b",
+   "ending": "burnout"
+  },
+  "firm_notes": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_daeun"
+    ],
+    "235": [
+     "arc_y5_owner_door"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": []
+   },
+   "stamp": "6719ad2d260af487c2ee54886072a1d7abaf3f1e7f8d05b200b15a2bebfa24d9",
+   "decisions": "c49e9e2a8df96fd0a0b41dd58d369c691b2b9388d755c4afb5fc78b2103be352",
+   "ending": "with_daeun"
+  },
+  "firm_walk": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_daeun"
+    ],
+    "235": [
+     "arc_y5_owner_door"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": []
+   },
+   "stamp": "6719ad2d260af487c2ee54886072a1d7abaf3f1e7f8d05b200b15a2bebfa24d9",
+   "decisions": "fb6e3fa3f0832958e5f4063b1e22f07ba092d5d1fbe3b40e1d9a49e8fa103d00",
+   "ending": "with_daeun"
+  },
+  "firm_water": {
+   "weeks": {},
+   "undo": {},
+   "stamp": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "decisions": "8af3157620cfb29511a39df502a73d1a659d0de7d9a2077928eadbaba805aa66",
+   "ending": "burnout"
+  },
+  "founder_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_daeun"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "6719ad2d260af487c2ee54886072a1d7abaf3f1e7f8d05b200b15a2bebfa24d9",
+   "decisions": "c19e691e472c0254f2f1ae8be4b92522a2b0eece8284cdf243fb87db9882c56e",
+   "ending": "with_daeun"
+  },
+  "gamble_chase_job": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "da33f8b8818d8b8a24fa82f2b841674ca495b24151042d5a0529f073e273c21f",
+   "decisions": "4faef4452960c4b3e2fdb2927e128cfb0bd76591d855ce3543ff21729e7c9843",
+   "ending": "sangchul_reckoning"
+  },
+  "gamble_small_job": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     2
+    ]
+   },
+   "stamp": "f8370f067faf604690ef8c13795c27b4075789d66db73bb7e7734b9a5579254f",
+   "decisions": "204dd05499d4658f68b5975fbe78252a5dadb903e2f9210b4cc0b628e5423338",
+   "ending": "late_call"
+  },
+  "loss_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": []
+   },
+   "stamp": "f8370f067faf604690ef8c13795c27b4075789d66db73bb7e7734b9a5579254f",
+   "decisions": "2a7d1397d3030940b5e40b120dab1497bfccb79b4a7a9bce2018c008395a1dbb",
+   "ending": "ordinary_life"
+  },
+  "overtime": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "719980b642dcbb349a9938fa654b6d8daf477c0d3d9f5ae4c6bee3bc1e0bc157",
+   "decisions": "101c55c463804c0dafcbaa47483172535902951c3f0c64ce9aca72fac4d04123",
+   "ending": "sangchul_reckoning"
+  },
+  "people_s03": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "f8370f067faf604690ef8c13795c27b4075789d66db73bb7e7734b9a5579254f",
+   "decisions": "3885e590953ff5d9f1d3d1c3dad38471e1a09ff526625cf489159e133f78f95b",
+   "ending": "sangchul_reckoning"
+  },
+  "pressure": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "719980b642dcbb349a9938fa654b6d8daf477c0d3d9f5ae4c6bee3bc1e0bc157",
+   "decisions": "946b95aa194d18539b0404515cca6dd13d1e6f1a81c8f49249d88b533c30c526",
+   "ending": "sangchul_reckoning"
+  },
+  "rest": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "da33f8b8818d8b8a24fa82f2b841674ca495b24151042d5a0529f073e273c21f",
+   "decisions": "4faef4452960c4b3e2fdb2927e128cfb0bd76591d855ce3543ff21729e7c9843",
+   "ending": "sangchul_reckoning"
+  },
+  "rested": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     0
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "719980b642dcbb349a9938fa654b6d8daf477c0d3d9f5ae4c6bee3bc1e0bc157",
+   "decisions": "946b95aa194d18539b0404515cca6dd13d1e6f1a81c8f49249d88b533c30c526",
+   "ending": "sangchul_reckoning"
+  },
+  "romance_daeun_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_daeun"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "6719ad2d260af487c2ee54886072a1d7abaf3f1e7f8d05b200b15a2bebfa24d9",
+   "decisions": "3342a854632fc743832349fe22d44b0228a90e8a7db319dfed87fbb763953f9a",
+   "ending": "with_daeun"
+  },
+  "romance_jiyeon_s01": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_jiyeon"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_pre_ending_father_call"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "719980b642dcbb349a9938fa654b6d8daf477c0d3d9f5ae4c6bee3bc1e0bc157",
+   "decisions": "516628914dc74c366f70e7f4edc26a61b32a2d47e1f06fe31c492279de281f9f",
+   "ending": "ordinary_life"
+  },
+  "trade_cycle_job": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     1
+    ]
+   },
+   "stamp": "f8370f067faf604690ef8c13795c27b4075789d66db73bb7e7734b9a5579254f",
+   "decisions": "046a6b2ab5459a65a90be1ec14e5899ec9793c1091d4cea65216e2a2dd241ba9",
+   "ending": "late_call"
+  },
+  "trade_index_job": {
+   "weeks": {
+    "226": [
+     "arc_y5_owner_call"
+    ],
+    "227": [
+     "arc_y5_saturday_solo"
+    ],
+    "235": [
+     "arc_y5_owner_door",
+     "arc_y5_contract_execution_career"
+    ]
+   },
+   "undo": {
+    "226": [
+     1
+    ],
+    "227": [],
+    "235": [
+     0
+    ]
+   },
+   "stamp": "1e1e4d39d014d44f17ccb8371d42d3ae366a74ff88c812dedd86b2340a42a8ed",
+   "decisions": "e532e205571a9c6134c1227d15757df17eccbbf0b1a5482aab0066379e652483",
+   "ending": "late_call"
+  }
+ }
+}
